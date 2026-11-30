@@ -1,6 +1,7 @@
 package me.bmax.apatch.ui.screen.home
 
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
+import me.bmax.apatch.ui.theme.tokens.FolkType
 import android.os.Build
 import android.system.Os
 import androidx.compose.foundation.layout.Column
@@ -11,7 +12,21 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Android
+import androidx.compose.material.icons.filled.Code
+import androidx.compose.material.icons.filled.DeveloperBoard
+import androidx.compose.material.icons.filled.Extension
+import androidx.compose.material.icons.filled.Fingerprint
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Layers
+import androidx.compose.material.icons.filled.Security
+import androidx.compose.material.icons.filled.Smartphone
+import androidx.compose.material.icons.filled.Vaccines
 import androidx.compose.material.icons.outlined.Fingerprint
 import androidx.compose.material.icons.outlined.Android
 import androidx.compose.material.icons.outlined.Extension
@@ -83,67 +98,83 @@ fun InfoCard(kpState: APApplication.State, apState: APApplication.State) {
             val uname = Os.uname()
 
             @Composable
-            fun InfoCardItem(label: String, content: String) {
+            fun InfoCardItem(label: String, content: String, icon: ImageVector? = null) {
                 contents.appendLine(label).appendLine(content).appendLine()
-                Column(
+                Row(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .copyableInfo(label, content)
+                        .copyableInfo(label, content),
+                    verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Text(text = label, style = MaterialTheme.typography.bodyLarge)
-                    FolkWrapSafeText(text = content, style = MaterialTheme.typography.bodySmall)
+                    if (icon != null) {
+                        Icon(
+                            imageVector = icon,
+                            contentDescription = label,
+                            modifier = Modifier.size(FolkDimens.Size20),
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                        Spacer(Modifier.width(FolkDimens.Size16))
+                    }
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(text = label, style = FolkType.Summary)
+                        FolkWrapSafeText(
+                            text = content,
+                            style = FolkType.Machine,
+                            color = MaterialTheme.colorScheme.outline,
+                        )
+                    }
                 }
             }
 
             if (kpState != APApplication.State.UNKNOWN_STATE && !hideKpatchVersion.value) {
                 InfoCardItem(
-                    stringResource(R.string.home_kpatch_version), Version.installedKPVString()
+                    stringResource(R.string.home_kpatch_version), Version.installedKPVString(), icon = Icons.Filled.Extension
                 )
 
                 Spacer(Modifier.height(FolkDimens.Size16))
             }
             
             if (kpState != APApplication.State.UNKNOWN_STATE && !hideSuPath.value) {
-                InfoCardItem(stringResource(R.string.home_su_path), suPath)
+                InfoCardItem(stringResource(R.string.home_su_path), suPath, icon = Icons.Filled.Code)
 
                 Spacer(Modifier.height(FolkDimens.Size16))
             }
 
             if (apState != APApplication.State.UNKNOWN_STATE && apState != APApplication.State.ANDROIDPATCH_NOT_INSTALLED) {
                 InfoCardItem(
-                    stringResource(R.string.home_apatch_version), managerVersion.second.toString()
+                    stringResource(R.string.home_apatch_version), managerVersion.second.toString(), icon = Icons.Filled.Android
                 )
                 Spacer(Modifier.height(FolkDimens.Size16))
             }
 
-            InfoCardItem(stringResource(R.string.home_device_info), getDeviceInfo())
+            InfoCardItem(stringResource(R.string.home_device_info), getDeviceInfo(), icon = Icons.Filled.Smartphone)
 
             Spacer(Modifier.height(FolkDimens.Size16))
-            InfoCardItem(stringResource(R.string.home_kernel), uname.release)
+            InfoCardItem(stringResource(R.string.home_kernel), uname.release, icon = Icons.Filled.DeveloperBoard)
 
             Spacer(Modifier.height(FolkDimens.Size16))
-            InfoCardItem(stringResource(R.string.home_system_version), getSystemVersion())
+            InfoCardItem(stringResource(R.string.home_system_version), getSystemVersion(), icon = Icons.Filled.Info)
 
             Spacer(Modifier.height(FolkDimens.Size16))
             if (!hideFingerprint.value) {
-                InfoCardItem(stringResource(R.string.home_fingerprint), Build.FINGERPRINT)
+                InfoCardItem(stringResource(R.string.home_fingerprint), Build.FINGERPRINT, icon = Icons.Filled.Fingerprint)
 
                 Spacer(Modifier.height(FolkDimens.Size16))
             }
             
             if (kpState != APApplication.State.UNKNOWN_STATE && zygiskImplement != "None" && !hideZygisk.value) {
-                InfoCardItem(stringResource(R.string.home_zygisk_implement), zygiskImplement)
+                InfoCardItem(stringResource(R.string.home_zygisk_implement), zygiskImplement, icon = Icons.Filled.Vaccines)
 
                 Spacer(Modifier.height(FolkDimens.Size16))
             }
 
             if (kpState != APApplication.State.UNKNOWN_STATE && mountImplement != "None" && !hideMount.value) {
-                InfoCardItem(stringResource(R.string.home_mount_implement), mountImplement)
+                InfoCardItem(stringResource(R.string.home_mount_implement), mountImplement, icon = Icons.Filled.Layers)
 
                 Spacer(Modifier.height(FolkDimens.Size16))
             }
 
-            InfoCardItem(stringResource(R.string.home_selinux_status), getSELinuxStatus())
+            InfoCardItem(stringResource(R.string.home_selinux_status), getSELinuxStatus(), icon = Icons.Filled.Security)
 
         }
     }

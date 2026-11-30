@@ -3,6 +3,7 @@ package me.bmax.apatch.ui.screen.home
 import android.animation.ValueAnimator
 import me.bmax.apatch.ui.theme.tokens.FolkColors
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
+import me.bmax.apatch.ui.theme.tokens.FolkType
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.spring
@@ -17,12 +18,12 @@ import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.interaction.PressInteraction
 import androidx.compose.foundation.interaction.collectIsPressedAsState
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.CheckCircle
-import androidx.compose.material.icons.outlined.LockOpen
-import androidx.compose.material.icons.outlined.Warning
-import androidx.compose.material.icons.outlined.RestartAlt
-import androidx.compose.material.icons.outlined.Android
-import androidx.compose.material.icons.outlined.Extension
+import androidx.compose.material.icons.filled.Android
+import androidx.compose.material.icons.filled.Extension
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.LockOpen
+import androidx.compose.material.icons.rounded.RestartAlt
+import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
@@ -134,7 +135,7 @@ fun HomeScreenV2(
                     modifier = Modifier.weight(1f),
                     title = stringResource(R.string.kernel_patch),
                     value = if (kpState != APApplication.State.UNKNOWN_STATE) "${Version.installedKPVString()} (${managerVersion.second})" else "N/A",
-                    icon = Icons.Outlined.Extension,
+                    icon = Icons.Filled.Extension,
                     onClick = {
                         if (kpState == APApplication.State.KERNELPATCH_NEED_UPDATE) {
                              navigator.navigate(InstallModeSelectScreenDestination)
@@ -152,7 +153,7 @@ fun HomeScreenV2(
                         APApplication.State.ANDROIDPATCH_INSTALLING -> "..."
                         else -> "Inactive"
                     },
-                    icon = Icons.Outlined.Android,
+                    icon = Icons.Filled.Android,
                     onClick = {
                         if (apState == APApplication.State.ANDROIDPATCH_INSTALLED) {
                             showUninstallDialog.value = true
@@ -225,13 +226,12 @@ fun StatusCardBig(
          val content = wallpaperContentColor ?: MaterialTheme.colorScheme.onPrimary
          container to content
     } else {
+        // The work card only carries an accent while the patch is working; every other state is
+        // reported as a failure tone, which keeps "running" and "needs attention" apart at a glance.
         if (isWorking) {
-             MaterialTheme.colorScheme.primary to MaterialTheme.colorScheme.onPrimary
-        } else if (isUpdate) {
              MaterialTheme.colorScheme.secondaryContainer to MaterialTheme.colorScheme.onSecondaryContainer
         } else {
-             // Use secondaryContainer for Unknown/Not Installed (Fixed/Neutral color like original layout)
-             MaterialTheme.colorScheme.secondaryContainer to MaterialTheme.colorScheme.onSecondaryContainer
+             MaterialTheme.colorScheme.errorContainer to MaterialTheme.colorScheme.onErrorContainer
         }
     }
     
@@ -298,7 +298,12 @@ fun StatusCardBig(
         shape = FolkShape.Corner20,
         colors = CardDefaults.cardColors(containerColor = containerColor)
     ) {
-        Box(modifier = Modifier.fillMaxSize()) {
+        Box(
+            modifier = Modifier
+                // The photo and the text share this box, so the floor has to sit here and not only on the card.
+                .heightIn(min = 160.dp)
+                .fillMaxSize(),
+        ) {
             if (useCustomGridBg) {
                 // Configure ImageLoader for GIF support explicitly
                 val imageLoader = ImageLoader.Builder(context)
@@ -358,7 +363,7 @@ fun StatusCardBig(
                                 kpState == APApplication.State.KERNELPATCH_INSTALLED -> stringResource(R.string.home_working)
                                 kpState == APApplication.State.KERNELPATCH_NEED_UPDATE -> stringResource(R.string.home_kp_need_update)
                                 kpState == APApplication.State.KERNELPATCH_NEED_REBOOT -> stringResource(R.string.home_ap_cando_reboot)
-                                kpState == APApplication.State.UNKNOWN_STATE -> stringResource(R.string.home_install_unknown)
+                                kpState == APApplication.State.UNKNOWN_STATE -> stringResource(R.string.home_not_installed)
                                 else -> stringResource(R.string.home_not_installed)
                             },
                             style = MaterialTheme.typography.titleLargeEmphasized,
@@ -396,10 +401,10 @@ fun StatusCardBig(
             if (!BackgroundConfig.isGridWorkingCardCheckHidden) {
                 Icon(
                     imageVector = when {
-                        jailbreakState.isTriggering -> Icons.Outlined.RestartAlt
-                        isJailbreak -> Icons.Outlined.LockOpen
-                        isWorking -> Icons.Outlined.CheckCircle
-                        else -> Icons.Outlined.Warning
+                        jailbreakState.isTriggering -> Icons.Rounded.RestartAlt
+                        isJailbreak -> Icons.Rounded.LockOpen
+                        isWorking -> Icons.Rounded.CheckCircle
+                        else -> Icons.Rounded.Warning
                     },
                     contentDescription = null,
                     modifier = Modifier
@@ -455,15 +460,15 @@ fun SmallInfoCard(
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {
                 Icon(
-                    imageVector = icon, 
-                    contentDescription = null, 
-                    modifier = Modifier.size(FolkDimens.Size16),
+                    imageVector = icon,
+                    contentDescription = null,
+                    modifier = Modifier.size(FolkDimens.Size20),
                     tint = MaterialTheme.colorScheme.onSurfaceVariant
                 )
-                Spacer(Modifier.width(FolkDimens.Size8))
+                Spacer(Modifier.width(FolkDimens.Size16))
                 Text(
                     text = title,
-                    style = MaterialTheme.typography.labelMedium,
+                    style = FolkType.Summary,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
