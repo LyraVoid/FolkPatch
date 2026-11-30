@@ -12,12 +12,12 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.Extension
-import androidx.compose.material.icons.outlined.LockOpen
 import androidx.compose.material.icons.outlined.Person
-import androidx.compose.material.icons.outlined.SystemUpdate
-import androidx.compose.material.icons.outlined.Warning
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.LockOpen
+import androidx.compose.material.icons.rounded.SystemUpdate
+import androidx.compose.material.icons.rounded.Warning
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -136,10 +136,10 @@ private fun StatsGridStatusCard(
         else -> stringResource(R.string.home_click_to_install)
     }
     val icon = when {
-        jailbreak -> Icons.Outlined.LockOpen
-        working -> Icons.Outlined.CheckCircle
-        update -> Icons.Outlined.SystemUpdate
-        else -> Icons.Outlined.Warning
+        jailbreak -> Icons.Rounded.LockOpen
+        working -> Icons.Rounded.CheckCircle
+        update -> Icons.Rounded.SystemUpdate
+        else -> Icons.Rounded.Warning
     }
 
     TonalCard(

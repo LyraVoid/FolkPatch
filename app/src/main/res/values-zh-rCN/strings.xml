@@ -132,6 +132,8 @@
     <string name="home_version">版本: %s</string>
     <string name="home_hero_version">版本</string>
     <string name="home_hero_kernel">内核</string>
+    <string name="home_stats_title">统计</string>
+    <string name="home_stats_monitor">系统监控</string>
     <string name="home_kp_need_update">有新版本可用</string>
     <string name="home_kp_cando_update">更新</string>
 

@@ -140,6 +140,8 @@
     <string name="home_version">Version: %s</string>
     <string name="home_hero_version">Version</string>
     <string name="home_hero_kernel">Kernel</string>
+    <string name="home_stats_title">Statistics</string>
+    <string name="home_stats_monitor">System monitor</string>
     <string name="home_kp_need_update">New version available</string>
     <string name="home_kp_cando_update">Update</string>
 

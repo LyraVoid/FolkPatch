@@ -17,6 +17,7 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.PieChart
 import androidx.compose.material.icons.outlined.Speed
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
@@ -59,17 +60,15 @@ internal fun StatsMonitoringSection(
     val clusters = remember(monitor.cpuFrequencies) { cpuClusters(monitor.cpuFrequencies) }
 
     StatsCard(
-        title = stringResource(R.string.home_device_status_title),
+        title = stringResource(R.string.home_stats_monitor),
         icon = Icons.Outlined.Speed,
     ) {
-        if (monitor.cpuTemp != null || history.cpuTemp.isNotEmpty()) {
-            WaveChart(
-                label = stringResource(R.string.home_device_status_cpu_temp),
-                value = monitor.cpuTemp?.let { "${it.roundToInt()}°C" } ?: "—",
-                samples = history.cpuTemp,
-                color = colors.secondary,
-            )
-        }
+        WaveChart(
+            label = stringResource(R.string.home_device_status_cpu_temp),
+            value = monitor.cpuTemp?.let { "${it.roundToInt()}°C" } ?: "—",
+            samples = history.cpuTemp,
+            color = colors.secondary,
+        )
         WaveChart(
             label = stringResource(R.string.home_storage_ram),
             value = ramFraction?.let { "${(it * 100f).roundToInt()}%" } ?: "—",
@@ -144,7 +143,7 @@ internal fun StatsModuleSection(
     val total = superuserTotal + apmCount + kernelCount
 
     StatsCard(
-        title = stringResource(R.string.settings_home_layout_stats),
+        title = stringResource(R.string.home_stats_title),
         icon = Icons.Outlined.PieChart,
     ) {
         Row(
@@ -189,8 +188,11 @@ private fun StatsCard(
                 Spacer(Modifier.width(FolkDimens.Size16))
                 Text(text = title, style = FolkType.Title, modifier = Modifier.weight(1f))
             }
-            Spacer(Modifier.height(FolkDimens.Size16))
-            Column(verticalArrangement = Arrangement.spacedBy(FolkDimens.Size16), content = content)
+            HorizontalDivider(
+                modifier = Modifier.padding(vertical = FolkDimens.Size16),
+                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f),
+            )
+            Column(verticalArrangement = Arrangement.spacedBy(FolkDimens.Size8), content = content)
         }
     }
 }
@@ -213,7 +215,7 @@ private fun StatsMetricBar(
         Spacer(Modifier.height(FolkDimens.Size8))
         LinearProgressIndicator(
             progress = { progress.coerceIn(0f, 1f) },
-            modifier = Modifier.fillMaxWidth().height(FolkDimens.Size8).clip(FolkShape.CornerFull),
+            modifier = Modifier.fillMaxWidth().height(FolkDimens.Size8).clip(MaterialTheme.shapes.small),
             color = color,
             trackColor = color.copy(alpha = 0.2f),
         )
