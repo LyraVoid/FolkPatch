@@ -648,6 +648,11 @@ Here are some possible reasons for authentication failure—please check which o
     <string name="app_title_magicpatch">MagicPatch</string>
 
     <string name="settings_app_dpi">App DPI</string>
+    <string name="settings_page_scale">Page scale</string>
+    <string name="settings_page_scale_summary">Adjust the display scale of the app</string>
+    <string name="settings_module_description_max_lines">Module description line limit</string>
+    <string name="settings_module_description_max_lines_summary">Longer descriptions are truncated in the list</string>
+    <string name="settings_description_line_count">%1$d lines</string>
     <string name="dpi_apply_settings">Apply</string>
     <string name="dpi_confirm_title">Confirm DPI change</string>
     <string name="dpi_confirm_message">Change app DPI from %1$s to %2$s?</string>

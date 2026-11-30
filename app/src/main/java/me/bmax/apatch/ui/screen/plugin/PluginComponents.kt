@@ -1,5 +1,7 @@
 package me.bmax.apatch.ui.screen.plugin
 
+import me.bmax.apatch.ui.theme.DisplaySettings
+
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -159,7 +161,7 @@ fun PluginCard(
                 text = pluginDescription(plugin),
                 style = MaterialTheme.typography.bodyMedium,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
-                maxLines = 3,
+                maxLines = DisplaySettings.moduleDescriptionLines,
                 overflow = TextOverflow.Ellipsis,
             )
         }

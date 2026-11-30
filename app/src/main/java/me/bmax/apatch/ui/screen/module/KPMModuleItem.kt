@@ -1,5 +1,7 @@
 package me.bmax.apatch.ui.screen.module
 
+import me.bmax.apatch.ui.theme.DisplaySettings
+
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import me.bmax.apatch.ui.screen.misc.BannerApiService
 
@@ -369,7 +371,7 @@ fun KPModuleItem(
                     text = customInfo?.description?.takeIf { it.isNotBlank() } ?: module.description,
                     style = MaterialTheme.typography.bodySmall,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    maxLines = 4,
+                    maxLines = DisplaySettings.moduleDescriptionLines,
                     overflow = TextOverflow.Ellipsis
                 )
 

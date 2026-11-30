@@ -103,7 +103,7 @@ fun AppearanceDashboardCardSection(
         if (BackgroundConfig.isDashboardCardBackgroundEnabled) {
             item(key = "appearance_dashboard_card_dual_background") {
                 DualBackgroundSettings(
-                    flat = flat,
+                    flat = true,
                     dualDimEnabled = BackgroundConfig.isDashboardCardDualDimEnabled,
                     onDualDimEnabledChange = { BackgroundConfig.setDashboardCardDualDimEnabledState(it) },
                     dim = BackgroundConfig.dashboardCardBgDim,
@@ -136,7 +136,7 @@ fun AppearanceDashboardCardSection(
 
             item(key = "appearance_dashboard_card_select") {
                 TonalCard(
-                    flat = flat,
+                    flat = true,
                     onClick = { showOptions = true },
                 ) {
                     Row(

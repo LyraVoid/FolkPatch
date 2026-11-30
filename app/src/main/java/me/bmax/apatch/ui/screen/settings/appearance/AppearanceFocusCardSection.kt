@@ -160,7 +160,7 @@ fun AppearanceFocusCardSection(
                     }
                 )
                 TonalCard(
-                    flat = flat,
+                    flat = true,
                     // 点击卡片主体：调起系统图片选择器，保存到对应卡片
                     onClick = {
                         if (PermissionUtils.hasExternalStoragePermission(context)) {

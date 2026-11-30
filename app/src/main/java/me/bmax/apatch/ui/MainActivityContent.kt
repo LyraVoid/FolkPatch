@@ -29,6 +29,9 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.Density
+import androidx.compose.ui.platform.LocalDensity
+import me.bmax.apatch.ui.theme.DisplaySettings
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.ramcosta.composedestinations.generated.destinations.InstallScreenDestination
@@ -224,7 +227,13 @@ LaunchedEffect(Unit) {
     }
 }
 
+val systemDensity = LocalDensity.current
+val pageScale = DisplaySettings.pageScale
+val displayDensity = remember(systemDensity, pageScale) {
+    Density(systemDensity.density * pageScale, systemDensity.fontScale)
+}
 CompositionLocalProvider(
+    LocalDensity provides displayDensity,
     LocalLayoutVariant provides layoutVariant,
     LocalNavOriginState provides navOriginState,
     LocalSettingsAvailability provides rememberSettingsAvailability(),

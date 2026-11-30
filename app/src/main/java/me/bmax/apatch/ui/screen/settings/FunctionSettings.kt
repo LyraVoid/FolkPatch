@@ -161,7 +161,7 @@ fun FunctionSettingsContent(
             val umountPathsPlaceholder = stringResource(id = R.string.umount_config_paths_placeholder)
             val umountPathsHelper = stringResource(id = R.string.umount_config_paths_helper)
 
-            TonalCard(flat = flat) {
+            TonalCard(flat = true) {
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()

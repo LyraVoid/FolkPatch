@@ -66,7 +66,7 @@ fun SegmentedColumnScope.functionPathHideItem(
         val pathsPlaceholder = stringResource(id = R.string.path_hide_paths_placeholder)
         val pathsHelper = stringResource(id = R.string.path_hide_paths_helper)
 
-        TonalCard(flat = flat) {
+        TonalCard(flat = true) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
@@ -342,7 +342,7 @@ fun SegmentedColumnScope.functionNetIsolateItem(
         val niSummary = stringResource(id = R.string.netisolate_enable_summary)
         val noAppsText = stringResource(R.string.netisolate_no_uids)
 
-        TonalCard(flat = flat) {
+        TonalCard(flat = true) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()

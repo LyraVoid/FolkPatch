@@ -76,7 +76,7 @@ fun FunctionSettingsHideSection(
             val versionLabel = stringResource(id = R.string.settings_kernel_spoof_version)
             val buildTimeLabel = stringResource(id = R.string.settings_kernel_spoof_build_time)
 
-            TonalCard(flat = flat) {
+            TonalCard(flat = true) {
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()

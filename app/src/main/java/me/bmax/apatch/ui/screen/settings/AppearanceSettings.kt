@@ -388,7 +388,7 @@ fun AppearanceSettingsContent(
             )
 
             HomeDisplaySettingsSection(kPatchReady, flat, highlightKey)
-            DisplayDensitySetting(flat, highlightKey)
+            DisplayDensitySection(highlightKey)
         }
     }
 

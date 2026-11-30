@@ -627,6 +627,11 @@ KernelPatch 需要修補 boot 映像檔。
     <string name="about_telegram_channel">Telegram 頻道</string>
 
     <string name="settings_app_dpi">應用程式 DPI</string>
+    <string name="settings_page_scale">頁面縮放</string>
+    <string name="settings_page_scale_summary">調整應用程式的整體顯示比例</string>
+    <string name="settings_module_description_max_lines">模組描述最大行數</string>
+    <string name="settings_module_description_max_lines_summary">超出行數的描述會在清單中截斷</string>
+    <string name="settings_description_line_count">%1$d 行</string>
     <string name="dpi_apply_settings">套用</string>
     <string name="dpi_confirm_title">確認變更 DPI</string>
     <string name="dpi_confirm_message">將應用程式 DPI 從 %1$s 變更為 %2$s？</string>

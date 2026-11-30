@@ -88,10 +88,6 @@ class MainActivity : AppCompatActivity() {
         return super.dispatchTouchEvent(ev)
     }
 
-    override fun attachBaseContext(newBase: android.content.Context) {
-        super.attachBaseContext(me.bmax.apatch.util.DPIUtils.updateContext(newBase))
-    }
-
     @RequiresApi(Build.VERSION_CODES.TIRAMISU)
     override fun getOnBackInvokedDispatcher(): OnBackInvokedDispatcher {
         val dispatcher = super.getOnBackInvokedDispatcher()
@@ -255,9 +251,7 @@ class MainActivity : AppCompatActivity() {
 
     private fun setupUI() {
         
-        // Load DPI settings
-        me.bmax.apatch.util.DPIUtils.load(this)
-        me.bmax.apatch.util.DPIUtils.applyDpi(this)
+        me.bmax.apatch.ui.theme.DisplaySettings.load(this)
         
         // 检查并请求权限
         if (!PermissionUtils.hasExternalStoragePermission(this) || 

@@ -2,11 +2,9 @@ package me.bmax.apatch.ui.screen.settings
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Apps
-import androidx.compose.material.icons.filled.FormatSize
 import androidx.compose.material.icons.filled.Palette
 import androidx.compose.material.icons.filled.Wallpaper
 import androidx.compose.material.icons.filled.FontDownload
-import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -15,13 +13,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.platform.LocalContext
 import me.bmax.apatch.APApplication
 import me.bmax.apatch.R
-import me.bmax.apatch.ui.component.SegmentedColumn
 import me.bmax.apatch.ui.component.SegmentedColumnScope
-import me.bmax.apatch.ui.component.SegmentedValueItem
 import me.bmax.apatch.ui.component.SegmentedNavigationItem
-import me.bmax.apatch.ui.screen.settings.general.DpiChooseDialog
 import me.bmax.apatch.ui.component.SegmentedChoiceMenu
-import me.bmax.apatch.util.DPIUtils
 import me.bmax.apatch.util.LauncherIconUtils
 
 internal fun SegmentedColumnScope.appearanceEntryItems(onOpenSection: (String) -> Unit) {
@@ -75,22 +69,4 @@ internal fun SegmentedColumnScope.launcherIconItem() {
             },
         )
     }
-}
-
-@Composable
-internal fun DisplayDensitySetting(flat: Boolean, highlightKey: String?) {
-    val showDialog = remember { mutableStateOf(false) }
-    val dpi = DPIUtils.currentDpi
-    SegmentedColumn(flat = flat, highlightKey = highlightKey) {
-        item(key = "general_dpi") {
-            SegmentedValueItem(
-                icon = Icons.Filled.FormatSize,
-                title = stringResource(R.string.settings_app_dpi),
-                value = if (dpi == DPIUtils.DEFAULT_DPI) stringResource(R.string.system_default)
-                else "${DPIUtils.getDpiFriendlyName(dpi)} ($dpi DPI)",
-                onClick = { showDialog.value = true },
-            )
-        }
-    }
-    if (showDialog.value) DpiChooseDialog(showDialog)
 }
