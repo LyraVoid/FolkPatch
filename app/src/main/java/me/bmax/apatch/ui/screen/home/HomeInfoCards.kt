@@ -56,6 +56,7 @@ import kotlinx.coroutines.withContext
 import me.bmax.apatch.APApplication
 import me.bmax.apatch.Natives
 import me.bmax.apatch.R
+import me.bmax.apatch.ui.theme.LocalThemePreviewSnapshot
 import me.bmax.apatch.ui.component.TonalCard
 import me.bmax.apatch.ui.component.copyableInfo
 import me.bmax.apatch.ui.component.folk.FolkWrapSafeText
@@ -77,7 +78,7 @@ fun InfoCard(kpState: APApplication.State, apState: APApplication.State) {
     var zygiskImplement by remember { mutableStateOf("None") }
     var mountImplement by remember { mutableStateOf("None") }
     val suPath = remember { Natives.suPath() }
-    LaunchedEffect(Unit) {
+    if (LocalThemePreviewSnapshot.current == null) LaunchedEffect(Unit) {
         withContext(kotlinx.coroutines.Dispatchers.IO) {
             try {
                 zygiskImplement = me.bmax.apatch.util.getZygiskImplement()
@@ -191,7 +192,7 @@ fun ListInfoCard(kpState: APApplication.State, apState: APApplication.State, sho
     var zygiskImplement by remember { mutableStateOf("None") }
     var mountImplement by remember { mutableStateOf("None") }
     val suPath = remember { Natives.suPath() }
-    LaunchedEffect(Unit) {
+    if (LocalThemePreviewSnapshot.current == null) LaunchedEffect(Unit) {
         withContext(kotlinx.coroutines.Dispatchers.IO) {
             try {
                 zygiskImplement = me.bmax.apatch.util.getZygiskImplement()

@@ -24,6 +24,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import me.bmax.apatch.R
+import me.bmax.apatch.ui.theme.LocalThemePreviewSnapshot
 import me.bmax.apatch.util.installJailbreak
 import me.bmax.apatch.util.isJailbreakMode
 import me.bmax.apatch.util.isSELinuxPermissive
@@ -111,7 +112,7 @@ internal fun ProvideHomeJailbreakState(content: @Composable () -> Unit) {
     val lifecycleOwner = LocalLifecycleOwner.current
     val state = remember(context, scope) { HomeJailbreakState(context, scope) }
 
-    androidx.compose.runtime.LaunchedEffect(state, lifecycleOwner) {
+    if (LocalThemePreviewSnapshot.current == null) androidx.compose.runtime.LaunchedEffect(state, lifecycleOwner) {
         lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             state.refresh()
         }

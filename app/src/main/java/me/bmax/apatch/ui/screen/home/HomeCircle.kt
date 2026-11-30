@@ -23,7 +23,8 @@ import me.bmax.apatch.R
 import me.bmax.apatch.ui.component.TonalCard
 import me.bmax.apatch.ui.navigation.BottomBarDestination
 import me.bmax.apatch.util.AppData
-import me.bmax.apatch.ui.theme.BackgroundConfig
+import me.bmax.apatch.ui.theme.tokens.LocalFolkWallpaperTokens
+import me.bmax.apatch.ui.theme.LocalThemePreviewSnapshot
 import me.bmax.apatch.util.ui.HomeBottomSpacer
 import me.bmax.apatch.ui.theme.tokens.FolkType
 
@@ -60,7 +61,7 @@ fun HomeScreenCircle(
             .padding(horizontal = FolkDimens.Size16),
         verticalArrangement = Arrangement.spacedBy(FolkDimens.Size16)
     ) {
-        if (BackgroundConfig.isCustomBackgroundEnabled) {
+        if (LocalFolkWallpaperTokens.current != null) {
             Spacer(Modifier.height(FolkDimens.Size0))
         }
         
@@ -70,7 +71,7 @@ fun HomeScreenCircle(
         // Superuser and Module Cards
         val showCoreCards = kpState != APApplication.State.UNKNOWN_STATE || LocalHomeJailbreakState.current.isActive
         if (showCoreCards) {
-            LaunchedEffect(Unit) {
+            if (LocalThemePreviewSnapshot.current == null) LaunchedEffect(Unit) {
                 AppData.DataRefreshManager.ensureCountsLoaded()
             }
             
@@ -180,4 +181,3 @@ fun HomeScreenCircle(
         HomeBottomSpacer()
     }
 }
-

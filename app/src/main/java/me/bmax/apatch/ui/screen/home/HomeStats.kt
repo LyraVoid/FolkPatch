@@ -22,6 +22,7 @@ import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import me.bmax.apatch.APApplication
+import me.bmax.apatch.ui.theme.LocalThemePreviewSnapshot
 import me.bmax.apatch.apApp
 import me.bmax.apatch.ui.navigation.BottomBarDestination
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
@@ -58,10 +59,11 @@ fun HomeScreenStats(
     val countsAvailable = resolvedKpState != APApplication.State.UNKNOWN_STATE || isJailbreak
     val installed = countsAvailable
 
-    if (countsAvailable) {
+    val preview = LocalThemePreviewSnapshot.current
+    if (countsAvailable && preview == null) {
         LaunchedEffect(Unit) { AppData.DataRefreshManager.ensureCountsLoaded() }
     }
-    LifecycleStartEffect(Unit) {
+    if (preview == null) LifecycleStartEffect(Unit) {
         viewModel.startPolling()
         onStopOrDispose { viewModel.stopPolling() }
     }
@@ -71,7 +73,7 @@ fun HomeScreenStats(
     val kernelModuleCount by AppData.DataRefreshManager.kernelModuleCount.collectAsStateWithLifecycle()
     val zygiskImplement = remember { mutableStateOf("None") }
     val mountImplement = remember { mutableStateOf("None") }
-    if (installed) {
+    if (installed && preview == null) {
         LaunchedEffect(Unit) {
             withContext(Dispatchers.IO) {
                 runCatching {
@@ -88,7 +90,7 @@ fun HomeScreenStats(
     }
 
     val hideApatchCard = APApplication.sharedPreferences.getBoolean("hide_apatch_card", false)
-    val useGridTop = APApplication.sharedPreferences.getString("stats_top_layout", "list") == "grid"
+    val useGridTop = (preview?.statsTopLayout ?: APApplication.sharedPreferences.getString("stats_top_layout", "list")) == "grid"
     val wide = LocalConfiguration.current.screenWidthDp >= 600
     val openSuperUser = {
         navigator.navigate(BottomBarDestination.SuperUser.direction) {

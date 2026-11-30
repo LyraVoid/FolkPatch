@@ -78,7 +78,7 @@ import me.bmax.apatch.ui.theme.ThemeManager
 import me.bmax.apatch.ui.theme.tokens.FolkTheme
 import me.bmax.apatch.ui.component.rememberConfirmDialog
 import me.bmax.apatch.ui.component.rememberLoadingDialog
-import me.bmax.apatch.ui.screen.settings.appearance.ThemeImportDialog
+import me.bmax.apatch.ui.component.rememberThemeImportRequest
 import me.bmax.apatch.util.BiometricUtils
 import me.bmax.apatch.ui.navigation.BottomBar
 import me.bmax.apatch.ui.navigation.NavigationRailBar
@@ -97,6 +97,7 @@ import me.bmax.apatch.ui.theme.tokens.LocalFolkWallpaperTokens
 import me.bmax.apatch.util.ui.navBarLiquefiable
 import me.bmax.apatch.util.ui.rememberNavBarGlassLiquidState
 import me.bmax.apatch.util.ui.isRealTimeBlurAvailable
+import me.bmax.apatch.ui.navigation.useNavigationRail
 import me.bmax.apatch.util.ui.showToast
 
 @Composable
@@ -245,11 +246,18 @@ CompositionLocalProvider(
     val showUpdateDialog = remember { mutableStateOf(false) }
     val context = LocalContext.current
 
-    val loadingDialog = rememberLoadingDialog()
-    val showThemeImportDialog = remember { mutableStateOf(false) }
-    val themeImportUri = remember { mutableStateOf<Uri?>(null) }
-    val themeImportMetadata = remember { mutableStateOf<ThemeManager.ThemeMetadata?>(null) }
     val scope = androidx.compose.runtime.rememberCoroutineScope()
+    val requestThemeImport = rememberThemeImportRequest { result ->
+        showToast(
+            context,
+            if (result.isSuccess) {
+                context.getString(R.string.settings_theme_imported)
+            } else {
+                context.getString(R.string.settings_theme_import_failed) + ": " +
+                    result.exceptionOrNull()?.message.orEmpty()
+            },
+        )
+    }
 
     var pendingExternalInstallUri by remember { mutableStateOf<Uri?>(null) }
     val externalInstallConfirmDialog = rememberConfirmDialog(
@@ -287,18 +295,7 @@ CompositionLocalProvider(
                 activity.getFileName(context, uri)
             }
             if (fileName.endsWith(".fpt", ignoreCase = true)) {
-                themeImportUri.value = uri
-                scope.launch {
-                    loadingDialog.show()
-                    val metadata = ThemeManager.readThemeMetadata(context, uri)
-                    loadingDialog.hide()
-                    if (metadata != null) {
-                        themeImportMetadata.value = metadata
-                        showThemeImportDialog.value = true
-                    } else {
-                        showToast(context, context.getString(R.string.settings_theme_import_failed))
-                    }
-                }
+                requestThemeImport(uri)
             } else {
                 if (prefs.getBoolean("strong_biometric", false) && prefs.getBoolean("biometric_login", false)) {
                     if (!BiometricUtils.authenticate(activity)) return@LaunchedEffect
@@ -319,25 +316,6 @@ CompositionLocalProvider(
         }
     }
 
-    if (showThemeImportDialog.value && themeImportMetadata.value != null) {
-        ThemeImportDialog(
-            showDialog = showThemeImportDialog,
-            metadata = themeImportMetadata.value!!,
-            onConfirm = {
-                scope.launch {
-                    val success = loadingDialog.withLoading {
-                        ThemeManager.importTheme(context, themeImportUri.value!!)
-                    }
-                    if (success) {
-                        showToast(context, context.getString(R.string.settings_theme_imported))
-                    } else {
-                        showToast(context, context.getString(R.string.settings_theme_import_failed))
-                    }
-                }
-            }
-        )
-    }
-    
     LaunchedEffect(Unit) {
         if (prefs.getBoolean("auto_update_check", true)) {
             withContext(Dispatchers.IO) {
@@ -460,12 +438,7 @@ CompositionLocalProvider(
 
     // 使用 BoxWithConstraints 检测屏幕宽度
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
-        val useNavigationRail = when (navMode) {
-            "rail" -> true
-            "bottom" -> false
-            "floating" -> false
-            else -> maxWidth >= 600.dp && maxWidth > maxHeight // auto
-        }
+        val useNavigationRail = useNavigationRail(navMode, maxWidth, maxHeight)
 
         val bottomBarVisibleState = remember { mutableStateOf(showBottomBar) }
         bottomBarVisibleState.value = showBottomBar

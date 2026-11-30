@@ -87,7 +87,7 @@ internal fun isSearchableSetting(
 }
 
 @Composable
-internal fun rememberSettingsAvailability(): SettingsAvailability {
+internal fun rememberSettingsAvailability(checkRoot: Boolean = true): SettingsAvailability {
     val kernel by APApplication.kpStateLiveData.observeAsState(State.UNKNOWN_STATE)
     val android by APApplication.apStateLiveData.observeAsState(State.UNKNOWN_STATE)
     val initialized by APApplication.kpStateInitializedLiveData.observeAsState(false)
@@ -97,7 +97,7 @@ internal fun rememberSettingsAvailability(): SettingsAvailability {
     else SettingsAvailability(State.UNKNOWN_STATE, State.UNKNOWN_STATE, null)
     var checked by remember(kernel, android, initialized, refresh) { mutableStateOf(base) }
     LaunchedEffect(kernel, android, initialized, refresh) {
-        if (initialized && base.androidReady) {
+        if (checkRoot && initialized && base.androidReady) {
             checked = withContext(Dispatchers.IO) {
                 val ready = runCatching { rootAvailable() }.getOrDefault(false)
                 base.copy(

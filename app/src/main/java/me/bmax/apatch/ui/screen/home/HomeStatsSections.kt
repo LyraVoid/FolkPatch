@@ -34,6 +34,7 @@ import me.bmax.apatch.APApplication
 import me.bmax.apatch.R
 import me.bmax.apatch.ui.component.TonalCard
 import me.bmax.apatch.ui.theme.BackgroundConfig
+import me.bmax.apatch.ui.theme.listWorkingCardModeHidden
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import me.bmax.apatch.ui.theme.tokens.FolkType
 import me.bmax.apatch.ui.theme.tokens.LocalFolkWallpaperTokens
@@ -121,7 +122,7 @@ private fun StatsGridStatusCard(
     val title = when {
         jailbreak -> stringResource(R.string.settings_jailbreak_mode)
         working -> stringResource(R.string.home_working) +
-            if (BackgroundConfig.isListWorkingCardModeHidden) "😋" else ""
+            if (listWorkingCardModeHidden()) "😋" else ""
         update -> stringResource(R.string.home_kp_need_update)
         else -> stringResource(R.string.home_not_installed)
     }

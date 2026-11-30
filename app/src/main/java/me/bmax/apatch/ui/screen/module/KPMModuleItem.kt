@@ -143,9 +143,10 @@ fun KPModuleItem(
         }
     }
 
-    val isWallpaperMode = BackgroundConfig.isCustomBackgroundEnabled
+    val preview = me.bmax.apatch.ui.theme.LocalThemePreviewSnapshot.current
+    val isWallpaperMode = LocalFolkWallpaperTokens.current != null
     val opacity = if (isWallpaperMode) {
-        BackgroundConfig.customBackgroundOpacity.coerceAtLeast(0.35f)
+        (preview?.wallpaper?.opacity ?: BackgroundConfig.customBackgroundOpacity).coerceAtLeast(0.35f)
     } else {
         1f
     }
@@ -167,7 +168,7 @@ fun KPModuleItem(
         }
     }
 
-    val cachedBanner = if (BackgroundConfig.isBannerApiModeEnabled && BackgroundConfig.getEffectiveBannerApiSource().isNotBlank()) {
+    val cachedBanner = if (preview == null && BackgroundConfig.isBannerApiModeEnabled && BackgroundConfig.getEffectiveBannerApiSource().isNotBlank()) {
         BannerApiService.loadSync(context, "kpm_${module.name}", BackgroundConfig.getEffectiveBannerApiSource())
     } else null
 
@@ -185,6 +186,7 @@ fun KPModuleItem(
             return@produceState
         }
 
+        if (preview != null) return@produceState
         KPModuleViewModel.bannerSemaphore.withPermit {
             val effectiveApiSource = BackgroundConfig.getEffectiveBannerApiSource()
 

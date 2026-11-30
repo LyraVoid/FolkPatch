@@ -48,8 +48,16 @@ import me.bmax.apatch.ui.component.folk.FolkChromeEdge
 import me.bmax.apatch.ui.component.folk.FolkWallpaperChromeZone
 import me.bmax.apatch.ui.theme.tokens.FolkTheme
 import me.bmax.apatch.ui.theme.tokens.LocalFolkWallpaperTokens
+import me.bmax.apatch.ui.theme.LocalThemePreviewSnapshot
+import androidx.compose.ui.unit.Dp
 import me.bmax.apatch.util.ui.FloatingBarConfig
 import me.bmax.apatch.util.ui.navBarGlassEffect
+
+internal fun useNavigationRail(mode: String, width: Dp, height: Dp): Boolean = when (mode) {
+    "rail" -> true
+    "bottom", "floating" -> false
+    else -> width >= 600.dp && width > height
+}
 
 @Composable
 fun BottomBar(
@@ -62,6 +70,7 @@ fun BottomBar(
 ) {
     val context = LocalContext.current
     val availability = LocalSettingsAvailability.current
+    val preview = LocalThemePreviewSnapshot.current != null
     val navigator = navController.rememberDestinationsNavigator()
 
     val prefs = APApplication.sharedPreferences
@@ -109,7 +118,7 @@ fun BottomBar(
     ) { (kPatchReady, aPatchReady) ->
 
         // Determine visible destinations
-        val visibleDestinations = BottomBarDestination.entries.filter { destination ->
+        val visibleDestinations = if (preview) BottomBarDestination.entries else BottomBarDestination.entries.filter { destination ->
             when {
                 destination == BottomBarDestination.AModule && !showNavApm -> false
                 destination == BottomBarDestination.KModule && !showNavKpm -> false
@@ -216,7 +225,7 @@ fun BottomBar(
                         .padding(horizontal = horizontalScreenPadding, vertical = 16.dp),
                     contentAlignment = Alignment.Center
                 ) {
-                    val isCustomBg = BackgroundConfig.isCustomBackgroundEnabled
+                    val isCustomBg = wallpaper != null
                     if (isGlassEnabled) {
                         val barShape = if (isDrawer) {
                             CircleShape

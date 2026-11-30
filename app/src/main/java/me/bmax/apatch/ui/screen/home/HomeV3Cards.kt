@@ -180,7 +180,7 @@ fun DeviceStatusCard(isWallpaperMode: Boolean, modifier: Modifier = Modifier) {
 
     val lifecycleOwner = LocalLifecycleOwner.current
 
-    LaunchedEffect(lifecycleOwner) {
+    if (me.bmax.apatch.ui.theme.LocalThemePreviewSnapshot.current == null) LaunchedEffect(lifecycleOwner) {
         lifecycleOwner.lifecycle.repeatOnLifecycle(androidx.lifecycle.Lifecycle.State.RESUMED) {
             deviceStatus = SystemInfoCollector.collectDeviceStatus(context)
             kotlinx.coroutines.delay(10000)
@@ -231,7 +231,7 @@ fun StorageCard(isWallpaperMode: Boolean, modifier: Modifier = Modifier) {
 
     val lifecycleOwner = LocalLifecycleOwner.current
 
-    LaunchedEffect(lifecycleOwner) {
+    if (me.bmax.apatch.ui.theme.LocalThemePreviewSnapshot.current == null) LaunchedEffect(lifecycleOwner) {
         lifecycleOwner.lifecycle.repeatOnLifecycle(androidx.lifecycle.Lifecycle.State.RESUMED) {
             storageStatus = SystemInfoCollector.collectStorageStatus()
             kotlinx.coroutines.delay(5000)

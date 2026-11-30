@@ -68,9 +68,23 @@ internal fun generateColorScheme(
 }
 
 internal fun catalogSeed(key: String?, dark: Boolean): Color {
+    if (key?.startsWith('#') == true) {
+        return runCatching { Color(android.graphics.Color.parseColor(key)) }.getOrNull()
+            ?: FolkThemeCatalog.scheme("indigo", dark).primary
+    }
     val option = themeColorOptions.find { it.key == (key ?: "indigo") }
         ?: themeColorOptions.first { it.key == "indigo" }
     return FolkThemeCatalog.scheme(option.key, dark).primary
+}
+
+internal fun customColorSeedPreference(): String {
+    val prefs = me.bmax.apatch.APApplication.sharedPreferences
+    val exact = prefs.getInt(ThemeSettingsMapping.PREF_KEY_COLOR, Int.MIN_VALUE)
+    return if (exact == Int.MIN_VALUE) {
+        prefs.getString("custom_color", "indigo") ?: "indigo"
+    } else {
+        "#" + exact.toUInt().toString(16).padStart(8, '0')
+    }
 }
 
 internal fun ColorScheme.withSemanticError(isDark: Boolean): ColorScheme {
@@ -99,7 +113,9 @@ internal fun adaptColorScheme(
     darkTheme: Boolean,
     amoledTheme: Boolean,
     useCustomBackground: Boolean,
-    activeBackgroundUri: String?,
+    wallpaperDim: Float,
+    wallpaperLuminance: Float?,
+    wallpaperOpacity: Float,
     colorGenerationMode: String?,
     dynamicColor: Boolean,
     customColorScheme: String?,
@@ -111,13 +127,11 @@ internal fun adaptColorScheme(
         return WallpaperThemeResult(scheme, null)
     }
 
-    val wallpaperDim = BackgroundConfig.getEffectiveBackgroundDim(darkTheme)
-    val effectiveLuminance = BackgroundConfig.wallpaperLuminanceFor(activeBackgroundUri)
     // 夜间模式始终保持深色中性方案：不因壁纸偏亮而把整套 UI 翻成浅色（避免「发白」），
     // 可读性交给下面的对比度保护抬高遮罩。浅色模式仍按壁纸明暗决定，以照顾暗壁纸。
     val useLightContent = wallpaperUsesDarkNeutral(
         darkTheme = darkTheme,
-        luminance = effectiveLuminance ?: -1f,
+        luminance = wallpaperLuminance ?: -1f,
     )
 
     val neutralScheme = if (useLightContent == darkTheme) {
@@ -142,7 +156,7 @@ internal fun adaptColorScheme(
         guardedDim(
             requested = wallpaperDim,
             scheme = adapted,
-            opacity = BackgroundConfig.customBackgroundOpacity,
+            opacity = wallpaperOpacity,
         ) ?: wallpaperDim
     } else {
         wallpaperDim

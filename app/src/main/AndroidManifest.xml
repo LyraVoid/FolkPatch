@@ -44,6 +44,11 @@
             android:icon="@mipmap/ic_launcher_anime"
             android:theme="@style/Theme.Splash" />
 
+        <activity
+            android:name=".ui.ThemePreviewActivity"
+            android:exported="false"
+            android:theme="@style/Theme.APatch" />
+
         <activity-alias
             android:name=".ui.MainActivityFileHandler"
             android:enabled="true"

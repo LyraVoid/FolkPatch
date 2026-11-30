@@ -29,8 +29,9 @@ import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import me.bmax.apatch.APApplication
 import me.bmax.apatch.R
 import me.bmax.apatch.apApp
-import me.bmax.apatch.ui.theme.BackgroundConfig
 import me.bmax.apatch.util.ui.HomeBottomSpacer
+import me.bmax.apatch.ui.theme.tokens.LocalFolkWallpaperTokens
+import me.bmax.apatch.ui.theme.LocalThemePreviewSnapshot
 
 @Composable
 fun HomeScreenV4(
@@ -69,11 +70,10 @@ fun HomeScreenV4(
         )
     }
 
-    val isWallpaperMode = BackgroundConfig.isCustomBackgroundEnabled &&
-        (BackgroundConfig.customBackgroundUri != null || BackgroundConfig.isMultiBackgroundEnabled)
+    val isWallpaperMode = LocalFolkWallpaperTokens.current != null
     val hideApatchCard = APApplication.sharedPreferences.getBoolean("hide_apatch_card", false)
     val showCounts = kpStateResolved != APApplication.State.UNKNOWN_STATE || isJailbreak
-    if (showCounts) {
+    if (showCounts && LocalThemePreviewSnapshot.current == null) {
         LaunchedEffect(Unit) { me.bmax.apatch.util.AppData.DataRefreshManager.ensureCountsLoaded() }
     }
     val superuserCount by me.bmax.apatch.util.AppData.DataRefreshManager.superuserCount.collectAsStateWithLifecycle()

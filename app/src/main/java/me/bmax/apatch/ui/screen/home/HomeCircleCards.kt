@@ -50,6 +50,8 @@ import me.bmax.apatch.util.Version
 import me.bmax.apatch.util.getSELinuxStatus
 import me.bmax.apatch.util.Version.getManagerVersion
 import me.bmax.apatch.ui.theme.BackgroundConfig
+import me.bmax.apatch.ui.theme.LocalThemePreviewSnapshot
+import me.bmax.apatch.ui.theme.listWorkingCardModeHidden
 import me.bmax.apatch.ui.component.copyableInfo
 import me.bmax.apatch.ui.component.TonalCard
 import androidx.compose.material3.surfaceColorAtElevation
@@ -70,13 +72,13 @@ fun StatusCardCircle(
 ) {
     val isWorking = kpState == APApplication.State.KERNELPATCH_INSTALLED
     val isUpdate = kpState == APApplication.State.KERNELPATCH_NEED_UPDATE || kpState == APApplication.State.KERNELPATCH_NEED_REBOOT
-    val classicEmojiEnabled = BackgroundConfig.isListWorkingCardModeHidden
+    val classicEmojiEnabled = listWorkingCardModeHidden()
 
     val jailbreakState = LocalHomeJailbreakState.current
     val isJailbreak = jailbreakState.isActive
     val isPermissive = jailbreakState.isPermissive
 
-    val isWallpaperMode = BackgroundConfig.isCustomBackgroundEnabled
+    val isWallpaperMode = LocalFolkWallpaperTokens.current != null
     // 壁纸模式下状态卡统一用中性 surface/onSurface；强调容器降 alpha 后其 on 色
     // 会失去配对的对比度，不再在壁纸上使用。
     val finalContainerColor = if (isWallpaperMode) {
@@ -230,7 +232,7 @@ fun InfoCardCircle(kpState: APApplication.State, apState: APApplication.State) {
 
             var zygiskImplement by remember { mutableStateOf("None") }
             var mountImplement by remember { mutableStateOf("None") }
-            LaunchedEffect(Unit) {
+            if (LocalThemePreviewSnapshot.current == null) LaunchedEffect(Unit) {
                 withContext(Dispatchers.IO) {
                     try {
                         zygiskImplement = me.bmax.apatch.util.getZygiskImplement()

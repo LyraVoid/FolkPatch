@@ -1,6 +1,8 @@
 package me.bmax.apatch.ui.screen.settings.appearance
 
 import android.net.Uri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
@@ -15,6 +17,8 @@ import kotlinx.coroutines.launch
 import me.bmax.apatch.R
 import me.bmax.apatch.ui.component.FilePickerDialog
 import me.bmax.apatch.ui.component.LoadingDialogHandle
+import me.bmax.apatch.ui.component.rememberThemeImportRequest
+import me.bmax.apatch.ui.theme.ThemeMetadata
 import me.bmax.apatch.ui.theme.ThemeManager
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -27,58 +31,45 @@ fun AppearanceThemeIoDialogs(
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-
-    var pendingImportUri by remember { mutableStateOf<Uri?>(null) }
-    var pendingImportMetadata by remember { mutableStateOf<ThemeManager.ThemeMetadata?>(null) }
-    val showImportDialog = remember { mutableStateOf(false) }
+    var pendingExport by remember { mutableStateOf<ThemeMetadata?>(null) }
+    val createTheme = rememberLauncherForActivityResult(
+        ActivityResultContracts.CreateDocument("application/octet-stream"),
+    ) { uri: Uri? ->
+        val metadata = pendingExport
+        pendingExport = null
+        if (uri != null && metadata != null) {
+            scope.launch {
+                loadingDialog.show()
+                val success = ThemeManager.exportTheme(context, uri, metadata)
+                loadingDialog.hide()
+                snackBarHost.showSnackbar(
+                    if (success) {
+                        context.getString(R.string.settings_theme_saved) + ": " + uri
+                    } else {
+                        context.getString(R.string.settings_theme_save_failed)
+                    },
+                )
+            }
+        }
+    }
+    val requestImport = rememberThemeImportRequest { result ->
+        scope.launch {
+            snackBarHost.showSnackbar(
+                if (result.isSuccess) context.getString(R.string.settings_theme_imported)
+                else context.getString(R.string.settings_theme_import_failed) + ": " +
+                    result.exceptionOrNull()?.message.orEmpty(),
+            )
+        }
+    }
 
     if (showExportDialog.value) {
         ThemeExportDialog(
             showDialog = showExportDialog,
             onConfirm = { metadata ->
-                scope.launch {
-                    loadingDialog.show()
-                    try {
-                        val exportDir = java.io.File("/storage/emulated/0/Download/FolkPatch/Themes/")
-                        if (!exportDir.exists()) {
-                            exportDir.mkdirs()
-                        }
-                        val safeName = metadata.name.replace("[\\\\/:*?\"<>|]".toRegex(), "_")
-                        val fileName = "$safeName.fpt"
-                        val file = java.io.File(exportDir, fileName)
-                        val uri = Uri.fromFile(file)
-                        val success = ThemeManager.exportTheme(context, uri, metadata)
-                        loadingDialog.hide()
-                        snackBarHost.showSnackbar(
-                            message = if (success) context.getString(R.string.settings_theme_saved) + ": ${file.absolutePath}" else context.getString(R.string.settings_theme_save_failed)
-                        )
-                    } catch (e: Exception) {
-                        loadingDialog.hide()
-                        snackBarHost.showSnackbar(message = context.getString(R.string.settings_theme_save_failed) + ": ${e.message}")
-                    }
-                }
-            }
-        )
-    }
-
-    if (showImportDialog.value && pendingImportMetadata != null) {
-        ThemeImportDialog(
-            showDialog = showImportDialog,
-            metadata = pendingImportMetadata!!,
-            onConfirm = {
-                pendingImportUri?.let { uri ->
-                    scope.launch {
-                        loadingDialog.show()
-                        val success = ThemeManager.importTheme(context, uri)
-                        loadingDialog.hide()
-                        snackBarHost.showSnackbar(
-                            message = if (success) context.getString(R.string.settings_theme_imported) else context.getString(R.string.settings_theme_import_failed)
-                        )
-                        pendingImportUri = null
-                        pendingImportMetadata = null
-                    }
-                }
-            }
+                pendingExport = metadata
+                val safeName = metadata.name.replace(Regex("""[\\/:*?"<>|]"""), "_")
+                createTheme.launch("$safeName.fpt")
+            },
         )
     }
 
@@ -87,25 +78,8 @@ fun AppearanceThemeIoDialogs(
             onDismissRequest = { showFilePicker.value = false },
             onFileSelected = { file ->
                 showFilePicker.value = false
-                val uri = Uri.fromFile(file)
-                scope.launch {
-                    loadingDialog.show()
-                    val metadata = ThemeManager.readThemeMetadata(context, uri)
-                    loadingDialog.hide()
-                    if (metadata != null) {
-                        pendingImportUri = uri
-                        pendingImportMetadata = metadata
-                        showImportDialog.value = true
-                    } else {
-                        loadingDialog.show()
-                        val success = ThemeManager.importTheme(context, uri)
-                        loadingDialog.hide()
-                        snackBarHost.showSnackbar(
-                            message = if (success) context.getString(R.string.settings_theme_imported) else context.getString(R.string.settings_theme_import_failed)
-                        )
-                    }
-                }
-            }
+                requestImport(android.net.Uri.fromFile(file))
+            },
         )
     }
 }

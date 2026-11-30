@@ -1,470 +1,574 @@
 package me.bmax.apatch.ui.screen.theme
 
-import me.bmax.apatch.ui.component.folk.navOrigin
-import me.bmax.apatch.ui.theme.tokens.FolkColors
-import me.bmax.apatch.ui.theme.tokens.FolkDimens
-import androidx.compose.foundation.layout.*
+import android.net.Uri
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.staggeredgrid.LazyStaggeredGridState
 import androidx.compose.foundation.lazy.staggeredgrid.LazyVerticalStaggeredGrid
 import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
 import androidx.compose.foundation.lazy.staggeredgrid.items
+import androidx.compose.foundation.lazy.staggeredgrid.rememberLazyStaggeredGridState
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.*
-import androidx.compose.ui.graphics.Color
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.material.icons.filled.ColorLens
+import androidx.compose.material.icons.filled.FilterList
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.FilterChip
+import androidx.compose.material3.Icon
+import androidx.compose.material3.IconButton
+import androidx.compose.material3.LoadingIndicator
+import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
+import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
+import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.pulltorefresh.PullToRefreshBox
+import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
+import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
+import androidx.compose.material3.rememberTopAppBarState
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import androidx.core.content.edit
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.annotation.RootGraph
 import com.ramcosta.composedestinations.generated.destinations.MyThemesScreenDestination
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
+import java.io.File
 import kotlinx.coroutines.launch
-import me.bmax.apatch.ui.component.folk.ExpressiveDialog
-import me.bmax.apatch.APApplication
 import me.bmax.apatch.R
-import me.bmax.apatch.ui.component.folk.FolkLoadingIndicator
+import me.bmax.apatch.data.themestore.DownloadStatus
+import me.bmax.apatch.data.themestore.LocalTheme
+import me.bmax.apatch.data.themestore.RemoteTheme
+import me.bmax.apatch.data.themestore.ThemeStoreMode
+import me.bmax.apatch.ui.component.SearchAppBar
 import me.bmax.apatch.ui.component.folk.FolkScaffold
-import me.bmax.apatch.ui.component.folk.FolkTitleStyle
-import me.bmax.apatch.ui.viewmodel.ThemeStoreViewModel
-import me.bmax.apatch.util.DownloadProgress
-import me.bmax.apatch.util.DownloadStatus
-import me.bmax.apatch.core.ui.R as CoreR
+import me.bmax.apatch.ui.component.folk.TopBarBackButton
+import me.bmax.apatch.ui.component.rememberThemeImportRequest
 import me.bmax.apatch.ui.theme.tokens.FolkShape
+import me.bmax.apatch.ui.theme.tokens.FolkType
+import me.bmax.apatch.ui.ThemePreviewActivity
+import me.bmax.apatch.ui.viewmodel.ThemeStoreViewModel
 
 @Destination<RootGraph>(wrappers = [me.bmax.apatch.ui.navigation.NavContainerTransformWrapper::class])
-@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-fun ThemeStoreScreen(
-    navigator: DestinationsNavigator
-) {
-    val viewModel = viewModel<ThemeStoreViewModel>(
-        factory = ThemeStoreViewModel.Factory(LocalContext.current)
-    )
+fun ThemeStoreScreen(navigator: DestinationsNavigator) {
     val context = LocalContext.current
+    val viewModel = viewModel<ThemeStoreViewModel>(
+        factory = ThemeStoreViewModel.Factory(androidx.compose.ui.platform.LocalContext.current),
+    )
     val scope = rememberCoroutineScope()
-    val snackbarHostState = remember { SnackbarHostState() }
+    val snackbarHostState = remember { androidx.compose.material3.SnackbarHostState() }
+    val pullToRefreshState = rememberPullToRefreshState()
+    val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior(rememberTopAppBarState())
+    val gridState = rememberLazyStaggeredGridState()
     val uriHandler = LocalUriHandler.current
-    val prefs = APApplication.sharedPreferences
-    
-    // Theme mode
-    val themeModeKey = "theme_mode"
-    var themeMode by remember { mutableStateOf(prefs.getString(themeModeKey, null)) }
-    val isCompatMode = themeMode == "compat"
-    var showOnboardingDialog by remember { mutableStateOf(false) }
 
-    // First-run: check if onboarding needed
-    LaunchedEffect(Unit) {
-        if (themeMode == null) {
-            showOnboardingDialog = true
-        }
-    }
-    
-    var selectedTheme by remember { mutableStateOf<ThemeStoreViewModel.RemoteTheme?>(null) }
-    var downloadingTheme by remember { mutableStateOf<ThemeStoreViewModel.RemoteTheme?>(null) }
-    var downloadCompletedTheme by remember { mutableStateOf<ThemeStoreViewModel.RemoteTheme?>(null) }
-    var isSearchActive by remember { mutableStateOf(false) }
-    var showFilterSheet by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) { viewModel.syncThemeStoreMode() }
+    val progressMap by viewModel.downloadProgress.collectAsState()
 
-    // Onboarding dialog for first-time theme store entry
-    if (showOnboardingDialog) {
-        AlertDialog(
-            onDismissRequest = { showOnboardingDialog = false },
-            title = { Text(stringResource(R.string.theme_mode_onboarding_title)) },
-            text = {
-                Column {
-                    Text(stringResource(R.string.theme_mode_onboarding_msg))
-                    Spacer(Modifier.height(FolkDimens.Size16))
-                    // Built-in option
-                    OutlinedButton(
-                        onClick = {
-                            prefs.edit { putString(themeModeKey, "builtin") }
-                            themeMode = "builtin"
-                            showOnboardingDialog = false
-                        },
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Column(modifier = Modifier.padding(FolkDimens.Size8)) {
-                            Text(
-                                stringResource(R.string.theme_mode_builtin_label),
-                                style = MaterialTheme.typography.titleMedium
-                            )
-                            Text(
-                                stringResource(R.string.theme_mode_builtin_desc),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                    }
-                    Spacer(Modifier.height(FolkDimens.Size12))
-                    // Compat option
-                    OutlinedButton(
-                        onClick = {
-                            prefs.edit { putString(themeModeKey, "compat") }
-                            themeMode = "compat"
-                            showOnboardingDialog = false
-                        },
-                        modifier = Modifier.fillMaxWidth()
-                    ) {
-                        Column(modifier = Modifier.padding(FolkDimens.Size8)) {
-                            Text(
-                                stringResource(R.string.theme_mode_compat_label),
-                                style = MaterialTheme.typography.titleMedium
-                            )
-                            Text(
-                                stringResource(R.string.theme_mode_compat_desc),
-                                style = MaterialTheme.typography.bodySmall,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                    }
-                }
-            },
-            confirmButton = {},
-            dismissButton = {
-                TextButton(onClick = { showOnboardingDialog = false }) {
-                    Text(stringResource(android.R.string.cancel))
-                }
-            }
-        )
-    }
-
-    // 监听下载进度
-    val downloadProgressFlow = remember { viewModel.getDownloadProgressFlow() }
-    var downloadProgress by remember { mutableStateOf<DownloadProgress?>(null) }
-
-    LaunchedEffect(downloadProgressFlow) {
-        downloadProgressFlow.collect { progressMap ->
-            downloadingTheme?.let { theme ->
-                downloadProgress = progressMap[theme.id]
-                
-                // 检查下载是否完成
-                if (downloadProgress?.status == DownloadStatus.COMPLETED) {
-                    downloadCompletedTheme = downloadingTheme
-                    downloadingTheme = null
-                    downloadProgress = null
-                } else if (downloadProgress?.status == DownloadStatus.FAILED) {
-                    // 下载失败：errorMessage 缺失时不拼接 ":null"，避免显示无意义信息
-                    val detail = downloadProgress?.errorMessage?.takeIf { it.isNotBlank() }
-                    scope.launch {
-                        snackbarHostState.showSnackbar(
-                            if (detail != null) {
-                                context.getString(R.string.theme_download_failed) + ": $detail"
-                            } else {
-                                context.getString(R.string.theme_download_failed)
-                            }
-                        )
-                    }
-                    downloadingTheme = null
-                    downloadProgress = null
-                }
-            }
-        }
-    }
-
-    LaunchedEffect(Unit) {
-        if (viewModel.themes.isEmpty()) {
-            viewModel.fetchThemes()
-        }
-    }
-
-    // 下载对话框
-    if (downloadingTheme != null && downloadProgress != null) {
-        ThemeDownloadDialog(
-            theme = downloadingTheme!!,
-            progress = downloadProgress!!,
-            onCancel = {
-                viewModel.cancelDownload(downloadingTheme!!.id)
-                downloadingTheme = null
-                downloadProgress = null
-            },
-            onPause = {
-                if (downloadProgress?.status == DownloadStatus.PAUSED) {
-                    viewModel.startDownload(downloadingTheme!!)
-                } else {
-                    viewModel.pauseDownload(downloadingTheme!!.id)
-                }
-            }
-        )
-    }
-
-    // 下载完成对话框
-    if (downloadCompletedTheme != null) {
-        val completedTheme = downloadCompletedTheme!!
-        ThemeDownloadCompleteDialog(
-            theme = completedTheme,
-            onApply = {
-                scope.launch {
-                    // 重新加载本地主题列表以确保最新
-                    viewModel.loadLocalThemes()
-                    // 等待一小段时间让列表更新
-                    kotlinx.coroutines.delay(100)
-                    val localTheme = viewModel.localThemes.find { it.id == completedTheme.id }
-                    if (localTheme != null) {
-                                    val success = viewModel.applyTheme(localTheme)
-                                    if (success) {
-                                        snackbarHostState.showSnackbar(context.getString(R.string.my_themes_applied))
-                                    } else {
-                                        snackbarHostState.showSnackbar(context.getString(R.string.my_themes_apply_failed))
-                                    }
-                    } else {
-                        snackbarHostState.showSnackbar("Theme not found in local list")
-                    }
-                }
-                downloadCompletedTheme = null
-            },
-            onGoToMyThemes = {
-                navigator.navigate(MyThemesScreenDestination)
-                downloadCompletedTheme = null
-            },
-            onDismiss = {
-                downloadCompletedTheme = null
-            }
-        )
-    }
-
-    // 主题详情对话框
-    if (selectedTheme != null) {
-        val theme = selectedTheme!!
-        val typeString = if (theme.type == "tablet") stringResource(R.string.theme_type_tablet) else stringResource(R.string.theme_type_phone)
-        val sourceString = if (theme.source == "official") stringResource(R.string.theme_source_official) else stringResource(R.string.theme_source_third_party)
-        val isDownloaded = viewModel.isThemeDownloaded(theme.id)
-        val isDownloading = viewModel.isThemeDownloading(theme.id)
-
-        AlertDialog(
-            onDismissRequest = { selectedTheme = null },
-            title = { Text(text = theme.name) },
-            text = {
-                Column {
-                    Text(
-                        text = stringResource(R.string.theme_store_author, theme.author),
-                        style = MaterialTheme.typography.bodyMedium
-                    )
-                    Text(
-                        text = stringResource(R.string.theme_store_version, theme.version),
-                        style = MaterialTheme.typography.bodyMedium
-                    )
-                    Text(
-                        text = "${stringResource(R.string.theme_type)}: $typeString",
-                        style = MaterialTheme.typography.bodyMedium
-                    )
-                    Text(
-                        text = "${stringResource(R.string.theme_source)}: $sourceString",
-                        style = MaterialTheme.typography.bodyMedium
-                    )
-                    Spacer(modifier = Modifier.height(FolkDimens.Size8))
-                    Text(
-                        text = theme.description,
-                        style = MaterialTheme.typography.bodySmall
-                    )
-                    if (isDownloaded) {
-                        Spacer(modifier = Modifier.height(FolkDimens.Size8))
-                        Text(
-                            text = "✓ Already downloaded",
-                            color = MaterialTheme.colorScheme.primary,
-                            style = MaterialTheme.typography.bodySmall
-                        )
-                    }
-                }
-            },
-            confirmButton = {
-                if (isDownloaded) {
-                    Button(
-                        onClick = {
-                            scope.launch {
-                                val localTheme = viewModel.localThemes.find { it.id == theme.id }
-                                if (localTheme != null) {
-                                    val success = viewModel.applyTheme(localTheme)
-                                    if (success) {
-                                        snackbarHostState.showSnackbar(context.getString(R.string.my_themes_applied))
-                                    }
-                                }
-                            }
-                            selectedTheme = null
-                        }
-                    ) {
-                        Text(stringResource(R.string.my_themes_apply))
-                    }
-                } else if (isDownloading) {
-                    OutlinedButton(
-                        onClick = { selectedTheme = null },
-                        enabled = false
-                    ) {
-                        CircularProgressIndicator(modifier = Modifier.size(FolkDimens.Size16))
-                        Spacer(modifier = Modifier.width(FolkDimens.Size8))
-                        Text("Downloading...")
-                    }
-                } else {
-                    Button(
-                        onClick = {
-                            if (isCompatMode) {
-                                // Compat mode: open download URL in browser
-                                try {
-                                    uriHandler.openUri(theme.downloadUrl)
-                                } catch (_: Exception) {
-                                    scope.launch {
-                                        snackbarHostState.showSnackbar(
-                                            context.getString(R.string.theme_download_failed)
-                                        )
-                                    }
-                                }
-                            } else {
-                                downloadingTheme = theme
-                                viewModel.startDownload(theme)
-                            }
-                            selectedTheme = null
-                        }
-                    ) {
-                        Icon(Icons.Outlined.Download, contentDescription = null)
-                        Spacer(modifier = Modifier.width(FolkDimens.Size8))
-                        Text(stringResource(R.string.theme_store_download))
-                    }
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = { selectedTheme = null }) {
-                    Text(stringResource(android.R.string.cancel))
-                }
-            }
-        )
-    }
-
-    // 过滤器对话框
-    if (showFilterSheet) {
-        ExpressiveDialog(
-            onDismissRequest = { showFilterSheet = false },
-            width = FolkDimens.Size320,
-            shape = FolkShape.Corner28,
-            blurBehind = false,
-        ) {
-            ThemeFilterSheetContent(
-                currentAuthor = viewModel.filterAuthor,
-                currentSource = viewModel.filterSource,
-                currentTypePhone = viewModel.filterTypePhone,
-                currentTypeTablet = viewModel.filterTypeTablet,
-                onApply = { author, source, phone, tablet ->
-                    viewModel.updateFilters(author, source, phone, tablet)
-                    showFilterSheet = false
-                },
-                onReset = {
-                    viewModel.updateFilters("", "all", phone = true, tablet = true)
-                }
+    val appliedMessage = stringResource(R.string.theme_store_applied)
+    val applyFailedMessage = stringResource(R.string.theme_store_apply_failed)
+    val requestImport = rememberThemeImportRequest { result ->
+        scope.launch {
+            snackbarHostState.showSnackbar(
+                if (result.isSuccess) appliedMessage
+                else "$applyFailedMessage: ${result.exceptionOrNull()?.message.orEmpty()}",
             )
+        }
+    }
+    val downloadFailedMessage = stringResource(R.string.theme_store_download_failed)
+
+    var selectedTheme by remember { mutableStateOf<RemoteTheme?>(null) }
+    var downloadingTheme by remember { mutableStateOf<RemoteTheme?>(null) }
+    var completedTheme by remember { mutableStateOf<RemoteTheme?>(null) }
+    var showFilter by remember { mutableStateOf(false) }
+    var onboardingDismissed by remember { mutableStateOf(false) }
+
+    val showOnboarding = !onboardingDismissed && viewModel.themeStoreMode == ThemeStoreMode.UNSET
+    val downloading = downloadingTheme
+    LaunchedEffect(progressMap, downloading) {
+        if (downloading == null) return@LaunchedEffect
+        when (progressMap[downloading.id]?.status) {
+            DownloadStatus.COMPLETED -> {
+                downloadingTheme = null
+                completedTheme = downloading
+            }
+            DownloadStatus.FAILED -> {
+                downloadingTheme = null
+                snackbarHostState.showSnackbar(
+                    progressMap[downloading.id]?.errorMessage ?: downloadFailedMessage,
+                )
+            }
+            else -> Unit
         }
     }
 
     FolkScaffold(
-        title = stringResource(R.string.theme_store_title),
-        titleStyle = if (isSearchActive) FolkTitleStyle.Inline else FolkTitleStyle.Flexible,
-        subtitle = stringResource(R.string.theme_store_subtitle),
-        onBack = {
-            if (isSearchActive) {
-                isSearchActive = false
-                viewModel.onSearchQueryChange("")
-            } else {
-                navigator.popBackStack()
-            }
+        snackbarHostState = snackbarHostState,
+        topBar = {
+            SearchAppBar(
+                snackbarHostState = snackbarHostState,
+                title = { Text(stringResource(R.string.theme_store_title)) },
+                searchText = viewModel.searchQuery,
+                onSearchTextChange = viewModel::onSearchQueryChange,
+                onClearClick = { viewModel.onSearchQueryChange("") },
+                scrollBehavior = scrollBehavior,
+                largeTitle = true,
+                topSearch = true,
+                navigationIcon = {
+                    TopBarBackButton(onClick = { navigator.popBackStack() })
+                },
+                actions = {
+                    if (!viewModel.isCompatMode) {
+                        IconButton(onClick = { navigator.navigate(MyThemesScreenDestination) }) {
+                            Icon(
+                                Icons.Filled.ColorLens,
+                                contentDescription = stringResource(R.string.my_themes_title),
+                            )
+                        }
+                    }
+                    IconButton(onClick = { showFilter = true }) {
+                        Icon(
+                            Icons.Filled.FilterList,
+                            contentDescription = stringResource(R.string.theme_store_filter_title),
+                        )
+                    }
+                },
+                searchContent = { bottomPadding, _ ->
+                    ThemeResults(
+                        themes = viewModel.themes,
+                        localThemes = viewModel.localThemes,
+                        contentPadding = searchContentPadding(bottomPadding),
+                        onSelect = { selectedTheme = it },
+                    )
+                },
+                defaultContent = { bottomPadding, _ ->
+                    ThemeResults(
+                        themes = viewModel.themes,
+                        localThemes = viewModel.localThemes,
+                        contentPadding = searchContentPadding(bottomPadding),
+                        onSelect = { selectedTheme = it },
+                    )
+                },
+            )
         },
-        titleContent = if (isSearchActive) {
-            {
-                TextField(
-                    value = viewModel.searchQuery,
-                    onValueChange = { viewModel.onSearchQueryChange(it) },
-                    placeholder = { Text(stringResource(R.string.theme_store_search_hint)) },
-                    singleLine = true,
-                    colors = TextFieldDefaults.colors(
-                        focusedContainerColor = FolkColors.Transparent,
-                        unfocusedContainerColor = FolkColors.Transparent,
-                        disabledContainerColor = FolkColors.Transparent,
-                        focusedIndicatorColor = FolkColors.Transparent,
-                        unfocusedIndicatorColor = FolkColors.Transparent,
-                    ),
-                    modifier = Modifier.fillMaxWidth()
-                )
-            }
-        } else {
-            null
-        },
-        actions = {
-            // "我的主题"按钮 — hidden in compat mode
-            if (!isCompatMode) {
-                IconButton(
-                    onClick = { navigator.navigate(MyThemesScreenDestination) },
-                    modifier = Modifier.navOrigin(captureBitmap = true),
+    ) { paddingValues ->
+        Box(Modifier.fillMaxSize().padding(paddingValues)) {
+            when {
+                viewModel.isRefreshing && viewModel.themes.isEmpty() -> Box(
+                    Modifier.fillMaxSize(),
+                    contentAlignment = Alignment.Center,
                 ) {
-                    Icon(Icons.Outlined.ColorLens, contentDescription = stringResource(R.string.my_themes_title))
+                    LoadingIndicator()
                 }
-            }
-            if (isSearchActive) {
-                if (viewModel.searchQuery.isNotEmpty()) {
-                    IconButton(onClick = { viewModel.onSearchQueryChange("") }) {
-                        Icon(Icons.Outlined.Close, contentDescription = stringResource(CoreR.string.core_action_clear))
+                viewModel.errorMessage != null && viewModel.themes.isEmpty() -> Column(
+                    modifier = Modifier.align(Alignment.Center).padding(24.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                ) {
+                    Text(viewModel.errorMessage.orEmpty(), style = FolkType.Summary)
+                    Spacer(Modifier.height(12.dp))
+                    Button(onClick = viewModel::refresh) {
+                        Text(stringResource(R.string.theme_store_retry))
                     }
                 }
-            } else {
-                IconButton(onClick = { isSearchActive = true }) {
-                    Icon(Icons.Outlined.Search, contentDescription = stringResource(CoreR.string.core_action_search))
-                }
-            }
-            IconButton(onClick = { showFilterSheet = true }) {
-                Icon(Icons.Outlined.FilterList, contentDescription = stringResource(CoreR.string.core_action_filter))
-            }
-        },
-        snackbarHostState = snackbarHostState,
-    ) { paddingValues ->
-        if (viewModel.isRefreshing) {
-            Box(
-                modifier = Modifier.fillMaxSize().padding(paddingValues),
-                contentAlignment = Alignment.Center,
-            ) {
-                FolkLoadingIndicator(
-                    text = stringResource(R.string.loading_themes),
+                viewModel.themes.isEmpty() -> EmptyThemes(
+                    stringResource(R.string.theme_store_empty),
+                    Modifier.fillMaxSize(),
                 )
-            }
-        } else if (viewModel.errorMessage != null) {
-            Column(
-                modifier = Modifier.fillMaxSize().padding(paddingValues),
-                verticalArrangement = Arrangement.Center,
-                horizontalAlignment = Alignment.CenterHorizontally
-            ) {
-                Text(
-                    text = viewModel.errorMessage ?: "Unknown error",
-                    color = MaterialTheme.colorScheme.error,
-                    modifier = Modifier.padding(FolkDimens.Size16)
-                )
-                Button(onClick = { viewModel.fetchThemes() }) {
-                    Text(stringResource(R.string.retry))
-                }
-            }
-        } else {
-            LazyVerticalStaggeredGrid(
-                columns = StaggeredGridCells.Adaptive(minSize = FolkDimens.Size128),
-                modifier = Modifier.fillMaxSize().padding(paddingValues),
-                contentPadding = PaddingValues(FolkDimens.Size16),
-                verticalItemSpacing = FolkDimens.Size16,
-                horizontalArrangement = Arrangement.spacedBy(FolkDimens.Size16)
-            ) {
-                items(
-                    items = viewModel.themes.distinctBy { it.id },
-                    key = { it.id }
-                ) { theme ->
-                    val localTheme = viewModel.localThemes.find { it.id == theme.id }
-                    ThemeGridItem(
-                        theme = theme,
-                        localPreviewPath = localTheme?.previewImagePath,
-                        onClick = { selectedTheme = theme }
+                else -> PullToRefreshBox(
+                    modifier = Modifier.fillMaxSize(),
+                    isRefreshing = viewModel.isRefreshing,
+                    onRefresh = viewModel::refresh,
+                    state = pullToRefreshState,
+                    indicator = {
+                        PullToRefreshDefaults.LoadingIndicator(
+                            modifier = Modifier.align(Alignment.TopCenter),
+                            isRefreshing = viewModel.isRefreshing,
+                            state = pullToRefreshState,
+                        )
+                    },
+                ) {
+                    ThemeResults(
+                        themes = viewModel.themes,
+                        localThemes = viewModel.localThemes,
+                        contentPadding = PaddingValues(16.dp),
+                        modifier = Modifier
+                            .fillMaxSize()
+                            .nestedScroll(scrollBehavior.nestedScrollConnection),
+                        gridState = gridState,
+                        onSelect = { selectedTheme = it },
                     )
                 }
             }
         }
     }
+
+    selectedTheme?.let { detail ->
+        ThemeDetailDialog(
+            theme = detail,
+            isDownloaded = viewModel.isThemeDownloaded(detail.id),
+            isDownloading = viewModel.isThemeDownloading(detail.id),
+            compatMode = viewModel.isCompatMode,
+            onApply = {
+                scope.launch {
+                    val local = viewModel.localThemes.firstOrNull { it.id == detail.id }
+                    if (local != null) requestImport(Uri.fromFile(File(local.localPath)))
+                    else snackbarHostState.showSnackbar(applyFailedMessage)
+                }
+                selectedTheme = null
+            },
+            onPreview = {
+                viewModel.localThemes.firstOrNull { it.id == detail.id }?.let { local ->
+                    ThemePreviewActivity.start(context, Uri.fromFile(File(local.localPath)))
+                }
+                selectedTheme = null
+            },
+            onDownload = {
+                if (viewModel.isCompatMode) {
+                    runCatching { uriHandler.openUri(detail.downloadUrl) }.onFailure {
+                        scope.launch { snackbarHostState.showSnackbar(downloadFailedMessage) }
+                    }
+                } else {
+                    viewModel.startDownload(detail)
+                    if (viewModel.isThemeDownloading(detail.id)) downloadingTheme = detail
+                }
+                selectedTheme = null
+            },
+            onDismiss = { selectedTheme = null },
+        )
+    }
+
+    downloadingTheme?.let { theme ->
+        ThemeDownloadDialog(
+            theme = theme,
+            progress = progressMap[theme.id],
+            onCancel = {
+                viewModel.cancelDownload(theme.id)
+                downloadingTheme = null
+            },
+            onPause = {
+                if (progressMap[theme.id]?.status == DownloadStatus.PAUSED) {
+                    viewModel.startDownload(theme)
+                } else {
+                    viewModel.pauseDownload(theme.id)
+                }
+            },
+        )
+    }
+
+    completedTheme?.let { theme ->
+        AlertDialog(
+            onDismissRequest = { completedTheme = null },
+            title = { Text(stringResource(R.string.theme_store_download_complete)) },
+            text = {
+                Text(stringResource(R.string.theme_store_download_complete_message, theme.name))
+            },
+            confirmButton = {
+                Button(onClick = {
+                    scope.launch {
+                        val local = viewModel.localThemes.firstOrNull { it.id == theme.id }
+                        if (local != null) requestImport(Uri.fromFile(File(local.localPath)))
+                        else snackbarHostState.showSnackbar(applyFailedMessage)
+                    }
+                    completedTheme = null
+                }) {
+                    Text(stringResource(R.string.theme_store_apply))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = {
+                    completedTheme = null
+                    navigator.navigate(MyThemesScreenDestination)
+                }) {
+                    Text(stringResource(R.string.theme_store_go_my_themes))
+                }
+            },
+        )
+    }
+
+    if (showFilter) {
+        ThemeFilterDialog(
+            currentAuthor = viewModel.filterAuthor,
+            currentSource = viewModel.filterSource,
+            currentTypePhone = viewModel.filterTypePhone,
+            currentTypeTablet = viewModel.filterTypeTablet,
+            onApply = { author, source, phone, tablet ->
+                viewModel.updateFilters(author, source, phone, tablet)
+                showFilter = false
+            },
+            onReset = {
+                viewModel.updateFilters("", ThemeStoreViewModel.SOURCE_ALL, true, true)
+                showFilter = false
+            },
+            onDismiss = { showFilter = false },
+        )
+    }
+
+    if (showOnboarding) {
+        ThemeStoreModeOnboardingDialog(
+            onPick = viewModel::updateThemeStoreMode,
+            onDismiss = { onboardingDismissed = true },
+        )
+    }
 }
 
-/**
- * 主题下载对话框
- */
+@Composable
+private fun ThemeStoreModeOnboardingDialog(
+    onPick: (String) -> Unit,
+    onDismiss: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.theme_store_mode_onboarding_title)) },
+        text = {
+            Column {
+                Text(stringResource(R.string.theme_store_mode_onboarding_msg), style = FolkType.Summary)
+                Spacer(Modifier.height(16.dp))
+                ThemeStoreModeOption(
+                    title = stringResource(R.string.theme_store_mode_builtin),
+                    description = stringResource(R.string.theme_store_mode_builtin_desc),
+                    onClick = { onPick(ThemeStoreMode.BUILTIN) },
+                )
+                Spacer(Modifier.height(8.dp))
+                ThemeStoreModeOption(
+                    title = stringResource(R.string.theme_store_mode_compat),
+                    description = stringResource(R.string.theme_store_mode_compat_desc),
+                    onClick = { onPick(ThemeStoreMode.COMPAT) },
+                )
+            }
+        },
+        confirmButton = {},
+        dismissButton = {
+            TextButton(onClick = onDismiss) {
+                Text(stringResource(R.string.theme_store_cancel))
+            }
+        },
+    )
+}
+
+@Composable
+private fun ThemeStoreModeOption(
+    title: String,
+    description: String,
+    onClick: () -> Unit,
+) {
+    androidx.compose.material3.OutlinedButton(
+        onClick = onClick,
+        modifier = Modifier.fillMaxWidth(),
+    ) {
+        Column(Modifier.fillMaxWidth()) {
+            Text(title, style = FolkType.Title)
+            Text(description, style = FolkType.Caption)
+        }
+    }
+}
+
+fun searchContentPadding(bottomPadding: Dp) = PaddingValues(
+    start = 16.dp,
+    end = 16.dp,
+    top = 8.dp,
+    bottom = 16.dp + bottomPadding,
+)
+
+@Composable
+private fun ThemeResults(
+    themes: List<RemoteTheme>,
+    localThemes: List<LocalTheme>,
+    contentPadding: PaddingValues,
+    modifier: Modifier = Modifier,
+    gridState: LazyStaggeredGridState = rememberLazyStaggeredGridState(),
+    onSelect: (RemoteTheme) -> Unit,
+) {
+    if (themes.isEmpty()) {
+        EmptyThemes(stringResource(R.string.theme_store_empty), Modifier.fillMaxSize())
+        return
+    }
+    LazyVerticalStaggeredGrid(
+        columns = StaggeredGridCells.Adaptive(128.dp),
+        modifier = modifier.fillMaxSize(),
+        state = gridState,
+        contentPadding = contentPadding,
+        verticalItemSpacing = 12.dp,
+        horizontalArrangement = Arrangement.spacedBy(12.dp),
+    ) {
+        items(themes, key = { it.id }) { theme ->
+            val local = localThemes.firstOrNull { it.id == theme.id }
+            ThemePreviewCard(
+                name = theme.name,
+                model = local?.previewImagePath
+                    ?.let(::File)
+                    ?.takeIf(File::exists)
+                    ?: theme.previewUrl.takeIf(String::isNotBlank),
+                onClick = { onSelect(theme) },
+            )
+        }
+    }
+}
+
+@Composable
+private fun ThemeDetailDialog(
+    theme: RemoteTheme,
+    isDownloaded: Boolean,
+    isDownloading: Boolean,
+    compatMode: Boolean,
+    onApply: () -> Unit,
+    onPreview: () -> Unit,
+    onDownload: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(theme.name) },
+        text = {
+            Column {
+                Text(stringResource(R.string.theme_store_author, theme.author), style = FolkType.Summary)
+                if (theme.version.isNotBlank()) {
+                    Text(stringResource(R.string.theme_store_version, theme.version), style = FolkType.Caption)
+                }
+                Text(stringResource(R.string.theme_store_source_value, theme.source), style = FolkType.Caption)
+                if (theme.description.isNotBlank()) {
+                    Spacer(Modifier.height(8.dp))
+                    Text(theme.description, style = FolkType.Summary)
+                }
+                if (compatMode && !isDownloaded) {
+                    Spacer(Modifier.height(8.dp))
+                    Text(
+                        stringResource(R.string.theme_store_mode_compat_hint),
+                        style = FolkType.Caption,
+                        color = MaterialTheme.colorScheme.primary,
+                    )
+                }
+            }
+        },
+        confirmButton = {
+            when {
+                isDownloaded -> Button(onClick = onApply) {
+                    Text(stringResource(R.string.theme_store_apply))
+                }
+                isDownloading -> LoadingIndicator(modifier = Modifier.width(24.dp))
+                else -> Button(onClick = onDownload) {
+                    Text(stringResource(R.string.theme_store_download))
+                }
+            }
+        },
+        dismissButton = {
+            Row {
+                TextButton(onClick = onDismiss) {
+                    Text(stringResource(R.string.theme_store_cancel))
+                }
+                if (isDownloaded) {
+                    TextButton(onClick = onPreview) {
+                        Text(stringResource(R.string.theme_preview_action))
+                    }
+                }
+            }
+        },
+    )
+}
+
+@Composable
+private fun ThemeFilterDialog(
+    currentAuthor: String,
+    currentSource: String,
+    currentTypePhone: Boolean,
+    currentTypeTablet: Boolean,
+    onApply: (String, String, Boolean, Boolean) -> Unit,
+    onReset: () -> Unit,
+    onDismiss: () -> Unit,
+) {
+    var author by remember { mutableStateOf(currentAuthor) }
+    var source by remember { mutableStateOf(currentSource) }
+    var phone by remember { mutableStateOf(currentTypePhone) }
+    var tablet by remember { mutableStateOf(currentTypeTablet) }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        title = { Text(stringResource(R.string.theme_store_filter_title)) },
+        text = {
+            Column(modifier = Modifier.verticalScroll(rememberScrollState())) {
+                OutlinedTextField(
+                    value = author,
+                    onValueChange = { author = it },
+                    label = { Text(stringResource(R.string.theme_store_filter_author)) },
+                    singleLine = true,
+                    shape = FolkShape.Corner16,
+                    modifier = Modifier.fillMaxWidth(),
+                )
+                Spacer(Modifier.height(16.dp))
+                Text(stringResource(R.string.theme_store_filter_source), style = FolkType.Title)
+                Spacer(Modifier.height(4.dp))
+                androidx.compose.foundation.layout.Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    FilterChip(
+                        selected = source == ThemeStoreViewModel.SOURCE_ALL,
+                        onClick = { source = ThemeStoreViewModel.SOURCE_ALL },
+                        label = { Text(stringResource(R.string.theme_store_filter_all)) },
+                    )
+                    FilterChip(
+                        selected = source == ThemeStoreViewModel.SOURCE_OFFICIAL,
+                        onClick = { source = ThemeStoreViewModel.SOURCE_OFFICIAL },
+                        label = { Text(stringResource(R.string.theme_source_official)) },
+                    )
+                    FilterChip(
+                        selected = source == ThemeStoreViewModel.SOURCE_THIRD_PARTY,
+                        onClick = { source = ThemeStoreViewModel.SOURCE_THIRD_PARTY },
+                        label = { Text(stringResource(R.string.theme_source_third_party)) },
+                    )
+                }
+                Spacer(Modifier.height(16.dp))
+                Text(stringResource(R.string.theme_store_filter_type), style = FolkType.Title)
+                Spacer(Modifier.height(4.dp))
+                androidx.compose.foundation.layout.Row(
+                    horizontalArrangement = Arrangement.spacedBy(8.dp),
+                ) {
+                    FilterChip(
+                        selected = phone,
+                        onClick = { phone = !phone },
+                        label = { Text(stringResource(R.string.theme_type_phone)) },
+                    )
+                    FilterChip(
+                        selected = tablet,
+                        onClick = { tablet = !tablet },
+                        label = { Text(stringResource(R.string.theme_type_tablet)) },
+                    )
+                }
+            }
+        },
+        confirmButton = {
+            Button(onClick = { onApply(author, source, phone, tablet) }) {
+                Text(stringResource(R.string.theme_store_filter_apply))
+            }
+        },
+        dismissButton = {
+            TextButton(onClick = onReset) {
+                Text(stringResource(R.string.theme_store_filter_reset))
+            }
+        },
+    )
+}

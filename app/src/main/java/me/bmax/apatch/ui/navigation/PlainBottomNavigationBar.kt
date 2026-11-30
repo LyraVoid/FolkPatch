@@ -33,8 +33,8 @@ import androidx.navigation.NavHostController
 import com.ramcosta.composedestinations.generated.NavGraphs
 import com.ramcosta.composedestinations.utils.isRouteOnBackStackAsState
 import com.ramcosta.composedestinations.utils.rememberDestinationsNavigator
-import me.bmax.apatch.ui.theme.BackgroundConfig
 import me.bmax.apatch.ui.theme.tokens.LocalFolkWallpaperTokens
+import me.bmax.apatch.ui.theme.LocalThemePreviewSnapshot
 
 /**
  * The plain docked bottom bar (nav_mode = "bottom"). It uses a Material3
@@ -58,9 +58,10 @@ internal fun PlainBottomNavigationBar(
     val context = LocalContext.current
     val navigator = navController.rememberDestinationsNavigator()
     val wallpaper = LocalFolkWallpaperTokens.current
+    val preview = LocalThemePreviewSnapshot.current != null
 
     NavigationBar(
-        tonalElevation = if (BackgroundConfig.isCustomBackgroundEnabled) 0.dp else 8.dp,
+        tonalElevation = if (wallpaper != null) 0.dp else 8.dp,
         containerColor = containerColor
     ) {
         visibleDestinations.forEachIndexed { index, destination ->
@@ -72,10 +73,10 @@ internal fun PlainBottomNavigationBar(
                     selected = isSelected,
                     onClick = {
                         onUserInteraction?.invoke()
-                        if (me.bmax.apatch.ui.theme.SoundEffectConfig.scope == me.bmax.apatch.ui.theme.SoundEffectConfig.SCOPE_BOTTOM_BAR) {
+                        if (!preview && me.bmax.apatch.ui.theme.SoundEffectConfig.scope == me.bmax.apatch.ui.theme.SoundEffectConfig.SCOPE_BOTTOM_BAR) {
                             me.bmax.apatch.util.SoundEffectManager.play(context)
                         }
-                        if (me.bmax.apatch.ui.theme.VibrationConfig.scope == me.bmax.apatch.ui.theme.VibrationConfig.SCOPE_BOTTOM_BAR) {
+                        if (!preview && me.bmax.apatch.ui.theme.VibrationConfig.scope == me.bmax.apatch.ui.theme.VibrationConfig.SCOPE_BOTTOM_BAR) {
                             me.bmax.apatch.util.VibrationManager.vibrate(context)
                         }
                         if (isCurrentDestOnBackStack) {

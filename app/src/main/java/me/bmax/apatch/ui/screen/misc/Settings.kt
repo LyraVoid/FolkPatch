@@ -341,13 +341,8 @@ fun SettingScreen(navigator: DestinationsNavigator) {
     FolkScaffold(
         topBar = {
             SearchAppBar(
-                title = {
-                    Text(
-                        text = stringResource(R.string.settings),
-                        style = MaterialTheme.typography.titleLarge,
-                        fontWeight = FontWeight.SemiBold,
-                    )
-                },
+                navigationIcon = { me.bmax.apatch.ui.navigation.PreviewBackSlot() },
+                title = { me.bmax.apatch.ui.component.TopLevelPageTitle(R.string.settings) },
                 searchText = searchText,
                 onSearchTextChange = { searchText = it },
                 searchPlaceholder = stringResource(R.string.settings_search_title),

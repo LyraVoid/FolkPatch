@@ -98,13 +98,14 @@ import me.bmax.apatch.ui.component.rememberSearchAppBarScrollBehavior
 @Destination<RootGraph>(wrappers = [me.bmax.apatch.ui.navigation.NavContainerTransformWrapper::class])
 @Composable
 fun APModuleScreen(navigator: DestinationsNavigator) {
+    val preview = me.bmax.apatch.ui.theme.LocalThemePreviewSnapshot.current != null
     val snackBarHost = LocalSnackbarHost.current
     val context = LocalContext.current
 
     // First use dialog state
     val prefs = remember { APApplication.sharedPreferences }
     var showFirstTimeDialog by remember { 
-        mutableStateOf(!prefs.getBoolean("apm_first_use_shown", false)) 
+        mutableStateOf(!preview && !prefs.getBoolean("apm_first_use_shown", false))
     }
     var dontShowAgain by remember { mutableStateOf(false) }
 
@@ -114,10 +115,9 @@ fun APModuleScreen(navigator: DestinationsNavigator) {
     var splicedCardGroup by remember { mutableStateOf(prefs.getBoolean("spliced_card_group", true)) }
 
     val viewModel = viewModel<APModuleViewModel>()
-    val m3eLayout = LocalLayoutVariant.current == LayoutVariant.M3E
-    val topAppBarScrollBehavior =
-        TopAppBarDefaults.exitUntilCollapsedScrollBehavior(rememberTopAppBarState())
-    val searchBarScrollBehavior = rememberSearchAppBarScrollBehavior(topAppBarScrollBehavior)
+    val m3eLayout = !preview && LocalLayoutVariant.current == LayoutVariant.M3E
+    val topAppBarScrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior(rememberTopAppBarState())
+    val searchBarScrollBehavior = rememberSearchAppBarScrollBehavior(topAppBarScrollBehavior).takeIf { m3eLayout }
 
     DisposableEffect(Unit) {
         val listener = SharedPreferences.OnSharedPreferenceChangeListener { sharedPrefs, key ->
@@ -171,7 +171,7 @@ fun APModuleScreen(navigator: DestinationsNavigator) {
         return
     }
 
-    LaunchedEffect(Unit) {
+    if (!preview) LaunchedEffect(Unit) {
         if (viewModel.moduleList.isEmpty() || viewModel.isNeedRefresh) {
             viewModel.fetchModuleList()
         }
@@ -195,7 +195,7 @@ fun APModuleScreen(navigator: DestinationsNavigator) {
         contract = ActivityResultContracts.StartActivityForResult()
     ) { viewModel.fetchModuleList() }
     val hasMagisk by produceState(initialValue = false) {
-        value = withContext(Dispatchers.IO) { hasMagisk() }
+        if (!preview) value = withContext(Dispatchers.IO) { hasMagisk() }
     }
     val hideInstallButton = hasMagisk
 
@@ -216,7 +216,7 @@ fun APModuleScreen(navigator: DestinationsNavigator) {
     }
 
     val installedModuleIds = viewModel.moduleList.map { it.id }.toSet()
-    LaunchedEffect(installedModuleIds) {
+    if (!preview) LaunchedEffect(installedModuleIds) {
         if (installedModuleIds.isNotEmpty()) {
             withContext(Dispatchers.IO) {
                 apmCustomModuleInfoStorage.prune(installedModuleIds)
@@ -232,7 +232,7 @@ fun APModuleScreen(navigator: DestinationsNavigator) {
             snackBarHost,
             searchQuery,
             onSearchQueryChange = { searchQuery = it },
-            scrollBehavior = if (m3eLayout) searchBarScrollBehavior else null,
+            scrollBehavior = searchBarScrollBehavior,
             searchContent = { bottomPadding, _ ->
                 ModuleList(
                     navigator = navigator,
@@ -417,12 +417,8 @@ fun APModuleScreen(navigator: DestinationsNavigator) {
                     modifier = Modifier
                         .padding(innerPadding)
                         .fillMaxSize(),
-                    scrollConnection = if (m3eLayout) {
-                        searchBarScrollBehavior.nestedScrollConnection
-                    } else {
-                        null
-                    },
-                    reorderEnabled = viewModel.customOrderEnabled && searchQuery.isEmpty(),
+                    scrollConnection = searchBarScrollBehavior?.nestedScrollConnection,
+                    reorderEnabled = !preview && viewModel.customOrderEnabled && searchQuery.isEmpty(),
                     scrollToTopOnSort = true,
                     state = moduleListState,
                     onInstallModule = {

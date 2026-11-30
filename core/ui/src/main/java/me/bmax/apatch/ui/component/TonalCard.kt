@@ -1,6 +1,7 @@
 package me.bmax.apatch.ui.component
 
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -11,6 +12,7 @@ import androidx.compose.material3.contentColorFor
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
@@ -33,6 +35,7 @@ fun TonalCard(
     contentColor: Color? = null,
     shape: Shape = FolkShape.Corner20,
     onClick: (() -> Unit)? = null,
+    onLongClick: (() -> Unit)? = null,
     flat: Boolean = false,
     navOriginRadius: Dp = FolkDimens.Size20,
     content: @Composable () -> Unit,
@@ -51,7 +54,7 @@ fun TonalCard(
     }
 
     if (LocalInsideSplicedGroup.current) {
-        if (onClick == null) {
+        if (onClick == null && onLongClick == null) {
             Box(modifier = modifier.fillMaxWidth()) { content() }
         } else {
             val interactionSource = remember { MutableInteractionSource() }
@@ -65,13 +68,32 @@ fun TonalCard(
                         interactionSource = interactionSource,
                     )
                     .folkPressScale(interactionSource)
-                    .clickable(
-                        role = Role.Button,
-                        interactionSource = interactionSource,
-                        indication = null,
-                        onClick = {
-                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                            onClick()
+                    .clip(shape)
+                    .then(
+                        if (onLongClick != null) {
+                            Modifier.combinedClickable(
+                                role = Role.Button,
+                                interactionSource = interactionSource,
+                                indication = null,
+                                onClick = {
+                                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                    onClick?.invoke()
+                                },
+                                onLongClick = {
+                                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                    onLongClick()
+                                },
+                            )
+                        } else {
+                            Modifier.clickable(
+                                role = Role.Button,
+                                interactionSource = interactionSource,
+                                indication = null,
+                                onClick = {
+                                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                    onClick?.invoke()
+                                },
+                            )
                         },
                     ),
             ) {
@@ -84,7 +106,7 @@ fun TonalCard(
     if (useWallpaperMaterial) {
         val interactionSource = remember { MutableInteractionSource() }
         val haptics = LocalHapticFeedback.current
-        val wallpaperModifier = if (onClick == null) {
+        val wallpaperModifier = if (onClick == null && onLongClick == null) {
             modifier.fillMaxWidth()
         } else {
             modifier
@@ -95,13 +117,32 @@ fun TonalCard(
                     interactionSource = interactionSource,
                 )
                 .folkPressScale(interactionSource)
-                .clickable(
-                    role = Role.Button,
-                    interactionSource = interactionSource,
-                    indication = null,
-                    onClick = {
-                        haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                        onClick()
+                .clip(shape)
+                .then(
+                    if (onLongClick != null) {
+                        Modifier.combinedClickable(
+                            role = Role.Button,
+                            interactionSource = interactionSource,
+                            indication = null,
+                            onClick = {
+                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                onClick?.invoke()
+                            },
+                            onLongClick = {
+                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                onLongClick()
+                            },
+                        )
+                    } else {
+                        Modifier.clickable(
+                            role = Role.Button,
+                            interactionSource = interactionSource,
+                            indication = null,
+                            onClick = {
+                                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                                onClick?.invoke()
+                            },
+                        )
                     },
                 )
         }
@@ -122,17 +163,41 @@ fun TonalCard(
         CardDefaults.elevatedCardColors(containerColor = fill, contentColor = foreground)
     }
     val cardModifier = modifier.fillMaxWidth()
-    val clickableModifier = if (onClick == null) {
+    val clickableModifier = if (onClick == null && onLongClick == null) {
         cardModifier
     } else {
-        cardModifier.navOrigin(
-            cornerRadius = navOriginRadius,
-            color = fill,
-        )
+        val haptics = LocalHapticFeedback.current
+        val interactionSource = remember { MutableInteractionSource() }
+        cardModifier
+            .navOrigin(
+                cornerRadius = navOriginRadius,
+                color = fill,
+                interactionSource = interactionSource,
+            )
+            .clip(shape)
+            .then(
+                if (onLongClick != null) {
+                    Modifier.combinedClickable(
+                        role = Role.Button,
+                        interactionSource = interactionSource,
+                        indication = null,
+                        onClick = {
+                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            onClick?.invoke()
+                        },
+                        onLongClick = {
+                            haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                            onLongClick()
+                        },
+                    )
+                } else {
+                    Modifier
+                },
+            )
     }
 
     if (flat) {
-        if (onClick == null) {
+        if (onClick == null || onLongClick != null) {
             Card(modifier = clickableModifier, colors = colors, shape = shape, content = { content() })
         } else {
             Card(
@@ -143,7 +208,7 @@ fun TonalCard(
                 content = { content() },
             )
         }
-    } else if (onClick == null) {
+    } else if (onClick == null || onLongClick != null) {
         ElevatedCard(modifier = clickableModifier, colors = colors, shape = shape, content = { content() })
     } else {
         ElevatedCard(

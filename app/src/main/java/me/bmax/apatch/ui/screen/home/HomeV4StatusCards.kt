@@ -69,7 +69,7 @@ fun HomeV4DeviceStatusCard(isWallpaperMode: Boolean, modifier: Modifier = Modifi
 
     val lifecycleOwner = LocalLifecycleOwner.current
 
-    LaunchedEffect(lifecycleOwner) {
+    if (me.bmax.apatch.ui.theme.LocalThemePreviewSnapshot.current == null) LaunchedEffect(lifecycleOwner) {
         lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             deviceStatus = SystemInfoCollector.collectDeviceStatus(context)
             delay(10000)

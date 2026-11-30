@@ -8,7 +8,8 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
@@ -50,6 +51,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
@@ -67,6 +69,7 @@ import me.bmax.apatch.ui.theme.BackgroundConfig
 import me.bmax.apatch.ui.theme.tokens.FolkTheme
 import me.bmax.apatch.ui.theme.tokens.LocalFolkWallpaperTokens
 import me.bmax.apatch.util.BottomBarIconConfig
+import me.bmax.apatch.ui.theme.LocalThemePreviewSnapshot
 import me.bmax.apatch.util.ui.FloatingBarConfig
 
 @Composable
@@ -90,6 +93,7 @@ fun BottomBarContent(
 ) {
     val navigator = navController.rememberDestinationsNavigator()
     val wallpaper = LocalFolkWallpaperTokens.current
+    val preview = LocalThemePreviewSnapshot.current != null
     if (isDrawer) {
         DrawerBottomBarContent(
             destinations = visibleDestinations,
@@ -105,10 +109,10 @@ fun BottomBarContent(
             onSelect = { destination ->
                 onUserInteraction?.invoke()
                 if (destination.direction.route != currentRoute) {
-                    if (me.bmax.apatch.ui.theme.SoundEffectConfig.scope == me.bmax.apatch.ui.theme.SoundEffectConfig.SCOPE_BOTTOM_BAR) {
+                    if (!preview && me.bmax.apatch.ui.theme.SoundEffectConfig.scope == me.bmax.apatch.ui.theme.SoundEffectConfig.SCOPE_BOTTOM_BAR) {
                         me.bmax.apatch.util.SoundEffectManager.play(context)
                     }
-                    if (me.bmax.apatch.ui.theme.VibrationConfig.scope == me.bmax.apatch.ui.theme.VibrationConfig.SCOPE_BOTTOM_BAR) {
+                    if (!preview && me.bmax.apatch.ui.theme.VibrationConfig.scope == me.bmax.apatch.ui.theme.VibrationConfig.SCOPE_BOTTOM_BAR) {
                         me.bmax.apatch.util.VibrationManager.vibrate(context)
                     }
                     navigator.navigate(destination.direction) {
@@ -244,7 +248,7 @@ fun BottomBarContent(
 
             // Navigation items
             Row(
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier.fillMaxSize().selectableGroup(),
                 horizontalArrangement = Arrangement.spacedBy(itemSpacing),
                 verticalAlignment = Alignment.CenterVertically
             ) {
@@ -255,15 +259,15 @@ fun BottomBarContent(
                         modifier = Modifier
                             .size(itemSize)
                             .clip(itemShape)
-                            .clickable {
+                            .selectable(selected = isSelected, role = Role.Tab) {
                                 onUserInteraction?.invoke()
                                 // If already on this destination, do nothing
-                                if (destination.direction.route == currentRoute) return@clickable
+                                if (destination.direction.route == currentRoute) return@selectable
 
-                                if (me.bmax.apatch.ui.theme.SoundEffectConfig.scope == me.bmax.apatch.ui.theme.SoundEffectConfig.SCOPE_BOTTOM_BAR) {
+                                if (!preview && me.bmax.apatch.ui.theme.SoundEffectConfig.scope == me.bmax.apatch.ui.theme.SoundEffectConfig.SCOPE_BOTTOM_BAR) {
                                     me.bmax.apatch.util.SoundEffectManager.play(context)
                                 }
-                                if (me.bmax.apatch.ui.theme.VibrationConfig.scope == me.bmax.apatch.ui.theme.VibrationConfig.SCOPE_BOTTOM_BAR) {
+                                if (!preview && me.bmax.apatch.ui.theme.VibrationConfig.scope == me.bmax.apatch.ui.theme.VibrationConfig.SCOPE_BOTTOM_BAR) {
                                     me.bmax.apatch.util.VibrationManager.vibrate(context)
                                 }
 
@@ -315,6 +319,7 @@ fun BottomBarContent(
 fun NavigationRailBar(navController: NavHostController) {
     val context = LocalContext.current
     val availability = LocalSettingsAvailability.current
+    val preview = LocalThemePreviewSnapshot.current != null
     val navigator = navController.rememberDestinationsNavigator()
 
     val prefs = APApplication.sharedPreferences
@@ -352,7 +357,7 @@ fun NavigationRailBar(navController: NavHostController) {
         label = "NavigationRailStateCrossfade"
     ) { (kPatchReady, aPatchReady) ->
 
-        val visibleDestinations = BottomBarDestination.entries.filter { destination ->
+        val visibleDestinations = if (preview) BottomBarDestination.entries else BottomBarDestination.entries.filter { destination ->
             when {
                 destination == BottomBarDestination.AModule && !showNavApm -> false
                 destination == BottomBarDestination.KModule && !showNavKpm -> false
@@ -395,10 +400,10 @@ fun NavigationRailBar(navController: NavHostController) {
                     NavigationRailItem(
                         selected = isSelected,
                         onClick = {
-                            if (me.bmax.apatch.ui.theme.SoundEffectConfig.scope == me.bmax.apatch.ui.theme.SoundEffectConfig.SCOPE_BOTTOM_BAR) {
+                            if (!preview && me.bmax.apatch.ui.theme.SoundEffectConfig.scope == me.bmax.apatch.ui.theme.SoundEffectConfig.SCOPE_BOTTOM_BAR) {
                                 me.bmax.apatch.util.SoundEffectManager.play(context)
                             }
-                            if (me.bmax.apatch.ui.theme.VibrationConfig.scope == me.bmax.apatch.ui.theme.VibrationConfig.SCOPE_BOTTOM_BAR) {
+                            if (!preview && me.bmax.apatch.ui.theme.VibrationConfig.scope == me.bmax.apatch.ui.theme.VibrationConfig.SCOPE_BOTTOM_BAR) {
                                 me.bmax.apatch.util.VibrationManager.vibrate(context)
                             }
                             if (isCurrentDestOnBackStack) {
@@ -471,13 +476,15 @@ fun NavBarIcon(
     modifier: Modifier = Modifier,
 ) {
     val destinationName = destination.name
+    val preview = LocalThemePreviewSnapshot.current
     // Observe config revision so the icon recomposes immediately when the user
     // picks/clears a custom icon or toggles custom icons, without needing an app restart.
     val revision by BottomBarIconConfig.revision.collectAsStateWithLifecycle()
-    val customUri = remember(revision, destinationName) { BottomBarIconConfig.getCustomIconUri(destinationName) }
-    val isCustomEnabled = remember(revision) { BottomBarIconConfig.isEnabled }
+    val customUri = if (preview != null) preview.navIcons[destinationName] else remember(revision, destinationName) {
+        BottomBarIconConfig.getCustomIconUri(destinationName).takeIf { BottomBarIconConfig.isEnabled }
+    }
 
-    if (isCustomEnabled && customUri != null) {
+    if (customUri != null) {
         // Fall back to the default icon if the custom image can't be loaded
         // (e.g. a legacy content:// URI whose read grant expired).
         var loadFailed by remember(customUri) { mutableStateOf(false) }

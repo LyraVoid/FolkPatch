@@ -141,9 +141,10 @@ fun ModuleItem(
         }
     }
 
-    val isWallpaperMode = BackgroundConfig.isCustomBackgroundEnabled
+    val preview = me.bmax.apatch.ui.theme.LocalThemePreviewSnapshot.current
+    val isWallpaperMode = LocalFolkWallpaperTokens.current != null
     val opacity = if (isWallpaperMode) {
-        BackgroundConfig.customBackgroundOpacity.coerceAtLeast(0.35f)
+        (preview?.wallpaper?.opacity ?: BackgroundConfig.customBackgroundOpacity).coerceAtLeast(0.35f)
     } else {
         1f
     }
@@ -205,10 +206,10 @@ fun ModuleItem(
         }
     }
 
-    val sizeStr = if (showMoreModuleInfo) viewModel.getModuleSize(module.id) else "0 KB"
+    val sizeStr = if (showMoreModuleInfo && preview == null) viewModel.getModuleSize(module.id) else "0 KB"
 
     val bannerInfo by produceState<APModuleViewModel.BannerInfo?>(
-        initialValue = viewModel.getBannerInfo(module.id),
+        initialValue = viewModel.getBannerInfo(module.id).takeUnless { preview != null && it?.bytes == null },
         module.id,
         BackgroundConfig.isBannerEnabled,
         BackgroundConfig.isFolkBannerEnabled,
@@ -216,6 +217,7 @@ fun ModuleItem(
         BackgroundConfig.bannerApiSource,
         bannerReloadKey
     ) {
+        if (preview != null) return@produceState
         if (!BackgroundConfig.isBannerEnabled) {
             value = null
             return@produceState

@@ -16,8 +16,6 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.background
-import androidx.compose.foundation.Image
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.getValue
@@ -25,10 +23,7 @@ import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.graphics.toArgb
@@ -38,18 +33,12 @@ import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.platform.LocalContext
 import androidx.lifecycle.MutableLiveData
-import coil.compose.rememberAsyncImagePainter
-import coil.request.ImageRequest
-import android.net.Uri
 import me.bmax.apatch.APApplication
 import me.bmax.apatch.ui.webui.MonetColorsProvider
-import androidx.compose.ui.draw.paint
 import androidx.compose.ui.zIndex
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.currentBackStackEntryAsState
-import com.ramcosta.composedestinations.generated.destinations.SettingScreenDestination
 import me.bmax.apatch.ui.theme.tokens.FolkShape
-import me.bmax.apatch.ui.theme.tokens.FolkThemeCatalog
 import androidx.compose.material3.MotionScheme
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import me.bmax.apatch.ui.theme.tokens.FolkExpressiveMotionScheme
@@ -110,10 +99,10 @@ private val DarkRippleAlpha = RippleAlpha(
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
-fun APatchTheme(
-    isSettingsScreen: Boolean = false,
+internal fun APatchTheme(
     allowCustomBackground: Boolean = true,
-    activeBackgroundUri: String? = null,
+    wallpaperRoute: String? = null,
+    preview: ThemePreviewSnapshot? = null,
     content: @Composable () -> Unit
 ) {
     val context = LocalContext.current
@@ -150,7 +139,7 @@ fun APatchTheme(
             ) else false
         )
     }
-    var customColorScheme by remember { mutableStateOf(prefs.getString("custom_color", "indigo")) }
+    var customColorScheme by remember { mutableStateOf(customColorSeedPreference()) }
     var amoledTheme by remember { mutableStateOf(prefs.getBoolean("amoled_theme", false)) }
     var colorGenerationMode by remember { mutableStateOf(prefs.getString("color_generation_mode", "custom")) }
     var colorStandard by remember { mutableStateOf(prefs.getString("color_standard", "M3E_2025")) }
@@ -162,7 +151,8 @@ fun APatchTheme(
                 "night_mode_follow_sys" -> darkThemeFollowSys = prefs.getBoolean(key, false)
                 "night_mode_enabled" -> nightModeEnabled = prefs.getBoolean(key, false)
                 "use_system_color_theme" -> dynamicColor = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) prefs.getBoolean(key, false) else false
-                "custom_color" -> customColorScheme = prefs.getString(key, "indigo")
+                "custom_color", ThemeSettingsMapping.PREF_KEY_COLOR ->
+                    customColorScheme = customColorSeedPreference()
                 "amoled_theme" -> amoledTheme = prefs.getBoolean(key, false)
                 "color_generation_mode" -> colorGenerationMode = prefs.getString(key, "custom")
                 "color_standard" -> colorStandard = prefs.getString(key, "M3E_2025")
@@ -177,14 +167,14 @@ fun APatchTheme(
 
     val refreshThemeObserver by refreshTheme.observeAsState(false)
     LaunchedEffect(refreshThemeObserver) {
-        if (refreshThemeObserver == true) {
+        if (preview == null && refreshThemeObserver == true) {
             darkThemeFollowSys = prefs.getBoolean("night_mode_follow_sys", false)
             nightModeEnabled = prefs.getBoolean("night_mode_enabled", true)
             dynamicColor = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) prefs.getBoolean(
                 "use_system_color_theme",
                 false
             ) else false
-            customColorScheme = prefs.getString("custom_color", "indigo")
+            customColorScheme = customColorSeedPreference()
             amoledTheme = prefs.getBoolean("amoled_theme", false)
             colorGenerationMode = prefs.getString("color_generation_mode", "custom")
             colorStandard = prefs.getString("color_standard", "M3E_2025")
@@ -196,49 +186,70 @@ fun APatchTheme(
         }
     }
 
-    val darkTheme = if (darkThemeFollowSys) {
+    val darkTheme = preview?.dark ?: if (darkThemeFollowSys) {
         isSystemInDarkTheme()
     } else {
         nightModeEnabled
     }
 
+    val importedColors = preview?.colors
+    val generation = importedColors?.optString("colorGenerationMode", colorGenerationMode ?: "custom") ?: colorGenerationMode
+    val dynamic = if (importedColors?.has("useSystemDynamicColor") == true) {
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && importedColors.optBoolean("useSystemDynamicColor")
+    } else dynamicColor
+    val seed = importedColors?.let { themeSeed(it, prefs.getString("custom_color", "indigo") ?: "indigo") } ?: customColorScheme
+    val standard = importedColors?.optString("colorStandard", colorStandard ?: "M3E_2025") ?: colorStandard
+    val style = importedColors?.optString("colorStyle", colorStyle ?: "TONAL_SPOT") ?: colorStyle
     val baseColorScheme = generateColorScheme(
         context = context,
         darkTheme = darkTheme,
-        colorGenerationMode = colorGenerationMode,
-        dynamicColor = dynamicColor,
-        customColorScheme = customColorScheme,
-        colorStandard = colorStandard,
-        colorStyle = colorStyle,
+        colorGenerationMode = generation,
+        dynamicColor = dynamic,
+        customColorScheme = seed,
+        colorStandard = standard,
+        colorStyle = style,
     )
 
-    val useCustomBackground = allowCustomBackground && BackgroundConfig.isCustomBackgroundEnabled
+    val wallpaper = preview?.wallpaper ?: currentWallpaperAppearance()
+    val useCustomBackground = allowCustomBackground && wallpaper.enabled
+    val activeUri = wallpaper.activeUri(wallpaperRoute)
+    val luminance = if (preview != null) preview.wallpaperLuminances[activeUri] else BackgroundConfig.wallpaperLuminanceFor(activeUri)
     val wallpaperTheme = adaptColorScheme(
         context = context,
         baseColorScheme = baseColorScheme,
         darkTheme = darkTheme,
         amoledTheme = amoledTheme,
         useCustomBackground = useCustomBackground,
-        activeBackgroundUri = activeBackgroundUri,
-        colorGenerationMode = colorGenerationMode,
-        dynamicColor = dynamicColor,
-        customColorScheme = customColorScheme,
-        colorStandard = colorStandard,
-        colorStyle = colorStyle,
+        wallpaperDim = wallpaper.dim.resolve(darkTheme),
+        wallpaperLuminance = luminance,
+        wallpaperOpacity = wallpaper.opacity,
+        colorGenerationMode = generation,
+        dynamicColor = dynamic,
+        customColorScheme = seed,
+        colorStandard = standard,
+        colorStyle = style,
     )
     val colorScheme = wallpaperTheme.colorScheme
 
     SystemBarStyle(
-        darkMode = darkTheme
+        darkMode = if (useCustomBackground) {
+            wallpaperUsesDarkNeutral(
+                darkTheme = darkTheme,
+                luminance = luminance ?: -1f,
+            )
+        } else {
+            darkTheme
+        },
     )
 
-    val fontFamily = remember(
+    val configuredFontFamily = remember(
         FontConfig.fontMode,
         FontConfig.isCustomFontEnabled,
         FontConfig.customFontFilename
     ) {
         FontConfig.getFontFamily(context)
     }
+    val fontFamily = preview?.fontFamily ?: configuredFontFamily
     val typography = remember(fontFamily) { getTypography(fontFamily) }
 
     val graphicsLayer = rememberGraphicsLayer()
@@ -271,6 +282,8 @@ fun APatchTheme(
             CompositionLocalProvider(
                 LocalRippleConfiguration provides rippleConfiguration,
                 LocalThemeRevealState provides themeRevealState,
+                LocalThemePreviewSnapshot provides preview,
+                LocalThemeDark provides darkTheme,
                 // 壁纸模式下半透明容器让壁纸透出，卡片文字需要用随壁纸明暗取反的
                 // 中性色，而不是容器语义色（onPrimary 等）；非壁纸模式提供 null 以回退。
                 LocalWallpaperContentColor provides if (useCustomBackground) colorScheme.onSurface else null,
@@ -278,12 +291,15 @@ fun APatchTheme(
                 // 对比度保护后的实际绘制 dim（仅壁纸模式非空）；BackgroundLayer 以它遮罩壁纸。
                 LocalWallpaperDim provides wallpaperTheme.renderDim,
                 LocalFolkWallpaperTokens provides if (useCustomBackground) {
-                    resolveFolkWallpaperTokens(colorScheme, BackgroundConfig.customBackgroundOpacity)
+                    resolveFolkWallpaperTokens(
+                        colorScheme,
+                        wallpaper.opacity,
+                    )
                 } else {
                     null
                 },
             ) {
-                MonetColorsProvider.UpdateCss()
+                if (preview == null) MonetColorsProvider.UpdateCss()
                 Box(modifier = Modifier.fillMaxSize()) {
                     Box(
                         modifier = Modifier
@@ -305,8 +321,9 @@ fun APatchTheme(
 }
 
 @Composable
-fun APatchThemeWithBackground(
+internal fun APatchThemeWithBackground(
     navController: NavHostController? = null,
+    preview: ThemePreviewSnapshot? = null,
     content: @Composable () -> Unit
 ) {
     val context = LocalContext.current
@@ -318,22 +335,18 @@ fun APatchThemeWithBackground(
             .map { it.destination.route },
         fallbackRoute = currentRoute,
     )
-    val isSettingsScreen = wallpaperRoute == SettingScreenDestination.route
 
     // Load background/font config once (synchronously for first frame), then only reload on theme change
     var isConfigLoaded by remember { mutableStateOf(false) }
-    if (!isConfigLoaded) {
+    if (preview == null && !isConfigLoaded) {
         BackgroundManager.loadCustomBackground(context)
         FontConfig.load(context)
         me.bmax.apatch.util.ui.FloatingBarConfig.load(context)
         isConfigLoaded = true
     }
 
-    // 壁纸模式下按当前路由解析实际展示的壁纸，供主题适配内容配色
-    val activeBackgroundUri = activeBackgroundUriForRoute(wallpaperRoute)
-
     // 为旧配置/主题导入等缺少亮度记录的壁纸补算亮度
-    LaunchedEffect(
+    if (preview == null) LaunchedEffect(
         BackgroundConfig.isCustomBackgroundEnabled,
         BackgroundConfig.isMultiBackgroundEnabled,
         BackgroundConfig.customBackgroundUri,
@@ -348,8 +361,8 @@ fun APatchThemeWithBackground(
     }
 
     APatchTheme(
-        isSettingsScreen = isSettingsScreen,
-        activeBackgroundUri = activeBackgroundUri,
+        wallpaperRoute = wallpaperRoute,
+        preview = preview,
     ) {
         Box(modifier = Modifier.fillMaxSize()) {
             // Always show background layer if enabled

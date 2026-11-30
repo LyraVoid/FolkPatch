@@ -19,6 +19,7 @@ import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CardDefaults
 import me.bmax.apatch.ui.theme.BackgroundConfig
+import me.bmax.apatch.ui.theme.listWorkingCardModeHidden
 import me.bmax.apatch.ui.theme.LocalWallpaperContentColor
 import androidx.compose.material3.Card
 import androidx.compose.material3.Icon
@@ -105,11 +106,14 @@ fun KStatusCard(
     // 壁纸模式下半透明容器让壁纸透出，语义色（onPrimary 等）不再匹配实际背景，
     // 改用随壁纸明暗取反的中性色；非壁纸模式为 null，回退到语义色。
     val wallpaperContentColor = LocalWallpaperContentColor.current
+    val wallpaperTokens = LocalFolkWallpaperTokens.current
+    val wallpaperOpacity = wallpaperTokens?.group?.alpha
+        ?: BackgroundConfig.customBackgroundOpacity
 
     val (cardBackgroundColor, cardContentColor) = when {
         isJailbreak -> {
-            val containerColor = if (BackgroundConfig.isCustomBackgroundEnabled) {
-                MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = BackgroundConfig.customBackgroundOpacity)
+            val containerColor = if (wallpaperTokens != null) {
+                MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = wallpaperOpacity)
             } else {
                 MaterialTheme.colorScheme.tertiaryContainer
             }
@@ -117,18 +121,17 @@ fun KStatusCard(
         }
 
         kpState == APApplication.State.KERNELPATCH_INSTALLED -> {
-            if (BackgroundConfig.isCustomBackgroundEnabled) {
-                val opacity = BackgroundConfig.customBackgroundOpacity
+            if (wallpaperTokens != null) {
                 val contentColor = wallpaperContentColor ?: MaterialTheme.colorScheme.onPrimary
-                MaterialTheme.colorScheme.primary.copy(alpha = opacity) to contentColor
+                MaterialTheme.colorScheme.primary.copy(alpha = wallpaperOpacity) to contentColor
             } else {
                 MaterialTheme.colorScheme.primary to MaterialTheme.colorScheme.onPrimary
             }
         }
 
         kpState == APApplication.State.KERNELPATCH_NEED_UPDATE || kpState == APApplication.State.KERNELPATCH_NEED_REBOOT -> {
-            if (BackgroundConfig.isCustomBackgroundEnabled) {
-                MaterialTheme.colorScheme.secondary.copy(alpha = BackgroundConfig.customBackgroundOpacity) to
+            if (wallpaperTokens != null) {
+                MaterialTheme.colorScheme.secondary.copy(alpha = wallpaperOpacity) to
                     (wallpaperContentColor ?: MaterialTheme.colorScheme.onSecondary)
             } else {
                 MaterialTheme.colorScheme.secondary to MaterialTheme.colorScheme.onSecondary
@@ -211,14 +214,14 @@ fun KStatusCard(
                         kpState == APApplication.State.KERNELPATCH_INSTALLED -> {
                             Row(verticalAlignment = Alignment.CenterVertically) {
                                 Text(
-                                    text = if (BackgroundConfig.isListWorkingCardModeHidden) {
+                                    text = if (listWorkingCardModeHidden()) {
                                         stringResource(R.string.home_working) + "😋"
                                     } else {
                                         stringResource(R.string.home_working)
                                     },
                                     style = MaterialTheme.typography.titleMedium
                                 )
-                                if (!BackgroundConfig.isListWorkingCardModeHidden) {
+                                if (!listWorkingCardModeHidden()) {
                                     Spacer(Modifier.width(FolkDimens.Size8))
                                     StatusBadge(
                                         text = BackgroundConfig.getCustomBadgeText() ?: if (apState == APApplication.State.ANDROIDPATCH_INSTALLED) "Kpm" else "Half"
@@ -256,7 +259,7 @@ fun KStatusCard(
                     if (!isJailbreak && kpState != APApplication.State.UNKNOWN_STATE && kpState != APApplication.State.KERNELPATCH_NEED_UPDATE && kpState != APApplication.State.KERNELPATCH_NEED_REBOOT) {
                         Spacer(Modifier.height(FolkDimens.Size4))
                         Text(
-                            text = "${Version.installedKPVString()} (${managerVersion.second})" + if (BackgroundConfig.isListWorkingCardModeHidden) " - " + (if (apState != APApplication.State.ANDROIDPATCH_NOT_INSTALLED) "Kpm" else "KernelPatch") else "",
+                            text = "${Version.installedKPVString()} (${managerVersion.second})" + if (listWorkingCardModeHidden()) " - " + (if (apState != APApplication.State.ANDROIDPATCH_NOT_INSTALLED) "Kpm" else "KernelPatch") else "",
                             style = MaterialTheme.typography.bodyMedium
                         )
                     }
@@ -309,8 +312,9 @@ fun KStatusCard(
                             }
                         },
                         enabled = !jailbreakState.isTriggering,
-                        colors = if (BackgroundConfig.isCustomBackgroundEnabled && kpState == APApplication.State.KERNELPATCH_INSTALLED) {
-                            val opacity = BackgroundConfig.customBackgroundOpacity
+                        colors = if (LocalFolkWallpaperTokens.current != null && kpState == APApplication.State.KERNELPATCH_INSTALLED) {
+                            val opacity = LocalFolkWallpaperTokens.current?.group?.alpha
+                                ?: BackgroundConfig.customBackgroundOpacity
                             val contentColor = wallpaperContentColor ?: MaterialTheme.colorScheme.onPrimary
                             ButtonDefaults.buttonColors(
                                 containerColor = MaterialTheme.colorScheme.primary.copy(alpha = opacity),

@@ -211,16 +211,18 @@ object FontConfig {
             return cachedFontFamily!!
         }
 
-        val family = when (fontMode) {
-            FontMode.APP_DEFAULT -> loadBundledFont(context)
-            FontMode.SYSTEM_DEFAULT -> FontFamily.Default
-            FontMode.CUSTOM -> loadCustomFont(context)
-        }
+        val family = resolveFontFamily(context, fontMode, customFontFilename?.let { File(context.filesDir, it) })
 
         cachedMode = fontMode
         cachedFilename = customFontFilename
         cachedFontFamily = family
         return family
+    }
+
+    internal fun resolveFontFamily(context: Context, mode: FontMode, file: File?): FontFamily = when (mode) {
+        FontMode.APP_DEFAULT -> loadBundledFont(context)
+        FontMode.SYSTEM_DEFAULT -> FontFamily.Default
+        FontMode.CUSTOM -> loadCustomFont(file)
     }
 
     private fun loadBundledFont(context: Context): FontFamily = try {
@@ -230,10 +232,8 @@ object FontConfig {
         FontFamily.Default
     }
 
-    private fun loadCustomFont(context: Context): FontFamily {
-        val filename = customFontFilename ?: return FontFamily.Default
-        val file = File(context.filesDir, filename)
-        if (!file.exists()) return FontFamily.Default
+    private fun loadCustomFont(file: File?): FontFamily {
+        if (file == null || !file.exists()) return FontFamily.Default
         return try {
             FontFamily(Typeface.createFromFile(file))
         } catch (e: Exception) {

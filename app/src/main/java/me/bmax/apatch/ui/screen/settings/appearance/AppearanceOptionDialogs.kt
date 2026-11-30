@@ -23,7 +23,7 @@ import androidx.compose.ui.window.DialogWindowProvider
 import me.bmax.apatch.ui.component.folk.ExpressiveDialog
 import me.bmax.apatch.ui.component.SegmentedSelectableItem
 import me.bmax.apatch.R
-import me.bmax.apatch.ui.theme.ThemeManager
+import me.bmax.apatch.ui.theme.ThemeMetadata
 import me.bmax.apatch.util.ui.APDialogBlurBehindUtils
 import me.bmax.apatch.util.ui.showToast
 import me.bmax.apatch.ui.theme.tokens.ContinuousCornerShape
@@ -34,7 +34,7 @@ import me.bmax.apatch.ui.theme.tokens.FolkShape
 @Composable
 fun ThemeExportDialog(
     showDialog: MutableState<Boolean>,
-    onConfirm: (ThemeManager.ThemeMetadata) -> Unit
+    onConfirm: (ThemeMetadata) -> Unit
 ) {
     var name by remember { mutableStateOf("") }
     var type by remember { mutableStateOf("phone") }
@@ -176,7 +176,7 @@ fun ThemeExportDialog(
                         onClick = {
                             if (name.isNotEmpty()) {
                                 showDialog.value = false
-                                onConfirm(ThemeManager.ThemeMetadata(name = name, type = type, version = version, author = author, description = description))
+                                onConfirm(ThemeMetadata(name = name, type = type, version = version, author = author, description = description))
                             }
                         },
                         enabled = name.isNotEmpty(),
@@ -194,7 +194,7 @@ fun ThemeExportDialog(
 @Composable
 fun ThemeImportDialog(
     showDialog: MutableState<Boolean>,
-    metadata: ThemeManager.ThemeMetadata,
+    metadata: ThemeMetadata,
     onConfirm: () -> Unit
 ) {
     BasicAlertDialog(

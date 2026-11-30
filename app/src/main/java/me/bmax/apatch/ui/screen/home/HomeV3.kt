@@ -17,7 +17,8 @@ import kotlinx.coroutines.withContext
 import me.bmax.apatch.APApplication
 import me.bmax.apatch.apApp
 import me.bmax.apatch.R
-import me.bmax.apatch.ui.theme.BackgroundConfig
+import me.bmax.apatch.ui.theme.LocalThemePreviewSnapshot
+import me.bmax.apatch.ui.theme.tokens.LocalFolkWallpaperTokens
 import me.bmax.apatch.util.rootShellForResult
 import me.bmax.apatch.util.ui.HomeBottomSpacer
 
@@ -46,7 +47,7 @@ fun HomeScreenV3(
     
     val context = LocalContext.current
     // Only enable wallpaper mode (no card shadow) if custom background is actually enabled
-    val isWallpaperMode = BackgroundConfig.isCustomBackgroundEnabled && (BackgroundConfig.customBackgroundUri != null || BackgroundConfig.isMultiBackgroundEnabled)
+    val isWallpaperMode = LocalFolkWallpaperTokens.current != null
     
     val showUninstallDialog = remember { mutableStateOf(false) }
 
@@ -55,7 +56,7 @@ fun HomeScreenV3(
     var zygiskImplement by remember { mutableStateOf("None") }
     var mountImplement by remember { mutableStateOf("None") }
 
-    LaunchedEffect(Unit) {
+    if (LocalThemePreviewSnapshot.current == null) LaunchedEffect(Unit) {
         withContext(Dispatchers.IO) {
             try {
                 zygiskImplement = me.bmax.apatch.util.getZygiskImplement()

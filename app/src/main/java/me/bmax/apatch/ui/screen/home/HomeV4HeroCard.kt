@@ -7,7 +7,6 @@ import android.net.Uri
 import androidx.compose.foundation.background
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -57,6 +56,8 @@ import coil.compose.rememberAsyncImagePainter
 import me.bmax.apatch.APApplication
 import me.bmax.apatch.R
 import me.bmax.apatch.ui.theme.BackgroundConfig
+import me.bmax.apatch.ui.theme.dashboardSurface
+import me.bmax.apatch.ui.theme.listWorkingCardModeHidden
 import me.bmax.apatch.ui.theme.BackgroundManager
 import me.bmax.apatch.ui.component.BackgroundOptionsDialog
 import me.bmax.apatch.ui.component.rememberConfirmDialog
@@ -86,17 +87,12 @@ fun HeroStatusCard(
     val isJailbreak = jailbreakState.isActive
     val isPermissive = jailbreakState.isPermissive
 
-    val wallpaperEnabled = BackgroundConfig.isDashboardCardBackgroundEnabled
-    val wallpaperUri = BackgroundConfig.dashboardCardBgUri
-    val hasWallpaper = wallpaperEnabled && !wallpaperUri.isNullOrEmpty()
-    val prefs = APApplication.sharedPreferences
-    val isDarkTheme = if (prefs.getBoolean("night_mode_follow_sys", false)) {
-        isSystemInDarkTheme()
-    } else {
-        prefs.getBoolean("night_mode_enabled", true)
-    }
-    val wallpaperDim = BackgroundConfig.getEffectiveDashboardCardBgDim(isDarkTheme)
-    val wallpaperOpacity = BackgroundConfig.getEffectiveDashboardCardBgOpacity(isDarkTheme)
+    val surface = dashboardSurface()
+    val wallpaperEnabled = surface.enabled
+    val wallpaperUri = surface.uri
+    val hasWallpaper = !wallpaperUri.isNullOrEmpty()
+    val wallpaperDim = surface.dim
+    val wallpaperOpacity = surface.opacity
     var showBackgroundOptions by remember { mutableStateOf(false) }
     val pickBackground = rememberLauncherForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
         uri?.let {
@@ -129,7 +125,7 @@ fun HeroStatusCard(
         ?: MaterialTheme.colorScheme.onSurface
     val supportingColor = if (overImage) contentColor.copy(alpha = 0.8f) else wallpaper?.group?.supportingColor
         ?: MaterialTheme.colorScheme.onSurfaceVariant
-    val classicEmojiEnabled = BackgroundConfig.isListWorkingCardModeHidden
+    val classicEmojiEnabled = listWorkingCardModeHidden()
     val isFull = apState == APApplication.State.ANDROIDPATCH_INSTALLED
     val modeText = BackgroundConfig.getCustomBadgeText() ?: if (isFull) "Kpm" else "Half"
     val stateText = if (isWorking && !classicEmojiEnabled) {

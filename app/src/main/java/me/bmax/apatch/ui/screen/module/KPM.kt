@@ -89,8 +89,9 @@ private val kpmInstallMutex = Mutex()
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun KPModuleScreen(navigator: DestinationsNavigator) {
+    val preview = me.bmax.apatch.ui.theme.LocalThemePreviewSnapshot.current != null
     var jailbreakMode by remember { mutableStateOf<Boolean?>(null) }
-    LaunchedEffect(Unit) {
+    if (!preview) LaunchedEffect(Unit) {
         jailbreakMode = withContext(Dispatchers.IO) { isJailbreakMode() }
     }
 
@@ -114,10 +115,9 @@ fun KPModuleScreen(navigator: DestinationsNavigator) {
     }
 
     val viewModel = viewModel<KPModuleViewModel>()
-    val m3eLayout = LocalLayoutVariant.current == LayoutVariant.M3E
-    val topAppBarScrollBehavior =
-        TopAppBarDefaults.exitUntilCollapsedScrollBehavior(rememberTopAppBarState())
-    val searchBarScrollBehavior = rememberSearchAppBarScrollBehavior(topAppBarScrollBehavior)
+    val m3eLayout = !preview && LocalLayoutVariant.current == LayoutVariant.M3E
+    val topAppBarScrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior(rememberTopAppBarState())
+    val searchBarScrollBehavior = rememberSearchAppBarScrollBehavior(topAppBarScrollBehavior).takeIf { m3eLayout }
 
     val context = LocalContext.current
 
@@ -148,7 +148,7 @@ fun KPModuleScreen(navigator: DestinationsNavigator) {
         }
     }
 
-    LaunchedEffect(Unit) {
+    if (!preview) LaunchedEffect(Unit) {
         if (viewModel.moduleList.isEmpty() || viewModel.isNeedRefresh || viewModel.embeddedKpmNames == null) {
             viewModel.fetchModuleList()
         }
@@ -170,7 +170,7 @@ fun KPModuleScreen(navigator: DestinationsNavigator) {
         }
     }
 
-    LaunchedEffect(viewModel.moduleList) {
+    if (!preview) LaunchedEffect(viewModel.moduleList) {
         if (viewModel.moduleList.isNotEmpty()) {
             withContext(Dispatchers.IO) {
                 kpmCustomModuleInfoStorage.prune(viewModel.moduleList.map { it.name }.toSet())
@@ -198,7 +198,7 @@ fun KPModuleScreen(navigator: DestinationsNavigator) {
                 navigator,
                 searchQuery,
                 onSearchQueryChange = { searchQuery = it },
-                scrollBehavior = if (m3eLayout) searchBarScrollBehavior else null,
+                scrollBehavior = searchBarScrollBehavior,
                 searchContent = { bottomPadding, _ ->
                     KPModuleList(
                         viewModel = viewModel,
@@ -383,11 +383,7 @@ fun KPModuleScreen(navigator: DestinationsNavigator) {
             modifier = Modifier
                 .padding(innerPadding)
                 .fillMaxSize(),
-            scrollConnection = if (m3eLayout) {
-                searchBarScrollBehavior.nestedScrollConnection
-            } else {
-                null
-            },
+            scrollConnection = searchBarScrollBehavior?.nestedScrollConnection,
             state = kpModuleListState,
             showMoreModuleInfo = showMoreModuleInfo,
             foldSystemModule = foldSystemModule,
@@ -398,5 +394,3 @@ fun KPModuleScreen(navigator: DestinationsNavigator) {
         )
     }
 }
-
-

@@ -41,7 +41,9 @@ import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import me.bmax.apatch.APApplication
 import me.bmax.apatch.R
 import me.bmax.apatch.ui.theme.BackgroundConfig
+import me.bmax.apatch.ui.theme.gridSurface
 import me.bmax.apatch.ui.theme.LocalWallpaperContentColor
+import me.bmax.apatch.ui.theme.tokens.LocalFolkWallpaperTokens
 import me.bmax.apatch.util.Version
 
 import androidx.compose.ui.draw.alpha
@@ -207,22 +209,24 @@ fun StatusCardBig(
     val isPermissive = jailbreakState.isPermissive
     
     // Colors
-    val useCustomGridBg = BackgroundConfig.isGridWorkingCardBackgroundEnabled && !BackgroundConfig.gridWorkingCardBackgroundUri.isNullOrEmpty()
+    val grid = gridSurface()
+    val useCustomGridBg = !grid.media.uri.isNullOrEmpty()
 
     // 壁纸模式下半透明容器让壁纸透出，语义色（onPrimary 等）不再匹配实际背景，
     // 改用随壁纸明暗取反的中性色；非壁纸模式为 null，回退到语义色。
     val wallpaperContentColor = LocalWallpaperContentColor.current
+    val wallpaperTokens = LocalFolkWallpaperTokens.current
+    val wallpaperOpacity = wallpaperTokens?.group?.alpha ?: 1f
 
     val (baseContainerColor, baseContentColor) = if (isJailbreak) {
-         val containerColor = if (BackgroundConfig.isCustomBackgroundEnabled) {
-             MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = BackgroundConfig.customBackgroundOpacity)
+         val containerColor = if (wallpaperTokens != null) {
+             MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = wallpaperOpacity)
          } else {
              MaterialTheme.colorScheme.tertiaryContainer
          }
          containerColor to (wallpaperContentColor ?: MaterialTheme.colorScheme.onTertiaryContainer)
-    } else if (BackgroundConfig.isCustomBackgroundEnabled) {
-         val opacity = BackgroundConfig.customBackgroundOpacity
-         val container = MaterialTheme.colorScheme.primary.copy(alpha = opacity)
+    } else if (wallpaperTokens != null) {
+         val container = MaterialTheme.colorScheme.primary.copy(alpha = wallpaperOpacity)
          val content = wallpaperContentColor ?: MaterialTheme.colorScheme.onPrimary
          container to content
     } else {
@@ -316,20 +320,10 @@ fun StatusCardBig(
                     }
                     .build()
 
-                val prefs = APApplication.sharedPreferences
-                val darkThemeFollowSys = prefs.getBoolean("night_mode_follow_sys", false)
-                val nightModeEnabled = prefs.getBoolean("night_mode_enabled", true)
-                val isDarkTheme = if (darkThemeFollowSys) {
-                    Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && context.resources.configuration.uiMode and
-                        android.content.res.Configuration.UI_MODE_NIGHT_MASK == android.content.res.Configuration.UI_MODE_NIGHT_YES
-                } else {
-                    nightModeEnabled
-                }
-
                 Image(
                     painter = rememberAsyncImagePainter(
                         model = ImageRequest.Builder(context)
-                            .data(BackgroundConfig.gridWorkingCardBackgroundUri)
+                            .data(grid.media.uri)
                             .crossfade(true)
                             .build(),
                         imageLoader = imageLoader,
@@ -339,7 +333,7 @@ fun StatusCardBig(
                     contentScale = ContentScale.Crop,
                     modifier = Modifier
                         .fillMaxSize()
-                        .alpha(BackgroundConfig.getEffectiveGridBackgroundOpacity(isDarkTheme))
+                        .alpha(grid.media.opacity)
                         .graphicsLayer {
                             val deformation = heldDeformation + petBounce.value
                             scaleX = 1f + deformation * 0.7f
@@ -350,13 +344,13 @@ fun StatusCardBig(
                 Box(
                     modifier = Modifier
                         .fillMaxSize()
-                        .background(FolkColors.MediaScrim.copy(alpha = BackgroundConfig.gridWorkingCardBackgroundDim))
+                        .background(FolkColors.MediaScrim.copy(alpha = grid.media.dim))
                 )
             }
             
             Box(modifier = Modifier.fillMaxSize().padding(FolkDimens.Size16)) {
                 Column(modifier = Modifier.align(Alignment.BottomStart)) {
-                    if (!BackgroundConfig.isGridWorkingCardTextHidden) {
+                    if (!grid.hideText) {
                         Text(
                             text = when {
                                 isJailbreak -> stringResource(R.string.settings_jailbreak_mode)
@@ -370,7 +364,7 @@ fun StatusCardBig(
                             color = contentColor
                         )
                     }
-                    if (!isJailbreak && isWorking && !BackgroundConfig.isGridWorkingCardModeHidden) {
+                    if (!isJailbreak && isWorking && !grid.hideMode) {
                         Spacer(Modifier.height(FolkDimens.Size4))
                         val customText = BackgroundConfig.getCustomBadgeText()
                         Text(
@@ -379,7 +373,7 @@ fun StatusCardBig(
                             color = contentColor.copy(alpha = 0.8f)
                         )
                     }
-                    if (isJailbreak && !BackgroundConfig.isGridWorkingCardTextHidden) {
+                    if (isJailbreak && !grid.hideText) {
                         Spacer(Modifier.height(FolkDimens.Size4))
                         Text(
                             text = stringResource(R.string.reboot_soft),
@@ -398,7 +392,7 @@ fun StatusCardBig(
             }
             
             // Icon
-            if (!BackgroundConfig.isGridWorkingCardCheckHidden) {
+            if (!grid.hideCheck) {
                 Icon(
                     imageVector = when {
                         jailbreakState.isTriggering -> Icons.Rounded.RestartAlt

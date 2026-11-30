@@ -50,6 +50,10 @@ object BackgroundConfig {
         luminanceKey(uri)?.let { wallpaperLuminanceMap[it] = luminance }
     }
 
+    internal fun clearWallpaperLuminance(uri: String?) {
+        luminanceKey(uri)?.let(wallpaperLuminanceMap::remove)
+    }
+
     private fun luminanceKey(uri: String?): String? {
         if (uri.isNullOrEmpty()) return null
         return runCatching { Uri.parse(uri).path ?: uri }.getOrDefault(uri)
@@ -1497,7 +1501,7 @@ object BackgroundManager {
     private val VIDEO_EXTENSIONS = setOf(".mp4", ".webm", ".mkv", ".mov", ".avi", ".3gp")
 
     /** 计算文件（图片或视频首帧）的平均感知亮度（0..1）；失败返回 null。 */
-    private fun computeLuminanceFromFile(file: File): Float? {
+    internal fun computeLuminanceFromFile(file: File): Float? {
         if (!file.exists() || file.length() == 0L) return null
         val extension = file.extension.lowercase().let { if (it.isEmpty()) "" else ".$it" }
         val bitmap = try {

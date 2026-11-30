@@ -17,13 +17,16 @@ import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.filled.RestartAlt
 import androidx.compose.material.icons.filled.SystemUpdate
 import me.bmax.apatch.ui.theme.MusicConfig
+import me.bmax.apatch.ui.theme.LocalThemeDark
+import me.bmax.apatch.ui.theme.currentTitleSurface
+import me.bmax.apatch.ui.theme.LocalThemePreviewSnapshot
 import me.bmax.apatch.util.MusicManager
 import me.bmax.apatch.ui.theme.BackgroundConfig
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import me.bmax.apatch.ui.component.folk.navOrigin
-import androidx.compose.foundation.isSystemInDarkTheme
+import me.bmax.apatch.ui.navigation.PreviewBackSlot
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
@@ -79,13 +82,6 @@ fun HomeTopBar(
     val context = androidx.compose.ui.platform.LocalContext.current
     var showDropdownReboot by remember { mutableStateOf(false) }
     val prefs = APApplication.sharedPreferences
-    val darkThemeFollowSys = prefs.getBoolean("night_mode_follow_sys", false)
-    val nightModeEnabled = prefs.getBoolean("night_mode_enabled", true)
-    val isDarkTheme = if (darkThemeFollowSys) {
-        isSystemInDarkTheme()
-    } else {
-        nightModeEnabled
-    }
     
     val currentTitle = prefs.getString("app_title", "folkpatch") ?: "folkpatch"
     val customAppTitle = prefs.getString("custom_app_title", "FolkPatch") ?: "FolkPatch"
@@ -106,40 +102,35 @@ fun HomeTopBar(
         else -> R.string.app_title_folkpatch
     }
 
-    val useAdvancedTitleStyle = BackgroundConfig.isAdvancedTitleStyleEnabled && 
-                                !BackgroundConfig.titleImageUri.isNullOrEmpty()
-    val titleOpacity = if (useAdvancedTitleStyle) {
-        BackgroundConfig.getEffectiveTitleImageOpacity(isDarkTheme)
-    } else 1f
-    val titleDim = if (useAdvancedTitleStyle) {
-        BackgroundConfig.getEffectiveTitleImageDim(isDarkTheme)
-    } else 0f
-    val titleOffsetX = if (useAdvancedTitleStyle) {
-        BackgroundConfig.titleImageOffsetX * 100f
-    } else 0f
+    val preview = LocalThemePreviewSnapshot.current
+    val title = preview?.title ?: currentTitleSurface(LocalThemeDark.current)
+    val titleOffsetX = (preview?.titleOffsetX ?: BackgroundConfig.titleImageOffsetX) * 100f
 
     TopAppBar(
         colors = folkDefaultAppBarColors(),
+        navigationIcon = {
+            PreviewBackSlot()
+        },
         title = {
-        if (useAdvancedTitleStyle) {
+        if (!title.uri.isNullOrEmpty()) {
             AsyncImage(
                 model = ImageRequest.Builder(context)
-                    .data(BackgroundConfig.titleImageUri)
+                    .data(title.uri)
                     .crossfade(true)
                     .build(),
                 contentDescription = titleResId?.let { stringResource(it) } ?: customAppTitle,
                 modifier = Modifier
                     .height(FolkDimens.Size40)
                     .offset(x = titleOffsetX.dp)
-                    .alpha(titleOpacity)
+                    .alpha(title.opacity)
                     .graphicsLayer {
-                        if (titleDim > 0f) {
+                        if (title.dim > 0f) {
                             colorFilter = ColorFilter.colorMatrix(
                                 ColorMatrix().apply {
                                     setToScale(
-                                        1f - titleDim,
-                                        1f - titleDim,
-                                        1f - titleDim,
+                                        1f - title.dim,
+                                        1f - title.dim,
+                                        1f - title.dim,
                                         1f
                                     )
                                 }
@@ -152,7 +143,7 @@ fun HomeTopBar(
             Text(if (isCustomTitle) customAppTitle else stringResource(titleResId!!))
         }
     }, actions = {
-        if (MusicConfig.isMusicEnabled) {
+        if (preview?.musicEnabled ?: MusicConfig.isMusicEnabled) {
             val isPlaying by MusicManager.isPlaying.collectAsStateWithLifecycle()
             IconButton(onClick = { MusicManager.toggle() }) {
                 Icon(

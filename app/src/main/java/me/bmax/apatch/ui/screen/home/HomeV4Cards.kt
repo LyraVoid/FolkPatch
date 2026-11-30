@@ -208,7 +208,7 @@ fun StorageInfoCard(isWallpaperMode: Boolean, modifier: Modifier = Modifier) {
 
     val lifecycleOwner = LocalLifecycleOwner.current
 
-    LaunchedEffect(lifecycleOwner) {
+    if (me.bmax.apatch.ui.theme.LocalThemePreviewSnapshot.current == null) LaunchedEffect(lifecycleOwner) {
         lifecycleOwner.lifecycle.repeatOnLifecycle(Lifecycle.State.RESUMED) {
             storageStatus = SystemInfoCollector.collectStorageStatus()
             delay(5000)

@@ -36,10 +36,10 @@ import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.SelectableDropdownMenuItem
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
+import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
 import androidx.compose.material3.pulltorefresh.rememberPullToRefreshState
-import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -49,11 +49,11 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
-import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
@@ -72,10 +72,13 @@ import me.bmax.apatch.ui.navigation.LocalBottomBarVisible
 import me.bmax.apatch.ui.navigation.LocalIsFloatingNavMode
 import me.bmax.apatch.ui.navigation.fabNavBottomClearance
 import me.bmax.apatch.ui.component.SearchAppBar
+import me.bmax.apatch.ui.component.TopLevelPageTitle
 import me.bmax.apatch.ui.component.rememberSearchAppBarScrollBehavior
-import me.bmax.apatch.ui.component.splicedLazyColumnGroup
 import me.bmax.apatch.ui.LayoutVariant
 import me.bmax.apatch.ui.LocalLayoutVariant
+import me.bmax.apatch.ui.theme.LocalThemePreviewSnapshot
+import me.bmax.apatch.ui.navigation.PreviewBackSlot
+import me.bmax.apatch.ui.component.splicedLazyColumnGroup
 import me.bmax.apatch.ui.viewmodel.SuperUserViewModel
 import me.bmax.apatch.util.ui.showToast
 
@@ -97,10 +100,10 @@ private fun SuperUserScreenModern(navigator: DestinationsNavigator, useLegacySuP
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
     val haptic = LocalHapticFeedback.current
-    val m3eLayout = LocalLayoutVariant.current == LayoutVariant.M3E
-    val topAppBarScrollBehavior =
-        TopAppBarDefaults.exitUntilCollapsedScrollBehavior(rememberTopAppBarState())
-    val searchBarScrollBehavior = rememberSearchAppBarScrollBehavior(topAppBarScrollBehavior)
+    val preview = LocalThemePreviewSnapshot.current != null
+    val m3eLayout = !preview && LocalLayoutVariant.current == LayoutVariant.M3E
+    val topAppBarScrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior(rememberTopAppBarState())
+    val searchBarScrollBehavior = rememberSearchAppBarScrollBehavior(topAppBarScrollBehavior).takeIf { m3eLayout }
 
     val backupLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.CreateDocument("application/json")
@@ -173,7 +176,7 @@ private fun SuperUserScreenModern(navigator: DestinationsNavigator, useLegacySuP
         )
     }
 
-    LaunchedEffect(Unit) {
+    if (!preview) LaunchedEffect(Unit) {
         if (viewModel.appList.isEmpty()) {
             viewModel.fetchAppList()
         }
@@ -251,18 +254,17 @@ private fun SuperUserScreenModern(navigator: DestinationsNavigator, useLegacySuP
                     largeTitle = m3eLayout,
                     topSearch = !m3eLayout,
                     collapsibleSearch = m3eLayout,
+                    scrollBehavior = searchBarScrollBehavior,
                     searchPlaceholder = stringResource(R.string.su_search_hint),
-                    scrollBehavior = if (m3eLayout) searchBarScrollBehavior else null,
-                    title = { Text(stringResource(R.string.su_title)) },
+                    title = { if (preview) TopLevelPageTitle(R.string.su_title) else Text(stringResource(R.string.su_title)) },
                     navigationIcon = {
-                        IconButton(
-                            onClick = { navigator.navigate(SuAuditLogScreenDestination) },
-                            modifier = Modifier.navOrigin(captureBitmap = true),
-                        ) {
-                            Icon(
-                                imageVector = Icons.AutoMirrored.Outlined.Article,
-                                contentDescription = stringResource(R.string.su_audit_log_title),
-                            )
+                        PreviewBackSlot {
+                            IconButton(
+                                onClick = { navigator.navigate(SuAuditLogScreenDestination) },
+                                modifier = Modifier.navOrigin(captureBitmap = true),
+                            ) {
+                                Icon(Icons.AutoMirrored.Outlined.Article, stringResource(R.string.su_audit_log_title))
+                            }
                         }
                     },
                     searchText = viewModel.search,
@@ -400,15 +402,9 @@ private fun SuperUserScreenModern(navigator: DestinationsNavigator, useLegacySuP
             indicator = { PullToRefreshDefaults.LoadingIndicator(state = pullToRefreshState, isRefreshing = viewModel.isRefreshing, modifier = Modifier.align(Alignment.TopCenter)) }
         ) {
             LazyColumn(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .then(
-                        if (m3eLayout) {
-                            Modifier.nestedScroll(searchBarScrollBehavior.nestedScrollConnection)
-                        } else {
-                            Modifier
-                        }
-                    ),
+                modifier = Modifier.fillMaxSize().then(
+                    searchBarScrollBehavior?.let { Modifier.nestedScroll(it.nestedScrollConnection) } ?: Modifier,
+                ),
                 contentPadding = run {
                     val bottomClearance = fabNavBottomClearance()
                     remember(bottomClearance) { PaddingValues(bottom = bottomClearance) }
@@ -420,4 +416,3 @@ private fun SuperUserScreenModern(navigator: DestinationsNavigator, useLegacySuP
         }
     }
 }
-

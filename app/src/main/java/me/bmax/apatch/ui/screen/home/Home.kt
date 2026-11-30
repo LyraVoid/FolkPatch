@@ -43,6 +43,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.mutableStateOf
 import me.bmax.apatch.ui.theme.refreshTheme
+import me.bmax.apatch.ui.theme.LocalThemePreviewSnapshot
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
@@ -95,13 +96,14 @@ private enum class ApatchUninstallOption(
 @Composable
 fun HomeScreen(navigator: DestinationsNavigator) {
     var showPatchFloatAction by remember { mutableStateOf(true) }
+    val preview = LocalThemePreviewSnapshot.current
 
     val kpState by APApplication.kpStateLiveData.observeAsState(APApplication.State.UNKNOWN_STATE)
     val apState by APApplication.apStateLiveData.observeAsState(APApplication.State.UNKNOWN_STATE)
 
     // Pick up a stock boot backup left behind by a manually flashed PATCH_ONLY
     // install; see migrateStockBootBackup.
-    LaunchedEffect(Unit) {
+    if (preview == null) LaunchedEffect(Unit) {
         withContext(Dispatchers.IO) { migrateStockBootBackup() }
     }
 
@@ -121,17 +123,22 @@ fun HomeScreen(navigator: DestinationsNavigator) {
 
     // 迁移旧版SignUI: 合并至ListUI + "信息区图标"开关
     if (homeLayout == "sign") {
-        APApplication.sharedPreferences.edit()
-            .putString("home_layout_style", "default")
-            .putBoolean("list_info_show_icons", true)
-            .apply()
+        if (preview == null) {
+            APApplication.sharedPreferences.edit()
+                .putString("home_layout_style", "default")
+                .putBoolean("list_info_show_icons", true)
+                .apply()
+        }
         homeLayout = "default"
         showListInfoIcons = true
     }
 
     // 首次启动欢迎引导
     var showWelcomeGuide by remember {
-        mutableStateOf(!APApplication.sharedPreferences.getBoolean("welcome_guide_shown", false))
+        mutableStateOf(
+            preview == null &&
+                !APApplication.sharedPreferences.getBoolean("welcome_guide_shown", false),
+        )
     }
     if (showWelcomeGuide) {
         WelcomeGuideDialog(
@@ -155,7 +162,7 @@ fun HomeScreen(navigator: DestinationsNavigator) {
         },
     ) { innerPadding ->
         ProvideHomeJailbreakState {
-            when (homeLayout) {
+            when (preview?.homeLayout ?: homeLayout) {
                 "kernelsu" -> HomeScreenV2(innerPadding, navigator, kpState, apState)
                 "focus" -> HomeScreenV3(innerPadding, navigator, kpState, apState)
                 "circle" -> HomeScreenCircle(innerPadding, navigator, kpState, apState)
