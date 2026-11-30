@@ -233,10 +233,6 @@
     <string name="su_pkg_root_setting_summary">啟用此選項為您的軟體啟動超級使用者，軟體能夠使用 SU 指令</string>
     <string name="su_pkg_normal_setting_title">常規模式</string>
     <string name="su_pkg_normal_setting_summary">不授予 root 權限，應用在沒有超級用戶權限下運行。</string>
-    <string name="su_batch_exclude_title">批次排除</string>
-    <string name="su_batch_exclude_content">為全部非 Root 權限應用程式排除注入，請選擇一個操作</string>
-    <string name="su_exclude_btn">排除</string>
-    <string name="su_exclude_reverse_btn">反排除</string>
 
     <!-- 超級使用者應用程式操作對話框 -->
     <string name="su_app_action_title">應用程式操作</string>
@@ -250,6 +246,7 @@
     <!-- SU Audit Log -->
     <string name="su_audit_log_title">授權日誌</string>
     <string name="su_audit_log_empty">暫無授權記錄</string>
+    <string name="su_audit_log_search_hint">搜尋日誌</string>
     <string name="su_audit_log_clear">清除日誌</string>
     <string name="su_audit_log_clear_confirm">確認清除所有授權記錄？</string>
     <string name="su_audit_action_grant">已授權</string>

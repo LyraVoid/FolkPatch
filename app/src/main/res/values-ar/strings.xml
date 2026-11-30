@@ -101,10 +101,6 @@
 
     <string name="su_exclude_all_title">استثناء الكل</string>
     <string name="su_exclude_all_confirm">هل أنت متأكد من أنك تريد استثناء جميع التطبيقات التي لا تتطلب صلاحيات الروت؟</string>
-    <string name="su_batch_exclude_title">استثناء دفعة</string>
-    <string name="su_batch_exclude_content">استثناء الحقن لجميع التطبيقات التي لا تتطلب صلاحيات الروت، يرجى تحديد إجراء</string>
-    <string name="su_exclude_btn">استثناء</string>
-    <string name="su_exclude_reverse_btn">عكس</string>
 
     <!-- SuperUser App Action Dialog -->
     <string name="su_app_action_title">إجراء التطبيق</string>
@@ -118,6 +114,7 @@
     <!-- SU Audit Log -->
     <string name="su_audit_log_title">سجل التخويل</string>
     <string name="su_audit_log_empty">لا توجد سجلات تخويل</string>
+    <string name="su_audit_log_search_hint">البحث في السجل</string>
     <string name="su_audit_log_clear">مسح السجل</string>
     <string name="su_audit_log_clear_confirm">تأكيد مسح جميع سجلات التخويل؟</string>
     <string name="su_audit_action_grant">مُصرح</string>

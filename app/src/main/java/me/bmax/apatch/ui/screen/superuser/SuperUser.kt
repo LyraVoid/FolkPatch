@@ -20,7 +20,6 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.ExperimentalMaterialApi
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Article
-import androidx.compose.material.icons.automirrored.outlined.PlaylistAddCheck
 import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.MoreVert
 import androidx.compose.material.icons.filled.Terminal
@@ -115,25 +114,10 @@ private fun SuperUserScreenModern(navigator: DestinationsNavigator, useLegacySuP
         uri?.let { viewModel.restoreAppList(context, it) }
     }
 
-    var showBatchExcludeDialog by remember { mutableStateOf(false) }
     var showAppActionDialog by remember { mutableStateOf(false) }
     var selectedApp by remember { mutableStateOf<SuperUserViewModel.AppInfo?>(null) }
     var showSuperUserMenu by remember { mutableStateOf(false) }
     var showBatchConfirmDialog by remember { mutableStateOf<SuperUserViewModel.BatchAction?>(null) }
-
-    if (showBatchExcludeDialog) {
-        BatchExcludeDialog(
-            onDismiss = { showBatchExcludeDialog = false },
-            onExclude = {
-                viewModel.excludeAll()
-                showBatchExcludeDialog = false
-            },
-            onReverseExclude = {
-                viewModel.reverseExcludeAll()
-                showBatchExcludeDialog = false
-            }
-        )
-    }
 
     if (showAppActionDialog && selectedApp != null) {
         AppActionDialog(
@@ -299,13 +283,6 @@ private fun SuperUserScreenModern(navigator: DestinationsNavigator, useLegacySuP
                             contentPadding = PaddingValues(bottom = bottomPadding),
                             content = appItems,
                         )
-                    },
-                    leadingActions = {
-                        IconButton(onClick = {
-                            showBatchExcludeDialog = true
-                        }) {
-                            Icon(Icons.AutoMirrored.Outlined.PlaylistAddCheck, contentDescription = stringResource(R.string.su_batch_exclude_title))
-                        }
                     },
                     dropdownContent = {
                         Box {

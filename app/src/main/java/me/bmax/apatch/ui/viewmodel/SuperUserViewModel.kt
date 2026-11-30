@@ -235,28 +235,6 @@ class SuperUserViewModel : ViewModel() {
         }
     }
 
-    fun excludeAll() = viewModelScope.launch(Dispatchers.IO) {
-        val modifiedConfigs = mutableListOf<PkgConfig.Config>()
-        val currentApps = apps
-
-        currentApps.forEach { app ->
-            if ((app.packageInfo.applicationInfo!!.flags and ApplicationInfo.FLAG_SYSTEM) != 0) return@forEach
-            if (app.packageName == apApp.packageName) return@forEach
-            if (app.config.allow == 0 && app.config.exclude == 0) {
-                app.config.exclude = 1
-                app.config.profile.scontext = APApplication.DEFAULT_SCONTEXT
-                Natives.setUidExclude(app.uid, 1)
-                modifiedConfigs.add(app.config)
-            }
-        }
-
-        if (modifiedConfigs.isNotEmpty()) {
-            PkgConfig.batchChangeConfigs(modifiedConfigs)
-            // Force UI update
-            apps = ArrayList(currentApps)
-        }
-    }
-
     enum class BatchAction { GRANT_ROOT, REVOKE_ROOT, EXCLUDE }
 
     fun batchGrantRoot(uids: List<Int>) = viewModelScope.launch(Dispatchers.IO) {
@@ -339,31 +317,6 @@ class SuperUserViewModel : ViewModel() {
             }
         } finally {
             batchInFlight.set(false)
-        }
-    }
-
-    fun reverseExcludeAll() = viewModelScope.launch(Dispatchers.IO) {
-        val modifiedConfigs = mutableListOf<PkgConfig.Config>()
-        val currentApps = apps
-
-        currentApps.forEach { app ->
-            if ((app.packageInfo.applicationInfo!!.flags and ApplicationInfo.FLAG_SYSTEM) != 0) return@forEach
-            if (app.packageName == apApp.packageName) return@forEach
-            if (app.config.allow == 0) {
-                val newExclude = if (app.config.exclude == 1) 0 else 1
-                app.config.exclude = newExclude
-                if (newExclude == 1) {
-                    app.config.profile.scontext = APApplication.DEFAULT_SCONTEXT
-                }
-                Natives.setUidExclude(app.uid, newExclude)
-                modifiedConfigs.add(app.config)
-            }
-        }
-
-        if (modifiedConfigs.isNotEmpty()) {
-            PkgConfig.batchChangeConfigs(modifiedConfigs)
-            // Force UI update
-            apps = ArrayList(currentApps)
         }
     }
 

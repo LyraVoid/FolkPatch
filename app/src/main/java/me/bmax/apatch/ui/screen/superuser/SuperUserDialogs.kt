@@ -26,58 +26,6 @@ import me.bmax.apatch.ui.viewmodel.SuperUserViewModel
 import me.bmax.apatch.util.ui.APDialogBlurBehindUtils.Companion.setupWindowBlurListener
 import me.bmax.apatch.ui.theme.tokens.FolkShape
 
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-fun BatchExcludeDialog(
-    onDismiss: () -> Unit,
-    onExclude: () -> Unit,
-    onReverseExclude: () -> Unit
-) {
-    val title = stringResource(R.string.su_batch_exclude_title)
-    val content = stringResource(R.string.su_batch_exclude_content)
-    val excludeText = stringResource(R.string.su_exclude_btn)
-    val reverseText = stringResource(R.string.su_exclude_reverse_btn)
-    val cancelText = stringResource(android.R.string.cancel)
-
-    ExpressiveDialog(
-        onDismissRequest = onDismiss,
-        width = FolkDimens.Size320,
-        shape = FolkShape.Corner20,
-        dialogProperties = DialogProperties(decorFitsSystemWindows = true, usePlatformDefaultWidth = false, securePolicy = SecureFlagPolicy.SecureOff, dismissOnClickOutside = false),
-    ) {
-        Column(modifier = Modifier.padding(PaddingValues(all = FolkDimens.Size24))) {
-            Box(
-                Modifier
-                    .padding(PaddingValues(bottom = FolkDimens.Size16))
-                    .align(Alignment.Start)
-            ) {
-                Text(text = title, style = MaterialTheme.typography.headlineSmall)
-            }
-            Box(
-                Modifier
-                    .weight(weight = 1f, fill = false)
-                    .padding(PaddingValues(bottom = FolkDimens.Size24))
-                    .align(Alignment.Start)
-            ) {
-                Text(text = content, style = MaterialTheme.typography.bodyMedium)
-            }
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.End
-            ) {
-                TextButton(onClick = onDismiss) {
-                    Text(text = cancelText)
-                }
-                TextButton(onClick = onExclude) {
-                    Text(text = excludeText)
-                }
-                TextButton(onClick = onReverseExclude) {
-                    Text(text = reverseText)
-                }
-            }
-        }
-    }
-}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable

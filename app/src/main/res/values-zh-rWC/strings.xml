@@ -228,10 +228,6 @@
     <string name="su_title">登仙至尊</string>
     <string name="su_selinux_via_hook">假仙法钩连破仙禁</string>
     <string name="su_pkg_excluded_label">摒于仙域之外</string>
-    <string name="su_batch_exclude_title">批量摒除仙籍</string>
-    <string name="su_batch_exclude_content">为诸无登仙权之凡器摒除仙符注入，道友宜择一渡劫之措</string>
-    <string name="su_exclude_btn">摒除仙籍</string>
-    <string name="su_exclude_reverse_btn">反摒仙籍</string>
 
     <!-- 超级用户应用操作弹窗 -->
     <string name="su_app_action_title">法器仙术</string>
@@ -245,6 +241,7 @@
     <!-- SU Audit Log -->
     <string name="su_audit_log_title">授权日志</string>
     <string name="su_audit_log_empty">暂无授权记录</string>
+    <string name="su_audit_log_search_hint">查阅典籍</string>
     <string name="su_audit_log_clear">清除日志</string>
     <string name="su_audit_log_clear_confirm">确认清除所有授权记录？</string>
     <string name="su_audit_action_grant">已授权</string>

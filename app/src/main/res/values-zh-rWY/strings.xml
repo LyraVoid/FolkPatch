@@ -102,10 +102,6 @@
 
     <string name="su_exclude_all_title">盡除之</string>
     <string name="su_exclude_all_confirm">果欲盡除諸非 Root 之應用乎？</string>
-    <string name="su_batch_exclude_title">批量除之</string>
-    <string name="su_batch_exclude_content">為諸非 ROOT 之應用除其注入，請擇所行</string>
-    <string name="su_exclude_btn">除之</string>
-    <string name="su_exclude_reverse_btn">反之</string>
 
     <string name="home_learn_apatch">習 FolkPatch</string>
     <string name="home_click_to_learn_apatch">覽 FolkPatch 之能與其用法</string>
@@ -1294,6 +1290,7 @@ KernelPatch 須用 boot 之像以補。
     <!-- SU Audit Log -->
     <string name="su_audit_log_title">授權之籍</string>
     <string name="su_audit_log_empty">尚未有授權之記</string>
+    <string name="su_audit_log_search_hint">搜尋日誌</string>
     <string name="su_audit_log_clear">清籍</string>
     <string name="su_audit_log_clear_confirm">盡清授權之記乎？</string>
     <string name="su_audit_action_grant">已授</string>

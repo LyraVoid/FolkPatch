@@ -239,10 +239,6 @@
     <string name="su_pkg_root_setting_summary">Mengaktifkan opsi ini untuk memberikan akses superuser ke aplikasi Anda, aplikasi dapat menggunakan perintah SU</string>
     <string name="su_pkg_normal_setting_title">Mode Normal</string>
     <string name="su_pkg_normal_setting_summary">Tidak ada akses root yang diberikan, aplikasi berjalan tanpa hak istimewa superuser.</string>
-    <string name="su_batch_exclude_title">Pengecualian Massal</string>
-    <string name="su_batch_exclude_content">Kecualikan injeksi untuk semua aplikasi non-Root, pilih tindakan</string>
-    <string name="su_exclude_btn">Kecualikan</string>
-    <string name="su_exclude_reverse_btn">Balikkan</string>
 
     <!-- SuperUser App Action Dialog -->
     <string name="su_app_action_title">Tindakan Aplikasi</string>
@@ -256,6 +252,7 @@
     <!-- SU Audit Log -->
     <string name="su_audit_log_title">Log Otorisasi</string>
     <string name="su_audit_log_empty">Belum ada catatan otorisasi</string>
+    <string name="su_audit_log_search_hint">Cari log</string>
     <string name="su_audit_log_clear">Hapus Log</string>
     <string name="su_audit_log_clear_confirm">Hapus semua catatan otorisasi?</string>
     <string name="su_audit_action_grant">Diizinkan</string>

@@ -239,10 +239,6 @@
     <string name="su_pkg_root_setting_summary">Включение этой опции предоставит доступ суперпользователя вашему приложению, позволяя использовать команды SU.</string>
     <string name="su_pkg_normal_setting_title">Обычный режим</string>
     <string name="su_pkg_normal_setting_summary">Доступ root не предоставлен, приложение работает без привилегий суперпользователя.</string>
-    <string name="su_batch_exclude_title">Пакетное исключение</string>
-    <string name="su_batch_exclude_content">Исключить инъекцию для всех не-ROOT приложений, выберите действие</string>
-    <string name="su_exclude_btn">Исключить</string>
-    <string name="su_exclude_reverse_btn">Обратить</string>
 
     <!-- SuperUser App Action Dialog -->
     <string name="su_app_action_title">Действие приложения</string>
@@ -256,6 +252,7 @@
     <!-- SU Audit Log -->
     <string name="su_audit_log_title">Журнал авторизации</string>
     <string name="su_audit_log_empty">Нет записей авторизации</string>
+    <string name="su_audit_log_search_hint">Поиск по журналу</string>
     <string name="su_audit_log_clear">Очистить журнал</string>
     <string name="su_audit_log_clear_confirm">Очистить все записи авторизации?</string>
     <string name="su_audit_action_grant">Разрешено</string>

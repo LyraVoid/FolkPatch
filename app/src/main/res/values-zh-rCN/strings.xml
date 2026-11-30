@@ -246,10 +246,6 @@
     <string name="su_title">超级用户</string>
     <string name="su_selinux_via_hook">通过 hook 绕过</string>
     <string name="su_pkg_excluded_label">排除</string>
-    <string name="su_batch_exclude_title">批量排除</string>
-    <string name="su_batch_exclude_content">为全部非ROOT权限软件排除注入,请选择一个操作</string>
-    <string name="su_exclude_btn">排除</string>
-    <string name="su_exclude_reverse_btn">反排除</string>
     <string name="su_pkg_excluded_setting_title">排除修改</string>
     <string name="su_pkg_excluded_setting_summary">启用此选项将允许 FolkPatch 恢复此应用模块修改的任何文件。</string>
     <string name="su_pkg_root_setting_title">超级用户</string>
@@ -1217,6 +1213,7 @@ KernelPatch 需要修补 boot 镜像。
     <!-- SU Audit Log -->
     <string name="su_audit_log_title">授权日志</string>
     <string name="su_audit_log_empty">暂无授权记录</string>
+    <string name="su_audit_log_search_hint">搜索日志</string>
     <string name="su_audit_log_clear">清除日志</string>
     <string name="su_audit_log_clear_confirm">确认清除所有授权记录？</string>
     <string name="su_audit_action_grant">已授权</string>

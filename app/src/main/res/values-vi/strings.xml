@@ -227,10 +227,6 @@
     <string name="su_title">Người dùng siêu cấp</string>
     <string name="su_selinux_via_hook">Bỏ qua qua hook</string>
     <string name="su_pkg_excluded_label">Loại trừ</string>
-    <string name="su_batch_exclude_title">Loại trừ hàng loạt</string>
-    <string name="su_batch_exclude_content">Loại trừ chèn cho tất cả phần mềm không có quyền ROOT, vui lòng chọn một hành động</string>
-    <string name="su_exclude_btn">Loại trừ</string>
-    <string name="su_exclude_reverse_btn">Loại trừ ngược</string>
 
     <!-- SuperUser App Action Dialog -->
     <string name="su_app_action_title">Thao tác ứng dụng</string>
@@ -244,6 +240,7 @@
     <!-- SU Audit Log -->
     <string name="su_audit_log_title">Nhật ký ủy quyền</string>
     <string name="su_audit_log_empty">Chưa có bản ghi ủy quyền</string>
+    <string name="su_audit_log_search_hint">Tìm trong nhật ký</string>
     <string name="su_audit_log_clear">Xóa nhật ký</string>
     <string name="su_audit_log_clear_confirm">Xác nhận xóa tất cả bản ghi ủy quyền?</string>
     <string name="su_audit_action_grant">Đã cấp quyền</string>

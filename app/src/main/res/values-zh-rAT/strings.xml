@@ -229,10 +229,6 @@
     <string name="su_title">圣光使者</string>
     <string name="su_selinux_via_hook">通过圣光阵穿越结界</string>
     <string name="su_pkg_excluded_label">圣光免疫</string>
-    <string name="su_batch_exclude_title">群体免疫</string>
-    <string name="su_batch_exclude_content">为全部非圣光使者施加圣光护佑,请选择一项神力</string>
-    <string name="su_exclude_btn">施加圣佑</string>
-    <string name="su_exclude_reverse_btn">解除圣佑</string>
 
     <!-- 超级用户应用操作弹窗 -->
     <string name="su_app_action_title">圣器操作</string>
@@ -246,6 +242,7 @@
     <!-- SU Audit Log -->
     <string name="su_audit_log_title">授权日志</string>
     <string name="su_audit_log_empty">暂无授权记录</string>
+    <string name="su_audit_log_search_hint">检索圣录</string>
     <string name="su_audit_log_clear">清除日志</string>
     <string name="su_audit_log_clear_confirm">确认清除所有授权记录？</string>
     <string name="su_audit_action_grant">已授权</string>

@@ -96,10 +96,7 @@
 
     <string name="su_exclude_all_title">Tümünü Hariç Tut</string>
     <string name="su_exclude_all_confirm">Root olmayan tüm uygulamaları hariç tutmak istediğinize emin misiniz?</string>
-    <string name="su_batch_exclude_title">Toplu Hariç Tutma</string>
-    <string name="su_batch_exclude_content">ROOT olmayan tüm uygulamalar için enjeksiyonu hariç tut, lütfen bir işlem seçin</string>
 	<string name="su_exclude_btn">Hariç Tut</string>
-    <string name="su_exclude_reverse_btn">Tersine Çevir</string>
 
     <string name="home_learn_apatch">FolkPatch’i Öğren</string>
     <string name="home_click_to_learn_apatch">FolkPatch özelliklerini ve nasıl kullanılacağını öğrenin</string>
@@ -1121,6 +1118,7 @@ Bol şans! Ayrıca, aşağıdaki belge butonuna tıklamak kesinlikle doğru!</st
     <!-- SU Audit Log -->
     <string name="su_audit_log_title">Yetkilendirme Günlüğü</string>
     <string name="su_audit_log_empty">Henüz yetkilendirme kaydı yok</string>
+    <string name="su_audit_log_search_hint">Günlükte ara</string>
     <string name="su_audit_log_clear">Günlüğü Temizle</string>
     <string name="su_audit_log_clear_confirm">Tüm yetkilendirme kayıtları temizlensin mi?</string>
     <string name="su_audit_action_grant">İzin Verildi</string>

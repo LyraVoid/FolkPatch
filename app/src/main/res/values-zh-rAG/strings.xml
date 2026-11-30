@@ -250,10 +250,6 @@
     <string name="su_title">超级用户</string>
     <string name="su_selinux_via_hook">靠hook绕过去喵！</string>
     <string name="su_pkg_excluded_label">排除喵</string>
-    <string name="su_batch_exclude_title">批量排除喵</string>
-    <string name="su_batch_exclude_content">给所有没ROOT权限的软件排除注入，选一个嘛喵</string>
-    <string name="su_exclude_btn">排除掉喵！</string>
-    <string name="su_exclude_reverse_btn">反过来嘛喵！</string>
 
     <!-- 超级用户应用操作弹窗 -->
     <string name="su_app_action_title">应用操作喵</string>
@@ -267,6 +263,7 @@
     <!-- SU Audit Log -->
     <string name="su_audit_log_title">授权日志喵</string>
     <string name="su_audit_log_empty">还没有授权记录喵</string>
+    <string name="su_audit_log_search_hint">搜日志喵</string>
     <string name="su_audit_log_clear">清除日志喵</string>
     <string name="su_audit_log_clear_confirm">确定要把所有授权记录都清掉喵？</string>
     <string name="su_audit_action_grant">已授权喵</string>

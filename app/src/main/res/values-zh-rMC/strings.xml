@@ -238,10 +238,6 @@
     <string name="su_title">OP权限</string>
     <string name="su_selinux_via_hook">通过红石信号绕过游戏规则</string>
     <string name="su_pkg_excluded_label">已屏蔽</string>
-    <string name="su_batch_exclude_title">批量拉黑</string>
-    <string name="su_batch_exclude_content">把所有没OP权限的应用都屏蔽掉红石信号，选一个操作吧</string>
-    <string name="su_exclude_btn">屏蔽</string>
-    <string name="su_exclude_reverse_btn">解除屏蔽</string>
     <string name="su_pkg_excluded_setting_title">屏蔽修改</string>
     <string name="su_pkg_excluded_setting_summary">启用后，FolkPatch 会恢复此应用被模组篡改过的文件</string>
     <string name="su_pkg_root_setting_title">授予OP权限</string>
@@ -1187,6 +1183,7 @@ KernelPatch 附魔需要 boot 方块作为材料。
     <!-- SU Audit Log -->
     <string name="su_audit_log_title">授权日志</string>
     <string name="su_audit_log_empty">暂无授权记录</string>
+    <string name="su_audit_log_search_hint">检索记录</string>
     <string name="su_audit_log_clear">清除日志</string>
     <string name="su_audit_log_clear_confirm">确认清除所有授权记录？</string>
     <string name="su_audit_action_grant">已授权</string>

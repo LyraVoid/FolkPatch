@@ -90,10 +90,6 @@
     <string name="settings_grid_working_card_hide_mode_summary">動作中のカードの「完全」または「一部」のテキストを非表示にします。</string>
     <string name="su_exclude_all_title">すべて除外</string>
     <string name="su_exclude_all_confirm">すべての非 root アプリを除外してもよろしいですか？</string>
-    <string name="su_batch_exclude_title">一括で除外</string>
-    <string name="su_batch_exclude_content">すべての非 root アプリのインジェクションを除外するには、アクションを選択してください</string>
-    <string name="su_exclude_btn">除外</string>
-    <string name="su_exclude_reverse_btn">反転</string>
     <string name="home_learn_apatch">APatch について学習する</string>
     <string name="home_click_to_learn_apatch">APatch の機能と使用方法について学習します。</string>
     <string name="settings_hide_apatch_card">APatch について学習するを非表示</string>
@@ -1098,6 +1094,7 @@ KernelPatch は boot イメージをパッチする必要があります。
     <!-- SU Audit Log -->
     <string name="su_audit_log_title">認証ログ</string>
     <string name="su_audit_log_empty">認証記録がありません</string>
+    <string name="su_audit_log_search_hint">ログを検索</string>
     <string name="su_audit_log_clear">ログを消去</string>
     <string name="su_audit_log_clear_confirm">すべての認証記録を消去しますか？</string>
     <string name="su_audit_action_grant">許可済み</string>

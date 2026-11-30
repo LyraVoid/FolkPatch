@@ -103,10 +103,6 @@
 
     <string name="su_exclude_all_title">Exclude All</string>
     <string name="su_exclude_all_confirm">Are you sure you want to exclude all non-root apps?</string>
-    <string name="su_batch_exclude_title">Batch Exclude</string>
-    <string name="su_batch_exclude_content">Exclude injection for all non-ROOT apps, please select an action</string>
-    <string name="su_exclude_btn">Exclude</string>
-    <string name="su_exclude_reverse_btn">Reverse</string>
 
     <string name="home_learn_apatch">Learn FolkPatch</string>
     <string name="home_click_to_learn_apatch">Learn about the features of FolkPatch and how to use</string>
@@ -1312,6 +1308,7 @@ Here are some possible reasons for authentication failure—please check which o
     <!-- SU Audit Log -->
     <string name="su_audit_log_title">Authorization Log</string>
     <string name="su_audit_log_empty">No authorization records yet</string>
+    <string name="su_audit_log_search_hint">Search log</string>
     <string name="su_audit_log_clear">Clear Log</string>
     <string name="su_audit_log_clear_confirm">Clear all authorization records?</string>
     <string name="su_audit_action_grant">Granted</string>

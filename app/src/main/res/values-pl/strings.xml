@@ -214,10 +214,6 @@
     <string name="su_pkg_root_setting_summary">Włączenie tej opcji przyzna dostęp do roota Twojej aplikacji, pozwalając na używanie poleceń SU</string>
     <string name="su_pkg_normal_setting_title">Tryb normalny</string>
     <string name="su_pkg_normal_setting_summary">Stan domyślny, brak specjalnego traktowania.</string>
-    <string name="su_batch_exclude_title">Masowe wykluczanie</string>
-    <string name="su_batch_exclude_content">Wyklucz wstrzykiwanie dla wszystkich aplikacji bez roota, wybierz działanie</string>
-    <string name="su_exclude_btn">Wyklucz</string>
-    <string name="su_exclude_reverse_btn">Odwróć</string>
     <!-- SuperUser App Action Dialog -->
     <string name="su_app_action_title">Działanie aplikacji</string>
     <string name="su_app_action_content">Wybierz działanie do wykonania na aplikacji</string>
@@ -230,6 +226,7 @@
     <!-- SU Audit Log -->
     <string name="su_audit_log_title">Dziennik autoryzacji</string>
     <string name="su_audit_log_empty">Brak rekordów autoryzacji</string>
+    <string name="su_audit_log_search_hint">Szukaj w dzienniku</string>
     <string name="su_audit_log_clear">Wyczyść dziennik</string>
     <string name="su_audit_log_clear_confirm">Potwierdź wyczyszczenie wszystkich rekordów autoryzacji?</string>
     <string name="su_audit_action_grant">Udzielono</string>

@@ -230,10 +230,6 @@
     <string name="su_title">魔法使</string>
     <string name="su_selinux_via_hook">通过魔法阵绕过结界</string>
     <string name="su_pkg_excluded_label">魔法免疫</string>
-    <string name="su_batch_exclude_title">批量免疫</string>
-    <string name="su_batch_exclude_content">为全部非魔法使施加免疫咒语,请选择一个魔法</string>
-    <string name="su_exclude_btn">施加免疫</string>
-    <string name="su_exclude_reverse_btn">解除免疫</string>
 
     <!-- 超级用户应用操作弹窗 -->
     <string name="su_app_action_title">魔法操作</string>
@@ -247,6 +243,7 @@
     <!-- SU Audit Log -->
     <string name="su_audit_log_title">授权日志</string>
     <string name="su_audit_log_empty">暂无授权记录</string>
+    <string name="su_audit_log_search_hint">搜索日志</string>
     <string name="su_audit_log_clear">清除日志</string>
     <string name="su_audit_log_clear_confirm">确认清除所有授权记录？</string>
     <string name="su_audit_action_grant">已授权</string>

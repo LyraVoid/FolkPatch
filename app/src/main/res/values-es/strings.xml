@@ -101,10 +101,6 @@
 
     <string name="su_exclude_all_title">Excluir todo</string>
     <string name="su_exclude_all_confirm">¿Estás seguro de que deseas excluir todas las apps no root?</string>
-    <string name="su_batch_exclude_title">Exclusión por lotes</string>
-    <string name="su_batch_exclude_content">Excluir inyección para todas las apps no ROOT, por favor selecciona una acción</string>
-    <string name="su_exclude_btn">Excluir</string>
-    <string name="su_exclude_reverse_btn">Invertir</string>
 
     <!-- SuperUser App Action Dialog -->
     <string name="su_app_action_title">Acción de Aplicación</string>
@@ -118,6 +114,7 @@
     <!-- SU Audit Log -->
     <string name="su_audit_log_title">Registro de autorización</string>
     <string name="su_audit_log_empty">No hay registros de autorización</string>
+    <string name="su_audit_log_search_hint">Buscar en el registro</string>
     <string name="su_audit_log_clear">Borrar registro</string>
     <string name="su_audit_log_clear_confirm">¿Confirmar eliminación de todos los registros de autorización?</string>
     <string name="su_audit_action_grant">Autorizado</string>
