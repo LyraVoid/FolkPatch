@@ -6,19 +6,18 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.AutoFixHigh
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.Pause
-import androidx.compose.material.icons.outlined.PowerSettingsNew
-import androidx.compose.material.icons.outlined.PlayArrow
-import androidx.compose.material.icons.outlined.Refresh
+import androidx.compose.material.icons.filled.AutoFixHigh
+import androidx.compose.material.icons.filled.DeveloperMode
+import androidx.compose.material.icons.filled.Download
+import androidx.compose.material.icons.filled.Memory
+import androidx.compose.material.icons.filled.Pause
+import androidx.compose.material.icons.filled.PlayArrow
+import androidx.compose.material.icons.filled.PowerSettingsNew
+import androidx.compose.material.icons.filled.Refresh
+import androidx.compose.material.icons.filled.RestartAlt
+import androidx.compose.material.icons.filled.SystemUpdate
 import me.bmax.apatch.ui.theme.MusicConfig
 import me.bmax.apatch.util.MusicManager
-import androidx.compose.material.icons.outlined.SystemUpdate
-import androidx.compose.material.icons.outlined.DeveloperMode
-import androidx.compose.material.icons.outlined.Download
-import androidx.compose.material.icons.outlined.Memory
-import androidx.compose.material.icons.outlined.RestartAlt
 import me.bmax.apatch.ui.theme.BackgroundConfig
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
@@ -46,13 +45,11 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
-import com.ramcosta.composedestinations.generated.destinations.AboutScreenDestination
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import me.bmax.apatch.APApplication
 import me.bmax.apatch.R
 import me.bmax.apatch.ui.component.WallpaperAwareDropdownMenu
 import me.bmax.apatch.ui.component.WallpaperAwareDropdownMenuItem
-import com.ramcosta.composedestinations.generated.destinations.SettingScreenDestination
 import me.bmax.apatch.ui.component.rememberConfirmDialog
 import me.bmax.apatch.util.reboot
 import me.bmax.apatch.ui.component.folk.folkDefaultAppBarColors
@@ -65,12 +62,12 @@ data class RebootOption(
 
 @Composable
 fun getRebootOptions(): List<RebootOption> = listOf(
-    RebootOption(R.string.reboot, "", Icons.Outlined.Refresh),
-    RebootOption(R.string.reboot_recovery, "recovery", Icons.Outlined.SystemUpdate),
-    RebootOption(R.string.reboot_bootloader, "bootloader", Icons.Outlined.Memory),
-    RebootOption(R.string.reboot_download, "download", Icons.Outlined.Download),
-    RebootOption(R.string.reboot_edl, "edl", Icons.Outlined.DeveloperMode),
-    RebootOption(R.string.reboot_fastbootd, "fastboot", Icons.Outlined.RestartAlt),
+    RebootOption(R.string.reboot, "", Icons.Filled.Refresh),
+    RebootOption(R.string.reboot_recovery, "recovery", Icons.Filled.SystemUpdate),
+    RebootOption(R.string.reboot_bootloader, "bootloader", Icons.Filled.Memory),
+    RebootOption(R.string.reboot_download, "download", Icons.Filled.Download),
+    RebootOption(R.string.reboot_edl, "edl", Icons.Filled.DeveloperMode),
+    RebootOption(R.string.reboot_fastbootd, "fastboot", Icons.Filled.RestartAlt),
 )
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -80,7 +77,6 @@ fun HomeTopBar(
 ) {
     val uriHandler = LocalUriHandler.current
     val context = androidx.compose.ui.platform.LocalContext.current
-    var showDropdownMoreOptions by remember { mutableStateOf(false) }
     var showDropdownReboot by remember { mutableStateOf(false) }
     val prefs = APApplication.sharedPreferences
     val darkThemeFollowSys = prefs.getBoolean("night_mode_follow_sys", false)
@@ -156,12 +152,24 @@ fun HomeTopBar(
             Text(if (isCustomTitle) customAppTitle else stringResource(titleResId!!))
         }
     }, actions = {
+        if (MusicConfig.isMusicEnabled) {
+            val isPlaying by MusicManager.isPlaying.collectAsStateWithLifecycle()
+            IconButton(onClick = { MusicManager.toggle() }) {
+                Icon(
+                    imageVector = if (isPlaying) Icons.Filled.Pause else Icons.Filled.PlayArrow,
+                    contentDescription = stringResource(
+                        if (isPlaying) R.string.home_more_menu_music_pause else R.string.home_more_menu_music_play
+                    ),
+                )
+            }
+        }
+
         IconButton(
             onClick = onInstallClick,
             modifier = Modifier.navOrigin(captureBitmap = true),
         ) {
             Icon(
-                imageVector = Icons.Outlined.AutoFixHigh,
+                imageVector = Icons.Filled.AutoFixHigh,
                 contentDescription = stringResource(id = R.string.mode_select_page_title)
             )
         }
@@ -181,7 +189,7 @@ fun HomeTopBar(
             Box {
                 IconButton(onClick = { showDropdownReboot = true }) {
                     Icon(
-                        imageVector = Icons.Outlined.PowerSettingsNew,
+                        imageVector = Icons.Filled.PowerSettingsNew,
                         contentDescription = stringResource(id = R.string.reboot)
                     )
                 }
@@ -222,62 +230,5 @@ fun HomeTopBar(
             }
         }
 
-        Box {
-            IconButton(onClick = { showDropdownMoreOptions = true }) {
-                Icon(
-                    imageVector = Icons.Outlined.MoreVert,
-                    contentDescription = stringResource(id = R.string.settings)
-                )
-                WallpaperAwareDropdownMenu(
-                    expanded = showDropdownMoreOptions,
-                    onDismissRequest = { showDropdownMoreOptions = false }
-                ) {
-                    WallpaperAwareDropdownMenuItem(
-                        text = { Text(stringResource(R.string.settings)) },
-                        onClick = {
-                            showDropdownMoreOptions = false
-                            navigator.navigate(SettingScreenDestination)
-                        },
-                    )
-                    if (MusicConfig.isMusicEnabled) {
-                        val isPlaying by MusicManager.isPlaying.collectAsStateWithLifecycle()
-                        WallpaperAwareDropdownMenuItem(
-                            text = {
-                                Text(
-                                    stringResource(
-                                        if (isPlaying) R.string.home_more_menu_music_pause
-                                        else R.string.home_more_menu_music_play
-                                    )
-                                )
-                            },
-                            leadingIcon = {
-                                Icon(
-                                    imageVector = if (isPlaying) Icons.Outlined.Pause else Icons.Outlined.PlayArrow,
-                                    contentDescription = null,
-                                )
-                            },
-                            onClick = {
-                                showDropdownMoreOptions = false
-                                MusicManager.toggle()
-                            }
-                        )
-                    }
-                    WallpaperAwareDropdownMenuItem(
-                        text = { Text(stringResource(R.string.home_more_menu_feedback_or_suggestion)) },
-                        onClick = {
-                            showDropdownMoreOptions = false
-                            uriHandler.openUri("https://github.com/LyraVoid/FolkPatch/issues/new/choose")
-                        }
-                    )
-                    WallpaperAwareDropdownMenuItem(
-                        text = { Text(stringResource(R.string.home_more_menu_about)) },
-                        onClick = {
-                            navigator.navigate(AboutScreenDestination)
-                            showDropdownMoreOptions = false
-                        }
-                    )
-                }
-            }
-        }
     })
 }
