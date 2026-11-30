@@ -1,11 +1,11 @@
 package me.bmax.apatch.ui.screen.settings.appearance
 
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Tune
+import androidx.compose.material.icons.filled.Language
+import androidx.compose.material.icons.filled.ShoppingBag
 import androidx.compose.material.icons.outlined.FileDownload
 import androidx.compose.material.icons.outlined.FileUpload
 import androidx.compose.material.icons.outlined.RestartAlt
-import androidx.compose.material.icons.outlined.Store
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
@@ -20,6 +20,8 @@ import me.bmax.apatch.R
 import me.bmax.apatch.ui.component.LoadingDialogHandle
 import me.bmax.apatch.ui.component.SegmentedChoiceMenu
 import me.bmax.apatch.ui.component.SegmentedColumn
+import me.bmax.apatch.ui.component.SegmentedColumnScope
+import me.bmax.apatch.ui.component.SegmentedNavigationItem
 import me.bmax.apatch.ui.component.SegmentedValueItem
 import me.bmax.apatch.ui.component.folk.folkGroupColor
 import me.bmax.apatch.ui.component.folk.navOrigin
@@ -30,9 +32,6 @@ import me.bmax.apatch.ui.theme.ThemeManager
 fun AppearanceThemeSection(
     flat: Boolean,
     highlightKey: String?,
-    onNavigateToThemeStore: () -> Unit,
-    themeStoreMode: String?,
-    onThemeStoreModeChanged: ((String) -> Unit)?,
     showExportDialog: MutableState<Boolean>,
     showFilePicker: MutableState<Boolean>,
     snackBarHost: SnackbarHostState,
@@ -40,39 +39,7 @@ fun AppearanceThemeSection(
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    val prefs = APApplication.sharedPreferences
-
-    SegmentedColumn(title = stringResource(R.string.settings_appearance_theme), flat = flat, highlightKey = highlightKey) {
-        item(key = "appearance_theme_store") {
-            SegmentedValueItem(
-                icon = Icons.Outlined.Store,
-                title = stringResource(R.string.theme_store_title),
-                summary = if (themeStoreMode == "compat") stringResource(R.string.theme_mode_compat_desc) else null,
-                modifier = Modifier.navOrigin(color = folkGroupColor()),
-                onClick = onNavigateToThemeStore,
-            )
-        }
-
-        item(key = "appearance_theme_store_mode") {
-            val choices = listOf(
-                "builtin" to stringResource(R.string.theme_mode_builtin),
-                "compat" to stringResource(R.string.theme_mode_compat),
-            )
-            SegmentedChoiceMenu(
-                icon = Icons.Filled.Tune,
-                title = stringResource(R.string.settings_theme_mode),
-                summary = stringResource(R.string.settings_theme_mode_summary),
-                choices = choices,
-                selected = themeStoreMode,
-                onSelect = { mode ->
-                    prefs.edit { putString("theme_mode", mode) }
-                    onThemeStoreModeChanged?.invoke(mode)
-                    val label = if (mode == "compat") R.string.theme_mode_compat_label else R.string.theme_mode_builtin_label
-                    scope.launch { snackBarHost.showSnackbar(context.getString(R.string.theme_mode_switched, context.getString(label))) }
-                },
-            )
-        }
-
+    SegmentedColumn(flat = flat, highlightKey = highlightKey) {
         item(key = "appearance_save_theme") {
             SegmentedValueItem(
                 icon = Icons.Outlined.FileDownload,
@@ -110,5 +77,43 @@ fun AppearanceThemeSection(
                 onClick = { resetThemeDialog.showConfirm(title = title, content = confirmation) },
             )
         }
+    }
+}
+
+internal fun SegmentedColumnScope.themeStoreItems(
+    onNavigateToThemeStore: () -> Unit,
+    themeStoreMode: String?,
+    onThemeStoreModeChanged: ((String) -> Unit)?,
+    snackBarHost: SnackbarHostState,
+) {
+    item(key = "appearance_theme_store") {
+        SegmentedNavigationItem(
+            icon = Icons.Filled.ShoppingBag,
+            title = stringResource(R.string.theme_store_title),
+            summary = stringResource(if (themeStoreMode == "compat") R.string.theme_mode_compat_desc else R.string.theme_store_subtitle),
+            modifier = Modifier.navOrigin(color = folkGroupColor()),
+            onClick = onNavigateToThemeStore,
+        )
+    }
+
+    item(key = "appearance_theme_store_mode") {
+        val context = LocalContext.current
+        val scope = rememberCoroutineScope()
+        SegmentedChoiceMenu(
+            icon = Icons.Filled.Language,
+            title = stringResource(R.string.settings_theme_store_mode_title),
+            summary = stringResource(R.string.settings_theme_mode_summary),
+            choices = listOf(
+                "builtin" to stringResource(R.string.theme_mode_builtin),
+                "compat" to stringResource(R.string.theme_mode_compat),
+            ),
+            selected = themeStoreMode,
+            onSelect = { mode ->
+                APApplication.sharedPreferences.edit { putString("theme_mode", mode) }
+                onThemeStoreModeChanged?.invoke(mode)
+                val label = if (mode == "compat") R.string.theme_mode_compat_label else R.string.theme_mode_builtin_label
+                scope.launch { snackBarHost.showSnackbar(context.getString(R.string.theme_mode_switched, context.getString(label))) }
+            },
+        )
     }
 }

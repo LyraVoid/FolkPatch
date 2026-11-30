@@ -29,6 +29,7 @@ import androidx.compose.material.icons.outlined.*
 fun SecuritySettingsContent(
     snackBarHost: SnackbarHostState,
     kPatchReady: Boolean,
+    authentication: Boolean = false,
     flat: Boolean = false,
     highlightKey: String? = null,
 ) {
@@ -45,7 +46,7 @@ fun SecuritySettingsContent(
                 androidx.biometric.BiometricManager.Authenticators.DEVICE_CREDENTIAL
     ) == androidx.biometric.BiometricManager.BIOMETRIC_SUCCESS
 
-    if (canAuthenticate) {
+    if (authentication && canAuthenticate) {
     SegmentedSection(title = stringResource(R.string.settings_section_security_auth)) {
         SegmentedColumn(flat = flat, highlightKey = highlightKey) {
             item(key = "security_biometric_login", visible = canAuthenticate) {
@@ -106,7 +107,7 @@ fun SecuritySettingsContent(
     }
     }
 
-    if (kPatchReady) {
+    if (!authentication && kPatchReady) {
     SegmentedSection(title = stringResource(R.string.settings_section_security_key)) {
         SegmentedColumn(flat = flat, highlightKey = highlightKey) {
             item(key = "security_clear_superkey", visible = kPatchReady) {

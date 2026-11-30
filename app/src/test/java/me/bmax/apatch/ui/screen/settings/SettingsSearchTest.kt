@@ -8,6 +8,36 @@ import org.junit.Test
 
 class SettingsSearchTest {
     @Test
+    fun relocatedSettingsAreIndexedUnderTheirNewPages() {
+        val categories = SettingsRegistry.allSettings.associate { it.key to it.category }
+        assertEquals(SettingCategory.APPEARANCE, categories["general_alt_icon"])
+        assertEquals(SettingCategory.APPEARANCE, categories["general_dpi"])
+        assertEquals(SettingCategory.APPEARANCE, categories["behavior_hide_fingerprint"])
+        assertEquals(SettingCategory.BEHAVIOR, categories["appearance_nav_scheme"])
+        assertEquals(SettingCategory.BEHAVIOR, categories["appearance_banner"])
+        assertEquals(SettingCategory.BEHAVIOR, categories["module_more_info"])
+        assertEquals(SettingCategory.AUTHENTICATION, categories["security_biometric_login"])
+        assertEquals(SettingCategory.SECURITY, categories["security_clear_superkey"])
+        assertEquals(SettingCategory.HUB, categories["general_send_log"])
+        assertEquals("theme", SettingsRegistry.appearanceSection("appearance_switch_icon"))
+        assertEquals("wallpaper", SettingsRegistry.appearanceSection("appearance_custom_background"))
+        assertEquals("font", SettingsRegistry.appearanceSection("appearance_font_mode_custom"))
+        assertEquals(null, SettingsRegistry.appearanceSection("appearance_home_layout"))
+    }
+
+    @Test
+    fun relocatedSettingsRespectTheirParentChoices() {
+        val entries = SettingsRegistry.allSettings.associateBy { it.key }
+        val ready = SettingsAvailability(State.KERNELPATCH_INSTALLED, State.ANDROIDPATCH_INSTALLED, true)
+        val noPatch = SettingsAvailability(State.UNKNOWN_STATE, State.UNKNOWN_STATE, null)
+        val module = entries.getValue("module_more_info")
+        val glass = entries.getValue("appearance_navbar_glass_blur")
+        assertFalse(isSearchableSetting(module, noPatch))
+        assertTrue(isSearchableSetting(module, ready))
+        assertFalse(isSearchableSetting(glass, ready, floatingNavigation = false, navigationGlass = true))
+        assertTrue(isSearchableSetting(glass, ready, navigationGlass = true))
+    }
+    @Test
     fun functionSearchRequiresReadyPatchAndVerifiedRoot() {
         val ready = SettingsAvailability(State.KERNELPATCH_INSTALLED, State.ANDROIDPATCH_NEED_UPDATE, true)
         val setting = SettingEntry("function_shizuku", 0, category = SettingCategory.FUNCTION)
@@ -33,7 +63,7 @@ class SettingsSearchTest {
     @Test
     fun themeStoreSearchTargetsItsOwnRow() {
         val storeMode = SettingsRegistry.allSettings.single { it.key == "appearance_theme_store_mode" }
-        assertEquals(me.bmax.apatch.R.string.settings_theme_mode, storeMode.titleResId)
+        assertEquals(me.bmax.apatch.R.string.settings_theme_store_mode_title, storeMode.titleResId)
         assertFalse(SettingsRegistry.allSettings.any { it.key == "appearance_theme_mode" })
     }
     private fun entry(

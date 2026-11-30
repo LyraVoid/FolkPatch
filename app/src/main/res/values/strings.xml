@@ -1100,7 +1100,8 @@ Here are some possible reasons for authentication failure—please check which o
     <string name="settings_appearance_font">Font Settings</string>
     <string name="settings_appearance_font_summary">Custom font configuration</string>
     <string name="settings_appearance_theme">Theme Settings</string>
-    <string name="settings_appearance_theme_summary">Theme store, save, import and reset</string>
+    <string name="settings_appearance_theme_summary">Color, dark mode and theme files</string>
+    <string name="settings_theme_store_mode_title">Theme Store Mode</string>
     <string name="settings_theme_mode">Mode Configuration</string>
     <string name="settings_theme_mode_summary">Switch between built-in theme store and browser compatibility mode</string>
     <string name="theme_mode_builtin">Built-in Mode</string>

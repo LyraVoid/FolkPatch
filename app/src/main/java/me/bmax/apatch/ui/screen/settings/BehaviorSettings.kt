@@ -35,9 +35,8 @@ import me.bmax.apatch.ui.component.SegmentedSwitchItem
 import androidx.compose.material.icons.outlined.*
 
 @Composable
-fun BehaviorSettingsContent(
+internal fun HomeDisplaySettingsSection(
     kPatchReady: Boolean,
-    aPatchReady: Boolean,
     flat: Boolean = false,
     highlightKey: String? = null,
 ) {
@@ -143,6 +142,21 @@ fun BehaviorSettingsContent(
                 )
             }
 
+        }
+    }
+    }
+}
+
+@Composable
+fun BehaviorSettingsContent(
+    kPatchReady: Boolean,
+    aPatchReady: Boolean,
+    flat: Boolean = false,
+    highlightKey: String? = null,
+) {
+    val prefs = APApplication.sharedPreferences
+    SegmentedSection(title = stringResource(R.string.settings_section_behavior_actions)) {
+        SegmentedColumn(flat = flat, highlightKey = highlightKey) {
             item(key = "behavior_badge_count", visible = kPatchReady) {
                 var enableSuperUserBadge by remember { mutableStateOf(prefs.getBoolean("badge_superuser", true)) }
                 var enableApmBadge by remember { mutableStateOf(prefs.getBoolean("badge_apm", true)) }
@@ -197,12 +211,6 @@ fun BehaviorSettingsContent(
                     )
                 }
             }
-        }
-    }
-    }
-
-    SegmentedSection(title = stringResource(R.string.settings_section_behavior_actions)) {
-        SegmentedColumn(flat = flat, highlightKey = highlightKey) {
             item(key = "behavior_install_confirm", visible = aPatchReady) {
                 var installConfirm by remember { mutableStateOf(prefs.getBoolean("apm_install_confirm_enabled", true)) }
                 SegmentedSwitchItem(

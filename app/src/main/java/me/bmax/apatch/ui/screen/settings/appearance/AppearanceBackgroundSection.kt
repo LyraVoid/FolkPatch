@@ -203,7 +203,7 @@ fun AppearanceBackgroundSection(
         }
     }
 
-    SegmentedColumn(title = stringResource(R.string.settings_appearance_background), flat = flat, highlightKey = highlightKey) {
+    SegmentedColumn(flat = flat, highlightKey = highlightKey) {
         item(key = "appearance_custom_background") {
             SegmentedSwitchItem(
                 icon = Icons.Outlined.Wallpaper,

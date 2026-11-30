@@ -29,7 +29,6 @@ import me.bmax.apatch.ui.component.SegmentedSwitchItem
 import me.bmax.apatch.ui.component.SegmentedValueItem
 import me.bmax.apatch.util.*
 import me.bmax.apatch.ui.screen.settings.general.*
-import me.bmax.apatch.util.LauncherIconUtils
 
 @Composable
 fun GeneralSettingsContent(
@@ -93,20 +92,6 @@ fun GeneralSettingsContent(
 
     val resetSuPathTitle = stringResource(id = R.string.setting_reset_su_path)
 
-    val launcherIconTitle = stringResource(id = R.string.settings_launcher_icon)
-    var launcherIconStyle by remember {
-        mutableStateOf(
-            prefs.getString(LauncherIconUtils.PREF_ICON_STYLE, null)
-                ?: if (prefs.getBoolean("use_alt_icon", false)) LauncherIconUtils.ICON_STYLE_APATCH
-                else LauncherIconUtils.ICON_STYLE_ANIME
-        )
-    }
-    val launcherIconSummary = when (launcherIconStyle) {
-        LauncherIconUtils.ICON_STYLE_GEOMETRY -> stringResource(R.string.launcher_icon_style_geometry)
-        LauncherIconUtils.ICON_STYLE_APATCH -> stringResource(R.string.launcher_icon_style_apatch)
-        else -> stringResource(R.string.launcher_icon_style_anime)
-    }
-
     val appTitleTitle = stringResource(id = R.string.settings_app_title)
     var currentAppTitle by remember { mutableStateOf(prefs.getString("app_title", "folkpatch") ?: "folkpatch") }
     val appTitleLabel = when (currentAppTitle) {
@@ -131,12 +116,6 @@ fun GeneralSettingsContent(
     val desktopAppNameTitle = stringResource(id = R.string.desktop_app_name)
     var currentDesktopAppName by remember { mutableStateOf(prefs.getString("desktop_app_name", "FolkPatch") ?: "FolkPatch") }
 
-    val dpiTitle = stringResource(id = R.string.settings_app_dpi)
-    val currentDpiVal = DPIUtils.currentDpi
-    val dpiValue = if (currentDpiVal == DPIUtils.DEFAULT_DPI) stringResource(id = R.string.system_default) else "${DPIUtils.getDpiFriendlyName(currentDpiVal)} ($currentDpiVal DPI)"
-
-    val logTitle = stringResource(id = R.string.send_log)
-
     val cleanStorageTitle = stringResource(id = R.string.settings_clear_cache)
     val cleanStorageSummary = stringResource(id = R.string.settings_clean_storage_summary)
 
@@ -160,12 +139,10 @@ fun GeneralSettingsContent(
     val showAppTitleDialog = remember { mutableStateOf(false) }
     val showCustomAppTitleDialog = remember { mutableStateOf(false) }
     val showDesktopAppNameDialog = remember { mutableStateOf(false) }
-    val showDpiDialog = remember { mutableStateOf(false) }
     val showAppListLoadingSchemeDialog = remember { mutableStateOf(false) }
     val showNewAppProfileModeDialog = remember { mutableStateOf(false) }
     val showSELinuxModeDialog = remember { mutableStateOf(false) }
 
-    val showLauncherIconDialog = remember { mutableStateOf(false) }
     var autoUpdateCheck by remember { mutableStateOf(prefs.getBoolean("auto_update_check", true)) }
     var blockUpdateChecked by remember { mutableStateOf(prefs.getBoolean(APApplication.PREF_BLOCK_KERNELPATCH_UPDATE, false)) }
     var blockApUpdateChecked by remember { mutableStateOf(prefs.getBoolean(APApplication.PREF_BLOCK_ANDROIDPATCH_UPDATE, false)) }
@@ -369,9 +346,6 @@ fun GeneralSettingsContent(
     GeneralIdentitySection(
         flat = flat,
         highlightKey = highlightKey,
-        launcherIconTitle = launcherIconTitle,
-        launcherIconSummary = launcherIconSummary,
-        showLauncherIconDialog = showLauncherIconDialog,
         appTitleTitle = appTitleTitle,
         appTitleLabel = appTitleLabel,
         currentAppTitle = currentAppTitle,
@@ -382,15 +356,11 @@ fun GeneralSettingsContent(
         desktopAppNameTitle = desktopAppNameTitle,
         currentDesktopAppName = currentDesktopAppName,
         showDesktopAppNameDialog = showDesktopAppNameDialog,
-        dpiTitle = dpiTitle,
-        dpiValue = dpiValue,
-        showDpiDialog = showDpiDialog,
     )
 
     GeneralMaintenanceSection(
         flat = flat,
         highlightKey = highlightKey,
-        logTitle = logTitle,
         cleanStorageTitle = cleanStorageTitle,
         cleanStorageSummary = cleanStorageSummary,
         showCleanStorageDialog = showCleanStorageDialog,
@@ -434,20 +404,10 @@ fun GeneralSettingsContent(
         }
     }
 
-    if (showLauncherIconDialog.value) {
-        LauncherIconStyleDialog(showLauncherIconDialog) { newStyle ->
-            launcherIconStyle = newStyle
-        }
-    }
-
     if (showDesktopAppNameDialog.value) {
         DesktopAppNameChooseDialog(showDesktopAppNameDialog) { newName ->
             currentDesktopAppName = newName
         }
-    }
-
-    if (showDpiDialog.value) {
-        DpiChooseDialog(showDpiDialog)
     }
 
     if (showAppListLoadingSchemeDialog.value) {
@@ -463,4 +423,3 @@ fun GeneralSettingsContent(
         }
     }
 }
-

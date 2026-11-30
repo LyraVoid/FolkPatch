@@ -16,9 +16,6 @@ import me.bmax.apatch.ui.component.SegmentedValueItem
 fun GeneralIdentitySection(
     flat: Boolean,
     highlightKey: String?,
-    launcherIconTitle: String,
-    launcherIconSummary: String,
-    showLauncherIconDialog: MutableState<Boolean>,
     appTitleTitle: String,
     appTitleLabel: String,
     currentAppTitle: String,
@@ -29,21 +26,9 @@ fun GeneralIdentitySection(
     desktopAppNameTitle: String,
     currentDesktopAppName: String,
     showDesktopAppNameDialog: MutableState<Boolean>,
-    dpiTitle: String,
-    dpiValue: String,
-    showDpiDialog: MutableState<Boolean>,
 ) {
     SegmentedSection(title = stringResource(R.string.settings_section_general_identity)) {
      SegmentedColumn(flat = flat, highlightKey = highlightKey) {
-
-        item(key = "general_alt_icon") {
-            SegmentedValueItem(
-                icon = Icons.Outlined.Android,
-                title = launcherIconTitle,
-                summary = launcherIconSummary,
-                onClick = { showLauncherIconDialog.value = true },
-            )
-        }
 
         item(key = "general_app_title") {
             SegmentedValueItem(
@@ -69,15 +54,6 @@ fun GeneralIdentitySection(
                 title = desktopAppNameTitle,
                 summary = currentDesktopAppName,
                 onClick = { showDesktopAppNameDialog.value = true },
-            )
-        }
-
-        item(key = "general_dpi") {
-            SegmentedValueItem(
-                icon = Icons.Outlined.FormatSize,
-                title = dpiTitle,
-                summary = dpiValue,
-                onClick = { showDpiDialog.value = true },
             )
         }
 

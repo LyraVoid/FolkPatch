@@ -34,7 +34,7 @@ fun AppearanceFontSection(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
 
-    SegmentedColumn(title = stringResource(R.string.settings_appearance_font), flat = flat, highlightKey = highlightKey) {
+    SegmentedColumn(flat = flat, highlightKey = highlightKey) {
         item(key = "appearance_font_mode_app") {
             FontModePreference(
                 title = stringResource(R.string.settings_font_mode_app),

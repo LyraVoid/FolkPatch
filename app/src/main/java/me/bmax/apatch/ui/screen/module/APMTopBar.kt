@@ -102,6 +102,15 @@ fun TopBar(
                 ) {
                     DropdownMenuGroup(shapes = MenuDefaults.groupShapes()) {
                         SelectableDropdownMenuItem(
+                            text = { Text(stringResource(R.string.settings_category_module)) },
+                            selected = false,
+                            onClick = {
+                                showMenu = false
+                                navigator.navigate(com.ramcosta.composedestinations.generated.destinations.BehaviorSettingsScreenDestination("module_more_info"))
+                            },
+                            shapes = MenuDefaults.itemShape(index = 0, count = 3),
+                        )
+                        SelectableDropdownMenuItem(
                             text = { Text(stringResource(R.string.apm_disable_all_title)) },
                             selected = false,
                             onClick = {
@@ -119,7 +128,7 @@ fun TopBar(
                                     }
                                 }
                             },
-                            shapes = MenuDefaults.itemShape(index = 0, count = 2),
+                            shapes = MenuDefaults.itemShape(index = 1, count = 3),
                         )
                         SelectableDropdownMenuItem(
                             text = { Text(stringResource(R.string.apm_copy_list_title)) },
@@ -137,7 +146,7 @@ fun TopBar(
                                     )
                                 }
                             },
-                            shapes = MenuDefaults.itemShape(index = 1, count = 2),
+                            shapes = MenuDefaults.itemShape(index = 2, count = 3),
                         )
                     }
                 }

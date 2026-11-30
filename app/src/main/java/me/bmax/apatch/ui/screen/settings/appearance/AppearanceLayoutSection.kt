@@ -37,26 +37,12 @@ import androidx.compose.runtime.*
 fun AppearanceLayoutSection(
     flat: Boolean,
     highlightKey: String?,
-    kPatchReady: Boolean,
     snackBarHost: SnackbarHostState,
     loadingDialog: LoadingDialogHandle,
     currentStyle: String?,
     isStatsLayout: Boolean,
     statsTopLayout: String,
     onStatsTopLayoutSelected: (String) -> Unit,
-    navMode: String,
-    onNavModeSelected: (String) -> Unit,
-    isFloatingNav: Boolean,
-    floatingAutoHide: Boolean,
-    onFloatingAutoHideChange: (Boolean) -> Unit,
-    floatingSwipeHide: Boolean,
-    onFloatingSwipeHideChange: (Boolean) -> Unit,
-    showNavApm: Boolean,
-    onShowNavApmChange: (Boolean) -> Unit,
-    showNavKpm: Boolean,
-    onShowNavKpmChange: (Boolean) -> Unit,
-    showNavSuperUser: Boolean,
-    onShowNavSuperUserChange: (Boolean) -> Unit,
     isListStyle: Boolean,
     isDefaultStyle: Boolean,
     currentBadgeTextMode: String,
@@ -101,22 +87,6 @@ fun AppearanceLayoutSection(
     }
 
     SegmentedColumn(title = stringResource(R.string.settings_appearance_layout), flat = flat, highlightKey = highlightKey) {
-        item(key = "appearance_layout_variant") {
-            SegmentedChoiceMenu(
-                icon = Icons.Filled.ViewAgenda,
-                title = stringResource(R.string.settings_layout_variant),
-                summary = stringResource(R.string.settings_layout_variant_summary),
-                choices = LayoutVariant.supported.map { variant ->
-                    variant to stringResource(
-                        if (variant == LayoutVariant.TRADITIONAL) R.string.settings_layout_variant_traditional
-                        else R.string.settings_layout_variant_m3e,
-                    )
-                },
-                selected = layoutVariant,
-                onSelect = { variant -> prefs.edit { putString("layout_variant", variant) } },
-            )
-        }
-
         item(key = "appearance_home_layout") {
             val choices = listOf(
                 "default" to stringResource(R.string.settings_home_layout_default),
@@ -148,33 +118,21 @@ fun AppearanceLayoutSection(
             )
         }
 
-        appearanceNavItems(
-            kPatchReady = kPatchReady,
-            isFloatingNav = isFloatingNav,
-            flat = flat,
-            context = context,
-            prefs = prefs,
-            showNavApm = showNavApm,
-            onShowNavApmChange = onShowNavApmChange,
-            showNavKpm = showNavKpm,
-            onShowNavKpmChange = onShowNavKpmChange,
-            showNavSuperUser = showNavSuperUser,
-            onShowNavSuperUserChange = onShowNavSuperUserChange,
-            navMode = navMode,
-            onNavModeSelected = onNavModeSelected,
-            floatingAutoHide = floatingAutoHide,
-            onFloatingAutoHideChange = onFloatingAutoHideChange,
-            floatingSwipeHide = floatingSwipeHide,
-            onFloatingSwipeHideChange = onFloatingSwipeHideChange,
-        )
-
-        appearanceNavCustomIconsItem(
-            flat = flat,
-            context = context,
-            prefs = prefs,
-            scope = scope,
-            snackBarHost = snackBarHost,
-        )
+        item(key = "appearance_layout_variant") {
+            SegmentedChoiceMenu(
+                icon = Icons.Filled.ViewAgenda,
+                title = stringResource(R.string.settings_layout_variant),
+                summary = stringResource(R.string.settings_layout_variant_summary),
+                choices = LayoutVariant.supported.map { variant ->
+                    variant to stringResource(
+                        if (variant == LayoutVariant.TRADITIONAL) R.string.settings_layout_variant_traditional
+                        else R.string.settings_layout_variant_m3e,
+                    )
+                },
+                selected = layoutVariant,
+                onSelect = { variant -> prefs.edit { putString("layout_variant", variant) } },
+            )
+        }
 
         item(key = "appearance_list_card_badge", visible = isListStyle) {
             SegmentedSwitchItem(

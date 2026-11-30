@@ -47,7 +47,8 @@ import me.bmax.apatch.ui.theme.FontConfig
 import me.bmax.apatch.ui.theme.refreshTheme
 import me.bmax.apatch.ui.screen.settings.appearance.AppearanceFontSection
 import me.bmax.apatch.ui.screen.settings.appearance.AppearanceThemeSection
-import me.bmax.apatch.ui.screen.settings.appearance.AppearanceBannerSection
+import me.bmax.apatch.ui.screen.settings.appearance.themeStoreItems
+import me.bmax.apatch.ui.component.SegmentedColumn
 import me.bmax.apatch.ui.screen.settings.appearance.AppearanceBackgroundSection
 import me.bmax.apatch.ui.screen.settings.appearance.AppearanceFocusCardSection
 import me.bmax.apatch.ui.screen.settings.appearance.AppearanceDashboardCardSection
@@ -77,7 +78,8 @@ fun AppearanceSettingsContent(
     snackBarHost: SnackbarHostState,
     kPatchReady: Boolean,
     onNavigateToThemeStore: () -> Unit,
-    onNavigateToApiMarketplace: () -> Unit,
+    section: String?,
+    onOpenSection: (String) -> Unit,
     flat: Boolean = false,
     highlightKey: String? = null,
     themeStoreMode: String? = null,
@@ -145,16 +147,6 @@ fun AppearanceSettingsContent(
     val isStatsLayout = currentStyle == "stats"
     var statsTopLayout by remember { mutableStateOf(prefs.getString("stats_top_layout", "list") ?: "list") }
 
-    var showNavApm by remember { mutableStateOf(prefs.getBoolean("show_nav_apm", true)) }
-    var showNavKpm by remember { mutableStateOf(prefs.getBoolean("show_nav_kpm", true)) }
-    var showNavSuperUser by remember { mutableStateOf(prefs.getBoolean("show_nav_superuser", true)) }
-
-    var currentNavMode by remember { mutableStateOf(prefs.getString("nav_mode", "floating") ?: "floating") }
-
-    val isFloatingNav = currentNavMode == "floating"
-    var floatingAutoHide by remember { mutableStateOf(prefs.getBoolean("floating_auto_hide", true)) }
-    var floatingSwipeHide by remember { mutableStateOf(prefs.getBoolean("floating_swipe_hide", true)) }
-
     DisposableEffect(prefs) {
         val listener = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
             when (key) {
@@ -168,12 +160,6 @@ fun AppearanceSettingsContent(
                 "color_style" -> colorStyle = ColorStyle.fromName(prefs.getString(key, "TONAL_SPOT"))
                 "home_layout_style" -> currentStyle = prefs.getString(key, APApplication.HOME_LAYOUT_STYLE_DEFAULT)
                 "stats_top_layout" -> statsTopLayout = prefs.getString(key, "list") ?: "list"
-                "show_nav_apm" -> showNavApm = prefs.getBoolean(key, true)
-                "show_nav_kpm" -> showNavKpm = prefs.getBoolean(key, true)
-                "show_nav_superuser" -> showNavSuperUser = prefs.getBoolean(key, true)
-                "nav_mode" -> currentNavMode = prefs.getString(key, "floating") ?: "floating"
-                "floating_auto_hide" -> floatingAutoHide = prefs.getBoolean(key, true)
-                "floating_swipe_hide" -> floatingSwipeHide = prefs.getBoolean(key, true)
             }
         }
         prefs.registerOnSharedPreferenceChangeListener(listener)
@@ -206,7 +192,15 @@ fun AppearanceSettingsContent(
 
     Column(modifier = Modifier.fillMaxWidth()) {
 
-        AppearanceNightModeSection(
+        if (section == null) {
+            SegmentedColumn(flat = flat, highlightKey = highlightKey) {
+                appearanceEntryItems(onOpenSection)
+                themeStoreItems(onNavigateToThemeStore, themeStoreMode, onThemeStoreModeChanged, snackBarHost)
+                launcherIconItem()
+            }
+            Spacer(Modifier.height(FolkDimens.Size12))
+        }
+        if (section == "theme") AppearanceNightModeSection(
             flat = flat,
             highlightKey = highlightKey,
             isNightModeSupported = isNightModeSupported,
@@ -271,47 +265,7 @@ fun AppearanceSettingsContent(
             },
         )
 
-        AppearanceLayoutSection(
-            flat = flat,
-            highlightKey = highlightKey,
-            kPatchReady = kPatchReady,
-            snackBarHost = snackBarHost,
-            loadingDialog = loadingDialog,
-            currentStyle = currentStyle,
-            isStatsLayout = isStatsLayout,
-            statsTopLayout = statsTopLayout,
-            onStatsTopLayoutSelected = { mode ->
-                statsTopLayout = mode
-                prefs.edit().putString("stats_top_layout", mode).apply()
-            },
-            navMode = currentNavMode,
-            onNavModeSelected = { mode ->
-                currentNavMode = mode
-                prefs.edit().putString("nav_mode", mode).apply()
-            },
-            isFloatingNav = isFloatingNav,
-            floatingAutoHide = floatingAutoHide,
-            onFloatingAutoHideChange = { floatingAutoHide = it },
-            floatingSwipeHide = floatingSwipeHide,
-            onFloatingSwipeHideChange = { floatingSwipeHide = it },
-            showNavApm = showNavApm,
-            onShowNavApmChange = { showNavApm = it },
-            showNavKpm = showNavKpm,
-            onShowNavKpmChange = { showNavKpm = it },
-            showNavSuperUser = showNavSuperUser,
-            onShowNavSuperUserChange = { showNavSuperUser = it },
-            isListStyle = isListStyle,
-            isDefaultStyle = isDefaultStyle,
-            currentBadgeTextMode = currentBadgeTextMode,
-            showCustomBadgeTextDialog = showCustomBadgeTextDialog,
-            onHomeLayoutSelected = { style ->
-                prefs.edit().putString("home_layout_style", style).apply()
-                currentStyle = style
-                refreshTheme.value = true
-            },
-        )
-
-        AppearanceBackgroundSection(
+        if (section == "wallpaper") AppearanceBackgroundSection(
             flat = flat,
             highlightKey = highlightKey,
             snackBarHost = snackBarHost,
@@ -322,7 +276,7 @@ fun AppearanceSettingsContent(
         )
 
         // FocusUI card wallpapers are separate from page-level and multi-background settings.
-        if (isFocusStyle) {
+        if (section == "wallpaper" && isFocusStyle) {
             AppearanceFocusCardSection(
                 flat = flat,
                 highlightKey = highlightKey,
@@ -331,7 +285,7 @@ fun AppearanceSettingsContent(
             )
         }
 
-        if (isDashboardStyle) {
+        if (section == "wallpaper" && isDashboardStyle) {
             AppearanceDashboardCardSection(
                 flat = flat,
                 highlightKey = highlightKey,
@@ -388,14 +342,7 @@ fun AppearanceSettingsContent(
             )
         }
 
-        AppearanceBannerSection(
-            flat = flat,
-            highlightKey = highlightKey,
-            onNavigateToApiMarketplace = onNavigateToApiMarketplace,
-            loadingDialog = loadingDialog,
-        )
-
-        AppearanceFontSection(
+        if (section == "font") AppearanceFontSection(
             flat = flat,
             highlightKey = highlightKey,
             fontMode = selectedFontMode,
@@ -408,18 +355,42 @@ fun AppearanceSettingsContent(
             snackBarHost = snackBarHost,
         )
 
-        AppearanceThemeSection(
+        if (section == "theme") AppearanceThemeSection(
             flat = flat,
             highlightKey = highlightKey,
-            onNavigateToThemeStore = onNavigateToThemeStore,
-            themeStoreMode = themeStoreMode,
-            onThemeStoreModeChanged = onThemeStoreModeChanged,
             showExportDialog = showExportDialog,
             showFilePicker = showFilePicker,
             snackBarHost = snackBarHost,
             loadingDialog = loadingDialog,
         )
+        if (section == null) {
+            AppearanceLayoutSection(
+                flat = flat,
+                highlightKey = highlightKey,
+                snackBarHost = snackBarHost,
+                loadingDialog = loadingDialog,
+                currentStyle = currentStyle,
+                isStatsLayout = isStatsLayout,
+                statsTopLayout = statsTopLayout,
+                onStatsTopLayoutSelected = { mode ->
+                    statsTopLayout = mode
+                    prefs.edit().putString("stats_top_layout", mode).apply()
+                },
+                isListStyle = isListStyle,
+                isDefaultStyle = isDefaultStyle,
+                currentBadgeTextMode = currentBadgeTextMode,
+                showCustomBadgeTextDialog = showCustomBadgeTextDialog,
+                onHomeLayoutSelected = { style ->
+                    prefs.edit().putString("home_layout_style", style).apply()
+                    currentStyle = style
+                    refreshTheme.value = true
+                },
+            )
+
+            HomeDisplaySettingsSection(kPatchReady, flat, highlightKey)
+            DisplayDensitySetting(flat, highlightKey)
         }
+    }
 
     AppearanceThemeIoDialogs(
         showExportDialog = showExportDialog,

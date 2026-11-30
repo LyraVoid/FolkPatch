@@ -2,15 +2,14 @@ package me.bmax.apatch.ui.screen.settings
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.annotation.RootGraph
-import com.ramcosta.composedestinations.generated.destinations.ApiMarketplaceScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.ThemeStoreScreenDestination
+import com.ramcosta.composedestinations.generated.destinations.AppearanceSettingsScreenDestination
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import me.bmax.apatch.APApplication
 import me.bmax.apatch.R
@@ -20,9 +19,16 @@ import me.bmax.apatch.util.ui.LocalSnackbarHost
 
 @Destination<RootGraph>(wrappers = [me.bmax.apatch.ui.navigation.NavContainerTransformWrapper::class])
 @Composable
-fun AppearanceSettingsScreen(navigator: DestinationsNavigator, highlightKey: String? = null) {
-    val state by APApplication.apStateLiveData.observeAsState(APApplication.State.UNKNOWN_STATE)
-    val kPatchReady = state != APApplication.State.UNKNOWN_STATE
+fun AppearanceSettingsScreen(navigator: DestinationsNavigator, highlightKey: String? = null, section: String? = null) {
+    val kPatchReady = LocalSettingsAvailability.current.kernelReady
+    val targetKey = if (highlightKey == "appearance_custom_font") "appearance_font_mode_custom" else highlightKey
+    val currentSection = section ?: targetKey?.let(SettingsRegistry::appearanceSection)
+    val title = when (currentSection) {
+        "theme" -> R.string.settings_appearance_theme
+        "wallpaper" -> R.string.settings_appearance_background
+        "font" -> R.string.settings_appearance_font
+        else -> R.string.settings_category_appearance
+    }
 
     val snackBarHost = LocalSnackbarHost.current
     val flat = BackgroundConfig.isCustomBackgroundEnabled || BackgroundConfig.settingsBackgroundUri != null
@@ -32,7 +38,7 @@ fun AppearanceSettingsScreen(navigator: DestinationsNavigator, highlightKey: Str
     var themeMode by remember { mutableStateOf(prefs.getString(themeModeKey, null)) }
 
     FolkSettingsScaffold(
-        title = stringResource(R.string.settings_category_appearance),
+        title = stringResource(title),
         onBack = { navigator.popBackStack() },
         snackbarHostState = snackBarHost,
     ) {
@@ -41,9 +47,10 @@ fun AppearanceSettingsScreen(navigator: DestinationsNavigator, highlightKey: Str
                 snackBarHost = snackBarHost,
                 kPatchReady = kPatchReady,
                 onNavigateToThemeStore = { navigator.navigate(ThemeStoreScreenDestination) },
-                onNavigateToApiMarketplace = { navigator.navigate(ApiMarketplaceScreenDestination) },
+                section = currentSection,
+                onOpenSection = { navigator.navigate(AppearanceSettingsScreenDestination(section = it)) },
                 flat = flat,
-                highlightKey = highlightKey,
+                highlightKey = targetKey,
                 themeStoreMode = themeMode,
                 onThemeStoreModeChanged = { newMode ->
                     themeMode = newMode

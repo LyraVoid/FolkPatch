@@ -1,5 +1,7 @@
 package me.bmax.apatch.ui.screen.settings
 
+import androidx.compose.material.icons.outlined.Fingerprint
+
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
@@ -198,9 +200,10 @@ private val SearchCategoryOrder = listOf(
     SettingCategory.BEHAVIOR,
     SettingCategory.FUNCTION,
     SettingCategory.SECURITY,
-    SettingCategory.BACKUP,
-    SettingCategory.MODULE,
+    SettingCategory.AUTHENTICATION,
     SettingCategory.MULTIMEDIA,
+    SettingCategory.BACKUP,
+    SettingCategory.HUB,
 )
 
 @Composable
@@ -287,12 +290,13 @@ private fun highlightedText(text: String, ranges: List<IntRange>): AnnotatedStri
     }
 
 internal fun categoryIcon(category: SettingCategory): ImageVector = when (category) {
+    SettingCategory.HUB -> Icons.Outlined.Settings
     SettingCategory.GENERAL -> Icons.Outlined.Settings
     SettingCategory.APPEARANCE -> Icons.Outlined.Brush
     SettingCategory.BEHAVIOR -> Icons.Outlined.TouchApp
     SettingCategory.FUNCTION -> Icons.Outlined.Handyman
     SettingCategory.SECURITY -> Icons.Outlined.Lock
     SettingCategory.BACKUP -> Icons.Outlined.CloudUpload
-    SettingCategory.MODULE -> Icons.Outlined.Extension
+    SettingCategory.AUTHENTICATION -> Icons.Outlined.Fingerprint
     SettingCategory.MULTIMEDIA -> Icons.Outlined.LibraryMusic
 }

@@ -56,7 +56,7 @@ fun ModuleSettingsContent(
 
     SegmentedSection(title = stringResource(R.string.settings_section_module_display)) {
         SegmentedColumn(flat = flat, highlightKey = highlightKey) {
-            item(key = "module_more_info") {
+            item(key = "module_more_info", visible = aPatchReady) {
                 SegmentedSwitchItem(
                     icon = Icons.Outlined.Info,
                     title = moreInfoTitle,
@@ -69,7 +69,7 @@ fun ModuleSettingsContent(
                 )
             }
 
-            item(key = "module_fold_system") {
+            item(key = "module_fold_system", visible = aPatchReady) {
                 SegmentedSwitchItem(
                     icon = Icons.Outlined.Folder,
                     title = foldSystemModuleTitle,
@@ -97,6 +97,7 @@ fun ModuleSettingsContent(
         }
     }
 
+    if (aPatchReady) {
     SegmentedSection(title = stringResource(R.string.settings_section_module_update)) {
         SegmentedColumn(flat = flat, highlightKey = highlightKey) {
             item(key = "module_disable_update") {
@@ -155,5 +156,6 @@ fun ModuleSettingsContent(
                 )
             }
         }
+    }
     }
 }

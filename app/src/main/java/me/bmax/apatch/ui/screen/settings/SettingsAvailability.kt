@@ -45,12 +45,29 @@ internal fun isSearchableSetting(
     newAppProfileEnabled: Boolean = false,
     customTitle: Boolean = false,
     predictiveBackSupported: Boolean = true,
+    floatingNavigation: Boolean = true,
+    navigationGlass: Boolean = false,
+    moduleBanners: Boolean = false,
+    customModuleBanners: Boolean = false,
+    homeLayout: String? = null,
 ): Boolean {
     if (entry.category == SettingCategory.FUNCTION) {
         return availability.functionsReady &&
             (entry.key != "function_jailbreak" || availability.jailbreakAvailable)
     }
     return when (entry.key) {
+        "appearance_nav_layout", "module_kpm_status_badge", "security_clear_superkey",
+        "security_no_store_superkey" -> availability.kernelReady
+        "module_disable_update", "module_more_info", "module_fold_system", "module_batch_install",
+        "module_simple_list", "module_spliced_card" -> availability.androidReady
+        "appearance_floating_bar_style", "appearance_navbar_glass", "appearance_floating_auto_hide",
+        "appearance_floating_swipe_hide" -> floatingNavigation
+        "appearance_navbar_glass_blur", "appearance_navbar_glass_transparency", "appearance_navbar_glass_highlight",
+        "appearance_navbar_glass_specular", "appearance_navbar_glass_glow", "appearance_navbar_glass_border" -> floatingNavigation && navigationGlass
+        "appearance_folk_banner", "appearance_banner_opacity" -> moduleBanners
+        "appearance_banner_api_mode" -> moduleBanners && customModuleBanners
+        "appearance_stats_top_layout" -> homeLayout == "stats"
+        "behavior_hide_apatch_card" -> homeLayout != "focus"
         "security_biometric_login" -> canAuthenticate
         "security_strong_biometric" -> canAuthenticate && biometricLogin
         "backup_open_dir" -> localBackup
