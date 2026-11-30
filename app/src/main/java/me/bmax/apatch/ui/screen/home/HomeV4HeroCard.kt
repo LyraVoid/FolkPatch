@@ -19,13 +19,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.CheckCircle
-import androidx.compose.material.icons.outlined.LockOpen
-import androidx.compose.material.icons.outlined.Block
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.SystemUpdate
-import androidx.compose.material.icons.outlined.Warning
-import androidx.compose.material.icons.outlined.RestartAlt
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.LockOpen
+import androidx.compose.material.icons.rounded.Block
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.rounded.SystemUpdate
+import androidx.compose.material.icons.rounded.Warning
+import androidx.compose.material.icons.rounded.RestartAlt
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -198,11 +198,11 @@ fun HeroStatusCard(
                 Row(verticalAlignment = Alignment.CenterVertically) {
                     Icon(
                         imageVector = when {
-                            isJailbreak -> Icons.Outlined.LockOpen
-                            isWorking -> Icons.Outlined.CheckCircle
-                            isUpdate -> Icons.Outlined.SystemUpdate
-                            isUnknown -> Icons.Outlined.Warning
-                            else -> Icons.Outlined.Block
+                            isJailbreak -> Icons.Rounded.LockOpen
+                            isWorking -> Icons.Rounded.CheckCircle
+                            isUpdate -> Icons.Rounded.SystemUpdate
+                            isUnknown -> Icons.Rounded.Warning
+                            else -> Icons.Rounded.Block
                         },
                         contentDescription = statusTitle,
                         modifier = Modifier.size(FolkDimens.Size36),
@@ -217,11 +217,11 @@ fun HeroStatusCard(
                     if (isJailbreak) {
                         IconButton(onClick = jailbreakState::performPrimaryAction, enabled = !jailbreakState.isTriggering) {
                             if (jailbreakState.isTriggering) CircularProgressIndicator(Modifier.size(FolkDimens.Size22), strokeWidth = FolkDimens.Size2)
-                            else Icon(Icons.Outlined.RestartAlt, stringResource(R.string.reboot_soft), tint = contentColor)
+                            else Icon(Icons.Rounded.RestartAlt, stringResource(R.string.reboot_soft), tint = contentColor)
                         }
                     } else if (isWorking) {
                         IconButton(onClick = { showUninstallDialog.value = true }) {
-                            Icon(Icons.Outlined.Delete, stringResource(R.string.home_ap_cando_uninstall), tint = contentColor)
+                            Icon(Icons.Filled.Delete, stringResource(R.string.home_ap_cando_uninstall), tint = contentColor)
                         }
                     }
                 }
@@ -229,8 +229,8 @@ fun HeroStatusCard(
                     Text(stateText, style = me.bmax.apatch.ui.theme.tokens.FolkType.Caption, color = supportingColor)
                 }
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(FolkDimens.Size16)) {
-                    DashboardHeroFact(stringResource(R.string.home_kpatch_version), if (isWorking) Version.installedKPVString() else "—", supportingColor, Modifier.weight(1f))
-                    DashboardHeroFact(stringResource(R.string.home_kernel), android.system.Os.uname().release, supportingColor, Modifier.weight(1f))
+                    DashboardHeroFact(stringResource(R.string.home_hero_version), if (isWorking) Version.installedKPVString() else "—", supportingColor, Modifier.weight(1f))
+                    DashboardHeroFact(stringResource(R.string.home_hero_kernel), android.system.Os.uname().release, supportingColor, Modifier.weight(1f))
                     DashboardHeroFact(stringResource(R.string.home_selinux_status), getSELinuxStatus(), supportingColor, Modifier.weight(1f))
                 }
             }

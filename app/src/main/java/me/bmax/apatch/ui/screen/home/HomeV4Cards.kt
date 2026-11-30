@@ -16,16 +16,19 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
-import androidx.compose.material.icons.outlined.Android
-import androidx.compose.material.icons.outlined.Code
-import androidx.compose.material.icons.outlined.DeveloperBoard
-import androidx.compose.material.icons.outlined.Extension
-import androidx.compose.material.icons.outlined.Fingerprint
-import androidx.compose.material.icons.outlined.Info
-import androidx.compose.material.icons.outlined.Layers
-import androidx.compose.material.icons.outlined.PhoneAndroid
-import androidx.compose.material.icons.outlined.SdStorage
-import androidx.compose.material.icons.outlined.Shield
+import androidx.compose.material.icons.filled.Android
+import androidx.compose.material.icons.filled.Apps
+import androidx.compose.material.icons.filled.Code
+import androidx.compose.material.icons.filled.DeveloperBoard
+import androidx.compose.material.icons.filled.Extension
+import androidx.compose.material.icons.filled.Fingerprint
+import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.Layers
+import androidx.compose.material.icons.filled.SdStorage
+import androidx.compose.material.icons.filled.Security
+import androidx.compose.material.icons.filled.Smartphone
+import androidx.compose.material.icons.filled.Smartphone
+import androidx.compose.material.icons.filled.Security
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
@@ -139,28 +142,28 @@ internal fun SystemInfoCard(
                 .padding(horizontal = FolkDimens.Size20, vertical = FolkDimens.Size24),
             verticalArrangement = Arrangement.spacedBy(FolkDimens.Size16),
         ) {
-            InfoItem(Icons.Outlined.PhoneAndroid, stringResource(R.string.home_device_info), getDeviceInfo())
+            InfoItem(Icons.Filled.Smartphone, stringResource(R.string.home_device_info), getDeviceInfo())
             if (kpState != APApplication.State.UNKNOWN_STATE && !hideKpatchVersion) {
-                InfoItem(Icons.Outlined.Extension, stringResource(R.string.home_kpatch_version), Version.installedKPVString())
+                InfoItem(Icons.Filled.Extension, stringResource(R.string.home_kpatch_version), Version.installedKPVString())
             }
             if (kpState != APApplication.State.UNKNOWN_STATE && !hideSuPath) {
-                InfoItem(Icons.Outlined.Code, stringResource(R.string.home_su_path), Natives.suPath())
+                InfoItem(Icons.Filled.Code, stringResource(R.string.home_su_path), Natives.suPath())
             }
             if (apState == APApplication.State.ANDROIDPATCH_INSTALLED) {
-                InfoItem(Icons.Outlined.Android, stringResource(R.string.home_apatch_version), managerVersion.second.toString())
+                InfoItem(Icons.Filled.Android, stringResource(R.string.home_apatch_version), managerVersion.second.toString())
             }
-            InfoItem(Icons.Outlined.DeveloperBoard, stringResource(R.string.home_kernel), uname.release)
-            InfoItem(Icons.Outlined.Info, stringResource(R.string.home_system_version), getSystemVersion())
+            InfoItem(Icons.Filled.DeveloperBoard, stringResource(R.string.home_kernel), uname.release)
+            InfoItem(Icons.Filled.Info, stringResource(R.string.home_system_version), getSystemVersion())
             if (!hideFingerprint) {
-                InfoItem(Icons.Outlined.Fingerprint, stringResource(R.string.home_fingerprint), Build.FINGERPRINT)
+                InfoItem(Icons.Filled.Fingerprint, stringResource(R.string.home_fingerprint), Build.FINGERPRINT)
             }
             if (kpState != APApplication.State.UNKNOWN_STATE && zygiskImplement != "None" && !hideZygisk) {
-                InfoItem(Icons.Outlined.Layers, stringResource(R.string.home_zygisk_implement), zygiskImplement)
+                InfoItem(Icons.Filled.Layers, stringResource(R.string.home_zygisk_implement), zygiskImplement)
             }
             if (kpState != APApplication.State.UNKNOWN_STATE && mountImplement != "None" && !hideMount) {
-                InfoItem(Icons.Outlined.SdStorage, stringResource(R.string.home_mount_implement), mountImplement)
+                InfoItem(Icons.Filled.SdStorage, stringResource(R.string.home_mount_implement), mountImplement)
             }
-            InfoItem(Icons.Outlined.Shield, stringResource(R.string.home_selinux_status), getSELinuxStatus())
+            InfoItem(Icons.Filled.Security, stringResource(R.string.home_selinux_status), getSELinuxStatus())
         }
     }
 }
@@ -200,7 +203,7 @@ fun InfoItem(icon: ImageVector, label: String, value: String) {
  * 存储信息卡片
  */
 @Composable
-fun StorageInfoCard(modifier: Modifier = Modifier) {
+fun StorageInfoCard(isWallpaperMode: Boolean, modifier: Modifier = Modifier) {
     var storageStatus by remember { mutableStateOf(SystemInfoCollector.StorageStatus()) }
 
     val lifecycleOwner = LocalLifecycleOwner.current
@@ -212,33 +215,33 @@ fun StorageInfoCard(modifier: Modifier = Modifier) {
         }
     }
 
-    TonalCard(modifier = modifier, flat = true) {
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = FolkDimens.Size20, vertical = FolkDimens.Size24),
-        ) {
-            Text(
-                text = stringResource(R.string.home_storage_title),
-                style = FolkType.Title,
-                modifier = Modifier.padding(bottom = FolkDimens.Size16),
-            )
-
-            // 存储进度
+    HomeV4MagiskStyleCard(
+        title = stringResource(R.string.home_storage_title),
+        icon = Icons.Filled.SdStorage,
+        actionText = "",
+        showAction = false,
+        isWallpaperMode = isWallpaperMode,
+        onActionClick = {},
+        modifier = modifier,
+    ) {
+        StorageProgressBar(
+            label = stringResource(R.string.home_storage_internal),
+            used = storageStatus.storageUsed,
+            total = storageStatus.storageTotal,
+            color = MaterialTheme.colorScheme.primary,
+        )
+        StorageProgressBar(
+            label = stringResource(R.string.home_storage_ram),
+            used = storageStatus.ramUsed,
+            total = storageStatus.ramTotal,
+            color = MaterialTheme.colorScheme.secondary,
+        )
+        if (storageStatus.zramTotal > 0) {
             StorageProgressBar(
-                label = stringResource(R.string.home_storage_internal),
-                used = storageStatus.storageUsed,
-                total = storageStatus.storageTotal,
-                color = MaterialTheme.colorScheme.primary
-            )
-
-            Spacer(Modifier.height(FolkDimens.Size12))
-
-            StorageProgressBar(
-                label = stringResource(R.string.home_storage_ram),
-                used = storageStatus.ramUsed,
-                total = storageStatus.ramTotal,
-                color = MaterialTheme.colorScheme.secondary
+                label = stringResource(R.string.home_storage_zram),
+                used = storageStatus.zramUsed,
+                total = storageStatus.zramTotal,
+                color = MaterialTheme.colorScheme.tertiary,
             )
         }
     }
@@ -266,22 +269,22 @@ fun StorageProgressBar(
         ) {
             Text(
                 text = label,
-                style = MaterialTheme.typography.bodyMedium,
+                style = FolkType.Summary,
                 color = MaterialTheme.colorScheme.onSurface
             )
             Text(
                 text = "$usedStr / $totalStr",
-                style = MaterialTheme.typography.bodySmall,
+                style = FolkType.Summary,
                 color = MaterialTheme.colorScheme.onSurfaceVariant
             )
         }
-        Spacer(Modifier.height(FolkDimens.Size6))
+        Spacer(Modifier.height(FolkDimens.Size8))
         LinearProgressIndicator(
             progress = { progress },
             modifier = Modifier
                 .fillMaxWidth()
-                .height(FolkDimens.Size6)
-                .clip(RoundedCornerShape(FolkDimens.Size3)),
+                .height(FolkDimens.Size8)
+                .clip(MaterialTheme.shapes.small),
             color = color,
             trackColor = color.copy(alpha = 0.2f),
         )
@@ -308,7 +311,7 @@ internal fun LearnMoreCardV4() {
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(
-                imageVector = Icons.Outlined.Info,
+                imageVector = Icons.Filled.Info,
                 contentDescription = stringResource(R.string.home_learn_apatch),
                 modifier = Modifier.size(FolkDimens.Size20),
                 tint = supporting,

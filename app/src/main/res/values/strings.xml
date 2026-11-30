@@ -138,6 +138,8 @@
     <string name="home_click_to_install">Click to install</string>
     <string name="home_working">Working</string>
     <string name="home_version">Version: %s</string>
+    <string name="home_hero_version">Version</string>
+    <string name="home_hero_kernel">Kernel</string>
     <string name="home_kp_need_update">New version available</string>
     <string name="home_kp_cando_update">Update</string>
 

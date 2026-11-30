@@ -130,6 +130,8 @@
     <string name="home_click_to_install">点击安装</string>
     <string name="home_working">工作中</string>
     <string name="home_version">版本: %s</string>
+    <string name="home_hero_version">版本</string>
+    <string name="home_hero_kernel">内核</string>
     <string name="home_kp_need_update">有新版本可用</string>
     <string name="home_kp_cando_update">更新</string>
 

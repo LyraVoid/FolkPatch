@@ -15,17 +15,18 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.CheckCircle
-import androidx.compose.material.icons.outlined.Android
-import androidx.compose.material.icons.outlined.Cached
-import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material.icons.outlined.SystemUpdate
+import androidx.compose.material.icons.outlined.Memory
+import androidx.compose.material.icons.rounded.CheckCircle
+import androidx.compose.material.icons.rounded.SystemUpdate
+import androidx.compose.material.icons.rounded.Cached
+import androidx.compose.material.icons.filled.Android
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.CircularWavyProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FilledTonalButton
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
@@ -77,7 +78,7 @@ fun HomeV4DeviceStatusCard(isWallpaperMode: Boolean, modifier: Modifier = Modifi
 
     HomeV4MagiskStyleCard(
         title = stringResource(R.string.home_device_status_title),
-        icon = Icons.Outlined.Settings,
+        icon = Icons.Outlined.Memory,
         actionText = "",
         showAction = false,
         isWallpaperMode = isWallpaperMode,
@@ -208,7 +209,10 @@ fun HomeV4MagiskStyleCard(
                 }
             }
             
-            Spacer(Modifier.height(FolkDimens.Size16))
+            HorizontalDivider(
+                modifier = Modifier.padding(vertical = FolkDimens.Size16),
+                color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f),
+            )
 
             Column(
                 verticalArrangement = Arrangement.spacedBy(FolkDimens.Size8)
@@ -294,7 +298,7 @@ fun AndroidPatchCard(
             when (apState) {
                 APApplication.State.ANDROIDPATCH_INSTALLED -> {
                     Icon(
-                        imageVector = Icons.Outlined.CheckCircle,
+                        imageVector = Icons.Rounded.CheckCircle,
                         contentDescription = null,
                         modifier = Modifier.size(FolkDimens.Size28),
                         tint = if (isWallpaperMode) {
@@ -317,7 +321,7 @@ fun AndroidPatchCard(
                 }
                 APApplication.State.ANDROIDPATCH_NEED_UPDATE -> {
                     Icon(
-                        imageVector = Icons.Outlined.SystemUpdate,
+                        imageVector = Icons.Rounded.SystemUpdate,
                         contentDescription = null,
                         modifier = Modifier.size(FolkDimens.Size28),
                         // The tertiary role turns pink under some seeds, which reads as
@@ -327,7 +331,7 @@ fun AndroidPatchCard(
                 }
                 else -> {
                     Icon(
-                        imageVector = Icons.Outlined.Android,
+                        imageVector = Icons.Filled.Android,
                         contentDescription = null,
                         modifier = Modifier.size(FolkDimens.Size28),
                         tint = MaterialTheme.colorScheme.onSurfaceVariant
@@ -371,7 +375,7 @@ fun AndroidPatchCard(
                         Text(stringResource(R.string.home_kp_cando_update))
                     APApplication.State.ANDROIDPATCH_INSTALLING,
                     APApplication.State.ANDROIDPATCH_UNINSTALLING -> 
-                        Icon(Icons.Outlined.Cached, contentDescription = stringResource(CoreR.string.core_state_busy))
+                        Icon(Icons.Rounded.Cached, contentDescription = stringResource(CoreR.string.core_state_busy))
                     else -> 
                         Text(stringResource(R.string.home_ap_cando_uninstall))
                 }

@@ -145,7 +145,7 @@ fun HomeScreenV4(
         }
         InfoCardCircle(kpStateResolved, apStateResolved)
         HomeV4DeviceStatusCard(isWallpaperMode = isWallpaperMode)
-        StorageInfoCard()
+        StorageInfoCard(isWallpaperMode = isWallpaperMode)
         if (!hideApatchCard) LearnMoreCardV4()
 
         HomeBottomSpacer()
