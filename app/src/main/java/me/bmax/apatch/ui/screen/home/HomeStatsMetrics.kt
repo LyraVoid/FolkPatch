@@ -80,7 +80,7 @@ internal fun StatsMonitoringSection(
             Text(
                 text = stringResource(R.string.home_device_status_cpu_freq),
                 style = FolkType.Caption,
-                color = supportingColor(),
+                color = homeSupportingColor(),
             )
             clusters.forEach { cluster ->
                 StatsMetricBar(
@@ -210,7 +210,7 @@ private fun StatsMetricBar(
             horizontalArrangement = Arrangement.SpaceBetween,
         ) {
             Text(text = label, style = FolkType.Summary)
-            Text(text = value, style = FolkType.Summary, color = supportingColor())
+            Text(text = value, style = FolkType.Summary, color = homeSupportingColor())
         }
         Spacer(Modifier.height(FolkDimens.Size8))
         LinearProgressIndicator(
@@ -250,7 +250,7 @@ private fun ChartLegend(label: String, count: Int, color: Color) {
         Text(
             text = label,
             style = FolkType.Summary,
-            color = supportingColor(),
+            color = homeSupportingColor(),
             modifier = Modifier.weight(1f),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
@@ -263,10 +263,6 @@ private fun ChartLegend(label: String, count: Int, color: Color) {
     }
 }
 
-@Composable
-private fun supportingColor(): Color =
-    LocalFolkWallpaperTokens.current?.group?.supportingColor
-        ?: MaterialTheme.colorScheme.onSurfaceVariant
 
 @Composable
 private fun batteryValue(monitor: StatsMonitorState): String {

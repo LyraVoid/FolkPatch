@@ -1207,6 +1207,8 @@ Here are some possible reasons for authentication failure—please check which o
     <string name="my_themes_empty">No themes yet</string>
     <string name="my_themes_empty_action">Browse Theme Store</string>
     <string name="my_themes_apply">Apply Theme</string>
+    <string name="theme_preview_light">Light palette</string>
+    <string name="theme_preview_dark">Dark palette</string>
     <string name="my_themes_delete">Delete Theme</string>
     <string name="my_themes_delete_confirm">Are you sure you want to delete this theme?</string>
     <string name="my_themes_deleted">Theme deleted</string>

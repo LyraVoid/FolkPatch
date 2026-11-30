@@ -25,6 +25,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -44,6 +45,9 @@ import me.bmax.apatch.ui.component.folk.FolkScaffold
 import me.bmax.apatch.ui.component.folk.FolkTitleStyle
 import me.bmax.apatch.ui.component.folk.folkPressScale
 import me.bmax.apatch.ui.viewmodel.ThemeStoreViewModel
+import me.bmax.apatch.ui.theme.ThemeIO
+import me.bmax.apatch.ui.theme.ThemeManager
+import me.bmax.apatch.ui.theme.generateColorScheme
 import java.io.File
 import me.bmax.apatch.ui.component.folk.FolkStateView
 import androidx.compose.material.icons.outlined.Palette
@@ -106,6 +110,7 @@ fun MyThemesScreen(
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )
+                    ThemePalettePreview(theme.localPath)
                 }
             },
             confirmButton = {
@@ -339,6 +344,58 @@ fun MyThemeGridItem(
                     modifier = Modifier.padding(FolkDimens.Size4),
                     textAlign = TextAlign.Center
                 )
+            }
+        }
+    }
+}
+
+/**
+ * The colours a package carries, drawn as two palette rows. Reading the package keeps the preview
+ * honest: applying it is still the only thing that changes the running theme.
+ */
+@Composable
+private fun ThemePalettePreview(localPath: String) {
+    val context = LocalContext.current
+    var appearance by remember(localPath) { mutableStateOf<ThemeIO.ThemeAppearance?>(null) }
+    LaunchedEffect(localPath) {
+        appearance = runCatching {
+            ThemeManager.readThemeAppearance(context, Uri.fromFile(File(localPath)))
+        }.getOrNull()
+    }
+    val appearanceValue = appearance ?: return
+    Spacer(modifier = Modifier.height(FolkDimens.Size16))
+    listOf(false, true).forEach { dark ->
+        val scheme = generateColorScheme(
+            context = context,
+            darkTheme = dark,
+            colorGenerationMode = appearanceValue.colorGenerationMode,
+            dynamicColor = false,
+            customColorScheme = appearanceValue.customColor,
+            colorStandard = appearanceValue.colorStandard,
+            colorStyle = appearanceValue.colorStyle,
+        )
+        Column(modifier = Modifier.padding(bottom = FolkDimens.Size8)) {
+            Text(
+                text = stringResource(if (dark) R.string.theme_preview_dark else R.string.theme_preview_light),
+                style = MaterialTheme.typography.labelMedium,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+            Spacer(modifier = Modifier.height(FolkDimens.Size6))
+            Row(horizontalArrangement = Arrangement.spacedBy(FolkDimens.Size8)) {
+                listOf(
+                    scheme.primary,
+                    scheme.secondary,
+                    scheme.tertiary,
+                    scheme.primaryContainer,
+                    scheme.surfaceContainerHigh,
+                ).forEach { color ->
+                    Box(
+                        modifier = Modifier
+                            .size(FolkDimens.Size32)
+                            .clip(RoundedCornerShape(FolkDimens.Size8))
+                            .background(color),
+                    )
+                }
             }
         }
     }

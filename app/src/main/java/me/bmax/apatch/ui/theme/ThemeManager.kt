@@ -109,6 +109,10 @@ object ThemeManager {
         return ThemeIO.readThemeMetadata(context, uri)
     }
 
+    internal suspend fun readThemeAppearance(context: Context, uri: Uri): ThemeIO.ThemeAppearance? {
+        return ThemeIO.readThemeAppearance(context, uri)
+    }
+
     suspend fun importTheme(context: Context, uri: Uri): Boolean {
         return ThemeIO.importTheme(context, uri, refreshTheme)
     }

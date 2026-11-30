@@ -367,7 +367,7 @@ fun LearnMoreCard() {
                 Text(
                     text = stringResource(R.string.home_click_to_learn_apatch),
                     style = FolkType.Caption,
-                    color = MaterialTheme.colorScheme.outline,
+                    color = homeSupportingColor(MaterialTheme.colorScheme.outline),
                 )
             }
             Spacer(Modifier.width(FolkDimens.Size12))

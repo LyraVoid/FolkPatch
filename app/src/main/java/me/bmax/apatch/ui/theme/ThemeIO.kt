@@ -464,6 +464,49 @@ internal object ThemeIO {
         }
     }
 
+    /** The colour choices a package carries, for a preview that does not apply it. */
+    data class ThemeAppearance(
+        val customColor: String,
+        val colorGenerationMode: String,
+        val colorStandard: String,
+        val colorStyle: String,
+        val darkTheme: Boolean,
+    )
+
+    suspend fun readThemeAppearance(context: Context, uri: Uri): ThemeAppearance? {
+        return withContext(Dispatchers.IO) {
+            try {
+                SafeUriResolver.openInputStream(context, uri)?.use { `is` ->
+                    val iv = ByteArray(16)
+                    if (`is`.read(iv) != 16) return@withContext null
+                    val cipher = Cipher.getInstance("AES/CBC/PKCS5Padding")
+                    cipher.init(Cipher.DECRYPT_MODE, getSecretKey(), IvParameterSpec(iv))
+                    CipherInputStream(`is`, cipher).use { cis ->
+                        ZipInputStream(BufferedInputStream(cis)).use { zis ->
+                            var entry: ZipEntry?
+                            while (zis.nextEntry.also { entry = it } != null) {
+                                if (entry!!.name == THEME_CONFIG_FILENAME) {
+                                    val json = JSONObject(zis.bufferedReader().use { it.readText() })
+                                    return@withContext ThemeAppearance(
+                                        customColor = json.optString("customColor", "indigo"),
+                                        colorGenerationMode = json.optString("colorGenerationMode", "custom"),
+                                        colorStandard = json.optString("colorStandard", "M3E_2025"),
+                                        colorStyle = json.optString("colorStyle", "TONAL_SPOT"),
+                                        darkTheme = json.optBoolean("nightModeEnabled", false) &&
+                                            !json.optBoolean("nightModeFollowSys", true),
+                                    )
+                                }
+                            }
+                        }
+                    }
+                }
+            } catch (e: Exception) {
+                Log.e(TAG, "Failed to read theme appearance", e)
+            }
+            null
+        }
+    }
+
     suspend fun importTheme(context: Context, uri: Uri, refreshTheme: MutableLiveData<Boolean>): Boolean {
         val key = uri.toString()
         val (deferred, shouldStart) = importMutex.withLock {

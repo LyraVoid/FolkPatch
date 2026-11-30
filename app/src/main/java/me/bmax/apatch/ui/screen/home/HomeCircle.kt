@@ -115,7 +115,7 @@ fun HomeScreenCircle(
                             Text(
                                 text = superuserCount.toString(),
                                 style = FolkType.Numeral,
-                                color = MaterialTheme.colorScheme.outline
+                                color = homeSupportingColor(MaterialTheme.colorScheme.outline)
                             )
                         }
                     }
@@ -155,7 +155,7 @@ fun HomeScreenCircle(
                             Text(
                                 text = moduleCount.toString(),
                                 style = FolkType.Numeral,
-                                color = MaterialTheme.colorScheme.outline
+                                color = homeSupportingColor(MaterialTheme.colorScheme.outline)
                             )
                         }
                     }

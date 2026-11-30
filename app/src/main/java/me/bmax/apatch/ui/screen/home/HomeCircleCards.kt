@@ -259,7 +259,7 @@ fun InfoCardCircle(kpState: APApplication.State, apState: APApplication.State) {
                         Text(
                             text = content,
                             style = FolkType.Machine,
-                            color = MaterialTheme.colorScheme.outline,
+                            color = homeSupportingColor(MaterialTheme.colorScheme.outline),
                         )
                     }
                 }
@@ -274,7 +274,7 @@ fun InfoCardCircle(kpState: APApplication.State, apState: APApplication.State) {
                         imageVector = icon,
                         contentDescription = null,
                         modifier = Modifier.size(FolkDimens.Size20),
-                        tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        tint = homeSupportingColor()
                     )
                 }
             )

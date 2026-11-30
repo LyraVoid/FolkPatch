@@ -183,7 +183,7 @@ fun InfoItem(icon: ImageVector, label: String, value: String) {
             imageVector = icon,
             contentDescription = label,
             modifier = Modifier.size(FolkDimens.Size20),
-            tint = MaterialTheme.colorScheme.onSurfaceVariant
+            tint = homeSupportingColor()
         )
         Spacer(Modifier.width(FolkDimens.Size16))
         Column(modifier = Modifier.weight(1f)) {
@@ -191,7 +191,7 @@ fun InfoItem(icon: ImageVector, label: String, value: String) {
             Text(
                 text = value,
                 style = FolkType.Machine,
-                color = MaterialTheme.colorScheme.outline,
+                color = homeSupportingColor(MaterialTheme.colorScheme.outline),
                 maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )

@@ -111,7 +111,7 @@ fun InfoCard(kpState: APApplication.State, apState: APApplication.State) {
                             imageVector = icon,
                             contentDescription = label,
                             modifier = Modifier.size(FolkDimens.Size20),
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            tint = homeSupportingColor(),
                         )
                         Spacer(Modifier.width(FolkDimens.Size16))
                     }
@@ -120,7 +120,7 @@ fun InfoCard(kpState: APApplication.State, apState: APApplication.State) {
                         FolkWrapSafeText(
                             text = content,
                             style = FolkType.Machine,
-                            color = MaterialTheme.colorScheme.outline,
+                            color = homeSupportingColor(MaterialTheme.colorScheme.outline),
                         )
                     }
                 }

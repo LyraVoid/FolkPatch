@@ -1286,6 +1286,8 @@ KernelPatch 需要修补 boot 镜像才能工作喵。
     <string name="my_themes_empty">还没有主题喵</string>
     <string name="my_themes_empty_action">去主题商店逛逛喵</string>
     <string name="my_themes_apply">应用主题喵</string>
+    <string name="theme_preview_light">浅色配色喵</string>
+    <string name="theme_preview_dark">深色配色喵</string>
     <string name="my_themes_delete">删除主题喵</string>
     <string name="my_themes_delete_confirm">真的要删掉这个主题喵？</string>
     <string name="my_themes_deleted">主题删掉了喵</string>

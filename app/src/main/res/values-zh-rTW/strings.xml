@@ -1284,6 +1284,8 @@ KernelPatch 需要修補 boot 映像檔。
     <string name="my_themes_empty">暫無主題</string>
     <string name="my_themes_empty_action">逛逛主題商店</string>
     <string name="my_themes_apply">應用主題</string>
+    <string name="theme_preview_light">淺色配色</string>
+    <string name="theme_preview_dark">深色配色</string>
     <string name="my_themes_delete">刪除主題</string>
     <string name="my_themes_delete_confirm">確定要刪除此主題嗎？</string>
     <string name="my_themes_deleted">主題已刪除</string>
