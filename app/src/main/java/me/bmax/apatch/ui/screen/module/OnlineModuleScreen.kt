@@ -10,12 +10,15 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
@@ -24,7 +27,11 @@ import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.SwapHoriz
-import androidx.compose.material3.AlertDialog
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material3.DropdownMenuGroup
+import androidx.compose.material3.DropdownMenuPopup
+import androidx.compose.material3.MenuDefaults
+import androidx.compose.material3.SelectableDropdownMenuItem
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
@@ -48,9 +55,10 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -61,11 +69,11 @@ import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import com.ramcosta.composedestinations.generated.destinations.InstallScreenDestination
 import me.bmax.apatch.APApplication
 import me.bmax.apatch.R
+import me.bmax.apatch.ui.component.SegmentedColumn
+import me.bmax.apatch.ui.component.folk.ExpressiveDialog
 import me.bmax.apatch.ui.component.folk.FolkLoadingIndicator
 import me.bmax.apatch.ui.component.OnlineModuleCard
 import me.bmax.apatch.ui.component.SearchAppBar
-import me.bmax.apatch.ui.component.WallpaperAwareDropdownMenu
-import me.bmax.apatch.ui.component.WallpaperAwareDropdownMenuItem
 import me.bmax.apatch.ui.component.folk.FolkScaffold
 import me.bmax.apatch.ui.component.rememberSearchAppBarScrollBehavior
 import me.bmax.apatch.ui.viewmodel.OnlineModuleViewModel
@@ -75,7 +83,6 @@ import me.bmax.apatch.util.download
 import me.bmax.apatch.util.ui.showToast
 import me.bmax.apatch.ui.component.folk.FolkStateView
 import me.bmax.apatch.ui.component.folk.FolkStateTone
-import me.bmax.apatch.ui.component.folk.folkGroupColor
 import me.bmax.apatch.ui.theme.tokens.FolkShape
 import androidx.compose.material.icons.outlined.Warning
 
@@ -149,35 +156,47 @@ fun OnlineModuleScreen(navigator: DestinationsNavigator) {
                     )
                 },
                 trailingActions = {
+                    val haptic = LocalHapticFeedback.current
                     IconButton(onClick = { showSourceMenu = true }) {
                         Icon(Icons.Outlined.SwapHoriz, contentDescription = stringResource(R.string.online_module_source_title))
                     }
-                    WallpaperAwareDropdownMenu(
+                    val sources = listOf(
+                        "official" to R.string.online_module_source_official,
+                        "cluster" to R.string.online_module_source_cluster,
+                        "custom" to R.string.online_module_source_custom,
+                    )
+                    DropdownMenuPopup(
                         expanded = showSourceMenu,
-                        onDismissRequest = { showSourceMenu = false }
+                        onDismissRequest = { showSourceMenu = false },
                     ) {
-                        WallpaperAwareDropdownMenuItem(
-                            text = { Text(stringResource(R.string.online_module_source_official)) },
-                            onClick = {
-                                sourceType = "official"
-                                prefs.edit().putString("online_module_source", "official").apply()
-                                showSourceMenu = false
+                        DropdownMenuGroup(shapes = MenuDefaults.groupShapes()) {
+                            sources.forEachIndexed { index, (source, labelRes) ->
+                                SelectableDropdownMenuItem(
+                                    text = { Text(stringResource(labelRes)) },
+                                    selected = sourceType == source,
+                                    onClick = {
+                                        haptic.performHapticFeedback(HapticFeedbackType.VirtualKey)
+                                        showSourceMenu = false
+                                        when (source) {
+                                            "official" -> {
+                                                sourceType = "official"
+                                                prefs.edit().putString("online_module_source", "official").apply()
+                                            }
+                                            "cluster" -> showRepoSelectDialog = true
+                                            else -> showRepoUrlDialog = true
+                                        }
+                                    },
+                                    shapes = MenuDefaults.itemShape(index = index, count = sources.size),
+                                    selectedLeadingIcon = {
+                                        Icon(
+                                            imageVector = Icons.Filled.Check,
+                                            contentDescription = null,
+                                            modifier = Modifier.size(MenuDefaults.LeadingIconSize),
+                                        )
+                                    },
+                                )
                             }
-                        )
-                        WallpaperAwareDropdownMenuItem(
-                            text = { Text(stringResource(R.string.online_module_source_cluster)) },
-                            onClick = {
-                                showSourceMenu = false
-                                showRepoSelectDialog = true
-                            }
-                        )
-                        WallpaperAwareDropdownMenuItem(
-                            text = { Text(stringResource(R.string.online_module_source_custom)) },
-                            onClick = {
-                                showSourceMenu = false
-                                showRepoUrlDialog = true
-                            }
-                        )
+                        }
                     }
                 }
             )
@@ -417,48 +436,67 @@ private fun RepoSelectDialog(
                 onRepoSelected(url)
             }
         )
-    } else {
-        AlertDialog(
-            onDismissRequest = onDismiss,
-            title = { Text(stringResource(R.string.online_module_select_repo)) },
-            text = {
-                if (viewModel.isReposLoading) {
-                    Box(
-                        modifier = Modifier.fillMaxWidth().height(FolkDimens.Size200),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        CircularProgressIndicator(modifier = Modifier.size(FolkDimens.Size36))
-                    }
-                } else {
-                    LazyColumn(
-                        modifier = Modifier.fillMaxWidth(),
-                        verticalArrangement = Arrangement.spacedBy(FolkDimens.Size8)
-                    ) {
-                        items(viewModel.repositories, key = { it.url }) { repo ->
-                            Surface(
-                                modifier = Modifier.fillMaxWidth().clickable {
-                                    onRepoSelected(repo.url)
-                                },
-                                shape = FolkShape.Corner12,
-                                color = folkGroupColor(),
-                            ) {
-                                Column(modifier = Modifier.padding(FolkDimens.Size16)) {
+        return
+    }
+
+    ExpressiveDialog(onDismissRequest = onDismiss) {
+        Column(modifier = Modifier.padding(vertical = FolkDimens.Size24)) {
+            Text(
+                text = stringResource(R.string.online_module_select_repo),
+                style = MaterialTheme.typography.headlineSmall,
+                modifier = Modifier.padding(horizontal = FolkDimens.Size24),
+            )
+            Spacer(Modifier.height(FolkDimens.Size16))
+            when {
+                viewModel.isReposLoading -> Box(
+                    modifier = Modifier.fillMaxWidth().height(120.dp),
+                    contentAlignment = Alignment.Center,
+                ) {
+                    FolkLoadingIndicator()
+                }
+
+                viewModel.repositories.isEmpty() -> Text(
+                    text = stringResource(R.string.online_module_repo_url_title),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    modifier = Modifier.padding(horizontal = FolkDimens.Size24),
+                )
+
+                else -> Column(
+                    modifier = Modifier
+                        .heightIn(max = 420.dp)
+                        .verticalScroll(rememberScrollState()),
+                ) {
+                    SegmentedColumn {
+                        viewModel.repositories.forEach { repo ->
+                            item(repo.url) {
+                                Column(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .clickable { onRepoSelected(repo.url) }
+                                        .padding(
+                                            horizontal = FolkDimens.Size16,
+                                            vertical = FolkDimens.Size12,
+                                        ),
+                                ) {
                                     Row(
                                         modifier = Modifier.fillMaxWidth(),
                                         horizontalArrangement = Arrangement.SpaceBetween,
-                                        verticalAlignment = Alignment.CenterVertically
+                                        verticalAlignment = Alignment.CenterVertically,
                                     ) {
                                         Text(
                                             text = repo.name,
-                                            style = MaterialTheme.typography.titleSmall,
-                                            fontWeight = FontWeight.Bold,
-                                            modifier = Modifier.weight(1f)
+                                            style = MaterialTheme.typography.titleMedium,
+                                            modifier = Modifier.weight(1f),
                                         )
                                         if (repo.modulesCount > 0) {
                                             Text(
-                                                text = stringResource(R.string.online_module_module_count, repo.modulesCount),
+                                                text = stringResource(
+                                                    R.string.online_module_module_count,
+                                                    repo.modulesCount,
+                                                ),
                                                 style = MaterialTheme.typography.labelSmall,
-                                                color = MaterialTheme.colorScheme.primary
+                                                color = MaterialTheme.colorScheme.primary,
                                             )
                                         }
                                     }
@@ -469,7 +507,7 @@ private fun RepoSelectDialog(
                                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                                             maxLines = 2,
                                             overflow = TextOverflow.Ellipsis,
-                                            modifier = Modifier.padding(top = FolkDimens.Size4)
+                                            modifier = Modifier.padding(top = FolkDimens.Size4),
                                         )
                                     }
                                 }
@@ -477,18 +515,22 @@ private fun RepoSelectDialog(
                         }
                     }
                 }
-            },
-            confirmButton = {
+            }
+            Spacer(Modifier.height(FolkDimens.Size8))
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(horizontal = FolkDimens.Size16),
+                horizontalArrangement = Arrangement.End,
+            ) {
                 TextButton(onClick = { showManualInput = true }) {
                     Text(stringResource(R.string.online_module_enter_url_manually))
                 }
-            },
-            dismissButton = {
                 TextButton(onClick = onDismiss) {
                     Text(stringResource(R.string.cancel))
                 }
             }
-        )
+        }
     }
 }
 
@@ -499,35 +541,37 @@ private fun RepoUrlDialog(
     onConfirm: (String) -> Unit
 ) {
     var inputUrl by remember { mutableStateOf(initialUrl) }
-    val isValid = inputUrl.isNotBlank() && (inputUrl.startsWith("http://") || inputUrl.startsWith("https://"))
+    val isValid = inputUrl.isNotBlank() &&
+        (inputUrl.startsWith("http://") || inputUrl.startsWith("https://"))
 
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.online_module_repo_url_title)) },
-        text = {
+    ExpressiveDialog(onDismissRequest = onDismiss) {
+        Column(modifier = Modifier.padding(FolkDimens.Size24)) {
+            Text(
+                text = stringResource(R.string.online_module_repo_url_title),
+                style = MaterialTheme.typography.headlineSmall,
+            )
+            Spacer(Modifier.height(FolkDimens.Size16))
             OutlinedTextField(
                 value = inputUrl,
                 onValueChange = { inputUrl = it },
                 label = { Text(stringResource(R.string.online_module_repo_url_hint)) },
                 singleLine = true,
-                modifier = Modifier.fillMaxWidth()
+                modifier = Modifier.fillMaxWidth(),
             )
-        },
-        confirmButton = {
-            TextButton(
-                onClick = { onConfirm(inputUrl) },
-                enabled = isValid,
-                colors = ButtonDefaults.textButtonColors()
+            Spacer(Modifier.height(FolkDimens.Size16))
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.End,
             ) {
-                Text(stringResource(android.R.string.ok))
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) {
-                Text(stringResource(R.string.cancel))
+                TextButton(onClick = onDismiss) {
+                    Text(stringResource(R.string.cancel))
+                }
+                TextButton(onClick = { onConfirm(inputUrl) }, enabled = isValid) {
+                    Text(stringResource(android.R.string.ok))
+                }
             }
         }
-    )
+    }
 }
 
 @Composable
