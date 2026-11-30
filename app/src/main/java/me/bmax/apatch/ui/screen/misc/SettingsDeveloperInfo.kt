@@ -3,6 +3,7 @@ package me.bmax.apatch.ui.screen.misc
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import me.bmax.apatch.ui.component.folk.folkInsetColor
 import me.bmax.apatch.ui.component.folk.folkOverlayColor
+import me.bmax.apatch.ui.component.folk.folkOverlayContentColor
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -59,6 +60,7 @@ fun DeveloperInfo(
         ModalBottomSheet(
             sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
             containerColor = folkOverlayColor(),
+            contentColor = folkOverlayContentColor(),
             onDismissRequest = onDismissRequest
         ) {
             Column(

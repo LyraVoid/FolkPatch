@@ -49,6 +49,7 @@ object FontConfig {
     private const val KEY_FONT_MODE = "font_mode"
     private const val KEY_CUSTOM_FONT_ENABLED = "custom_font_enabled"
     private const val KEY_CUSTOM_FONT_PATH = "custom_font_path"
+    private const val KEY_DEFAULT_NORMALIZED = "font_default_normalized"
     private const val TAG = "FontConfig"
 
     var fontMode: FontMode by mutableStateOf(FontMode.SYSTEM_DEFAULT)
@@ -79,6 +80,18 @@ object FontConfig {
         fontMode = storedMode ?: if (legacyEnabled) FontMode.CUSTOM else FontMode.SYSTEM_DEFAULT
         isCustomFontEnabled = fontMode == FontMode.CUSTOM
         var needsPersist = storedMode == null
+
+        // The bundled handwriting font draws Latin and kana with a thin, uneven stroke, so the
+        // platform font is the default here as it is in the reference manager. An APP_DEFAULT
+        // inherited from the old default is reset once; picking it again stays picked.
+        if (!prefs.getBoolean(KEY_DEFAULT_NORMALIZED, false)) {
+            if (fontMode == FontMode.APP_DEFAULT) {
+                fontMode = FontMode.SYSTEM_DEFAULT
+                isCustomFontEnabled = false
+                needsPersist = true
+            }
+            prefs.edit().putBoolean(KEY_DEFAULT_NORMALIZED, true).apply()
+        }
 
         // Migration: If enabled but no filename, try to migrate from old fixed filename
         if (isCustomFontEnabled && customFontFilename == null) {

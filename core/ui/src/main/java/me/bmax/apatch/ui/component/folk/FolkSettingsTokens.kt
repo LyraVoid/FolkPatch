@@ -127,6 +127,10 @@ fun folkOverlayColor(): Color =
     LocalFolkWallpaperTokens.current?.overlay?.fill ?: FolkTheme.palette.groupedInset
 
 @Composable
+fun folkOverlayContentColor(): Color =
+    LocalFolkWallpaperTokens.current?.overlay?.contentColor ?: MaterialTheme.colorScheme.onSurface
+
+@Composable
 fun folkSectionTitleColor(): Color = MaterialTheme.colorScheme.primary.copy(alpha = 0.9f)
 
 @Composable

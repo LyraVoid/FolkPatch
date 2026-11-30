@@ -58,6 +58,7 @@ import kotlin.math.roundToInt
 import androidx.compose.ui.semantics.Role
 import me.bmax.apatch.ui.theme.tokens.FolkShape
 import me.bmax.apatch.ui.component.folk.folkOverlayColor
+import me.bmax.apatch.ui.component.folk.folkOverlayContentColor
 import me.bmax.apatch.ui.theme.tokens.ContinuousCornerShape
 
 /** Square size the avatar is decoded at, in pixels. */
@@ -101,6 +102,7 @@ fun ProfileEditSheet(
         sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true),
         shape = ContinuousCornerShape(topStart = FolkDimens.Size28, topEnd = FolkDimens.Size28),
         containerColor = folkOverlayColor(),
+            contentColor = folkOverlayContentColor(),
         dragHandle = { BottomSheetDefaults.DragHandle() },
     ) {
         Column(
