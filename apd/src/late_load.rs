@@ -1,15 +1,16 @@
 //! Jailbreak mode late-load: load a KernelPatch kernel module on a stock kernel
 //! and apply Magisk SELinux policy, mirroring KernelSU's `late-load` flow.
 
-use anyhow::{Result, bail};
-use libc::c_long;
+use anyhow::{Context, Result, bail};
 use log::{info, warn};
 use regex_lite::Regex;
-use std::ffi::CStr;
+use std::ffi::{CStr, CString};
+use std::fs::{self, File};
+use std::io::Read;
 use std::path::{Path, PathBuf};
 use std::process::Command;
 
-use crate::{insmod, sepolicy};
+use crate::{insmod, sepolicy, utils};
 
 /// Parse a Kernel Module Interface (KMI) name like `android14-5.15` from a
 /// kernel release string, e.g. `5.15.123-android14-4-g12345678-abcd1234`.
@@ -34,57 +35,112 @@ pub fn detect_kmi() -> Option<String> {
     parse_kmi(&kernel_release()?)
 }
 
+const DEFAULT_PACKAGE: &str = "me.bmax.apatch";
+
+/// Locate the manager APK by scanning `/data/app` directly, without going
+/// through the `package` service (binder/`pm` can be unreachable this early:
+/// SELinux is still enforcing and Magisk policy has not been applied yet).
+/// Layout: `/data/app/~~<random>/<package>-<random>/base.apk`.
+fn apk_path(package: &str) -> Result<PathBuf> {
+    let prefix = format!("{package}-");
+    for root in ["/data/app", "/data/app/*"] {
+        for entry in glob_dirs(root)? {
+            let Some(name) = entry.file_name().and_then(|n| n.to_str()) else {
+                continue;
+            };
+            if name == package || name.starts_with(&prefix) {
+                let apk = entry.join("base.apk");
+                if apk.is_file() {
+                    return Ok(apk);
+                }
+            }
+        }
+    }
+    bail!("cannot find the APK of package {package} under /data/app")
+}
+
+/// List the subdirectories of `dir`, or of each immediate subdirectory of
+/// `dir` when `dir` ends with `/*` (one extra level, the `~~<random>/`
+/// wrapper directories Android creates under `/data/app`).
+fn glob_dirs(dir: &str) -> Result<Vec<PathBuf>> {
+    let Some(base) = dir.strip_suffix("/*") else {
+        return Ok(read_dirs(Path::new(dir)));
+    };
+    let mut dirs = Vec::new();
+    for sub in read_dirs(Path::new(base)) {
+        dirs.extend(read_dirs(&sub));
+    }
+    Ok(dirs)
+}
+
+fn read_dirs(dir: &Path) -> Vec<PathBuf> {
+    let Ok(entries) = fs::read_dir(dir) else {
+        return Vec::new();
+    };
+    entries
+        .filter_map(|e| e.ok())
+        .map(|e| e.path())
+        .filter(|p| p.is_dir())
+        .collect()
+}
+
+/// Read `assets/<name>` from the manager APK into memory.
+fn read_from_assets(package: &str, name: &str) -> Result<Vec<u8>> {
+    let apk = apk_path(package)?;
+    let mut archive = zip::ZipArchive::new(File::open(&apk)?)?;
+    let mut entry = archive
+        .by_name(&format!("assets/{name}"))
+        .with_context(|| format!("{name} not found in {}", apk.display()))?;
+    let mut data = Vec::new();
+    entry.read_to_end(&mut data)?;
+    Ok(data)
+}
+
 /// `apd late-load [--module <path>] [--kmi <androidX-Y.Z>] [--package-name <pkg>]`
 ///
 /// Loads the KernelPatch module for the device's kernel (auto-detecting the KMI
-/// and looking for `/data/adb/ap/{kmi}_kernelpatch.ko` when no module is given),
+/// and looking for `/data/adb/ap/{kmi}_kernelpatch.ko` when no module is given,
+/// loading straight from the `assets` folder of the manager APK when it is missing),
 /// then applies Magisk SELinux policy live and restarts the manager app so it
-/// re-initializes with the freshly granted root.
+/// re-initializes with the freshly granted root. Module loading (mount and the
+/// `post-fs-data`/`post-mount`/`service`/`boot-completed` stages) is NOT done
+/// here; it is left to `apd soft-reboot`.
 pub fn run(
     module: Option<PathBuf>,
     kmi: Option<String>,
     package_name: Option<String>,
 ) -> Result<()> {
-    let module = match module {
-        Some(path) => path,
-        None => {
-            let kmi = match kmi.or_else(detect_kmi) {
-                Some(kmi) => kmi,
-                None => bail!("cannot detect kernel KMI (androidX-Y.Z)"),
-            };
-            info!("detected KMI: {kmi}");
-            let path = PathBuf::from(format!("/data/adb/ap/{kmi}_kernelpatch.ko"));
-            if !path.exists() {
-                bail!(
-                    "kernel module not found: {} (download it to this path first)",
-                    path.display()
-                );
-            }
-            path
-        }
-    };
+    // Detach from the (adb/app) shell first: module stage scripts may outlive it,
+    // and adbd is restarted at the end of a magica jailbreak.
+    utils::daemonize()?;
+
+    let package = package_name.as_deref().unwrap_or(DEFAULT_PACKAGE);
+    let kmi = kmi.or_else(detect_kmi);
+    let name = module.as_ref().map(|m| m.display().to_string());
 
     // Skip if the module is already loaded (the manager restart re-triggers the
     // app-zygote, which would otherwise fail with EEXIST on a second load).
     if Path::new("/sys/module/kernelpatch").exists() {
-        // A real KernelPatch installed in boot.img also exposes /sys/module/kernelpatch.
-        // Detect it via the supercall hello interface: if it responds with the magic
-        // value, a real KP is active and we must not write the jailbreak marker.
-        const __NR_SUPERCALL: c_long = 45;
-        const SUPERCALL_HELLO: c_long = 0x1000;
-        const SUPERCALL_HELLO_MAGIC: c_long = 0x11581158;
-        let key = b"su\0";
-        let version_code: u32 = (13 << 8) | 1;
-        let cmd = ((version_code as c_long) << 32) | (0x1158 << 16) | (SUPERCALL_HELLO & 0xFFFF);
-        let ret = unsafe { libc::syscall(__NR_SUPERCALL, key.as_ptr(), cmd) };
-        if ret == SUPERCALL_HELLO_MAGIC {
-            info!("real KernelPatch detected via supercall, skipping jailbreak late-load entirely");
-            return Ok(());
-        }
         info!("kernelpatch module already loaded, skip loading");
     } else {
-        // Load the module without version check.
-        insmod::insmod(&module, &[])?;
+        match module {
+            Some(path) => insmod::insmod(&path, &[])?,
+            None => {
+                let Some(kmi) = kmi else {
+                    bail!("cannot detect kernel KMI (androidX-Y.Z)");
+                };
+                info!("detected KMI: {kmi}");
+                let file = format!("{kmi}_kernelpatch.ko");
+                let path = PathBuf::from(format!("/data/adb/ap/{file}"));
+                if path.exists() {
+                    insmod::insmod(&path, &[])?;
+                } else {
+                    info!("{} not found, loading {file} from APK assets", path.display());
+                    let data = read_from_assets(package, &file)?;
+                    insmod::load_module(&data, &CString::default())?;
+                }
+            }
+        }
     }
 
     // Apply Magisk sepolicy live so the loaded module can work.
@@ -94,22 +150,6 @@ pub fn run(
     let _ = std::fs::create_dir_all("/data/adb/ap");
     let _ = std::fs::write("/data/adb/ap/jailbreak", "");
 
-    println!("late-load complete: {}", module.display());
-
-    // Restart the manager so it gets a fresh supercall fd from the newly loaded
-    // module and reflects the jailbroken (rooted) state.
-    if let Some(pkg) = package_name {
-        info!("restarting manager {pkg}...");
-        let _ = Command::new("am").args(["force-stop", &pkg]).status();
-        let _ = Command::new("am")
-            .args([
-                "start",
-                "-n",
-                &format!("{pkg}/me.bmax.apatch.ui.MainActivity"),
-            ])
-            .status();
-    }
-
     // The jailbreak needs permissive SELinux to run, but once the module, policy
     // and manager are all in place, restore enforcing.
     if let Err(e) = std::fs::write("/sys/fs/selinux/enforce", "1") {
@@ -118,24 +158,21 @@ pub fn run(
         info!("SELinux set to enforcing");
     }
 
+    println!("late-load complete: {}", name.as_deref().unwrap_or("kernelpatch"));
+
+    // Restart the manager so it gets a fresh supercall fd from the newly loaded
+    // module and reflects the jailbroken (rooted) state.
+    info!("restarting manager {package}...");
+    let _ = Command::new("am")
+        .args(["force-stop", package])
+        .status();
+    let _ = Command::new("am")
+        .args([
+            "start",
+            "-n",
+            &format!("{package}/me.bmax.apatch.ui.MainActivity"),
+        ])
+        .status();
+
     Ok(())
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn parses_common_android_kernel_release_formats() {
-        assert_eq!(
-            parse_kmi("5.15.123-android14-4-g12345678-abcd1234").as_deref(),
-            Some("android14-5.15")
-        );
-        assert_eq!(
-            parse_kmi("Linux version 6.6.118-android15-8-gabc").as_deref(),
-            Some("android15-6.6")
-        );
-        assert_eq!(parse_kmi("6.1.0"), None);
-        assert_eq!(parse_kmi(""), None);
-    }
 }

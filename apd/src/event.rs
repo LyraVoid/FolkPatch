@@ -802,9 +802,28 @@ pub fn soft_reboot(superkey: Option<String>) -> Result<()> {
     }
 
     info!("services");
-    on_services(superkey)?;
+    on_services(superkey.clone())?;
+
+    // A real boot fires boot-completed once the framework is up; do the same.
+    wait_boot_completed(Duration::from_secs(120));
+    run_stage("boot-completed", superkey, false);
+    run_uid_monitor();
 
     Ok(())
+}
+
+/// Block until `sys.boot_completed` is `1`, or `timeout` elapses.
+fn wait_boot_completed(timeout: Duration) {
+    let step = Duration::from_secs(1);
+    let mut waited = Duration::ZERO;
+    while utils::getprop("sys.boot_completed").as_deref() != Some("1") {
+        if waited >= timeout {
+            warn!("sys.boot_completed not set after {timeout:?}, run boot-completed anyway");
+            return;
+        }
+        thread::sleep(step);
+        waited += step;
+    }
 }
 
 #[cfg(test)]
