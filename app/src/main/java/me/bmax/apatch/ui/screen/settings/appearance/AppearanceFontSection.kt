@@ -3,8 +3,8 @@ package me.bmax.apatch.ui.screen.settings.appearance
 import android.content.ActivityNotFoundException
 import androidx.activity.result.ActivityResultLauncher
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Delete
-import androidx.compose.material.icons.outlined.FontDownload
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.FontDownload
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
@@ -62,7 +62,7 @@ fun AppearanceFontSection(
         if (fontMode == FontMode.CUSTOM) {
             item(key = "appearance_select_font") {
                 SegmentedValueItem(
-                    icon = Icons.Outlined.FontDownload,
+                    icon = Icons.Filled.FontDownload,
                     title = stringResource(id = R.string.settings_select_font_file),
                     onClick = {
                         try {
@@ -88,7 +88,7 @@ fun AppearanceFontSection(
                     val clearFontTitle = stringResource(id = R.string.settings_clear_font)
                     val clearFontConfirm = context.getString(R.string.settings_clear_font_confirm)
                     SegmentedValueItem(
-                        icon = Icons.Outlined.Delete,
+                        icon = Icons.Filled.Delete,
                         title = clearFontTitle,
                         onClick = {
                             clearFontDialog.showConfirm(

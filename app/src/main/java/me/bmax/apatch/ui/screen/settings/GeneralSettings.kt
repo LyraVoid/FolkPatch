@@ -18,6 +18,7 @@ import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import me.bmax.apatch.APApplication
 import me.bmax.apatch.Natives
 import me.bmax.apatch.R
+import me.bmax.apatch.util.LauncherIconUtils
 import me.bmax.apatch.ui.component.UpdateDialog
 import me.bmax.apatch.ui.component.folk.navOrigin
 import me.bmax.apatch.ui.component.folk.folkGroupColor
@@ -94,21 +95,6 @@ fun GeneralSettingsContent(
 
     val appTitleTitle = stringResource(id = R.string.settings_app_title)
     var currentAppTitle by remember { mutableStateOf(prefs.getString("app_title", "folkpatch") ?: "folkpatch") }
-    val appTitleLabel = when (currentAppTitle) {
-        "custom" -> remember { prefs.getString("custom_app_title", "FolkPatch") } ?: stringResource(R.string.app_title_custom)
-        "fpatch" -> stringResource(R.string.app_title_fpatch)
-        "apatch_folk" -> stringResource(R.string.app_title_apatch_folk)
-        "apatchx" -> stringResource(R.string.app_title_apatchx)
-        "apatch" -> stringResource(R.string.app_title_apatch)
-        "kernelpatch" -> stringResource(R.string.app_title_kernelpatch)
-        "kernelsu" -> stringResource(R.string.app_title_kernelsu)
-        "supersu" -> stringResource(R.string.app_title_supersu)
-        "folksu" -> stringResource(R.string.app_title_fpatch)
-        "superuser" -> stringResource(R.string.app_title_superuser)
-        "superpatch" -> stringResource(R.string.app_title_superpatch)
-        "magicpatch" -> stringResource(R.string.app_title_magicpatch)
-        else -> stringResource(R.string.app_title_folkpatch)
-    }
 
     val customAppTitleTitle = stringResource(id = R.string.settings_custom_app_title)
     var currentCustomAppTitle by remember { mutableStateOf(prefs.getString("custom_app_title", "FolkPatch") ?: "FolkPatch") }
@@ -136,9 +122,7 @@ fun GeneralSettingsContent(
     val showUpdateDialog = remember { mutableStateOf(false) }
     val showResetSuPathDialog = remember { mutableStateOf(false) }
     val showCleanStorageDialog = remember { mutableStateOf(false) }
-    val showAppTitleDialog = remember { mutableStateOf(false) }
     val showCustomAppTitleDialog = remember { mutableStateOf(false) }
-    val showDesktopAppNameDialog = remember { mutableStateOf(false) }
     val showAppListLoadingSchemeDialog = remember { mutableStateOf(false) }
     val showNewAppProfileModeDialog = remember { mutableStateOf(false) }
     val showSELinuxModeDialog = remember { mutableStateOf(false) }
@@ -347,15 +331,21 @@ fun GeneralSettingsContent(
         flat = flat,
         highlightKey = highlightKey,
         appTitleTitle = appTitleTitle,
-        appTitleLabel = appTitleLabel,
         currentAppTitle = currentAppTitle,
-        showAppTitleDialog = showAppTitleDialog,
+        onAppTitleSelected = { title ->
+            prefs.edit { putString("app_title", title) }
+            currentAppTitle = title
+        },
         customAppTitleTitle = customAppTitleTitle,
         currentCustomAppTitle = currentCustomAppTitle,
         showCustomAppTitleDialog = showCustomAppTitleDialog,
         desktopAppNameTitle = desktopAppNameTitle,
         currentDesktopAppName = currentDesktopAppName,
-        showDesktopAppNameDialog = showDesktopAppNameDialog,
+        onDesktopAppNameSelected = { name ->
+            prefs.edit { putString("desktop_app_name", name) }
+            currentDesktopAppName = name
+            LauncherIconUtils.applySaved(context)
+        },
     )
 
     GeneralMaintenanceSection(
@@ -392,21 +382,9 @@ fun GeneralSettingsContent(
         )
     }
 
-    if (showAppTitleDialog.value) {
-        AppTitleChooseDialog(showAppTitleDialog) { newTitle ->
-            currentAppTitle = newTitle
-        }
-    }
-
     if (showCustomAppTitleDialog.value) {
         CustomAppTitleDialog(showCustomAppTitleDialog, snackBarHost) { newTitle ->
             currentCustomAppTitle = newTitle
-        }
-    }
-
-    if (showDesktopAppNameDialog.value) {
-        DesktopAppNameChooseDialog(showDesktopAppNameDialog) { newName ->
-            currentDesktopAppName = newName
         }
     }
 

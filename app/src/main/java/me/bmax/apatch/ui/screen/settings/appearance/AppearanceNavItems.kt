@@ -33,7 +33,7 @@ import me.bmax.apatch.ui.component.folk.FolkSettingsDimens
 import me.bmax.apatch.ui.component.SegmentedSliderItem
 import me.bmax.apatch.ui.component.SegmentedSwitchItem
 import androidx.compose.foundation.layout.*
-import androidx.compose.material.icons.outlined.*
+import androidx.compose.material.icons.rounded.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import android.content.Context
@@ -80,7 +80,7 @@ fun SegmentedColumnScope.appearanceNavItems(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    Icon(imageVector = Icons.Outlined.Navigation, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(FolkDimens.Size24))
+                    Icon(imageVector = Icons.Rounded.Navigation, contentDescription = null, tint = MaterialTheme.colorScheme.onSurfaceVariant, modifier = Modifier.size(FolkDimens.Size24))
                     Spacer(Modifier.width(FolkDimens.Size16))
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
@@ -95,7 +95,7 @@ fun SegmentedColumnScope.appearanceNavItems(
                         )
                     }
                     Icon(
-                        imageVector = Icons.Outlined.KeyboardArrowDown,
+                        imageVector = Icons.Rounded.KeyboardArrowDown,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
                         modifier = Modifier
@@ -147,7 +147,7 @@ fun SegmentedColumnScope.appearanceNavItems(
 
     item(key = "appearance_nav_scheme") {
         SegmentedChoiceMenu(
-            icon = Icons.Outlined.Menu,
+            icon = Icons.Rounded.SpaceDashboard,
             title = stringResource(R.string.settings_nav_scheme),
             choices = listOf(
                 "floating" to stringResource(R.string.settings_nav_mode_floating),
@@ -171,7 +171,7 @@ fun SegmentedColumnScope.appearanceNavItems(
                 onDispose { prefs.unregisterOnSharedPreferenceChangeListener(listener) }
             }
             SegmentedChoiceMenu(
-                icon = Icons.Outlined.ViewStream,
+                icon = Icons.Rounded.Style,
                 title = stringResource(R.string.settings_floating_bar_style),
                 choices = listOf(
                     FloatingBarConfig.STYLE_STANDARD to stringResource(R.string.settings_bottom_bar_standard),
@@ -183,7 +183,7 @@ fun SegmentedColumnScope.appearanceNavItems(
         }
         item(key = "appearance_navbar_glass") {
             SegmentedSwitchItem(
-                icon = Icons.Outlined.AutoAwesome,
+                icon = Icons.Rounded.BlurOn,
                 title = stringResource(id = R.string.settings_navbar_glass_effect),
                 summary = stringResource(id = R.string.settings_navbar_glass_effect_summary),
                 checked = BackgroundConfig.isNavBarGlassEnabled,
@@ -224,7 +224,7 @@ fun SegmentedColumnScope.appearanceNavItems(
 
             item(key = "appearance_navbar_glass_specular") {
                 SegmentedSwitchItem(
-                    icon = Icons.Outlined.LensBlur,
+                    icon = Icons.Rounded.LensBlur,
                     title = stringResource(id = R.string.settings_navbar_glass_specular),
                     summary = stringResource(id = R.string.settings_navbar_glass_specular_summary),
                     checked = BackgroundConfig.isNavBarGlassSpecularEnabled,
@@ -237,7 +237,7 @@ fun SegmentedColumnScope.appearanceNavItems(
 
             item(key = "appearance_navbar_glass_glow") {
                 SegmentedSwitchItem(
-                    icon = Icons.Outlined.Grain,
+                    icon = Icons.Rounded.Grain,
                     title = stringResource(id = R.string.settings_navbar_glass_inner_glow),
                     summary = stringResource(id = R.string.settings_navbar_glass_inner_glow_summary),
                     checked = BackgroundConfig.isNavBarGlassInnerGlowEnabled,
@@ -250,7 +250,7 @@ fun SegmentedColumnScope.appearanceNavItems(
 
             item(key = "appearance_navbar_glass_border") {
                 SegmentedSwitchItem(
-                    icon = Icons.Outlined.BorderStyle,
+                    icon = Icons.Rounded.BorderStyle,
                     title = stringResource(id = R.string.settings_navbar_glass_border),
                     summary = stringResource(id = R.string.settings_navbar_glass_border_summary),
                     checked = BackgroundConfig.isNavBarGlassBorderEnabled,
@@ -267,7 +267,7 @@ fun SegmentedColumnScope.appearanceNavItems(
         if (!BackgroundConfig.isNavBarGlassEnabled) {
             item(key = "appearance_compact_rounded_bar") {
                 SegmentedSwitchItem(
-                    icon = Icons.Outlined.RoundedCorner,
+                    icon = Icons.Rounded.RoundedCorner,
                     title = stringResource(id = R.string.settings_compact_rounded_bar),
                     summary = stringResource(id = R.string.settings_compact_rounded_bar_summary),
                     checked = FloatingBarConfig.isCompactRoundedStyle,
@@ -281,7 +281,7 @@ fun SegmentedColumnScope.appearanceNavItems(
 
         item(key = "appearance_floating_auto_hide") {
             SegmentedSwitchItem(
-                icon = Icons.Outlined.VisibilityOff,
+                icon = Icons.Rounded.VisibilityOff,
                 title = stringResource(id = R.string.settings_floating_auto_hide),
                 summary = stringResource(id = R.string.settings_floating_auto_hide_summary),
                 checked = floatingAutoHide,
@@ -294,7 +294,7 @@ fun SegmentedColumnScope.appearanceNavItems(
 
         item(key = "appearance_floating_swipe_hide") {
             SegmentedSwitchItem(
-                icon = Icons.Outlined.Swipe,
+                icon = Icons.Rounded.Swipe,
                 title = stringResource(id = R.string.settings_floating_swipe_hide),
                 summary = stringResource(id = R.string.settings_floating_swipe_hide_summary),
                 checked = floatingSwipeHide,

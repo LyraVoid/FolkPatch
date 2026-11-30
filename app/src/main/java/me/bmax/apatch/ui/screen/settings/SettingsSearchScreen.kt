@@ -1,6 +1,5 @@
 package me.bmax.apatch.ui.screen.settings
 
-import androidx.compose.material.icons.outlined.Fingerprint
 
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import androidx.compose.foundation.clickable
@@ -19,17 +18,16 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
-import androidx.compose.material.icons.outlined.SearchOff
-import androidx.compose.material.icons.outlined.Brush
-import androidx.compose.material.icons.outlined.CloudUpload
-import androidx.compose.material.icons.outlined.Extension
-import androidx.compose.material.icons.outlined.Handyman
-import androidx.compose.material.icons.outlined.LibraryMusic
-import androidx.compose.material.icons.outlined.Lock
-import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material.icons.outlined.Settings
-import androidx.compose.material.icons.outlined.TouchApp
+import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
+import androidx.compose.material.icons.filled.Backup
+import androidx.compose.material.icons.filled.Brush
+import androidx.compose.material.icons.filled.Fingerprint
+import androidx.compose.material.icons.filled.Handyman
+import androidx.compose.material.icons.filled.MusicNote
+import androidx.compose.material.icons.filled.SearchOff
+import androidx.compose.material.icons.filled.Security
+import androidx.compose.material.icons.filled.Settings
+import androidx.compose.material.icons.filled.TouchApp
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -149,7 +147,7 @@ internal fun SettingsSearchResults(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(contentPadding),
-            icon = Icons.Outlined.SearchOff,
+            icon = Icons.Filled.SearchOff,
         )
         return
     }
@@ -269,7 +267,7 @@ private fun SettingsSearchResultRow(
         }
         Spacer(Modifier.width(FolkSettingsDimens.TrailingSpacing))
         Icon(
-            Icons.AutoMirrored.Outlined.KeyboardArrowRight,
+            Icons.AutoMirrored.Filled.KeyboardArrowRight,
             contentDescription = null,
             tint = MaterialTheme.colorScheme.onSurfaceVariant,
             modifier = Modifier.size(FolkSettingsDimens.ChevronSize),
@@ -290,13 +288,12 @@ private fun highlightedText(text: String, ranges: List<IntRange>): AnnotatedStri
     }
 
 internal fun categoryIcon(category: SettingCategory): ImageVector = when (category) {
-    SettingCategory.HUB -> Icons.Outlined.Settings
-    SettingCategory.GENERAL -> Icons.Outlined.Settings
-    SettingCategory.APPEARANCE -> Icons.Outlined.Brush
-    SettingCategory.BEHAVIOR -> Icons.Outlined.TouchApp
-    SettingCategory.FUNCTION -> Icons.Outlined.Handyman
-    SettingCategory.SECURITY -> Icons.Outlined.Lock
-    SettingCategory.BACKUP -> Icons.Outlined.CloudUpload
-    SettingCategory.AUTHENTICATION -> Icons.Outlined.Fingerprint
-    SettingCategory.MULTIMEDIA -> Icons.Outlined.LibraryMusic
+    SettingCategory.HUB, SettingCategory.GENERAL -> Icons.Filled.Settings
+    SettingCategory.APPEARANCE -> Icons.Filled.Brush
+    SettingCategory.BEHAVIOR -> Icons.Filled.TouchApp
+    SettingCategory.FUNCTION -> Icons.Filled.Handyman
+    SettingCategory.SECURITY -> Icons.Filled.Security
+    SettingCategory.BACKUP -> Icons.Filled.Backup
+    SettingCategory.AUTHENTICATION -> Icons.Filled.Fingerprint
+    SettingCategory.MULTIMEDIA -> Icons.Filled.MusicNote
 }

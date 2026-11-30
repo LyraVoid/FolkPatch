@@ -3,9 +3,9 @@ package me.bmax.apatch.ui.screen.settings.appearance
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.ShoppingBag
-import androidx.compose.material.icons.outlined.FileDownload
-import androidx.compose.material.icons.outlined.FileUpload
-import androidx.compose.material.icons.outlined.RestartAlt
+import androidx.compose.material.icons.filled.FileDownload
+import androidx.compose.material.icons.filled.FileUpload
+import androidx.compose.material.icons.filled.RestartAlt
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.MutableState
@@ -42,7 +42,7 @@ fun AppearanceThemeSection(
     SegmentedColumn(flat = flat, highlightKey = highlightKey) {
         item(key = "appearance_save_theme") {
             SegmentedValueItem(
-                icon = Icons.Outlined.FileDownload,
+                icon = Icons.Filled.FileDownload,
                 title = stringResource(R.string.settings_save_theme),
                 onClick = { showExportDialog.value = true },
             )
@@ -50,7 +50,7 @@ fun AppearanceThemeSection(
 
         item(key = "appearance_import_theme") {
             SegmentedValueItem(
-                icon = Icons.Outlined.FileUpload,
+                icon = Icons.Filled.FileUpload,
                 title = stringResource(R.string.settings_import_theme),
                 onClick = { showFilePicker.value = true },
             )
@@ -72,7 +72,7 @@ fun AppearanceThemeSection(
             val title = stringResource(R.string.settings_reset_theme)
             val confirmation = stringResource(R.string.settings_reset_theme_confirm)
             SegmentedValueItem(
-                icon = Icons.Outlined.RestartAlt,
+                icon = Icons.Filled.RestartAlt,
                 title = title,
                 onClick = { resetThemeDialog.showConfirm(title = title, content = confirmation) },
             )

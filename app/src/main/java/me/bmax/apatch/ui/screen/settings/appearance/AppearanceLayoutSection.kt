@@ -1,7 +1,7 @@
 package me.bmax.apatch.ui.screen.settings.appearance
 
-import androidx.compose.material.icons.automirrored.outlined.LabelOff
-import androidx.compose.material.icons.automirrored.outlined.ViewList
+import androidx.compose.material.icons.automirrored.rounded.LabelOff
+import androidx.compose.material.icons.automirrored.filled.ViewList
 import android.content.ActivityNotFoundException
 import android.net.Uri
 import me.bmax.apatch.util.ui.showToast
@@ -25,10 +25,12 @@ import me.bmax.apatch.ui.component.SegmentedSliderItem
 import me.bmax.apatch.ui.component.SegmentedSwitchItem
 import me.bmax.apatch.ui.component.SegmentedValueItem
 import me.bmax.apatch.ui.component.SegmentedChoiceMenu
-import androidx.compose.material.icons.filled.ViewAgenda
 import androidx.compose.material.icons.filled.GridView
+import androidx.compose.material.icons.filled.Badge
+import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.rounded.Image
+import androidx.compose.material.icons.rounded.SpaceDashboard
 import me.bmax.apatch.ui.LayoutVariant
-import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 
@@ -97,7 +99,7 @@ fun AppearanceLayoutSection(
                 "stats" to stringResource(R.string.settings_home_layout_stats),
             )
             SegmentedChoiceMenu(
-                icon = Icons.Outlined.Dashboard,
+                icon = Icons.Filled.GridView,
                 title = stringResource(R.string.settings_home_layout_style),
                 choices = choices,
                 selected = currentStyle?.takeIf { style -> choices.any { it.first == style } } ?: "default",
@@ -107,7 +109,7 @@ fun AppearanceLayoutSection(
 
         item(key = "appearance_stats_top_layout", visible = isStatsLayout) {
             SegmentedChoiceMenu(
-                icon = Icons.Filled.GridView,
+                icon = Icons.Rounded.SpaceDashboard,
                 title = stringResource(R.string.settings_stats_top_layout),
                 choices = listOf(
                     "list" to stringResource(R.string.settings_stats_top_layout_list),
@@ -120,7 +122,7 @@ fun AppearanceLayoutSection(
 
         item(key = "appearance_layout_variant") {
             SegmentedChoiceMenu(
-                icon = Icons.Filled.ViewAgenda,
+                icon = Icons.Rounded.SpaceDashboard,
                 title = stringResource(R.string.settings_layout_variant),
                 summary = stringResource(R.string.settings_layout_variant_summary),
                 choices = LayoutVariant.supported.map { variant ->
@@ -136,7 +138,7 @@ fun AppearanceLayoutSection(
 
         item(key = "appearance_list_card_badge", visible = isListStyle) {
             SegmentedSwitchItem(
-                icon = Icons.AutoMirrored.Outlined.LabelOff,
+                icon = Icons.AutoMirrored.Rounded.LabelOff,
                 title = stringResource(id = R.string.settings_list_card_hide_status_badge),
                 summary = stringResource(id = R.string.settings_list_card_hide_status_badge_summary),
                 checked = BackgroundConfig.isListWorkingCardModeHidden,
@@ -149,7 +151,7 @@ fun AppearanceLayoutSection(
 
         item(key = "appearance_custom_badge_text_list", visible = isListStyle && !BackgroundConfig.isListWorkingCardModeHidden) {
             SegmentedValueItem(
-            icon = Icons.Outlined.Badge,
+            icon = Icons.Filled.Badge,
             title = stringResource(id = R.string.settings_custom_badge_text),
             summary = currentBadgeTextMode,
             onClick = { showCustomBadgeTextDialog.value = true },
@@ -159,7 +161,7 @@ fun AppearanceLayoutSection(
         item(key = "appearance_list_info_icons", visible = isDefaultStyle) {
             var showListInfoIcons by remember { mutableStateOf(prefs.getBoolean("list_info_show_icons", false)) }
             SegmentedSwitchItem(
-                icon = Icons.AutoMirrored.Outlined.ViewList,
+                icon = Icons.AutoMirrored.Filled.ViewList,
                 title = stringResource(id = R.string.settings_list_info_show_icons),
                 summary = stringResource(id = R.string.settings_list_info_show_icons_summary),
                 checked = showListInfoIcons,
@@ -173,7 +175,7 @@ fun AppearanceLayoutSection(
 
         item(key = "appearance_advanced_title") {
             SegmentedSwitchItem(
-                icon = Icons.Outlined.Title,
+                icon = Icons.Rounded.Image,
                 title = stringResource(id = R.string.settings_advanced_title_style),
                 summary = if (BackgroundConfig.isAdvancedTitleStyleEnabled) stringResource(id = R.string.settings_advanced_title_style_enabled) else stringResource(id = R.string.settings_advanced_title_style_summary),
                 checked = BackgroundConfig.isAdvancedTitleStyleEnabled,
@@ -225,7 +227,7 @@ fun AppearanceLayoutSection(
 
             item(key = "appearance_select_title_image") {
                 SegmentedValueItem(
-            icon = Icons.Outlined.Image,
+            icon = Icons.Rounded.Image,
             title = stringResource(id = R.string.settings_select_title_image),
             summary = if (!BackgroundConfig.titleImageUri.isNullOrEmpty()) stringResource(id = R.string.settings_title_image_selected) else null,
             onClick = {                            if (PermissionUtils.hasExternalStoragePermission(context)) {
@@ -255,7 +257,7 @@ fun AppearanceLayoutSection(
                         }
                     )
                     SegmentedValueItem(
-            icon = Icons.Outlined.Delete,
+            icon = Icons.Filled.Delete,
             title = stringResource(id = R.string.settings_clear_title_image),
             onClick = {                                clearTitleImageDialog.showConfirm(
                                 title = context.getString(R.string.settings_clear_title_image),
