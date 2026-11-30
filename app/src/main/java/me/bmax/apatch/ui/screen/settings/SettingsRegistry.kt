@@ -36,11 +36,11 @@ data class ResolvedEntry(
 
 object SettingsRegistry {
     internal fun appearanceSection(key: String): String? = when (key) {
-        "appearance_amoled_theme", "appearance_switch_icon", "appearance_discrete_slider",
-        "appearance_save_theme", "appearance_import_theme", "appearance_reset_theme" -> "theme"
+        "appearance_amoled_theme", "appearance_switch_icon", "appearance_discrete_slider" -> "theme"
         "appearance_custom_background", "appearance_video_background", "appearance_multi_background",
         "appearance_grid_card_bg", "appearance_grid_card_check", "appearance_grid_card_text",
-        "appearance_grid_card_mode" -> "wallpaper"
+        "appearance_grid_card_mode", "appearance_save_theme", "appearance_import_theme",
+        "appearance_reset_theme" -> "wallpaper"
         "appearance_font_mode_custom" -> "font"
         else -> null
     }
@@ -94,9 +94,9 @@ object SettingsRegistry {
             add(SettingEntry("appearance_font_mode_custom", R.string.settings_custom_font, R.string.settings_custom_font_summary, SettingCategory.APPEARANCE))
             add(SettingEntry("appearance_theme_store", R.string.theme_store_title, category = SettingCategory.APPEARANCE))
             add(SettingEntry("appearance_theme_store_mode", R.string.settings_theme_store_mode_title, R.string.settings_theme_mode_summary, SettingCategory.APPEARANCE))
-            add(SettingEntry("appearance_save_theme", R.string.settings_save_theme, category = SettingCategory.APPEARANCE))
-            add(SettingEntry("appearance_import_theme", R.string.settings_import_theme, category = SettingCategory.APPEARANCE))
-            add(SettingEntry("appearance_reset_theme", R.string.settings_reset_theme, category = SettingCategory.APPEARANCE))
+            add(SettingEntry("appearance_save_theme", R.string.settings_save_theme, R.string.settings_save_theme_summary, SettingCategory.APPEARANCE))
+            add(SettingEntry("appearance_import_theme", R.string.settings_import_theme, R.string.settings_import_theme_summary, SettingCategory.APPEARANCE))
+            add(SettingEntry("appearance_reset_theme", R.string.settings_reset_theme, R.string.settings_reset_theme_summary, SettingCategory.APPEARANCE))
 
             // === Behavior ===
             add(SettingEntry("appearance_nav_layout", R.string.settings_nav_layout_title, R.string.settings_nav_layout_summary, SettingCategory.BEHAVIOR))

@@ -60,7 +60,7 @@ fun AppearanceNightModeSection(
 ) {
     val prefs = APApplication.sharedPreferences
 
-    SegmentedColumn(title = stringResource(R.string.settings_appearance_night_mode), flat = flat, highlightKey = highlightKey) {
+    SegmentedColumn(flat = flat, highlightKey = highlightKey) {
         if (isNightModeSupported) {
             item(key = "appearance_theme_mode") {
                 ThemeModeSelector(
@@ -116,6 +116,10 @@ fun AppearanceNightModeSection(
 
         }
 
+    }
+
+    Spacer(Modifier.height(FolkDimens.Size12))
+    SegmentedColumn(title = stringResource(R.string.settings_theme_options), flat = flat, highlightKey = highlightKey) {
         if (isDarkTheme) {
             item(key = "appearance_amoled_theme") {
                 val isWallpaperEnabled = BackgroundConfig.isCustomBackgroundEnabled

@@ -46,7 +46,7 @@ import me.bmax.apatch.ui.theme.BackgroundConfig
 import me.bmax.apatch.ui.theme.FontConfig
 import me.bmax.apatch.ui.theme.refreshTheme
 import me.bmax.apatch.ui.screen.settings.appearance.AppearanceFontSection
-import me.bmax.apatch.ui.screen.settings.appearance.AppearanceThemeSection
+import me.bmax.apatch.ui.screen.settings.appearance.ThemePackageSection
 import me.bmax.apatch.ui.screen.settings.appearance.themeStoreItems
 import me.bmax.apatch.ui.component.SegmentedColumn
 import me.bmax.apatch.ui.screen.settings.appearance.AppearanceBackgroundSection
@@ -355,7 +355,7 @@ fun AppearanceSettingsContent(
             snackBarHost = snackBarHost,
         )
 
-        if (section == "theme") AppearanceThemeSection(
+        if (section == "wallpaper") ThemePackageSection(
             flat = flat,
             highlightKey = highlightKey,
             showExportDialog = showExportDialog,

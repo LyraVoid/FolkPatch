@@ -975,7 +975,12 @@ KernelPatch 需要修補 boot 映像檔。
     <string name="settings_appearance_font">字體設定</string>
     <string name="settings_appearance_font_summary">自訂字體配置</string>
     <string name="settings_appearance_theme">主題設定</string>
-    <string name="settings_appearance_theme_summary">配色、深色模式與主題檔案</string>
+    <string name="settings_appearance_theme_summary">配色、深色模式與元件樣式</string>
+    <string name="settings_theme_options">主題選項</string>
+    <string name="settings_theme_package">主題套件</string>
+    <string name="settings_save_theme_summary">將目前主題匯出為 .fpt 檔案</string>
+    <string name="settings_import_theme_summary">從 .fpt 檔案套用主題</string>
+    <string name="settings_reset_theme_summary">還原預設主題設定，並清除自訂媒體</string>
 
     <string name="settings_nav_custom_icons">自訂導航圖示</string>
     <string name="settings_nav_custom_icons_summary">用自訂圖片取代底部導航列圖示</string>

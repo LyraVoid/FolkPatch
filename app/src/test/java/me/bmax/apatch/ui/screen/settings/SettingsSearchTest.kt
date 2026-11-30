@@ -20,6 +20,10 @@ class SettingsSearchTest {
         assertEquals(SettingCategory.SECURITY, categories["security_clear_superkey"])
         assertEquals(SettingCategory.HUB, categories["general_send_log"])
         assertEquals("theme", SettingsRegistry.appearanceSection("appearance_switch_icon"))
+        assertEquals("theme", SettingsRegistry.appearanceSection("appearance_discrete_slider"))
+        for (key in listOf("appearance_save_theme", "appearance_import_theme", "appearance_reset_theme")) {
+            assertEquals("wallpaper", SettingsRegistry.appearanceSection(key))
+        }
         assertEquals("wallpaper", SettingsRegistry.appearanceSection("appearance_custom_background"))
         assertEquals("font", SettingsRegistry.appearanceSection("appearance_font_mode_custom"))
         assertEquals(null, SettingsRegistry.appearanceSection("appearance_home_layout"))

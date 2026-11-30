@@ -1,6 +1,7 @@
 package me.bmax.apatch.ui.screen.settings.appearance
 
 import androidx.compose.material.icons.Icons
+import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.filled.Language
 import androidx.compose.material.icons.filled.ShoppingBag
 import androidx.compose.material.icons.filled.FileDownload
@@ -22,14 +23,14 @@ import me.bmax.apatch.ui.component.SegmentedChoiceMenu
 import me.bmax.apatch.ui.component.SegmentedColumn
 import me.bmax.apatch.ui.component.SegmentedColumnScope
 import me.bmax.apatch.ui.component.SegmentedNavigationItem
-import me.bmax.apatch.ui.component.SegmentedValueItem
+import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import me.bmax.apatch.ui.component.folk.folkGroupColor
 import me.bmax.apatch.ui.component.folk.navOrigin
 import me.bmax.apatch.ui.component.rememberConfirmDialog
 import me.bmax.apatch.ui.theme.ThemeManager
 
 @Composable
-fun AppearanceThemeSection(
+fun ThemePackageSection(
     flat: Boolean,
     highlightKey: String?,
     showExportDialog: MutableState<Boolean>,
@@ -39,19 +40,26 @@ fun AppearanceThemeSection(
 ) {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
-    SegmentedColumn(flat = flat, highlightKey = highlightKey) {
+    SegmentedColumn(
+        modifier = Modifier.padding(top = FolkDimens.Size12),
+        title = stringResource(R.string.settings_theme_package),
+        flat = flat,
+        highlightKey = highlightKey,
+    ) {
         item(key = "appearance_save_theme") {
-            SegmentedValueItem(
+            SegmentedNavigationItem(
                 icon = Icons.Filled.FileDownload,
                 title = stringResource(R.string.settings_save_theme),
+                summary = stringResource(R.string.settings_save_theme_summary),
                 onClick = { showExportDialog.value = true },
             )
         }
 
         item(key = "appearance_import_theme") {
-            SegmentedValueItem(
+            SegmentedNavigationItem(
                 icon = Icons.Filled.FileUpload,
                 title = stringResource(R.string.settings_import_theme),
+                summary = stringResource(R.string.settings_import_theme_summary),
                 onClick = { showFilePicker.value = true },
             )
         }
@@ -71,9 +79,10 @@ fun AppearanceThemeSection(
             )
             val title = stringResource(R.string.settings_reset_theme)
             val confirmation = stringResource(R.string.settings_reset_theme_confirm)
-            SegmentedValueItem(
+            SegmentedNavigationItem(
                 icon = Icons.Filled.RestartAlt,
                 title = title,
+                summary = stringResource(R.string.settings_reset_theme_summary),
                 onClick = { resetThemeDialog.showConfirm(title = title, content = confirmation) },
             )
         }

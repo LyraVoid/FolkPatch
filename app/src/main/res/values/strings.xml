@@ -931,6 +931,11 @@ Here are some possible reasons for authentication failure—please check which o
     <string name="unofficial_version_message">You are using FolkPatch which is not an official app, please download the official app!</string>
     <string name="go_to_github">Go to Github</string>
     <string name="settings_save_theme">Save theme</string>
+    <string name="settings_theme_options">Theme options</string>
+    <string name="settings_theme_package">Theme package</string>
+    <string name="settings_save_theme_summary">Export your current theme as a .fpt file</string>
+    <string name="settings_import_theme_summary">Apply a theme from a .fpt file</string>
+    <string name="settings_reset_theme_summary">Restore default theme settings and clear custom media</string>
     <string name="settings_import_theme">Import theme</string>
     <string name="settings_theme_saved">Theme saved</string>
     <string name="settings_theme_imported">Theme imported</string>
@@ -1100,7 +1105,7 @@ Here are some possible reasons for authentication failure—please check which o
     <string name="settings_appearance_font">Font Settings</string>
     <string name="settings_appearance_font_summary">Custom font configuration</string>
     <string name="settings_appearance_theme">Theme Settings</string>
-    <string name="settings_appearance_theme_summary">Color, dark mode and theme files</string>
+    <string name="settings_appearance_theme_summary">Color, dark mode and component styles</string>
     <string name="settings_theme_store_mode_title">Theme Store Mode</string>
     <string name="settings_theme_mode">Mode Configuration</string>
     <string name="settings_theme_mode_summary">Switch between built-in theme store and browser compatibility mode</string>

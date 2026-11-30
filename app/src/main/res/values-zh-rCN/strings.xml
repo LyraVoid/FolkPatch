@@ -847,6 +847,11 @@ KernelPatch 需要修补 boot 镜像。
     <string name="unofficial_version_message">您正在使用的 FolkPatch 管理器为第三方版本，可能会造成财产损失，请下载正版APP使用！</string>
     <string name="go_to_github">前往 Github</string>
     <string name="settings_save_theme">保存主题</string>
+    <string name="settings_theme_options">主题选项</string>
+    <string name="settings_theme_package">主题包</string>
+    <string name="settings_save_theme_summary">将当前主题导出为 .fpt 文件</string>
+    <string name="settings_import_theme_summary">从 .fpt 文件应用主题</string>
+    <string name="settings_reset_theme_summary">恢复默认主题设置，并清除自定义媒体</string>
     <string name="settings_import_theme">导入主题</string>
     <string name="settings_theme_saved">主题已保存</string>
     <string name="settings_theme_imported">主题已导入</string>
@@ -1017,7 +1022,7 @@ KernelPatch 需要修补 boot 镜像。
     <string name="settings_appearance_font">字体设置</string>
     <string name="settings_appearance_font_summary">自定义字体配置</string>
     <string name="settings_appearance_theme">主题设置</string>
-    <string name="settings_appearance_theme_summary">配色、深色模式和主题文件</string>
+    <string name="settings_appearance_theme_summary">配色、深色模式和组件样式</string>
 
     <string name="settings_nav_custom_icons">自定义导航图标</string>
     <string name="settings_nav_custom_icons_summary">用自定义图片替换底部导航栏图标</string>
