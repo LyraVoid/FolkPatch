@@ -77,13 +77,44 @@ class ModuleSortTest {
         assertTrue(reconcileModuleCustomOrder(listOf("first"), listOf("first", "new")) == listOf("first", "new"))
     }
 
+    @Test
+    fun nameDirectionUsesModuleNamesAndKeepsGroupPriority() {
+        val modules = listOf(fact("a", name = "Zulu"), fact("z", name = "Alpha"), fact("meta", meta = true))
+        val priorities = setOf(ModuleSortGroup.MetaModule)
+
+        fun sortedIds(order: ModuleNameOrder) = modules.sortedWith(
+            moduleSortComparator(collator, priorities, enabledFirst = false, nameOrder = order)
+        ).map { it.id }
+
+        assertEquals(listOf("meta", "a", "z"), sortedIds(ModuleNameOrder.Default))
+        assertEquals(listOf("meta", "z", "a"), sortedIds(ModuleNameOrder.Ascending))
+        assertEquals(listOf("meta", "a", "z"), sortedIds(ModuleNameOrder.Descending))
+    }
+
+    @Test
+    fun inlineEditingTemporarilyOverridesPriorityAndNameOrder() {
+        val modules = listOf(fact("b", name = "Same"), fact("a", name = "Same"), fact("meta", meta = true))
+        val customOrder = listOf("b", "a", "meta")
+
+        fun sortedIds(editing: Boolean) = modules.sortedWith(
+            moduleSortComparator(
+                collator, setOf(ModuleSortGroup.MetaModule), enabledFirst = false,
+                nameOrder = ModuleNameOrder.Ascending, customOrder = customOrder, editing = editing,
+            )
+        ).map { it.id }
+
+        assertEquals(customOrder, sortedIds(editing = true))
+        assertEquals(listOf("meta", "b", "a"), sortedIds(editing = false))
+    }
+
     private fun fact(
         id: String,
         meta: Boolean = false,
         enabled: Boolean = true,
+        name: String = id,
     ) = ModuleSortFacts(
         id = id,
-        name = id,
+        name = name,
         metaModule = meta,
         hasWebUi = false,
         hasActionScript = false,

@@ -13,14 +13,15 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.Semaphore
 import kotlinx.coroutines.sync.withPermit
+import kotlinx.coroutines.withContext
 import me.bmax.apatch.APApplication
 import me.bmax.apatch.apApp
 import me.bmax.apatch.ui.screen.misc.BannerApiService
 import me.bmax.apatch.ui.screen.module.ModuleCustomOrderStore
+import me.bmax.apatch.ui.screen.module.ModuleNameOrder
 import me.bmax.apatch.ui.screen.module.ModuleSortFacts
 import me.bmax.apatch.ui.screen.module.ModuleSortGroup
 import me.bmax.apatch.ui.screen.module.ModuleSortPriorityStore
-import me.bmax.apatch.ui.screen.module.customModuleOrderComparator
 import me.bmax.apatch.ui.screen.module.moduleSortComparator
 import me.bmax.apatch.ui.screen.module.reconcileModuleCustomOrder
 import me.bmax.apatch.ui.theme.BackgroundConfig
@@ -84,8 +85,23 @@ class APModuleViewModel : ViewModel() {
         private set
     var sortEnabledFirst by mutableStateOf(prefs.getBoolean("module_sort_enabled_first", false))
         private set
+    var sortNameOrder by mutableStateOf(
+        prefs.getString("module_sort_name_order", null).let { stored ->
+            ModuleNameOrder.entries.firstOrNull { it.value == stored }
+                ?: if (stored == null && prefs.getBoolean("module_sort_name_descending", false)) {
+                    ModuleNameOrder.Descending
+                } else {
+                    ModuleNameOrder.Default
+                }
+        }
+    )
+        private set
     var customOrder by mutableStateOf(
         ModuleCustomOrderStore.decode(prefs.getString(ModuleCustomOrderStore.Key, null))
+    )
+        private set
+    var customOrderEnabled by mutableStateOf(
+        prefs.getBoolean("module_sort_custom_order_enabled", customOrder.isNotEmpty())
     )
         private set
     private val bannerCache = mutableStateMapOf<String, BannerInfo>()
@@ -96,11 +112,9 @@ class APModuleViewModel : ViewModel() {
     private val collator = Collator.getInstance(Locale.getDefault())
 
     val moduleList by derivedStateOf {
-        val comparator = if (customOrder.isNotEmpty()) {
-            customModuleOrderComparator(collator, customOrder)
-        } else {
-            moduleSortComparator(collator, sortGroups, sortEnabledFirst)
-        }
+        val comparator = moduleSortComparator(
+            collator, sortGroups, sortEnabledFirst, sortNameOrder, customOrder, customOrderEnabled
+        )
         modules.sortedWith(compareBy<ModuleInfo, ModuleSortFacts>(comparator) { it.toSortFacts() })
     }
 
@@ -118,19 +132,45 @@ class APModuleViewModel : ViewModel() {
             .apply()
     }
 
+    fun updateSortNameOrder(order: ModuleNameOrder) {
+        sortNameOrder = if (sortNameOrder == order) ModuleNameOrder.Default else order
+        prefs.edit().putString("module_sort_name_order", sortNameOrder.value).apply()
+    }
+
     fun updateSortEnabledFirst(enabled: Boolean) {
         sortEnabledFirst = enabled
         prefs.edit().putBoolean("module_sort_enabled_first", enabled).apply()
     }
 
-    fun setCustomModuleOrder(ids: List<String>) {
-        customOrder = reconcileModuleCustomOrder(ids, modules.map { it.id })
+    fun updateCustomOrderEnabled(enabled: Boolean) {
+        if (enabled && customOrder.isEmpty()) customOrder = moduleList.map { it.id }
+        customOrderEnabled = enabled
+        prefs.edit()
+            .putBoolean("module_sort_custom_order_enabled", enabled)
+            .putString(ModuleCustomOrderStore.Key, ModuleCustomOrderStore.encode(customOrder))
+            .apply()
+    }
+
+    fun moveModule(fromKey: Any, toKey: Any) {
+        if (!customOrderEnabled || fromKey !is String || toKey !is String || fromKey == toKey) return
+        val ids = moduleList.map { it.id }.toMutableList()
+        val from = ids.indexOf(fromKey)
+        val to = ids.indexOf(toKey)
+        if (from == -1 || to == -1) return
+        ids.add(to, ids.removeAt(from))
+        customOrder = ids
+    }
+
+    fun commitCustomOrder() {
+        if (!customOrderEnabled) return
+        customOrder = reconcileModuleCustomOrder(customOrder, modules.map { it.id })
         prefs.edit().putString(ModuleCustomOrderStore.Key, ModuleCustomOrderStore.encode(customOrder)).apply()
     }
 
     fun resetCustomModuleOrder() {
+        customOrderEnabled = false
         customOrder = emptyList()
-        prefs.edit().remove(ModuleCustomOrderStore.Key).apply()
+        prefs.edit().remove(ModuleCustomOrderStore.Key).remove("module_sort_custom_order_enabled").apply()
     }
 
     private fun reconcileCustomOrder() {
@@ -204,7 +244,7 @@ class APModuleViewModel : ViewModel() {
                 Log.i(TAG, "result: $result")
 
                 val array = JSONArray(result)
-                modules = (0 until array.length())
+                val loadedModules = (0 until array.length())
                     .asSequence()
                     .map { array.getJSONObject(it) }
                     .map { obj ->
@@ -228,10 +268,12 @@ class APModuleViewModel : ViewModel() {
                         )
                     }.toList()
 
-                // Keep newly installed modules at the end and forget modules that no longer exist.
-                reconcileCustomOrder()
+                withContext(Dispatchers.Main) {
+                    modules = loadedModules
+                    reconcileCustomOrder()
+                }
 
-                val ids = modules.map { it.id }
+                val ids = loadedModules.map { it.id }
 
                 // Preload cached API banners before updating modules state
                 // so produceState initialValue can find data in memory cache

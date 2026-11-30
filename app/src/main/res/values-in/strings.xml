@@ -1433,4 +1433,6 @@ Berikut adalah beberapa kemungkinan penyebab kegagalan autentikasi—silakan cek
     <string name="wallpaper_preview">Pratinjau</string>
     <string name="wallpaper_set_background">Jadikan latar belakang</string>
     <string name="wallpaper_background_set">Latar belakang diperbarui</string>
+    <string name="sort_asc">Menaik</string>
+    <string name="sort_desc">Menurun</string>
 </resources>

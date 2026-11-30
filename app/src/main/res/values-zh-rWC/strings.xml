@@ -1434,4 +1434,6 @@ KernelPatch 大法需要以 boot 灵胎为引。
     <string name="wallpaper_preview">觀天象</string>
     <string name="wallpaper_set_background">設為道場背景</string>
     <string name="wallpaper_background_set">背景已蛻變</string>
+    <string name="sort_asc">递升</string>
+    <string name="sort_desc">递降</string>
 </resources>

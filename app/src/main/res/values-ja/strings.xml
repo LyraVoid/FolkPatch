@@ -1375,4 +1375,6 @@ KernelPatch は boot イメージをパッチする必要があります。
     <string name="wallpaper_preview">プレビュー</string>
     <string name="wallpaper_set_background">背景に設定</string>
     <string name="wallpaper_background_set">背景を更新しました</string>
+    <string name="sort_asc">昇順</string>
+    <string name="sort_desc">降順</string>
 </resources>

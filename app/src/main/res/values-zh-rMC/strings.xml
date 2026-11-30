@@ -1435,4 +1435,6 @@ KernelPatch 附魔需要 boot 方块作为材料。
     <string name="wallpaper_preview">偵察</string>
     <string name="wallpaper_set_background">設為背景</string>
     <string name="wallpaper_background_set">背景已更新</string>
+    <string name="sort_asc">升序</string>
+    <string name="sort_desc">降序</string>
 </resources>

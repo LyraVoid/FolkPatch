@@ -1450,4 +1450,6 @@ Dưới đây là một số nguyên nhân có thể gây ra thất bại xác t
     <string name="wallpaper_preview">Xem trước</string>
     <string name="wallpaper_set_background">Đặt làm hình nền</string>
     <string name="wallpaper_background_set">Đã cập nhật hình nền</string>
+    <string name="sort_asc">Tăng dần</string>
+    <string name="sort_desc">Giảm dần</string>
 </resources>

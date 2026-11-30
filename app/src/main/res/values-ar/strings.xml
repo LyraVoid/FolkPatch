@@ -1439,4 +1439,6 @@
     <string name="wallpaper_preview">معاينة</string>
     <string name="wallpaper_set_background">تعيين كخلفية</string>
     <string name="wallpaper_background_set">تم تحديث الخلفية</string>
+    <string name="sort_asc">تصاعدي</string>
+    <string name="sort_desc">تنازلي</string>
 </resources>

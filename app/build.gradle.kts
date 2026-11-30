@@ -483,6 +483,7 @@ dependencies {
     implementation(libs.androidx.compose.material.icons.extended)
     implementation(libs.androidx.compose.material)
     implementation(libs.androidx.compose.material3)
+    implementation("sh.calvin.reorderable:reorderable:3.1.0")
 
     implementation(libs.androidx.compose.ui)
     implementation(libs.androidx.compose.ui.tooling.preview)

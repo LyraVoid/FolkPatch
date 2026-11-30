@@ -1466,4 +1466,6 @@ KernelPatch는 boot 이미지를 패치해야 합니다.
     <string name="wallpaper_preview">미리보기</string>
     <string name="wallpaper_set_background">배경으로 설정</string>
     <string name="wallpaper_background_set">배경 업데이트됨</string>
+    <string name="sort_asc">오름차순</string>
+    <string name="sort_desc">내림차순</string>
 </resources>

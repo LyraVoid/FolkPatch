@@ -1454,4 +1454,6 @@ Aquí hay algunas posibles razones para el fallo de autenticación—por favor v
     <string name="wallpaper_preview">Vista previa</string>
     <string name="wallpaper_set_background">Establecer como fondo</string>
     <string name="wallpaper_background_set">Fondo actualizado</string>
+    <string name="sort_asc">Ascendente</string>
+    <string name="sort_desc">Descendente</string>
 </resources>

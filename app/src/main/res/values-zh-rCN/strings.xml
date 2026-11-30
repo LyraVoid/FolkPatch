@@ -321,7 +321,7 @@
     <string name="settings_apm_install_confirm_summary">安装模块前显示确认对话框</string>
     <string name="settings_show_more_module_info">显示模块详细信息</string>
     <string name="settings_show_more_module_info_summary">在模块列表中显示模块 ID 和大小</string>
-    <string name="module_sort">排序</string>
+    <string name="module_sort">排序方式</string>
     <string name="module_sort_priority">优先分组</string>
     <string name="module_sort_group_metamodule">元模块</string>
     <string name="module_sort_group_metamodule_summary">其他模块依赖的模块</string>
@@ -333,12 +333,12 @@
     <string name="module_sort_group_webui_summary">提供独立网页界面的模块</string>
     <string name="module_sort_group_action">带操作的模块</string>
     <string name="module_sort_group_action_summary">按需运行脚本的模块</string>
-    <string name="module_sort_enabled_first">已启用模块优先</string>
+    <string name="module_sort_enabled_first">已启用优先</string>
     <string name="module_sort_custom_order">自定义顺序</string>
     <string name="module_sort_custom_order_summary">拖动模块调整显示顺序</string>
     <string name="module_sort_reset_custom_order">重置自定义顺序</string>
     <string name="module_sort_reset_custom_order_summary">恢复按优先分组排序</string>
-    <string name="module_sort_drag_to_reorder">拖动排序</string>
+    <string name="module_sort_drag_to_reorder">拖动以重新排序</string>
     <string name="settings_apm_stay_on_page">留在操作页面</string>
     <string name="settings_apm_stay_on_page_summary">系统模块执行完操作后不自动返回</string>
     <string name="settings_enable_module_shortcut_add">启用快捷添加按钮</string>
@@ -1473,4 +1473,6 @@ KernelPatch 需要修补 boot 镜像。
     <string name="wallpaper_preview">预览</string>
     <string name="wallpaper_set_background">设为背景</string>
     <string name="wallpaper_background_set">背景已更新</string>
+    <string name="sort_asc">升序</string>
+    <string name="sort_desc">降序</string>
 </resources>

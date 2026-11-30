@@ -1436,4 +1436,6 @@ KernelPatch 这道菜需要用 boot 主料来烹饪。
     <string name="wallpaper_preview">試味</string>
     <string name="wallpaper_set_background">擺上背景</string>
     <string name="wallpaper_background_set">背景已換盤</string>
+    <string name="sort_asc">升序</string>
+    <string name="sort_desc">降序</string>
 </resources>

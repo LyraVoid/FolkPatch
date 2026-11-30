@@ -1451,4 +1451,6 @@ KernelPatch требует образ boot для патча.
     <string name="wallpaper_preview">Предпросмотр</string>
     <string name="wallpaper_set_background">Сделать фоном</string>
     <string name="wallpaper_background_set">Фон обновлён</string>
+    <string name="sort_asc">По возрастанию</string>
+    <string name="sort_desc">По убыванию</string>
 </resources>

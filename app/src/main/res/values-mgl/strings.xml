@@ -1437,4 +1437,6 @@ KernelPatch 魔法阵需要 boot 核心来施展。
     <string name="wallpaper_preview">魔法預覽</string>
     <string name="wallpaper_set_background">化為魔法背景</string>
     <string name="wallpaper_background_set">魔法背景已更替</string>
+    <string name="sort_asc">升序</string>
+    <string name="sort_desc">降序</string>
 </resources>

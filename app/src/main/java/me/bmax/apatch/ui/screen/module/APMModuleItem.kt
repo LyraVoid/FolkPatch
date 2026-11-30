@@ -82,6 +82,7 @@ fun ModuleItem(
     onClick: (APModuleViewModel.ModuleInfo) -> Unit,
     modifier: Modifier = Modifier,
     alpha: Float = 1f,
+    dragHandleModifier: Modifier? = null,
 ) {
     val context = LocalContext.current
     val viewModel = viewModel<APModuleViewModel>()
@@ -302,7 +303,7 @@ fun ModuleItem(
     val cardColor = if (wallpaper != null) {
         wallpaper.material(WallpaperSurfaceRole.Group, minimumAlpha = 0.35f).fill
     } else {
-        MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.2f)
+        MaterialTheme.colorScheme.surfaceBright
     }
 
     val cardInteractionSource = remember { MutableInteractionSource() }
@@ -361,6 +362,7 @@ fun ModuleItem(
             isWallpaperMode = isWallpaperMode,
             sizeStr = sizeStr,
             customInfo = customInfo,
+            dragHandleModifier = dragHandleModifier,
             onCheckChanged = onCheckChanged,
             onClick = onClick,
             onUpdate = onUpdate,

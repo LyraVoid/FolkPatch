@@ -328,7 +328,7 @@
     <string name="settings_show_more_module_info_summary">Show module ID and size in the module list</string>
     <string name="module_sort">Sort order</string>
     <string name="module_sort_priority">Priority groups</string>
-    <string name="module_sort_group_metamodule">Meta modules</string>
+    <string name="module_sort_group_metamodule">Metamodule</string>
     <string name="module_sort_group_metamodule_summary">Modules other modules attach to</string>
     <string name="module_sort_group_zygisk">Zygisk modules</string>
     <string name="module_sort_group_zygisk_summary">Zygisk providers and modules that use them</string>
@@ -338,7 +338,7 @@
     <string name="module_sort_group_webui_summary">Modules that provide their own web interface</string>
     <string name="module_sort_group_action">Modules with actions</string>
     <string name="module_sort_group_action_summary">Modules that run a script on demand</string>
-    <string name="module_sort_enabled_first">Enabled modules first</string>
+    <string name="module_sort_enabled_first">Enabled first</string>
     <string name="module_sort_custom_order">Custom order</string>
     <string name="module_sort_custom_order_summary">Drag modules into the order you want</string>
     <string name="module_sort_reset_custom_order">Reset custom order</string>
@@ -1529,4 +1529,10 @@ Here are some possible reasons for authentication failure—please check which o
     <string name="wallpaper_preview">Preview</string>
     <string name="wallpaper_set_background">Set as background</string>
     <string name="wallpaper_background_set">Background updated</string>
+    <string name="sort_asc">A → Z</string>
+    <string name="sort_desc">Z → A</string>
+    <string name="module_sort_kind_zygisk" translatable="false">Zygisk</string>
+    <string name="module_sort_kind_lsposed" translatable="false">LSPosed</string>
+    <string name="module_sort_kind_webui" translatable="false">WebUI</string>
+    <string name="module_sort_kind_action" translatable="false">Action</string>
 </resources>

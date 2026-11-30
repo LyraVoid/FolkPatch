@@ -83,7 +83,6 @@ import androidx.compose.material.icons.automirrored.outlined.PlaylistAdd
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Close
 import me.bmax.apatch.util.apmCustomModuleInfoStorage
-import me.bmax.apatch.ui.theme.BackgroundConfig
 import me.bmax.apatch.ui.navigation.LocalBottomBarVisible
 import me.bmax.apatch.ui.navigation.LocalIsFloatingNavMode
 import me.bmax.apatch.ui.navigation.fabNavBottomClearance
@@ -108,7 +107,6 @@ fun APModuleScreen(navigator: DestinationsNavigator) {
         mutableStateOf(!prefs.getBoolean("apm_first_use_shown", false)) 
     }
     var dontShowAgain by remember { mutableStateOf(false) }
-    var showModuleSortSheet by remember { mutableStateOf(false) }
 
     var showMoreModuleInfo by remember { mutableStateOf(prefs.getBoolean("show_more_module_info", true)) }
     var foldSystemModule by remember { mutableStateOf(prefs.getBoolean("fold_system_module", true)) }
@@ -217,10 +215,11 @@ fun APModuleScreen(navigator: DestinationsNavigator) {
         }
     }
 
-    LaunchedEffect(viewModel.moduleList) {
-        if (viewModel.moduleList.isNotEmpty()) {
+    val installedModuleIds = viewModel.moduleList.map { it.id }.toSet()
+    LaunchedEffect(installedModuleIds) {
+        if (installedModuleIds.isNotEmpty()) {
             withContext(Dispatchers.IO) {
-                apmCustomModuleInfoStorage.prune(viewModel.moduleList.map { it.id }.toSet())
+                apmCustomModuleInfoStorage.prune(installedModuleIds)
             }
         }
     }
@@ -232,14 +231,7 @@ fun APModuleScreen(navigator: DestinationsNavigator) {
             viewModel,
             snackBarHost,
             searchQuery,
-            ::checkStrongBiometric,
             onSearchQueryChange = { searchQuery = it },
-            onToggleModuleBanner = {
-                val newValue = !BackgroundConfig.isBannerEnabled
-                BackgroundConfig.setBannerEnabledState(newValue)
-                BackgroundConfig.save(context)
-            },
-            onSortClick = { showModuleSortSheet = true },
             scrollBehavior = if (m3eLayout) searchBarScrollBehavior else null,
             searchContent = { bottomPadding, _ ->
                 ModuleList(
@@ -430,6 +422,8 @@ fun APModuleScreen(navigator: DestinationsNavigator) {
                     } else {
                         null
                     },
+                    reorderEnabled = viewModel.customOrderEnabled && searchQuery.isEmpty(),
+                    scrollToTopOnSort = true,
                     state = moduleListState,
                     onInstallModule = {
                         navigator.navigate(InstallScreenDestination(it, MODULE_TYPE.APM))
@@ -450,19 +444,6 @@ fun APModuleScreen(navigator: DestinationsNavigator) {
             }
         }
     }
-
-    ModuleSortSheet(
-        show = showModuleSortSheet,
-        groups = viewModel.sortGroups,
-        enabledFirst = viewModel.sortEnabledFirst,
-        customOrder = viewModel.customOrder,
-        modules = viewModel.moduleList,
-        onDismiss = { showModuleSortSheet = false },
-        onGroupChange = viewModel::setSortGroup,
-        onEnabledFirstChange = viewModel::updateSortEnabledFirst,
-        onCustomOrderChange = viewModel::setCustomModuleOrder,
-        onResetCustomOrder = viewModel::resetCustomModuleOrder,
-    )
 
     // First Use Dialog
     if (showFirstTimeDialog) {
@@ -525,4 +506,3 @@ fun APModuleScreen(navigator: DestinationsNavigator) {
         }
     }
 }
-

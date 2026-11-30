@@ -17,6 +17,8 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.graphics.Brush
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
@@ -29,6 +31,8 @@ import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.Restore
 import androidx.compose.material.icons.outlined.Terminal
 import androidx.compose.material.icons.automirrored.outlined.Wysiwyg
+import androidx.compose.material.icons.rounded.DragHandle
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import me.bmax.apatch.ui.component.ExpressiveSwitch
 import me.bmax.apatch.ui.component.ModuleLabel
@@ -37,6 +41,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
@@ -75,6 +80,7 @@ fun ModuleItemContent(
     onUndoUninstall: (APModuleViewModel.ModuleInfo) -> Unit,
     onNavigateAction: (APModuleViewModel.ModuleInfo) -> Unit,
     onAddShortcut: (APModuleViewModel.ModuleInfo) -> Unit,
+    dragHandleModifier: Modifier? = null,
 ) {
     val context = LocalContext.current
     val shortcutAdd = stringResource(id = R.string.module_shortcut_add)
@@ -219,6 +225,20 @@ fun ModuleItemContent(
                     checked = isChecked,
                     onCheckedChange = onCheckChanged
                 )
+                if (dragHandleModifier != null) {
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier = Modifier.padding(start = 8.dp).size(40.dp)
+                            .clip(CircleShape).then(dragHandleModifier),
+                    ) {
+                        Icon(
+                            imageVector = Icons.Rounded.DragHandle,
+                            contentDescription = stringResource(R.string.module_sort_drag_to_reorder),
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant,
+                            modifier = Modifier.size(24.dp),
+                        )
+                    }
+                }
             }
 
             Spacer(modifier = Modifier.height(FolkDimens.Size12))

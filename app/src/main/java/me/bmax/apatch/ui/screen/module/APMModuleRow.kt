@@ -10,6 +10,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -47,6 +48,7 @@ fun ModuleRow(
     onModuleUninstall: suspend (APModuleViewModel.ModuleInfo) -> Unit,
     onModuleUndoUninstall: suspend (APModuleViewModel.ModuleInfo) -> Unit,
     onClickModule: (id: String, name: String, hasWebUi: Boolean) -> Unit,
+    dragHandleModifier: Modifier? = null,
 ) {
     var isChecked by rememberSaveable(module) { mutableStateOf(module.enabled) }
     val scope = rememberCoroutineScope()
@@ -111,5 +113,7 @@ fun ModuleRow(
         },
         onClick = { clickedModule ->
             onClickModule(clickedModule.id, clickedModule.name, clickedModule.hasWebUi)
-        })
+        },
+        dragHandleModifier = dragHandleModifier,
+    )
 }
