@@ -92,7 +92,7 @@ fun InfoCard(kpState: APApplication.State, apState: APApplication.State) {
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(start = FolkDimens.Size24, top = FolkDimens.Size24, end = FolkDimens.Size24, bottom = FolkDimens.Size16)
+                .padding(horizontal = FolkDimens.Size20, vertical = FolkDimens.Size24)
         ) {
             val contents = StringBuilder()
             val uname = Os.uname()
@@ -206,7 +206,7 @@ fun ListInfoCard(kpState: APApplication.State, apState: APApplication.State, sho
         Column(
             modifier = Modifier
                 .fillMaxWidth()
-                .padding(start = FolkDimens.Size24, top = FolkDimens.Size24, end = FolkDimens.Size24, bottom = FolkDimens.Size16)
+                .padding(horizontal = FolkDimens.Size20, vertical = FolkDimens.Size24)
         ) {
             val uname = Os.uname()
 

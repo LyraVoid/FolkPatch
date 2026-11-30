@@ -1,20 +1,12 @@
 package me.bmax.apatch.ui.screen.settings
 
 import me.bmax.apatch.APApplication.State
-import me.bmax.apatch.ui.theme.DisplaySettings
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class SettingsSearchTest {
-    @Test
-    fun oldDpiMigratesToTheSupportedPageScale() {
-        assertEquals(1f, DisplaySettings.legacyScale(-1, 420), 0f)
-        assertEquals(0.9f, DisplaySettings.legacyScale(378, 420), 0.001f)
-        assertEquals(0.8f, DisplaySettings.legacyScale(240, 420), 0f)
-        assertEquals(1.1f, DisplaySettings.legacyScale(560, 420), 0f)
-    }
     @Test
     fun relocatedSettingsAreIndexedUnderTheirNewPages() {
         val categories = SettingsRegistry.allSettings.associate { it.key to it.category }

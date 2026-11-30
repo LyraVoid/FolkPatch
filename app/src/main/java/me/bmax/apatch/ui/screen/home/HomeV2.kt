@@ -455,7 +455,7 @@ fun SmallInfoCard(
         flat = true,
     ) {
         Column(
-            modifier = Modifier.padding(FolkDimens.Size16),
+            modifier = Modifier.padding(FolkDimens.Size18),
             verticalArrangement = Arrangement.Center
         ) {
             Row(verticalAlignment = Alignment.CenterVertically) {

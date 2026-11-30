@@ -21,9 +21,9 @@ import androidx.compose.material.ExperimentalMaterialApi
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Article
 import androidx.compose.material.icons.automirrored.outlined.PlaylistAddCheck
-import androidx.compose.material.icons.outlined.Check
-import androidx.compose.material.icons.outlined.MoreVert
-import androidx.compose.material.icons.outlined.Terminal
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.material.icons.filled.MoreVert
+import androidx.compose.material.icons.filled.Terminal
 import androidx.compose.material3.CheckableDropdownMenuItem
 import androidx.compose.material3.DropdownMenuGroup
 import androidx.compose.material3.DropdownMenuPopup
@@ -311,7 +311,7 @@ private fun SuperUserScreenModern(navigator: DestinationsNavigator, useLegacySuP
                         Box {
                             IconButton(onClick = { showSuperUserMenu = !showSuperUserMenu }) {
                                 Icon(
-                                    imageVector = Icons.Outlined.MoreVert,
+                                    imageVector = Icons.Filled.MoreVert,
                                     contentDescription = stringResource(id = R.string.settings)
                                 )
                             }
@@ -334,7 +334,7 @@ private fun SuperUserScreenModern(navigator: DestinationsNavigator, useLegacySuP
                                         checked = viewModel.showSystemApps,
                                         checkedLeadingIcon = {
                                             Icon(
-                                                imageVector = Icons.Outlined.Check,
+                                                imageVector = Icons.Filled.Check,
                                                 contentDescription = null,
                                                 modifier = Modifier.size(MenuDefaults.LeadingIconSize),
                                             )
@@ -384,7 +384,7 @@ private fun SuperUserScreenModern(navigator: DestinationsNavigator, useLegacySuP
                         containerColor = MaterialTheme.colorScheme.primary.copy(alpha = 1f),
                     ) {
                         Icon(
-                            imageVector = Icons.Outlined.Terminal,
+                            imageVector = Icons.Filled.Terminal,
                             contentDescription = stringResource(R.string.script_library),
                         )
                     }

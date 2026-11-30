@@ -19,14 +19,15 @@ internal object DisplaySettings {
 
     fun load(context: Context) {
         val prefs = APApplication.sharedPreferences
-        pageScale = if (prefs.contains("page_scale")) {
-            prefs.getFloat("page_scale", 1f).coerceIn(scaleRange)
-        } else {
-            val oldDpi = context.getSharedPreferences("settings", Context.MODE_PRIVATE).getInt("app_dpi", -1)
-            legacyScale(oldDpi, context.resources.displayMetrics.densityDpi).also { scale ->
-                prefs.edit { putFloat("page_scale", scale) }
+        // A legacy app_dpi used to rescale every dimension; carrying it over made this manager
+        // render larger than the reference. The scale is reset once, then the slider owns it.
+        if (!prefs.getBoolean("page_scale_normalized", false)) {
+            prefs.edit {
+                putFloat("page_scale", 1f)
+                putBoolean("page_scale_normalized", true)
             }
         }
+        pageScale = prefs.getFloat("page_scale", 1f).coerceIn(scaleRange)
         moduleDescriptionLines = prefs.getInt("module_description_max_lines", 4).coerceIn(descriptionLinesRange)
     }
 
@@ -39,7 +40,4 @@ internal object DisplaySettings {
         moduleDescriptionLines = value.coerceIn(descriptionLinesRange)
         APApplication.sharedPreferences.edit { putInt("module_description_max_lines", moduleDescriptionLines) }
     }
-
-    internal fun legacyScale(oldDpi: Int, systemDpi: Int): Float =
-        if (oldDpi <= 0 || systemDpi <= 0) 1f else (oldDpi.toFloat() / systemDpi).coerceIn(scaleRange)
 }
