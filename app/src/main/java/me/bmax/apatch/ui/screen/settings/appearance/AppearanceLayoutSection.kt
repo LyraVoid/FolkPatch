@@ -8,7 +8,6 @@ import me.bmax.apatch.util.ui.showToast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.material.icons.Icons
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.core.content.edit
@@ -20,17 +19,15 @@ import me.bmax.apatch.ui.component.LoadingDialogHandle
 import me.bmax.apatch.ui.theme.BackgroundConfig
 import me.bmax.apatch.ui.theme.BackgroundManager
 import me.bmax.apatch.ui.theme.refreshTheme
-import me.bmax.apatch.ui.screen.settings.appearance.homeLayoutStyleToString
 import me.bmax.apatch.util.PermissionUtils
 import me.bmax.apatch.ui.component.SegmentedColumn
 import me.bmax.apatch.ui.component.SegmentedSliderItem
 import me.bmax.apatch.ui.component.SegmentedSwitchItem
 import me.bmax.apatch.ui.component.SegmentedValueItem
-import me.bmax.apatch.ui.component.SegmentedSelectableItem
-import me.bmax.apatch.ui.component.folk.ExpressiveDialog
+import me.bmax.apatch.ui.component.SegmentedChoiceMenu
+import androidx.compose.material.icons.filled.ViewAgenda
+import androidx.compose.material.icons.filled.GridView
 import me.bmax.apatch.ui.LayoutVariant
-import me.bmax.apatch.ui.theme.tokens.FolkDimens
-import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -45,10 +42,10 @@ fun AppearanceLayoutSection(
     loadingDialog: LoadingDialogHandle,
     currentStyle: String?,
     isStatsLayout: Boolean,
-    statsTopLayoutValue: String,
-    onShowStatsTopLayoutDialog: () -> Unit,
-    navSchemeLabel: String,
-    onShowNavSchemeDialog: () -> Unit,
+    statsTopLayout: String,
+    onStatsTopLayoutSelected: (String) -> Unit,
+    navMode: String,
+    onNavModeSelected: (String) -> Unit,
     isFloatingNav: Boolean,
     floatingAutoHide: Boolean,
     onFloatingAutoHideChange: (Boolean) -> Unit,
@@ -64,7 +61,7 @@ fun AppearanceLayoutSection(
     isDefaultStyle: Boolean,
     currentBadgeTextMode: String,
     showCustomBadgeTextDialog: MutableState<Boolean>,
-    showHomeLayoutChooseDialog: MutableState<Boolean>,
+    onHomeLayoutSelected: (String) -> Unit,
 ) {
     val prefs = APApplication.sharedPreferences
     val context = LocalContext.current
@@ -105,64 +102,50 @@ fun AppearanceLayoutSection(
 
     SegmentedColumn(title = stringResource(R.string.settings_appearance_layout), flat = flat, highlightKey = highlightKey) {
         item(key = "appearance_layout_variant") {
-            var showDialog by remember { mutableStateOf(false) }
-            SegmentedValueItem(
-                icon = Icons.Outlined.ViewAgenda,
+            SegmentedChoiceMenu(
+                icon = Icons.Filled.ViewAgenda,
                 title = stringResource(R.string.settings_layout_variant),
-                summary = stringResource(
-                    if (layoutVariant == LayoutVariant.TRADITIONAL) {
-                        R.string.settings_layout_variant_traditional
-                    } else {
-                        R.string.settings_layout_variant_m3e
-                    }
-                ),
-                onClick = { showDialog = true },
+                summary = stringResource(R.string.settings_layout_variant_summary),
+                choices = LayoutVariant.supported.map { variant ->
+                    variant to stringResource(
+                        if (variant == LayoutVariant.TRADITIONAL) R.string.settings_layout_variant_traditional
+                        else R.string.settings_layout_variant_m3e,
+                    )
+                },
+                selected = layoutVariant,
+                onSelect = { variant -> prefs.edit { putString("layout_variant", variant) } },
             )
-            if (showDialog) {
-                ExpressiveDialog(onDismissRequest = { showDialog = false }) {
-                    Column(Modifier.padding(FolkDimens.Size24)) {
-                        Text(
-                            text = stringResource(R.string.settings_layout_variant),
-                            style = MaterialTheme.typography.headlineSmall,
-                            modifier = Modifier.padding(bottom = FolkDimens.Size16),
-                        )
-                        LayoutVariant.supported.forEach { variant ->
-                            SegmentedSelectableItem(
-                                title = stringResource(
-                                    if (variant == LayoutVariant.TRADITIONAL) {
-                                        R.string.settings_layout_variant_traditional
-                                    } else {
-                                        R.string.settings_layout_variant_m3e
-                                    }
-                                ),
-                                selected = layoutVariant == variant,
-                                onClick = {
-                                    prefs.edit().putString("layout_variant", variant).apply()
-                                    showDialog = false
-                                },
-                            )
-                        }
-                    }
-                }
-            }
         }
 
         item(key = "appearance_home_layout") {
-            SegmentedValueItem(
-            icon = Icons.Outlined.Dashboard,
-            title = stringResource(id = R.string.settings_home_layout_style),
-            summary = stringResource(homeLayoutStyleToString(currentStyle.toString())),
-            onClick = { showHomeLayoutChooseDialog.value = true },
-        )
+            val choices = listOf(
+                "default" to stringResource(R.string.settings_home_layout_default),
+                "kernelsu" to stringResource(R.string.settings_home_layout_grid),
+                "focus" to stringResource(R.string.settings_home_layout_focus),
+                "circle" to stringResource(R.string.settings_home_layout_circle),
+                "dashboard_ui" to stringResource(R.string.settings_home_layout_dashboard_pro),
+                "stats" to stringResource(R.string.settings_home_layout_stats),
+            )
+            SegmentedChoiceMenu(
+                icon = Icons.Outlined.Dashboard,
+                title = stringResource(R.string.settings_home_layout_style),
+                choices = choices,
+                selected = currentStyle?.takeIf { style -> choices.any { it.first == style } } ?: "default",
+                onSelect = onHomeLayoutSelected,
+            )
         }
 
         item(key = "appearance_stats_top_layout", visible = isStatsLayout) {
-            SegmentedValueItem(
-            icon = Icons.Outlined.GridView,
-            title = stringResource(id = R.string.settings_stats_top_layout),
-            summary = statsTopLayoutValue,
-            onClick = { onShowStatsTopLayoutDialog() },
-        )
+            SegmentedChoiceMenu(
+                icon = Icons.Filled.GridView,
+                title = stringResource(R.string.settings_stats_top_layout),
+                choices = listOf(
+                    "list" to stringResource(R.string.settings_stats_top_layout_list),
+                    "grid" to stringResource(R.string.settings_stats_top_layout_grid),
+                ),
+                selected = statsTopLayout,
+                onSelect = onStatsTopLayoutSelected,
+            )
         }
 
         appearanceNavItems(
@@ -177,8 +160,8 @@ fun AppearanceLayoutSection(
             onShowNavKpmChange = onShowNavKpmChange,
             showNavSuperUser = showNavSuperUser,
             onShowNavSuperUserChange = onShowNavSuperUserChange,
-            navSchemeLabel = navSchemeLabel,
-            onShowNavSchemeDialog = onShowNavSchemeDialog,
+            navMode = navMode,
+            onNavModeSelected = onNavModeSelected,
             floatingAutoHide = floatingAutoHide,
             onFloatingAutoHideChange = onFloatingAutoHideChange,
             floatingSwipeHide = floatingSwipeHide,

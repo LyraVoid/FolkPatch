@@ -15,7 +15,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import kotlinx.coroutines.launch
 import me.bmax.apatch.R
-import me.bmax.apatch.ui.screen.settings.multimedia.MultimediaDialogs
+import me.bmax.apatch.ui.component.SegmentedChoiceMenu
 import me.bmax.apatch.ui.component.rememberConfirmDialog
 import me.bmax.apatch.ui.component.rememberLoadingDialog
 import me.bmax.apatch.ui.component.SegmentedNavigationItem
@@ -101,11 +101,13 @@ fun MultimediaSoundSection(
     val soundEffectSourceTitle = stringResource(id = R.string.settings_sound_effect_source)
     val soundEffectSourceLocal = stringResource(id = R.string.settings_sound_effect_source_local)
     val soundEffectSourcePreset = stringResource(id = R.string.settings_sound_effect_source_preset)
-    val showSoundEffectSourceDialogState = remember { mutableStateOf(false) }
+    val soundSources = listOf(
+        SoundEffectConfig.SOURCE_TYPE_LOCAL to soundEffectSourceLocal,
+        SoundEffectConfig.SOURCE_TYPE_PRESET to soundEffectSourcePreset,
+    )
 
     // Sound effect preset dialog
     val soundEffectPresetTitle = stringResource(id = R.string.settings_sound_effect_preset_title)
-    val showSoundEffectPresetDialogState = remember { mutableStateOf(false) }
 
     // Clear sound effect dialog
     val clearSoundEffectTitle = stringResource(id = R.string.settings_clear_sound_effect)
@@ -118,19 +120,6 @@ fun MultimediaSoundSection(
         }
     )
 
-    // Sound effect scope dialog
-    val showSoundEffectScopeDialogState = remember { mutableStateOf(false) }
-
-    // Startup sound source dialog
-    val startupSourceTitle = stringResource(id = R.string.settings_sound_effect_source)
-    val startupSourceLocal = stringResource(id = R.string.settings_sound_effect_source_local)
-    val startupSourcePreset = stringResource(id = R.string.settings_sound_effect_source_preset)
-    val showStartupSourceDialogState = remember { mutableStateOf(false) }
-
-    // Startup sound preset dialog
-    val startupPresetTitle = stringResource(id = R.string.settings_sound_effect_preset_title)
-    val showStartupPresetDialogState = remember { mutableStateOf(false) }
-
     // Clear startup sound dialog
     val clearStartupSoundTitle = stringResource(id = R.string.settings_clear_startup_sound)
     val clearStartupSoundDialog = rememberConfirmDialog(
@@ -141,10 +130,6 @@ fun MultimediaSoundSection(
             }
         }
     )
-
-    // Vibration scope dialog
-    val showVibrationScopeDialogState = remember { mutableStateOf(false) }
-
 
     SegmentedSection(title = stringResource(R.string.settings_section_multimedia_sound)) {
         SegmentedColumn(flat = flat, highlightKey = highlightKey) {
@@ -173,11 +158,15 @@ fun MultimediaSoundSection(
 
         // --- Sound Effect: Source Selector ---
         item(key = "multimedia_sound_effect_source", visible = SoundEffectConfig.isSoundEffectEnabled) {
-            SegmentedValueItem(
+            SegmentedChoiceMenu(
                 icon = Icons.AutoMirrored.Outlined.Input,
                 title = soundEffectSourceTitle,
-                summary = if (SoundEffectConfig.sourceType == SoundEffectConfig.SOURCE_TYPE_LOCAL) soundEffectSourceLocal else soundEffectSourcePreset,
-                onClick = { showSoundEffectSourceDialogState.value = true },
+                choices = soundSources,
+                selected = SoundEffectConfig.sourceType,
+                onSelect = {
+                    SoundEffectConfig.setSourceTypeValue(it)
+                    SoundEffectConfig.save(context)
+                },
             )
         }
 
@@ -213,24 +202,32 @@ fun MultimediaSoundSection(
 
         // --- Sound Effect: Preset Selector (preset source) ---
         item(key = "multimedia_sound_effect_preset", visible = SoundEffectConfig.isSoundEffectEnabled && SoundEffectConfig.sourceType == SoundEffectConfig.SOURCE_TYPE_PRESET) {
-            SegmentedValueItem(
+            SegmentedChoiceMenu(
                 icon = Icons.Outlined.MusicNote,
                 title = soundEffectPresetTitle,
-                summary = SoundEffectConfig.presetName,
-                onClick = { showSoundEffectPresetDialogState.value = true },
+                choices = SoundEffectConfig.PRESETS.map { it to it },
+                selected = SoundEffectConfig.presetName,
+                onSelect = {
+                    SoundEffectConfig.setPresetNameValue(it)
+                    SoundEffectConfig.save(context)
+                },
             )
         }
 
         // --- Sound Effect: Scope Selector ---
         item(key = "multimedia_sound_effect_scope", visible = SoundEffectConfig.isSoundEffectEnabled) {
-            SegmentedValueItem(
+            SegmentedChoiceMenu(
                 icon = Icons.Outlined.Tune,
                 title = soundEffectScopeTitle,
-                summary = if (SoundEffectConfig.scope == SoundEffectConfig.SCOPE_GLOBAL)
-                    stringResource(R.string.settings_sound_effect_scope_global)
-                else
-                    stringResource(R.string.settings_sound_effect_scope_bottom_bar),
-                onClick = { showSoundEffectScopeDialogState.value = true },
+                choices = listOf(
+                    SoundEffectConfig.SCOPE_GLOBAL to stringResource(R.string.settings_sound_effect_scope_global),
+                    SoundEffectConfig.SCOPE_BOTTOM_BAR to stringResource(R.string.settings_sound_effect_scope_bottom_bar),
+                ),
+                selected = SoundEffectConfig.scope,
+                onSelect = {
+                    SoundEffectConfig.setScopeValue(it)
+                    SoundEffectConfig.save(context)
+                },
             )
         }
 
@@ -258,11 +255,15 @@ fun MultimediaSoundSection(
 
         // --- Startup Sound: Source Selector ---
         item(key = "multimedia_startup_sound_source", visible = SoundEffectConfig.isStartupSoundEnabled) {
-            SegmentedValueItem(
+            SegmentedChoiceMenu(
                 icon = Icons.AutoMirrored.Outlined.Input,
-                title = startupSourceTitle,
-                summary = if (SoundEffectConfig.startupSourceType == SoundEffectConfig.SOURCE_TYPE_LOCAL) startupSourceLocal else startupSourcePreset,
-                onClick = { showStartupSourceDialogState.value = true },
+                title = soundEffectSourceTitle,
+                choices = soundSources,
+                selected = SoundEffectConfig.startupSourceType,
+                onSelect = {
+                    SoundEffectConfig.setStartupSourceTypeValue(it)
+                    SoundEffectConfig.save(context)
+                },
             )
         }
 
@@ -298,11 +299,15 @@ fun MultimediaSoundSection(
 
         // --- Startup Sound: Preset Selector (preset source) ---
         item(key = "multimedia_startup_sound_preset", visible = SoundEffectConfig.isStartupSoundEnabled && SoundEffectConfig.startupSourceType == SoundEffectConfig.SOURCE_TYPE_PRESET) {
-            SegmentedValueItem(
+            SegmentedChoiceMenu(
                 icon = Icons.Outlined.MusicNote,
-                title = startupPresetTitle,
-                summary = SoundEffectConfig.startupPresetName,
-                onClick = { showStartupPresetDialogState.value = true },
+                title = soundEffectPresetTitle,
+                choices = SoundEffectConfig.STARTUP_PRESETS.map { it to it },
+                selected = SoundEffectConfig.startupPresetName,
+                onSelect = {
+                    SoundEffectConfig.setStartupPresetNameValue(it)
+                    SoundEffectConfig.save(context)
+                },
             )
         }
 
@@ -322,14 +327,18 @@ fun MultimediaSoundSection(
 
         // --- Vibration: Scope Selector ---
         item(key = "multimedia_vibration_scope", visible = VibrationConfig.isVibrationEnabled) {
-            SegmentedValueItem(
+            SegmentedChoiceMenu(
                 icon = Icons.Outlined.Tune,
                 title = vibrationScopeTitle,
-                summary = if (VibrationConfig.scope == VibrationConfig.SCOPE_GLOBAL)
-                    stringResource(R.string.settings_vibration_scope_global)
-                else
-                    stringResource(R.string.settings_vibration_scope_bottom_bar),
-                onClick = { showVibrationScopeDialogState.value = true },
+                choices = listOf(
+                    VibrationConfig.SCOPE_GLOBAL to stringResource(R.string.settings_vibration_scope_global),
+                    VibrationConfig.SCOPE_BOTTOM_BAR to stringResource(R.string.settings_vibration_scope_bottom_bar),
+                ),
+                selected = VibrationConfig.scope,
+                onSelect = {
+                    VibrationConfig.setScopeValue(it)
+                    VibrationConfig.save(context)
+                },
             )
         }
 
@@ -348,12 +357,4 @@ fun MultimediaSoundSection(
     }
 
 
-    MultimediaDialogs(
-        showSoundEffectSourceDialog = showSoundEffectSourceDialogState,
-        showSoundEffectPresetDialog = showSoundEffectPresetDialogState,
-        showSoundEffectScopeDialog = showSoundEffectScopeDialogState,
-        showStartupSourceDialog = showStartupSourceDialogState,
-        showStartupPresetDialog = showStartupPresetDialogState,
-        showVibrationScopeDialog = showVibrationScopeDialogState,
-    )
 }

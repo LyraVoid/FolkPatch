@@ -54,9 +54,6 @@ import me.bmax.apatch.ui.screen.settings.appearance.AppearanceDashboardCardSecti
 import me.bmax.apatch.ui.screen.settings.appearance.AppearanceLayoutSection
 import me.bmax.apatch.ui.screen.settings.appearance.AppearanceNightModeSection
 import me.bmax.apatch.ui.screen.settings.appearance.AppearanceThemeIoDialogs
-import me.bmax.apatch.ui.screen.settings.appearance.HomeLayoutChooseDialog
-import me.bmax.apatch.ui.screen.settings.appearance.NavModeChooseDialog
-import me.bmax.apatch.ui.screen.settings.appearance.StatsTopLayoutChooseDialog
 import me.bmax.apatch.ui.screen.settings.appearance.ThemeExportDialog
 import me.bmax.apatch.ui.screen.settings.appearance.ThemeImportDialog
 import me.bmax.apatch.util.ui.APDialogBlurBehindUtils
@@ -147,23 +144,12 @@ fun AppearanceSettingsContent(
     val themeMode = if (nightModeFollowSys) ThemeMode.SYSTEM else if (nightModeEnabled) ThemeMode.DARK else ThemeMode.LIGHT
     val isStatsLayout = currentStyle == "stats"
     var statsTopLayout by remember { mutableStateOf(prefs.getString("stats_top_layout", "list") ?: "list") }
-    val statsTopLayoutListLabel = stringResource(id = R.string.settings_stats_top_layout_list)
-    val statsTopLayoutGridLabel = stringResource(id = R.string.settings_stats_top_layout_grid)
-    val statsTopLayoutValue = if (statsTopLayout == "grid") statsTopLayoutGridLabel else statsTopLayoutListLabel
-    var showStatsTopLayoutDialog by remember { mutableStateOf(false) }
 
     var showNavApm by remember { mutableStateOf(prefs.getBoolean("show_nav_apm", true)) }
     var showNavKpm by remember { mutableStateOf(prefs.getBoolean("show_nav_kpm", true)) }
     var showNavSuperUser by remember { mutableStateOf(prefs.getBoolean("show_nav_superuser", true)) }
 
     var currentNavMode by remember { mutableStateOf(prefs.getString("nav_mode", "floating") ?: "floating") }
-    val navSchemeLabel = when (currentNavMode) {
-        "rail" -> stringResource(R.string.settings_nav_mode_rail)
-        "bottom" -> stringResource(R.string.settings_nav_mode_bottom)
-        "floating" -> stringResource(R.string.settings_nav_mode_floating)
-        else -> stringResource(R.string.settings_nav_mode_auto)
-    }
-    var showNavSchemeDialog by remember { mutableStateOf(false) }
 
     val isFloatingNav = currentNavMode == "floating"
     var floatingAutoHide by remember { mutableStateOf(prefs.getBoolean("floating_auto_hide", true)) }
@@ -217,7 +203,6 @@ fun AppearanceSettingsContent(
     val currentBadgeTextMode = badgeTextModes.getOrElse(currentBadgeTextModeIndex) { badgeTextModes[0] }
     val showCustomBadgeTextDialog = remember { mutableStateOf(false) }
 
-    val showHomeLayoutChooseDialog = remember { mutableStateOf(false) }
 
     Column(modifier = Modifier.fillMaxWidth()) {
 
@@ -294,10 +279,16 @@ fun AppearanceSettingsContent(
             loadingDialog = loadingDialog,
             currentStyle = currentStyle,
             isStatsLayout = isStatsLayout,
-            statsTopLayoutValue = statsTopLayoutValue,
-            onShowStatsTopLayoutDialog = { showStatsTopLayoutDialog = true },
-            navSchemeLabel = navSchemeLabel,
-            onShowNavSchemeDialog = { showNavSchemeDialog = true },
+            statsTopLayout = statsTopLayout,
+            onStatsTopLayoutSelected = { mode ->
+                statsTopLayout = mode
+                prefs.edit().putString("stats_top_layout", mode).apply()
+            },
+            navMode = currentNavMode,
+            onNavModeSelected = { mode ->
+                currentNavMode = mode
+                prefs.edit().putString("nav_mode", mode).apply()
+            },
             isFloatingNav = isFloatingNav,
             floatingAutoHide = floatingAutoHide,
             onFloatingAutoHideChange = { floatingAutoHide = it },
@@ -313,7 +304,11 @@ fun AppearanceSettingsContent(
             isDefaultStyle = isDefaultStyle,
             currentBadgeTextMode = currentBadgeTextMode,
             showCustomBadgeTextDialog = showCustomBadgeTextDialog,
-            showHomeLayoutChooseDialog = showHomeLayoutChooseDialog,
+            onHomeLayoutSelected = { style ->
+                prefs.edit().putString("home_layout_style", style).apply()
+                currentStyle = style
+                refreshTheme.value = true
+            },
         )
 
         AppearanceBackgroundSection(
@@ -425,39 +420,6 @@ fun AppearanceSettingsContent(
             loadingDialog = loadingDialog,
         )
         }
-
-    if (showHomeLayoutChooseDialog.value) {
-        HomeLayoutChooseDialog(showHomeLayoutChooseDialog) { selectedLayout ->
-            currentStyle = selectedLayout
-            refreshTheme.value = true
-        }
-    }
-
-    if (showNavSchemeDialog) {
-        NavModeChooseDialog(
-            showDialog = remember { mutableStateOf(true) }.apply { value = showNavSchemeDialog },
-            currentMode = currentNavMode,
-            onModeSelected = { mode ->
-                currentNavMode = mode
-                prefs.edit().putString("nav_mode", mode).apply()
-                showNavSchemeDialog = false
-            },
-            onDismiss = { showNavSchemeDialog = false }
-        )
-    }
-
-    if (showStatsTopLayoutDialog) {
-        StatsTopLayoutChooseDialog(
-            showDialog = remember { mutableStateOf(true) }.apply { value = showStatsTopLayoutDialog },
-            currentMode = statsTopLayout,
-            onModeSelected = { mode ->
-                statsTopLayout = mode
-                prefs.edit().putString("stats_top_layout", mode).apply()
-                showStatsTopLayoutDialog = false
-            },
-            onDismiss = { showStatsTopLayoutDialog = false }
-        )
-    }
 
     AppearanceThemeIoDialogs(
         showExportDialog = showExportDialog,

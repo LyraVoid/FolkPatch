@@ -32,17 +32,14 @@ import coil.compose.AsyncImage
 import me.bmax.apatch.ui.component.folk.FolkSettingsDimens
 import me.bmax.apatch.ui.component.SegmentedSliderItem
 import me.bmax.apatch.ui.component.SegmentedSwitchItem
-import me.bmax.apatch.ui.component.SegmentedValueItem
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import android.content.Context
 import android.content.SharedPreferences
-import kotlinx.coroutines.CoroutineScope
 import me.bmax.apatch.ui.component.SegmentedColumnScope
-import me.bmax.apatch.ui.component.folk.ExpressiveDialog
-import me.bmax.apatch.ui.component.SegmentedSelectableItem
+import me.bmax.apatch.ui.component.SegmentedChoiceMenu
 
 fun SegmentedColumnScope.appearanceNavItems(
     kPatchReady: Boolean,
@@ -56,8 +53,8 @@ fun SegmentedColumnScope.appearanceNavItems(
     onShowNavKpmChange: (Boolean) -> Unit,
     showNavSuperUser: Boolean,
     onShowNavSuperUserChange: (Boolean) -> Unit,
-    navSchemeLabel: String,
-    onShowNavSchemeDialog: () -> Unit,
+    navMode: String,
+    onNavModeSelected: (String) -> Unit,
     floatingAutoHide: Boolean,
     onFloatingAutoHideChange: (Boolean) -> Unit,
     floatingSwipeHide: Boolean,
@@ -149,18 +146,23 @@ fun SegmentedColumnScope.appearanceNavItems(
     }
 
     item(key = "appearance_nav_scheme") {
-        SegmentedValueItem(
-        icon = Icons.Outlined.Menu,
-        title = stringResource(id = R.string.settings_nav_scheme),
-        summary = navSchemeLabel,
-        onClick = { onShowNavSchemeDialog() },
-    )
+        SegmentedChoiceMenu(
+            icon = Icons.Outlined.Menu,
+            title = stringResource(R.string.settings_nav_scheme),
+            choices = listOf(
+                "floating" to stringResource(R.string.settings_nav_mode_floating),
+                "auto" to stringResource(R.string.settings_nav_mode_auto),
+                "bottom" to stringResource(R.string.settings_nav_mode_bottom),
+                "rail" to stringResource(R.string.settings_nav_mode_rail),
+            ),
+            selected = navMode,
+            onSelect = onNavModeSelected,
+        )
     }
 
     if (isFloatingNav) {
         item(key = "appearance_floating_bar_style") {
             var style by remember { mutableStateOf(prefs.getString("floating_bar_style", FloatingBarConfig.DEFAULT_STYLE)) }
-            var showStyleDialog by remember { mutableStateOf(false) }
             DisposableEffect(prefs) {
                 val listener = SharedPreferences.OnSharedPreferenceChangeListener { preferences, key ->
                     if (key == "floating_bar_style") style = preferences.getString(key, FloatingBarConfig.DEFAULT_STYLE)
@@ -168,33 +170,16 @@ fun SegmentedColumnScope.appearanceNavItems(
                 prefs.registerOnSharedPreferenceChangeListener(listener)
                 onDispose { prefs.unregisterOnSharedPreferenceChangeListener(listener) }
             }
-            SegmentedValueItem(
+            SegmentedChoiceMenu(
                 icon = Icons.Outlined.ViewStream,
                 title = stringResource(R.string.settings_floating_bar_style),
-                summary = stringResource(if (style == FloatingBarConfig.STYLE_DRAWER) R.string.settings_bottom_bar_drawer
-                    else R.string.settings_bottom_bar_standard),
-                onClick = { showStyleDialog = true },
+                choices = listOf(
+                    FloatingBarConfig.STYLE_STANDARD to stringResource(R.string.settings_bottom_bar_standard),
+                    FloatingBarConfig.STYLE_DRAWER to stringResource(R.string.settings_bottom_bar_drawer),
+                ),
+                selected = style,
+                onSelect = { prefs.edit { putString("floating_bar_style", it) } },
             )
-            if (showStyleDialog) {
-                ExpressiveDialog(onDismissRequest = { showStyleDialog = false }) {
-                    Column(Modifier.padding(FolkDimens.Size24)) {
-                        Text(stringResource(R.string.settings_floating_bar_style),
-                            style = MaterialTheme.typography.headlineSmall,
-                            modifier = Modifier.padding(bottom = FolkDimens.Size16))
-                        listOf(FloatingBarConfig.STYLE_STANDARD to R.string.settings_bottom_bar_standard,
-                            FloatingBarConfig.STYLE_DRAWER to R.string.settings_bottom_bar_drawer).forEach { (value, title) ->
-                            SegmentedSelectableItem(
-                                title = stringResource(title),
-                                selected = style == value,
-                                onClick = {
-                                    prefs.edit { putString("floating_bar_style", value) }
-                                    showStyleDialog = false
-                                },
-                            )
-                        }
-                    }
-                }
-            }
         }
         item(key = "appearance_navbar_glass") {
             SegmentedSwitchItem(

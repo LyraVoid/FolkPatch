@@ -1,10 +1,41 @@
 package me.bmax.apatch.ui.screen.settings
 
+import me.bmax.apatch.APApplication.State
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class SettingsSearchTest {
+    @Test
+    fun functionSearchRequiresReadyPatchAndVerifiedRoot() {
+        val ready = SettingsAvailability(State.KERNELPATCH_INSTALLED, State.ANDROIDPATCH_NEED_UPDATE, true)
+        val setting = SettingEntry("function_shizuku", 0, category = SettingCategory.FUNCTION)
+        assertTrue(isSearchableSetting(setting, ready))
+        assertFalse(isSearchableSetting(setting, ready.copy(rootReady = null)))
+        assertFalse(isSearchableSetting(setting, ready.copy(rootReady = false)))
+        assertFalse(isSearchableSetting(setting, ready.copy(android = State.ANDROIDPATCH_INSTALLING)))
+        assertFalse(isSearchableSetting(setting, ready.copy(kernel = State.UNKNOWN_STATE)))
+        assertFalse(isSearchableSetting(setting.copy(key = "function_jailbreak"), ready))
+    }
+
+    @Test
+    fun backupAndAuthenticationSearchRespectParentOptions() {
+        val ready = SettingsAvailability(State.KERNELPATCH_INSTALLED, State.ANDROIDPATCH_INSTALLED, true)
+        val webDav = SettingEntry("backup_webdav", 0, category = SettingCategory.BACKUP)
+        val strong = SettingEntry("security_strong_biometric", 0, category = SettingCategory.SECURITY)
+        assertFalse(isSearchableSetting(webDav, ready))
+        assertTrue(isSearchableSetting(webDav, ready, cloudBackup = true))
+        assertFalse(isSearchableSetting(strong, ready, canAuthenticate = true))
+        assertTrue(isSearchableSetting(strong, ready, canAuthenticate = true, biometricLogin = true))
+    }
+
+    @Test
+    fun themeStoreSearchTargetsItsOwnRow() {
+        val storeMode = SettingsRegistry.allSettings.single { it.key == "appearance_theme_store_mode" }
+        assertEquals(me.bmax.apatch.R.string.settings_theme_mode, storeMode.titleResId)
+        assertFalse(SettingsRegistry.allSettings.any { it.key == "appearance_theme_mode" })
+    }
     private fun entry(
         key: String,
         title: String,

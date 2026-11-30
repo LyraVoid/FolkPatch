@@ -52,6 +52,7 @@ import me.bmax.apatch.APApplication
 import me.bmax.apatch.R
 import me.bmax.apatch.ui.component.WallpaperAwareDropdownMenu
 import me.bmax.apatch.ui.component.WallpaperAwareDropdownMenuItem
+import com.ramcosta.composedestinations.generated.destinations.SettingScreenDestination
 import me.bmax.apatch.ui.component.rememberConfirmDialog
 import me.bmax.apatch.util.reboot
 import me.bmax.apatch.ui.component.folk.folkDefaultAppBarColors
@@ -231,6 +232,13 @@ fun HomeTopBar(
                     expanded = showDropdownMoreOptions,
                     onDismissRequest = { showDropdownMoreOptions = false }
                 ) {
+                    WallpaperAwareDropdownMenuItem(
+                        text = { Text(stringResource(R.string.settings)) },
+                        onClick = {
+                            showDropdownMoreOptions = false
+                            navigator.navigate(SettingScreenDestination)
+                        },
+                    )
                     if (MusicConfig.isMusicEnabled) {
                         val isPlaying by MusicManager.isPlaying.collectAsStateWithLifecycle()
                         WallpaperAwareDropdownMenuItem(
@@ -273,4 +281,3 @@ fun HomeTopBar(
         }
     })
 }
-

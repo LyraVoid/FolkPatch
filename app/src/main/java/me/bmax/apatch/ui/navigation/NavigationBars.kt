@@ -23,7 +23,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.livedata.observeAsState
+import me.bmax.apatch.ui.screen.settings.LocalSettingsAvailability
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -61,7 +61,7 @@ fun BottomBar(
     liquidState: io.github.fletchmckee.liquid.LiquidState? = null
 ) {
     val context = LocalContext.current
-    val state by APApplication.apStateLiveData.observeAsState(APApplication.State.UNKNOWN_STATE)
+    val availability = LocalSettingsAvailability.current
     val navigator = navController.rememberDestinationsNavigator()
 
     val prefs = APApplication.sharedPreferences
@@ -104,11 +104,9 @@ fun BottomBar(
 
     Crossfade(
         modifier = modifier,
-        targetState = state,
+        targetState = availability.kernelReady to availability.androidReady,
         label = "BottomBarStateCrossfade"
-    ) { state ->
-        val kPatchReady = state != APApplication.State.UNKNOWN_STATE
-        val aPatchReady = state == APApplication.State.ANDROIDPATCH_INSTALLED
+    ) { (kPatchReady, aPatchReady) ->
 
         // Determine visible destinations
         val visibleDestinations = BottomBarDestination.entries.filter { destination ->

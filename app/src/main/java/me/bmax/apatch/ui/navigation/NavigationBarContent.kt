@@ -33,7 +33,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
-import androidx.compose.runtime.livedata.observeAsState
+import me.bmax.apatch.ui.screen.settings.LocalSettingsAvailability
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -314,7 +314,7 @@ fun BottomBarContent(
 @Composable
 fun NavigationRailBar(navController: NavHostController) {
     val context = LocalContext.current
-    val state by APApplication.apStateLiveData.observeAsState(APApplication.State.UNKNOWN_STATE)
+    val availability = LocalSettingsAvailability.current
     val navigator = navController.rememberDestinationsNavigator()
 
     val prefs = APApplication.sharedPreferences
@@ -348,11 +348,9 @@ fun NavigationRailBar(navController: NavHostController) {
     }
 
     Crossfade(
-        targetState = state,
+        targetState = availability.kernelReady to availability.androidReady,
         label = "NavigationRailStateCrossfade"
-    ) { state ->
-        val kPatchReady = state != APApplication.State.UNKNOWN_STATE
-        val aPatchReady = state == APApplication.State.ANDROIDPATCH_INSTALLED
+    ) { (kPatchReady, aPatchReady) ->
 
         val visibleDestinations = BottomBarDestination.entries.filter { destination ->
             when {

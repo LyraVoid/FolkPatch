@@ -20,7 +20,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.*
+import androidx.compose.material.icons.automirrored.filled.Article
+import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Icon
@@ -31,7 +32,6 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
@@ -89,6 +89,10 @@ import me.bmax.apatch.ui.screen.settings.SettingsSearchShortcut
 import me.bmax.apatch.ui.screen.settings.SettingsSearchShortcuts
 import me.bmax.apatch.util.ui.showToast
 import me.bmax.apatch.util.BiometricUtils
+import me.bmax.apatch.ui.screen.settings.LocalSettingsAvailability
+import me.bmax.apatch.ui.screen.settings.isSearchableSetting
+import me.bmax.apatch.ui.theme.BackupConfig
+import me.bmax.apatch.ui.theme.MusicConfig
 import me.bmax.apatch.util.SafeUriResolver
 import me.bmax.apatch.util.getBugreportFile
 import me.bmax.apatch.util.ui.NavigationBarsSpacer
@@ -150,9 +154,8 @@ private fun openSettingEntry(navigator: DestinationsNavigator, entry: ResolvedEn
 @Composable
 @OptIn(ExperimentalMaterial3Api::class)
 fun SettingScreen(navigator: DestinationsNavigator) {
-    val state by APApplication.apStateLiveData.observeAsState(APApplication.State.UNKNOWN_STATE)
-    val aPatchReady =
-        (state == APApplication.State.ANDROIDPATCH_INSTALLING || state == APApplication.State.ANDROIDPATCH_INSTALLED || state == APApplication.State.ANDROIDPATCH_NEED_UPDATE)
+    val availability = LocalSettingsAvailability.current
+    val aPatchReady = availability.androidReady
 
     val context = LocalContext.current
     val uriHandler = LocalUriHandler.current
@@ -220,7 +223,7 @@ fun SettingScreen(navigator: DestinationsNavigator) {
         add(
             SecondaryEntry(
                 category = SettingCategory.GENERAL,
-                icon = Icons.Outlined.Settings,
+                icon = Icons.Filled.Settings,
                 label = stringResource(R.string.settings_category_general),
                 onClick = { navigator.navigate(GeneralSettingsScreenDestination(null)) },
             )
@@ -228,7 +231,7 @@ fun SettingScreen(navigator: DestinationsNavigator) {
         add(
             SecondaryEntry(
                 category = SettingCategory.APPEARANCE,
-                icon = Icons.Outlined.Brush,
+                icon = Icons.Filled.Brush,
                 label = stringResource(R.string.settings_category_appearance),
                 onClick = { navigator.navigate(AppearanceSettingsScreenDestination(null)) },
             )
@@ -236,42 +239,42 @@ fun SettingScreen(navigator: DestinationsNavigator) {
         add(
             SecondaryEntry(
                 category = SettingCategory.BEHAVIOR,
-                icon = Icons.Outlined.TouchApp,
+                icon = Icons.Filled.TouchApp,
                 label = stringResource(R.string.settings_category_behavior),
                 onClick = { navigator.navigate(BehaviorSettingsScreenDestination(null)) },
             )
         )
-        add(
+        if (availability.functionsReady) add(
             SecondaryEntry(
                 category = SettingCategory.FUNCTION,
-                icon = Icons.Outlined.Handyman,
+                icon = Icons.Filled.Handyman,
                 label = stringResource(R.string.settings_category_function),
                 onClick = { navigator.navigate(FunctionSettingsScreenDestination(null)) },
             )
         )
-        if (canAuthenticate) {
+        if (canAuthenticate || availability.kernelReady) {
             add(
                 SecondaryEntry(
                     category = SettingCategory.SECURITY,
-                    icon = Icons.Outlined.Lock,
+                    icon = Icons.Filled.Security,
                     label = stringResource(R.string.settings_category_security),
                     onClick = { navigator.navigate(SecuritySettingsScreenDestination(null)) },
                 )
             )
         }
+        add(
+            SecondaryEntry(
+                category = SettingCategory.BACKUP,
+                icon = Icons.Filled.Backup,
+                label = stringResource(R.string.settings_category_backup),
+                onClick = { navigator.navigate(BackupSettingsScreenDestination(null)) },
+            )
+        )
         if (aPatchReady) {
             add(
                 SecondaryEntry(
-                    category = SettingCategory.BACKUP,
-                    icon = Icons.Outlined.CloudUpload,
-                    label = stringResource(R.string.settings_category_backup),
-                    onClick = { navigator.navigate(BackupSettingsScreenDestination(null)) },
-                )
-            )
-            add(
-                SecondaryEntry(
                     category = SettingCategory.MODULE,
-                    icon = Icons.Outlined.Extension,
+                    icon = Icons.Filled.Extension,
                     label = stringResource(R.string.settings_category_module),
                     onClick = { navigator.navigate(ModuleSettingsScreenDestination(null)) },
                 )
@@ -280,7 +283,7 @@ fun SettingScreen(navigator: DestinationsNavigator) {
         add(
             SecondaryEntry(
                 category = SettingCategory.MULTIMEDIA,
-                icon = Icons.Outlined.LibraryMusic,
+                icon = Icons.Filled.MusicNote,
                 label = stringResource(R.string.settings_category_multimedia),
                 onClick = { navigator.navigate(MultimediaSettingsScreenDestination(null)) },
             )
@@ -295,6 +298,20 @@ fun SettingScreen(navigator: DestinationsNavigator) {
         )
     }
     val visibleCategories = secondaryEntries.mapTo(mutableSetOf()) { it.category }
+    val searchableEntries = resolvedEntries.filter { result ->
+        isSearchableSetting(
+            entry = result.entry,
+            availability = availability,
+            canAuthenticate = canAuthenticate,
+            biometricLogin = prefs.getBoolean("biometric_login", false),
+            localBackup = prefs.getBoolean("auto_backup_module", false),
+            cloudBackup = BackupConfig.isBackupEnabled,
+            musicEnabled = MusicConfig.isMusicEnabled,
+            newAppProfileEnabled = prefs.getBoolean(APApplication.PREF_NEW_APP_PROFILE_ENABLED, false),
+            customTitle = prefs.getString("app_title", "folkpatch") == "custom",
+            predictiveBackSupported = android.os.Build.VERSION.SDK_INT >= 34,
+        )
+    }
 
     FolkScaffold(
         topBar = {
@@ -310,14 +327,14 @@ fun SettingScreen(navigator: DestinationsNavigator) {
                 onSearchTextChange = { searchText = it },
                 searchPlaceholder = stringResource(R.string.settings_search_title),
                 actions = {
-                    IconButton(
+                    if (availability.functionsReady) IconButton(
                         onClick = dropUnlessResumed { navigator.navigate(PluginScreenDestination) },
                         modifier = Modifier.navOrigin(captureBitmap = true),
                     ) {
-                        Icon(Icons.Outlined.Extension, contentDescription = stringResource(R.string.plugin_title))
+                        Icon(Icons.Filled.Extension, contentDescription = stringResource(R.string.plugin_title))
                     }
                     IconButton(onClick = { showDevDialog = true }) {
-                        Icon(Icons.Outlined.Info, contentDescription = stringResource(R.string.about))
+                        Icon(Icons.Filled.Info, contentDescription = stringResource(R.string.about))
                     }
                 },
                 defaultContent = { bottomPadding, closeSearch ->
@@ -333,7 +350,7 @@ fun SettingScreen(navigator: DestinationsNavigator) {
                 searchContent = { bottomPadding, closeSearch ->
                     SettingsSearchResults(
                         query = searchText,
-                        entries = resolvedEntries,
+                        entries = searchableEntries,
                         categories = visibleCategories,
                         onSelect = { entry ->
                             openSettingEntry(navigator, entry)
@@ -372,35 +389,35 @@ fun SettingScreen(navigator: DestinationsNavigator) {
                 SegmentedColumn(shape = FolkShape.Corner12) {
                     item(key = "utility_wallpaper") {
                         SegmentedNavigationItem(
-                            icon = Icons.Outlined.Wallpaper,
+                            icon = Icons.Filled.Collections,
                             title = stringResource(R.string.settings_wallpaper_gallery),
                             onClick = { navigator.navigate(WallpaperGalleryScreenDestination) },
                         )
                     }
                     item(key = "utility_faq") {
                         SegmentedNavigationItem(
-                            icon = Icons.Outlined.Quiz,
+                            icon = Icons.Filled.Quiz,
                             title = stringResource(R.string.settings_faq),
                             onClick = { navigator.navigate(FaqScreenDestination) },
                         )
                     }
                     item(key = "utility_feedback") {
                         SegmentedNavigationItem(
-                            icon = Icons.Outlined.BugReport,
+                            icon = Icons.Filled.BugReport,
                             title = stringResource(R.string.settings_bug_feedback),
                             onClick = { uriHandler.openUri(FEEDBACK_URL) },
                         )
                     }
                     item(key = "utility_disclaimer") {
                         SegmentedNavigationItem(
-                            icon = Icons.Outlined.Policy,
+                            icon = Icons.Filled.Policy,
                             title = stringResource(R.string.settings_disclaimer),
                             onClick = { disclaimerDialogState.value = true },
                         )
                     }
                     item(key = "utility_send_log") {
                         SegmentedNavigationItem(
-                            icon = Icons.Outlined.Description,
+                            icon = Icons.AutoMirrored.Filled.Article,
                             title = stringResource(R.string.send_log),
                             onClick = {
                                 scope.launch {
@@ -425,7 +442,7 @@ fun SettingScreen(navigator: DestinationsNavigator) {
                     }
                     item(key = "utility_about") {
                         SegmentedNavigationItem(
-                            icon = Icons.Outlined.Info,
+                            icon = Icons.Filled.Info,
                             title = stringResource(R.string.about),
                             onClick = { navigator.navigate(AboutScreenDestination) },
                         )
@@ -633,4 +650,3 @@ private fun GridEntry(
         )
     }
 }
-

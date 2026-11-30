@@ -20,7 +20,6 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
-import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
@@ -46,7 +45,6 @@ import me.bmax.apatch.ui.component.UmountConfig
 import me.bmax.apatch.ui.component.UmountConfigManager
 import me.bmax.apatch.ui.theme.BackgroundConfig
 import me.bmax.apatch.util.isHideServiceEnabled as checkHideServiceEnabled
-import me.bmax.apatch.util.isRealKernelPatchInstalled
 import me.bmax.apatch.util.isUtsSpoofEnabled as checkUtsSpoofEnabled
 import me.bmax.apatch.util.setUtsSpoofEnabled
 import me.bmax.apatch.util.writeUtsSpoofConfig
@@ -66,14 +64,30 @@ import androidx.compose.ui.platform.LocalContext
 import me.bmax.apatch.util.ShizukuServiceManager
 import kotlinx.coroutines.FlowPreview
 import kotlinx.coroutines.delay
+import me.bmax.apatch.ui.component.folk.FolkStateView
 
 @OptIn(FlowPreview::class, ExperimentalMaterial3Api::class)
 @Destination<RootGraph>(wrappers = [me.bmax.apatch.ui.navigation.NavContainerTransformWrapper::class])
 @Composable
 fun FunctionSettingsScreen(navigator: DestinationsNavigator, highlightKey: String? = null) {
-    val state by APApplication.apStateLiveData.observeAsState(APApplication.State.UNKNOWN_STATE)
-    val kPatchReady = state != APApplication.State.UNKNOWN_STATE
-    val aPatchReady = (state == APApplication.State.ANDROIDPATCH_INSTALLING || state == APApplication.State.ANDROIDPATCH_INSTALLED || state == APApplication.State.ANDROIDPATCH_NEED_UPDATE)
+    val availability = LocalSettingsAvailability.current
+    if (!availability.functionsReady) {
+        FolkSettingsScaffold(
+            title = stringResource(R.string.settings_category_function),
+            onBack = { navigator.popBackStack() },
+            snackbarHostState = LocalSnackbarHost.current,
+        ) {
+            item {
+                FolkStateView(title = stringResource(
+                    if (availability.androidReady && availability.rootReady == null) R.string.settings_checking_root
+                    else R.string.settings_functions_unavailable,
+                ))
+            }
+        }
+        return
+    }
+    val kPatchReady = availability.kernelReady
+    val aPatchReady = availability.androidReady
 
     val settings = rememberFunctionSettingsState()
     var isHideServiceEnabled by settings.isHideServiceEnabled
@@ -259,7 +273,7 @@ fun FunctionSettingsScreen(navigator: DestinationsNavigator, highlightKey: Strin
                     kPatchReady = kPatchReady,
                     aPatchReady = aPatchReady,
                     jailbreakEnabled = jailbreakEnabled,
-                    jailbreakAvailable = !isRealKernelPatchInstalled(),
+                    jailbreakAvailable = availability.jailbreakAvailable,
                     onJailbreakChange = serviceActions::onJailbreakChange,
                     isHideServiceEnabled = isHideServiceEnabled,
                     onHideServiceChange = actions::onHideServiceChange,

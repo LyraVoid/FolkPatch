@@ -83,6 +83,8 @@ import me.bmax.apatch.ui.navigation.LocalScrollState
 import me.bmax.apatch.ui.navigation.LocalBottomBarVisible
 import me.bmax.apatch.ui.navigation.LocalIsFloatingNavMode
 import me.bmax.apatch.ui.navigation.ScrollState
+import me.bmax.apatch.ui.screen.settings.LocalSettingsAvailability
+import me.bmax.apatch.ui.screen.settings.rememberSettingsAvailability
 import me.bmax.apatch.ui.navigation.rememberScrollConnection
 import me.bmax.apatch.ui.navigation.createNavTransitions
 import me.bmax.apatch.ui.component.folk.LocalNavOriginState
@@ -225,6 +227,7 @@ LaunchedEffect(Unit) {
 CompositionLocalProvider(
     LocalLayoutVariant provides layoutVariant,
     LocalNavOriginState provides navOriginState,
+    LocalSettingsAvailability provides rememberSettingsAvailability(),
 ) {
     APatchThemeWithBackground(
         navController = navController,
