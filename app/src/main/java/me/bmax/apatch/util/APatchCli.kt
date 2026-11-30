@@ -687,13 +687,6 @@ fun extractJailbreakKo(): File? {
  * and runs `late-load` (loads the module, applies Magisk policy, marks jailbreak).
  */
 fun installJailbreak(): Boolean {
-    // Do not load the jailbreak module if the KernelPatch supercall interface is
-    // already available: either a real KernelPatch is installed, or the jailbreak
-    // module is already loaded. Loading it again would conflict / stack a duplicate.
-    if (Natives.nativeReady(APApplication.superKey)) {
-        Log.i(TAG, "installJailbreak skipped: KernelPatch interface already ready")
-        return false
-    }
     val ko = extractJailbreakKo() ?: return false
     if (!ko.exists() || ko.length() == 0L) {
         Log.e(TAG, "extracted jailbreak ko is missing or empty")
@@ -712,56 +705,17 @@ fun installJailbreak(): Boolean {
 
 /** Whether the SELinux mode is permissive (getenforce), the prerequisite for jailbreak. */
 fun isSELinuxPermissive(): Boolean {
-    return try {
-        val shell = Shell.Builder.create().build("sh")
+    Shell.Builder.create().build("sh").use { shell ->
         val out = ArrayList<String>()
         val result = shell.newJob().add("getenforce").to(out, ArrayList()).exec()
-        shell.close()
-        result.isSuccess &&
+        return result.isSuccess &&
             out.firstOrNull()?.trim()?.equals("Permissive", ignoreCase = true) == true
-    } catch (e: Exception) {
-        Log.e(TAG, "Failed to check SELinux status", e)
-        false
     }
 }
 
-/** Whether jailbreak mode is active in the current boot. */
+/** Whether jailbreak mode is active (the ko has been loaded and a marker written). */
 fun isJailbreakMode(): Boolean {
-    val hasMarker = runCatching { SuFile(APApplication.JAILBREAK_FILE).exists() }.getOrDefault(false)
-    if (!hasMarker) return false
-
-    // The marker persists across full reboots, while a late-loaded module does not.
-    // A boot-patched KernelPatch can therefore coexist with a stale marker after the
-    // user flashes boot.img from fastboot. Only treat the marker as active when the
-    // runtime module is still loaded in this boot.
-    val runtimeModuleLoaded = File("/sys/module/kernelpatch").exists()
-    if (!runtimeModuleLoaded && Natives.nativeReady(APApplication.superKey)) {
-        clearJailbreakMarker()
-        Log.i(TAG, "removed stale jailbreak marker after boot-patched KernelPatch was detected")
-    }
-    return runtimeModuleLoaded
-}
-
-/**
- * Whether patching/installing is blocked by jailbreak mode.
- * The persistent marker is validated against the runtime module so a stale marker left
- * after flashing a patched boot image cannot block patching.
- */
-fun isJailbreakPatchBlocked(): Boolean {
-    return isJailbreakMode()
-}
-
-/**
- * True when a real KernelPatch is installed to boot (the supercall interface is ready
- * and there is no jailbreak marker). Used to avoid offering jailbreak on a patched device.
- */
-fun isRealKernelPatchInstalled(): Boolean {
-    return !isJailbreakMode() && Natives.nativeReady(APApplication.superKey)
-}
-
-/** Remove the jailbreak marker file, e.g. after a real KernelPatch installation succeeds. */
-fun clearJailbreakMarker(): Boolean {
-    return rootShellForResult("rm -f ${APApplication.JAILBREAK_FILE}").isSuccess
+    return runCatching { SuFile(APApplication.JAILBREAK_FILE).exists() }.getOrDefault(false)
 }
 
 fun hasMagisk(): Boolean {

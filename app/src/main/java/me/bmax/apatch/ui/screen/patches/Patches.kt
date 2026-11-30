@@ -57,7 +57,7 @@ import me.bmax.apatch.ui.component.TonalCard
 import me.bmax.apatch.ui.component.WarningCard
 import me.bmax.apatch.ui.theme.tokens.FolkMotion
 import me.bmax.apatch.ui.viewmodel.PatchesViewModel
-import me.bmax.apatch.util.isJailbreakPatchBlocked
+import me.bmax.apatch.util.isJailbreakMode
 import me.bmax.apatch.util.reboot
 
 private const val TAG = "Patches"
@@ -67,7 +67,7 @@ private const val TAG = "Patches"
 fun Patches(mode: PatchesViewModel.PatchMode) {
     var jailbreakBlocked by remember { mutableStateOf(false) }
     LaunchedEffect(Unit) {
-        jailbreakBlocked = withContext(Dispatchers.IO) { isJailbreakPatchBlocked() }
+        jailbreakBlocked = withContext(Dispatchers.IO) { isJailbreakMode() }
     }
 
     if (jailbreakBlocked) {

@@ -45,7 +45,6 @@ internal class FunctionSettingsServiceActions(
                     }
                 }
             } else {
-                rootShellForResult("rm -f ${APApplication.JAILBREAK_FILE}")
                 APApplication.sharedPreferences.edit()
                     .putBoolean("jailbreak_enabled", false)
                     .apply()

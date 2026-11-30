@@ -15,7 +15,7 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import me.bmax.apatch.APApplication
 import me.bmax.apatch.APApplication.State
-import me.bmax.apatch.util.isRealKernelPatchInstalled
+import me.bmax.apatch.util.isSELinuxPermissive
 import me.bmax.apatch.util.rootAvailable
 
 internal data class SettingsAvailability(
@@ -102,7 +102,10 @@ internal fun rememberSettingsAvailability(): SettingsAvailability {
                 val ready = runCatching { rootAvailable() }.getOrDefault(false)
                 base.copy(
                     rootReady = ready,
-                    jailbreakAvailable = ready && runCatching { !isRealKernelPatchInstalled() }.getOrDefault(false),
+                    jailbreakAvailable = ready &&
+                        kernel != State.KERNELPATCH_INSTALLED &&
+                        kernel != State.KERNELPATCH_NEED_UPDATE &&
+                        runCatching { isSELinuxPermissive() }.getOrDefault(false),
                 )
             }
         }
