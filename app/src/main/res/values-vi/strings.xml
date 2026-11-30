@@ -625,6 +625,7 @@ Dưới đây là một số nguyên nhân có thể gây ra thất bại xác t
     <!-- About Screen Strings -->
     <string name="about_app_version">Phiên bản ứng dụng: %s</string>
     <string name="about_github">GitHub</string>
+    <string name="about_docs">Tài liệu</string>
     <string name="about_telegram_channel">Kênh Telegram</string>
 
     <string name="settings_app_dpi">DPI ứng dụng</string>
@@ -1452,4 +1453,6 @@ Dưới đây là một số nguyên nhân có thể gây ra thất bại xác t
     <string name="wallpaper_background_set">Đã cập nhật hình nền</string>
     <string name="sort_asc">Tăng dần</string>
     <string name="sort_desc">Giảm dần</string>
+    <string name="guide_about_entry_title">Xem lại hướng dẫn chào mừng</string>
+    <string name="guide_about_entry_summary">Phát lại phần giới thiệu lần đầu</string>
 </resources>

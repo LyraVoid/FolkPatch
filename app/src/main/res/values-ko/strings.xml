@@ -617,6 +617,7 @@ KernelPatch는 boot 이미지를 패치해야 합니다.
     <!-- About Screen Strings -->
     <string name="about_app_version">앱 버전: %s</string>
     <string name="about_github">GitHub</string>
+    <string name="about_docs">문서</string>
     <string name="about_telegram_channel">텔레그램 채널</string>
 
     <!-- App Title Strings -->
@@ -1468,4 +1469,6 @@ KernelPatch는 boot 이미지를 패치해야 합니다.
     <string name="wallpaper_background_set">배경 업데이트됨</string>
     <string name="sort_asc">오름차순</string>
     <string name="sort_desc">내림차순</string>
+    <string name="guide_about_entry_title">시작 가이드 다시 보기</string>
+    <string name="guide_about_entry_summary">첫 실행 소개를 다시 재생</string>
 </resources>

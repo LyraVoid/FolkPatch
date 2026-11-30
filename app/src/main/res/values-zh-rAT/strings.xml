@@ -622,6 +622,7 @@
     <!-- About Screen Strings -->
     <string name="about_app_version">应用魔法等级: %s</string>
     <string name="about_github">天使书仓库</string>
+    <string name="about_docs">圣典</string>
     <string name="about_telegram_channel">天使圣堂频道</string>
 
     <string name="settings_app_dpi">天使使清晰度</string>
@@ -1440,4 +1441,6 @@
     <string name="wallpaper_background_set">聖光背景已更</string>
     <string name="sort_asc">升序</string>
     <string name="sort_desc">降序</string>
+    <string name="guide_about_entry_title">再度开启圣域引导</string>
+    <string name="guide_about_entry_summary">重演初临圣域之礼</string>
 </resources>

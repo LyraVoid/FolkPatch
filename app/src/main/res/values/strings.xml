@@ -635,6 +635,7 @@ Here are some possible reasons for authentication failure—please check which o
     <!-- About Screen Strings -->
     <string name="about_app_version">App Version: %s</string>
     <string name="about_github">GitHub</string>
+    <string name="about_docs">Documentation</string>
     <string name="about_telegram_channel">Telegram Channel</string>
 
     <!-- App Title Strings -->
@@ -1535,4 +1536,6 @@ Here are some possible reasons for authentication failure—please check which o
     <string name="module_sort_kind_lsposed" translatable="false">LSPosed</string>
     <string name="module_sort_kind_webui" translatable="false">WebUI</string>
     <string name="module_sort_kind_action" translatable="false">Action</string>
+    <string name="guide_about_entry_title">Show welcome guide again</string>
+    <string name="guide_about_entry_summary">Replay the first-launch introduction</string>
 </resources>

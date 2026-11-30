@@ -1,24 +1,31 @@
 package me.bmax.apatch.ui.screen.misc
 
-import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
+import androidx.compose.foundation.layout.captionBar
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.navigationBars
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material3.Icon
+import androidx.compose.material3.SegmentedListItem
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.layout.ContentScale
@@ -28,24 +35,29 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.dropUnlessResumed
-import me.bmax.apatch.ui.component.SegmentedChevron
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.annotation.RootGraph
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import me.bmax.apatch.BuildConfig
 import me.bmax.apatch.R
-import me.bmax.apatch.ui.component.TonalCard
-import me.bmax.apatch.ui.component.SegmentedColumn
+import me.bmax.apatch.ui.component.WelcomeGuideDialog
 import me.bmax.apatch.ui.component.folk.FolkScaffold
 import me.bmax.apatch.ui.component.folk.FolkTitleStyle
 import me.bmax.apatch.util.Version
-import androidx.compose.ui.semantics.Role
+
+private data class AboutLink(val labelRes: Int, val url: String)
+
+private val AboutLinks = listOf(
+    AboutLink(R.string.about_github, "https://github.com/LyraVoid/FolkPatch"),
+    AboutLink(R.string.about_telegram_channel, "https://t.me/FolkPatch"),
+    AboutLink(R.string.about_docs, "https://fp.mysqil.com/"),
+)
 
 @Destination<RootGraph>(wrappers = [me.bmax.apatch.ui.navigation.NavContainerTransformWrapper::class])
 @Composable
 fun AboutScreen(navigator: DestinationsNavigator) {
     val uriHandler = LocalUriHandler.current
-
+    var showGuide by remember { mutableStateOf(false) }
     FolkScaffold(
         title = stringResource(R.string.about),
         titleStyle = FolkTitleStyle.Flexible,
@@ -58,146 +70,83 @@ fun AboutScreen(navigator: DestinationsNavigator) {
         ) {
             item {
                 Column(
-                    modifier = Modifier.fillMaxWidth(),
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(horizontal = 12.dp)
+                        .padding(vertical = 48.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Spacer(modifier = Modifier.height(FolkDimens.Size24))
-
-                    // App icon (transparent cutout, no background)
                     Image(
                         painter = painterResource(id = R.drawable.about_icon_anime),
-                        contentDescription = stringResource(R.string.app_name),
+                        contentDescription = null,
                         contentScale = ContentScale.Fit,
-                        modifier = Modifier.size(FolkDimens.Size78)
+                        modifier = Modifier.size(80.dp)
                     )
-
-                    Spacer(modifier = Modifier.height(FolkDimens.Size14))
-
                     Text(
+                        modifier = Modifier.padding(top = 12.dp),
                         text = stringResource(id = R.string.app_name),
-                        style = MaterialTheme.typography.headlineSmall,
-                        fontWeight = FontWeight.Bold,
+                        fontWeight = FontWeight.Medium,
+                        fontSize = MaterialTheme.typography.headlineMedium.fontSize
                     )
-
-                    Spacer(modifier = Modifier.height(FolkDimens.Size4))
-
                     Text(
-                        text = stringResource(
-                            id = R.string.about_app_version,
-                            if (BuildConfig.VERSION_NAME.contains(BuildConfig.VERSION_CODE.toString())) "${BuildConfig.VERSION_CODE}" else "${BuildConfig.VERSION_CODE} (${BuildConfig.VERSION_NAME})"
-                        ),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        text = BuildConfig.VERSION_NAME,
+                        fontSize = MaterialTheme.typography.bodyMedium.fontSize
                     )
-
                     Text(
                         text = stringResource(
                             id = R.string.about_powered_by,
                             "KernelPatch (${Version.buildKPVString()})"
                         ),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(top = FolkDimens.Size2)
+                        fontSize = MaterialTheme.typography.bodyMedium.fontSize
                     )
-
-                    Spacer(modifier = Modifier.height(FolkDimens.Size24))
-
-                    // Description card — M3E TonalCard
-                    TonalCard(
-                        modifier = Modifier.padding(horizontal = FolkDimens.Size16),
-                        flat = true,
-                    ) {
-                        Column(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(FolkDimens.Size20)
-                        ) {
-                            Row(
-                                verticalAlignment = Alignment.CenterVertically,
-                            ) {
-                                Icon(
-                                    imageVector = Icons.Outlined.Info,
-                                    contentDescription = null,
-                                    tint = MaterialTheme.colorScheme.primary,
-                                    modifier = Modifier.size(FolkDimens.Size20)
-                                )
-                                Spacer(modifier = Modifier.width(FolkDimens.Size12))
-                                Text(
-                                    text = stringResource(id = R.string.about),
-                                    style = MaterialTheme.typography.titleMedium,
-                                    fontWeight = FontWeight.SemiBold,
-                                )
-                            }
-                            Spacer(modifier = Modifier.height(FolkDimens.Size12))
-                            Text(
-                                text = stringResource(id = R.string.about_app_desc),
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                            )
-                        }
-                    }
-
-                    Spacer(modifier = Modifier.height(FolkDimens.Size16))
-
-                    // Links — M3E SegmentedColumn
-                    SegmentedColumn(
-                        modifier = Modifier.padding(horizontal = FolkDimens.Size0),
-                    ) {
-                        item {
-                            SplicedLinkItem(
-                                icon = {
-                                    Icon(
-                                        painter = painterResource(id = R.drawable.github),
-                                        contentDescription = null,
-                                        modifier = Modifier.size(FolkDimens.Size20)
-                                    )
-                                },
-                                title = stringResource(id = R.string.about_github),
-                                onClick = { uriHandler.openUri("https://github.com/LyraVoid/FolkPatch") }
-                            )
-                        }
-                        item {
-                            SplicedLinkItem(
-                                icon = {
-                                    Icon(
-                                        painter = painterResource(id = R.drawable.telegram),
-                                        contentDescription = null,
-                                        modifier = Modifier.size(FolkDimens.Size20)
-                                    )
-                                },
-                                title = stringResource(id = R.string.about_telegram_channel),
-                                onClick = { uriHandler.openUri("https://t.me/FolkPatch") }
-                            )
-                        }
-                    }
-
-                    Spacer(modifier = Modifier.height(FolkDimens.Size32))
                 }
+            }
+            item {
+                Column(
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                    verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
+                ) {
+                    AboutLinks.forEachIndexed { index, link ->
+                        SegmentedListItem(
+                            shapes = ListItemDefaults.segmentedShapes(index, AboutLinks.size),
+                            content = { Text(stringResource(link.labelRes)) },
+                            colors = ListItemDefaults.segmentedColors(),
+                            onClick = { uriHandler.openUri(link.url) },
+                        )
+                    }
+                }
+                Column(
+                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                ) {
+                    SegmentedListItem(
+                        leadingContent = {
+                            Icon(
+                                imageVector = Icons.Outlined.AutoAwesome,
+                                contentDescription = null,
+                            )
+                        },
+                        content = {
+                            Text(stringResource(R.string.guide_about_entry_title))
+                        },
+                        supportingContent = {
+                            Text(stringResource(R.string.guide_about_entry_summary))
+                        },
+                        shapes = ListItemDefaults.segmentedShapes(0, 1),
+                        colors = ListItemDefaults.segmentedColors(),
+                        onClick = { showGuide = true },
+                    )
+                }
+                Spacer(
+                    Modifier.height(
+                        WindowInsets.navigationBars.asPaddingValues().calculateBottomPadding() +
+                                WindowInsets.captionBar.asPaddingValues().calculateBottomPadding()
+                    )
+                )
             }
         }
     }
-}
 
-@Composable
-private fun SplicedLinkItem(
-    icon: @Composable () -> Unit,
-    title: String,
-    onClick: () -> Unit,
-) {
-    Row(
-        modifier = Modifier
-            .fillMaxWidth()
-            .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = FolkDimens.Size24, vertical = FolkDimens.Size16),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        icon()
-        Spacer(modifier = Modifier.width(FolkDimens.Size20))
-        Text(
-            text = title,
-            style = MaterialTheme.typography.bodyLarge,
-            modifier = Modifier.weight(1f),
-        )
-        SegmentedChevron()
+    if (showGuide) {
+        WelcomeGuideDialog(onDismiss = { showGuide = false })
     }
 }

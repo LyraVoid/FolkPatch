@@ -320,6 +320,8 @@
     <string name="settings_show_more_module_info">現件之詳</string>
     <string name="settings_show_more_module_info_summary">於件列中現其標識與大小</string>
     <string name="module_sort">件之序</string>
+    <string name="sort_asc">遞升</string>
+    <string name="sort_desc">遞降</string>
     <string name="module_sort_priority">排序之權</string>
     <string name="module_sort_group_metamodule">元件</string>
     <string name="module_sort_group_metamodule_summary">諸件所附之件。</string>
@@ -628,6 +630,7 @@ KernelPatch 須用 boot 之像以補。
     <!-- About Screen Strings -->
     <string name="about_app_version">應用之版本：%s</string>
     <string name="about_github">GitHub</string>
+    <string name="about_docs">說明</string>
     <string name="about_telegram_channel">Telegram 頻道</string>
 
     <!-- App Title Strings -->
@@ -1507,4 +1510,6 @@ KernelPatch 須用 boot 之像以補。
     <string name="wallpaper_preview">覽圖</string>
     <string name="wallpaper_set_background">設為背景</string>
     <string name="wallpaper_background_set">背景已易</string>
+    <string name="guide_about_entry_title">再看一次引導</string>
+    <string name="guide_about_entry_summary">重播首次啟動介紹</string>
 </resources>

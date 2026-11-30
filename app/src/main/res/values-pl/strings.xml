@@ -569,6 +569,7 @@ Kontynuować mimo to?</string>
     <!-- About Screen Strings -->
     <string name="about_app_version">Wersja aplikacji: %s</string>
     <string name="about_github">GitHub</string>
+    <string name="about_docs">Dokumentacja</string>
     <string name="about_telegram_channel">Kanał na Telegramie</string>
     <string name="settings_app_dpi">DPI aplikacji</string>
     <string name="dpi_apply_settings">Zastosuj</string>
@@ -1378,4 +1379,6 @@ Kontynuować mimo to?</string>
     <string name="wallpaper_background_set">Tło zaktualizowane</string>
     <string name="sort_asc">Rosnąco</string>
     <string name="sort_desc">Malejąco</string>
+    <string name="guide_about_entry_title">Pokaż ponownie przewodnik powitalny</string>
+    <string name="guide_about_entry_summary">Odtwórz ponownie wprowadzenie z pierwszego uruchomienia</string>
 </resources>

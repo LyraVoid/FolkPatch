@@ -567,6 +567,7 @@ KernelPatch は boot イメージをパッチする必要があります。
     <!-- About Screen Strings -->
     <string name="about_app_version">アプリのバージョン: %s</string>
     <string name="about_github">GitHub</string>
+    <string name="about_docs">ドキュメント</string>
     <string name="about_telegram_channel">Telegram チャンネル</string>
     <!-- App Title Strings -->
     <string name="app_title_fpatch">FPatch</string>
@@ -1377,4 +1378,6 @@ KernelPatch は boot イメージをパッチする必要があります。
     <string name="wallpaper_background_set">背景を更新しました</string>
     <string name="sort_asc">昇順</string>
     <string name="sort_desc">降順</string>
+    <string name="guide_about_entry_title">ようこそガイドをもう一度見る</string>
+    <string name="guide_about_entry_summary">初回起動時の紹介を再生する</string>
 </resources>

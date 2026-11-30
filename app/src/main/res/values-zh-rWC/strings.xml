@@ -622,6 +622,7 @@ KernelPatch 大法需要以 boot 灵胎为引。
     <!-- About Screen Strings -->
     <string name="about_app_version">仙法篇次: %s</string>
     <string name="about_github">GitHub仙府</string>
+    <string name="about_docs">典籍</string>
     <string name="about_telegram_channel">Telegram仙音频道</string>
 
     <string name="app_title_superroot">SuperRoot</string>
@@ -1436,4 +1437,6 @@ KernelPatch 大法需要以 boot 灵胎为引。
     <string name="wallpaper_background_set">背景已蛻變</string>
     <string name="sort_asc">递升</string>
     <string name="sort_desc">递降</string>
+    <string name="guide_about_entry_title">重观入门引导</string>
+    <string name="guide_about_entry_summary">重温初入仙府之引</string>
 </resources>

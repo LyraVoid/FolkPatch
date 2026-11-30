@@ -629,6 +629,7 @@ Aqui estão algumas possíveis razões para a falha de autenticação—verifiqu
     <!-- About Screen Strings -->
     <string name="about_app_version">Versão do App: %s</string>
     <string name="about_github">GitHub</string>
+    <string name="about_docs">Documentação</string>
     <string name="about_telegram_channel">Canal do Telegram</string>
 
     <string name="settings_app_dpi">DPI do App</string>
@@ -1454,4 +1455,6 @@ Aqui estão algumas possíveis razões para a falha de autenticação—verifiqu
     <string name="wallpaper_background_set">Plano de fundo atualizado</string>
     <string name="sort_asc">Crescente</string>
     <string name="sort_desc">Decrescente</string>
+    <string name="guide_about_entry_title">Mostrar novamente o guia de boas-vindas</string>
+    <string name="guide_about_entry_summary">Reproduzir a introdução da primeira inicialização</string>
 </resources>

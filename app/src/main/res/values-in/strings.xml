@@ -624,6 +624,7 @@ Berikut adalah beberapa kemungkinan penyebab kegagalan autentikasi—silakan cek
 
     <string name="about_app_version">Versi Aplikasi: %s</string>
     <string name="about_github">GitHub</string>
+    <string name="about_docs">Dokumentasi</string>
     <string name="about_telegram_channel">Saluran Telegram</string>
 
     <string name="settings_app_dpi">DPI Aplikasi</string>
@@ -1435,4 +1436,6 @@ Berikut adalah beberapa kemungkinan penyebab kegagalan autentikasi—silakan cek
     <string name="wallpaper_background_set">Latar belakang diperbarui</string>
     <string name="sort_asc">Menaik</string>
     <string name="sort_desc">Menurun</string>
+    <string name="guide_about_entry_title">Tampilkan lagi panduan selamat datang</string>
+    <string name="guide_about_entry_summary">Putar ulang perkenalan saat pertama dibuka</string>
 </resources>

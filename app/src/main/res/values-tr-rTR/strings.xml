@@ -310,6 +310,8 @@
     <string name="settings_show_more_module_info">Modül ayrıntılarını göster</string>
     <string name="settings_show_more_module_info_summary">Modül listesinde modül kimliğini ve boyutunu göster</string>
     <string name="module_sort">Sıralama düzeni</string>
+    <string name="sort_asc">Artan</string>
+    <string name="sort_desc">Azalan</string>
     <string name="module_sort_priority">Sıralama önceliği</string>
     <string name="module_sort_group_metamodule">Meta modüller</string>
     <string name="module_sort_group_metamodule_summary">Diğer modüllerin bağlandığı modül.</string>
@@ -610,6 +612,7 @@ Bol şans! Ayrıca, aşağıdaki belge butonuna tıklamak kesinlikle doğru!</st
     <!-- About Screen Strings -->
     <string name="about_app_version">Uygulama Sürümü: %s</string>
     <string name="about_github">GitHub</string>
+    <string name="about_docs">Belgeler</string>
     <string name="about_telegram_channel">Telegram Kanalı</string>
 
     <!-- App Title Strings -->
@@ -1448,4 +1451,6 @@ Bol şans! Ayrıca, aşağıdaki belge butonuna tıklamak kesinlikle doğru!</st
     <string name="wallpaper_preview">Önizleme</string>
     <string name="wallpaper_set_background">Arka plan olarak ayarla</string>
     <string name="wallpaper_background_set">Arka plan güncellendi</string>
+    <string name="guide_about_entry_title">Karşılama kılavuzunu yeniden göster</string>
+    <string name="guide_about_entry_summary">İlk açılış tanıtımını yeniden oynat</string>
 </resources>

@@ -622,6 +622,7 @@ Aquí hay algunas posibles razones para el fallo de autenticación—por favor v
     <!-- About Screen Strings -->
     <string name="about_app_version">Versión de la App: %s</string>
     <string name="about_github">GitHub</string>
+    <string name="about_docs">Documentación</string>
     <string name="about_telegram_channel">Canal de Telegram</string>
 
     <string name="settings_app_dpi">DPI de la App</string>
@@ -1456,4 +1457,6 @@ Aquí hay algunas posibles razones para el fallo de autenticación—por favor v
     <string name="wallpaper_background_set">Fondo actualizado</string>
     <string name="sort_asc">Ascendente</string>
     <string name="sort_desc">Descendente</string>
+    <string name="guide_about_entry_title">Mostrar de nuevo la guía de bienvenida</string>
+    <string name="guide_about_entry_summary">Reproducir la introducción del primer inicio</string>
 </resources>

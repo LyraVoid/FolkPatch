@@ -629,6 +629,7 @@ KernelPatch требует образ boot для патча.
     <!-- About Screen Strings -->
     <string name="about_app_version">Версия приложения: %s</string>
     <string name="about_github">GitHub</string>
+    <string name="about_docs">Документация</string>
     <string name="about_telegram_channel">Канал в Telegram</string>
 
     <string name="settings_app_dpi">DPI приложения</string>
@@ -1453,4 +1454,6 @@ KernelPatch требует образ boot для патча.
     <string name="wallpaper_background_set">Фон обновлён</string>
     <string name="sort_asc">По возрастанию</string>
     <string name="sort_desc">По убыванию</string>
+    <string name="guide_about_entry_title">Показать приветственное руководство снова</string>
+    <string name="guide_about_entry_summary">Повторить знакомство при первом запуске</string>
 </resources>

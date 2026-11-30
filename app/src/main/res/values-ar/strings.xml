@@ -623,6 +623,7 @@
     <!-- About Screen Strings -->
     <string name="about_app_version">إصدار التطبيق: %s</string>
     <string name="about_github">GitHub</string>
+    <string name="about_docs">التوثيق</string>
     <string name="about_telegram_channel">قناة تيليجرام</string>
 
     <string name="settings_app_dpi">DPI التطبيق</string>
@@ -1441,4 +1442,6 @@
     <string name="wallpaper_background_set">تم تحديث الخلفية</string>
     <string name="sort_asc">تصاعدي</string>
     <string name="sort_desc">تنازلي</string>
+    <string name="guide_about_entry_title">إظهار دليل الترحيب مرة أخرى</string>
+    <string name="guide_about_entry_summary">إعادة تشغيل مقدمة الإطلاق الأولى</string>
 </resources>

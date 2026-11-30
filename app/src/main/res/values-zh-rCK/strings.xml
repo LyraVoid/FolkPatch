@@ -613,6 +613,7 @@ KernelPatch 这道菜需要用 boot 主料来烹饪。
     <!-- About Screen Strings -->
     <string name="about_app_version">店里的版本: %s</string>
     <string name="about_github">代码仓库</string>
+    <string name="about_docs">菜单</string>
     <string name="about_telegram_channel">Telegram 频道</string>
 
     <string name="settings_app_dpi">软件 DPI</string>
@@ -1438,4 +1439,6 @@ KernelPatch 这道菜需要用 boot 主料来烹饪。
     <string name="wallpaper_background_set">背景已換盤</string>
     <string name="sort_asc">升序</string>
     <string name="sort_desc">降序</string>
+    <string name="guide_about_entry_title">再看一遍开业介绍</string>
+    <string name="guide_about_entry_summary">重播开张那天的介绍</string>
 </resources>
