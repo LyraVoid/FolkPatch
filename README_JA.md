@@ -36,6 +36,7 @@ FolkPatch は以下を提供します。
 - 一括インストールとバックアップに対応する APM システムモジュール
 - 自動読み込みに対応する KPM カーネルモジュール
 - マネージャーから制御できる内蔵 FolkZygisk エンジン
+- Shizuku API 対応アプリにサービスを提供する内蔵 Sui 拡張
 - 軽量な APD Lua プラグイン
 - ネットワーク分離、パス非表示、カーネル偽装、マウント非表示、アンマウント制御
 - テーマ、壁紙、カスタムフォント、複数のホームレイアウト
@@ -71,6 +72,10 @@ KPM は `inline-hook` と `syscall-table-hook` 向けのカーネルモジュー
 
 FolkZygisk は内蔵の Zygisk エンジンです。マネージャーはインストール、有効化、状態パネルの機能を提供します。外部の Zygisk provider が動作している場合、`apd` は内蔵エンジンを自動的に退避させるため、provider モジュールを通常どおりインストールして実行できます。
 
+### Sui
+
+Sui は Shizuku API を利用するアプリ向けの内蔵 Shizuku API バックエンドです。Zygisk モジュールとして動作し、利用可能な Zygisk provider が必要です。マネージャーはアプリごとの権限一覧、既定の権限、非表示アプリ、診断を提供します。
+
 ### APD Lua プラグイン
 
 APD プラグインは `apd` のライフサイクル内で Lua スクリプトを実行します。システムファイルの変更やカーネルモジュールの注入は行いません。設定、クイックアクション、バックグラウンドデーモン、永続ログに対応します。
@@ -102,6 +107,8 @@ SuperKey は通常の Root セッションより強い権限を持ちます。�
 - [SukiSU-Ultra](https://github.com/SukiSU-Ultra/SukiSU-Ultra)：インターフェース設計の参考
 - [APatch](https://github.com/bmax121/APatch)：上流プロジェクト
 - [ReZygisk](https://github.com/PerformanC/ReZygisk)：FolkZygisk は ReZygisk から移植されています
+- [Sui](https://github.com/XiaoTong6666/Sui)：内蔵 Shizuku API バックエンド
+- [Shizuku-API](https://github.com/RikkaApps/Shizuku-API)：Shizuku クライアント API ライブラリ
 - [MMRL](https://github.com/MMRLApp/MMRL)：モジュールリポジトリ形式の参考
 - [LoliAPI](https://www.loliapi.com/docs/acg/)：壁紙図鑑のオンライン壁紙ソース
 

@@ -68,9 +68,10 @@ fun SegmentedColumn(
     highlightKey: String? = null,
     shape: Shape? = null,
     horizontalPadding: androidx.compose.ui.unit.Dp = FolkSettingsDimens.ScreenPadding,
-    content: SegmentedColumnScope.() -> Unit,
+    content: @Composable SegmentedColumnScope.() -> Unit,
 ) {
-    val scope = SegmentedColumnScope().apply(content)
+    val scope = SegmentedColumnScope()
+    scope.content()
     val visibleItems = scope.items.filter { it.visible }
     if (visibleItems.isEmpty() && title == null) return
 

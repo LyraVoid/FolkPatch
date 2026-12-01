@@ -166,6 +166,8 @@ object SettingsRegistry {
             add(SettingEntry("function_umount", R.string.umount_config_title, R.string.settings_umount_service_summary, SettingCategory.FUNCTION))
             add(SettingEntry("function_folk_zygisk", R.string.settings_folk_zygisk, R.string.settings_folk_zygisk_search_summary, SettingCategory.FUNCTION))
             add(SettingEntry("function_folk_zygisk_panel", R.string.settings_folk_zygisk_panel, R.string.settings_folk_zygisk_panel_summary, SettingCategory.FUNCTION))
+            add(SettingEntry("function_sui", R.string.sui_title, R.string.sui_manage_summary, SettingCategory.FUNCTION))
+            add(SettingEntry("function_sui_manage", R.string.sui_manage, R.string.sui_manage_summary, SettingCategory.FUNCTION))
             add(SettingEntry("function_kernel_spoof", R.string.settings_kernel_spoof, R.string.settings_kernel_spoof_summary, SettingCategory.FUNCTION))
             add(SettingEntry("function_path_hide", R.string.settings_path_hide, R.string.settings_path_hide_summary, SettingCategory.FUNCTION))
             add(SettingEntry("function_net_isolate", R.string.netisolate_title, R.string.netisolate_enable_summary, SettingCategory.FUNCTION))

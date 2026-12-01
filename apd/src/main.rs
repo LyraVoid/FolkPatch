@@ -1,4 +1,5 @@
 mod apd;
+mod apk_sign;
 mod assets;
 mod boot_hide;
 mod cli;
@@ -22,6 +23,8 @@ mod resetprop;
 mod restorecon;
 mod sepolicy;
 mod startup_epoch;
+mod sui;
+mod sui_assets;
 mod supercall;
 mod utils;
 mod zygisk;

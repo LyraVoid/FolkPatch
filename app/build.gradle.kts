@@ -450,15 +450,55 @@ tasks.register<Exec>("packageZygiskAssets") {
     outputs.dir(zygiskAssets)
 }
 
+// Sui is vendored under sui/ (GPL-3.0, see sui/UPSTREAM.md). Its own Gradle
+// build produces the upstream module zip; package_for_apd.sh maps that archive
+// into the assets apd embeds for the built-in extension.
+val suiBuildType = providers.gradleProperty("suiBuildType").orElse("release")
+val suiPayloadRoot = rootProject.file("sui")
+val suiPayloadAssets = File(zygiskAssetsRoot, "sui")
+
+tasks.register<Exec>("buildSuiPayload") {
+    description = "Build the vendored Sui payload for the built-in extension"
+    workingDir(suiPayloadRoot)
+    val buildType = suiBuildType.get().replaceFirstChar { it.uppercase() }
+    commandLine("./gradlew", "zip$buildType", "--console=plain")
+    inputs.files(rootProject.fileTree("sui") {
+        include(
+            "*.kts", "*.py", "*.txt", "*.sh", "*.properties", "*.toml",
+            "**/*.java", "**/*.kt", "**/*.c", "**/*.cpp", "**/*.h", "**/*.hpp",
+            "**/*.xml", "**/*.rule", "**/gradle-wrapper.properties",
+        )
+        exclude("**/build/**", "**/.gradle/**", "**/out/**")
+    })
+    outputs.dir(rootProject.file("sui/out"))
+}
+
+tasks.register<Exec>("packageSuiAssets") {
+    description = "Validate and stage Sui payload assets for embedding into apd"
+    dependsOn("buildSuiPayload")
+    workingDir(rootProject.projectDir)
+    commandLine(
+        "bash",
+        suiPayloadRoot.resolve("package_for_apd.sh").absolutePath,
+        suiBuildType.get(),
+        zygiskAssetsRoot.absolutePath,
+    )
+    inputs.dir(suiPayloadRoot.resolve("out"))
+    inputs.file(suiPayloadRoot.resolve("package.py"))
+    inputs.file(suiPayloadRoot.resolve("payload-version.txt"))
+    outputs.dir(suiPayloadAssets)
+}
+
 tasks.register<Exec>("cargoBuild") {
-    dependsOn("packageZygiskAssets")
+    dependsOn("packageZygiskAssets", "packageSuiAssets")
     executable("cargo")
     args("ndk", "-t", "arm64-v8a", "build", "--release")
     workingDir("${project.rootDir}/apd")
     environment("APATCH_VERSION_CODE", "${managerVersionCode}")
     environment("APATCH_VERSION_NAME", managerVersionName)
-    // A missing engine must fail the build instead of shipping an apd without assets.
+    // Missing embedded assets must fail the build instead of shipping a bare apd.
     environment("FOLKPATCH_ZYGISK_ASSETS_REQUIRED", "1")
+    environment("FOLKPATCH_SUI_ASSETS_REQUIRED", "1")
 }
 
 tasks.register<Copy>("buildApd") {

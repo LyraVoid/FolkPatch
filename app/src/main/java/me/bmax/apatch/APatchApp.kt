@@ -391,6 +391,7 @@ class APApplication : Application(), Thread.UncaughtExceptionHandler, ImageLoade
             return
         }
         apApp = this
+        me.bmax.apatch.sui.SuiPermissionHost.attach(this)
         sharedPreferences = getSharedPreferences(SP_NAME, Context.MODE_PRIVATE)
         me.bmax.apatch.ui.theme.removeLegacyContrastPreference(sharedPreferences)
         me.bmax.apatch.ui.component.SwitchIconState.showIcon =

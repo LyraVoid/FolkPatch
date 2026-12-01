@@ -92,6 +92,7 @@ fn main() {
     println!("cargo:rerun-if-changed=../version.properties");
 
     generate_zygisk_assets();
+    generate_sui_assets();
 
     let (code, name) = get_git_version().expect("Failed to determine FolkPatch version");
     let out_dir = env::var("OUT_DIR").expect("Failed to get $OUT_DIR");
@@ -175,4 +176,56 @@ fn generate_zygisk_assets() {
         "pub const EMBEDDED: &[(&str, &[u8])] = &[\n{entries}];\n"
     )
     .expect("Failed to write zygisk_assets.rs");
+}
+
+// Keep this list identical to apd/src/sui_assets.rs FILES.
+const SUI_ASSETS: [&str; 12] = [
+    "bin/sui",
+    "bin/sepolicy_checker",
+    "librish.so",
+    "zygisk.so",
+    "zygisk.armeabi-v7a.so",
+    "sui.dex",
+    "sepolicy.rule",
+    "rish",
+    "licenses/LICENSE",
+    "licenses/UPSTREAM.md",
+    "licenses/api_LICENSE",
+    "payload.json",
+];
+
+fn generate_sui_assets() {
+    let manifest_dir = env::var("CARGO_MANIFEST_DIR").expect("Failed to get $CARGO_MANIFEST_DIR");
+    let root = Path::new(&manifest_dir).join("assets").join("sui");
+    println!("cargo:rerun-if-changed={}", root.display());
+    let required = env::var_os("FOLKPATCH_SUI_ASSETS_REQUIRED").is_some_and(|value| value != "0");
+    let mut entries = String::new();
+    let mut missing = Vec::new();
+    for name in SUI_ASSETS {
+        let path = root.join(name);
+        if path.is_file() {
+            entries.push_str(&format!(
+                "    ({name:?}, include_bytes!({path:?}) as &[u8]),\n",
+                name = name,
+                path = path.to_string_lossy()
+            ));
+        } else {
+            missing.push(name);
+        }
+    }
+    if required && !missing.is_empty() {
+        panic!(
+            "Missing Sui payload assets under {}: {}",
+            root.display(),
+            missing.join(", ")
+        );
+    }
+    let out_dir = env::var("OUT_DIR").expect("Failed to get $OUT_DIR");
+    let mut file = File::create(Path::new(&out_dir).join("sui_assets.rs"))
+        .expect("Failed to create sui_assets.rs");
+    write!(
+        file,
+        "pub const EMBEDDED: &[(&str, &[u8])] = &[\n{entries}];\n"
+    )
+    .expect("Failed to write sui_assets.rs");
 }

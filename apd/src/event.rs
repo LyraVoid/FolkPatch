@@ -419,6 +419,11 @@ pub fn on_post_data_fs(superkey: Option<String>) -> Result<()> {
         warn!("FolkZygisk startup failed: {e:#}");
     }
 
+    #[cfg(target_os = "android")]
+    if let Err(e) = crate::sui::post_fs_data(crate::utils::is_safe_mode(superkey.clone())) {
+        warn!("Sui startup failed: {e:#}");
+    }
+
     report_kernel(superkey, "post-fs-data", "after");
 
     env::set_current_dir("/").with_context(|| "failed to chdir to /")?;
@@ -474,6 +479,11 @@ pub fn on_services(superkey: Option<String>) -> Result<()> {
     #[cfg(target_os = "android")]
     if let Err(e) = crate::zygisk::services() {
         warn!("FolkZygisk service health check failed: {e:#}");
+    }
+
+    #[cfg(target_os = "android")]
+    if let Err(e) = crate::sui::services() {
+        warn!("Sui service health check failed: {e:#}");
     }
 
     Ok(())

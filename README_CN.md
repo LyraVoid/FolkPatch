@@ -36,6 +36,7 @@ FolkPatch 提供：
 - APM 系统模块，支持批量安装与备份
 - KPM 内核模块，支持自动加载
 - 内置 FolkZygisk 引擎，提供管理器控制
+- 内置 Sui 扩展，为支持的应用提供 Shizuku API
 - 轻量级 APD Lua 插件
 - 网络隔离、路径隐藏、内核伪装、挂载隐藏与卸载策略
 - 主题、壁纸、自定义字体与多种首页布局
@@ -71,6 +72,10 @@ KPM 提供内核模块支持，适用于 `inline-hook` 和 `syscall-table-hook`�
 
 FolkZygisk 是内置的 Zygisk 引擎。管理器提供安装、激活和状态面板；已有外置 Zygisk provider 时，`apd` 会让内置引擎自动让位，因此 provider 模块可正常安装和运行。
 
+### Sui
+
+Sui 是内置的 Shizuku API 后端，为使用 Shizuku API 的应用提供服务。它以 Zygisk 模块运行，需要可用的 Zygisk provider；管理器提供逐应用权限列表、默认权限、隐藏应用与诊断。
+
 ### APD Lua 插件
 
 APD 插件在 `apd` 生命周期内运行 Lua 脚本，不修改系统文件，也不注入内核模块。插件支持配置、快捷操作、后台守护任务和持久化日志。
@@ -102,6 +107,8 @@ SuperKey 的权限高于普通 Root 会话。弱密钥或已泄露的密钥可�
 - [SukiSU-Ultra](https://github.com/SukiSU-Ultra/SukiSU-Ultra)：界面设计参考
 - [APatch](https://github.com/bmax121/APatch)：上游项目
 - [ReZygisk](https://github.com/PerformanC/ReZygisk)：FolkZygisk 移植自 ReZygisk
+- [Sui](https://github.com/XiaoTong6666/Sui)：内置 Shizuku API 后端
+- [Shizuku-API](https://github.com/RikkaApps/Shizuku-API)：Shizuku 客户端 API 库
 - [MMRL](https://github.com/MMRLApp/MMRL)：模块仓库格式参考
 - [LoliAPI](https://www.loliapi.com/docs/acg/)：壁纸图鉴的在线壁纸来源
 

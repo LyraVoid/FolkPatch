@@ -6,11 +6,22 @@ import androidx.compose.material.icons.outlined.LockOpen
 import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import kotlinx.coroutines.launch
 import me.bmax.apatch.R
+import me.bmax.apatch.sui.SuiAction
+import me.bmax.apatch.sui.SuiStore
+import me.bmax.apatch.ui.component.ConfirmResult
 import me.bmax.apatch.ui.component.SegmentedColumn
 import me.bmax.apatch.ui.component.SegmentedSwitchItem
 import me.bmax.apatch.ui.component.SegmentedNavigationItem
+import me.bmax.apatch.ui.component.rememberConfirmDialog
+import me.bmax.apatch.util.ui.LocalSnackbarHost
 import androidx.compose.material.icons.outlined.*
 
 @Composable
@@ -45,6 +56,7 @@ fun FunctionSettingsContent(
     onUidRemoveStale: () -> Unit,
     onOpenMountCleanup: () -> Unit,
     onOpenFolkZygiskPanel: () -> Unit,
+    onOpenSuiPermissions: () -> Unit,
     isNetIsolateEnabled: Boolean,
     onNetIsolateChange: (Boolean) -> Unit,
     niSelectedUids: Set<Int>,
@@ -57,6 +69,25 @@ fun FunctionSettingsContent(
     val umountServiceSummary = stringResource(id = R.string.settings_umount_service_summary)
 
     if (!kPatchReady || !aPatchReady) return
+
+    val suiState by SuiStore.state.collectAsStateWithLifecycle()
+    val suiScope = rememberCoroutineScope()
+    val suiContext = LocalContext.current
+    val suiSnackbar = LocalSnackbarHost.current
+    val suiConfirm = rememberConfirmDialog()
+    val suiConfirmTitle = stringResource(R.string.sui_confirm_title)
+    val suiConfirmBody = suiState.status?.let { status ->
+        stringResource(
+            R.string.sui_confirm_body,
+            stringResource(zygiskStateRes(status)),
+            status.payloadVersion.ifBlank { stringResource(R.string.sui_not_installed) },
+        )
+    }
+    LaunchedEffect(Unit) { SuiStore.refresh() }
+    LaunchedEffect(suiState.message) {
+        suiState.message?.let { suiSnackbar.showSnackbar(suiContext.getString(it)) }
+    }
+
     SegmentedColumn(flat = flat, highlightKey = highlightKey) {
         item(key = "function_jailbreak", visible = kPatchReady && aPatchReady && jailbreakAvailable) {
             SegmentedSwitchItem(
@@ -87,6 +118,23 @@ fun FunctionSettingsContent(
             )
         }
         functionFolkZygiskItems(onOpenPanel = onOpenFolkZygiskPanel)
+        functionSuiItems(
+            state = suiState,
+            onEnable = {
+                suiScope.launch {
+                    if (suiConfirm.awaitConfirm(
+                            title = suiConfirmTitle,
+                            content = suiConfirmBody.orEmpty(),
+                        ) is ConfirmResult.Confirmed
+                    ) {
+                        SuiStore.refresh(SuiAction.Enable)
+                    }
+                }
+            },
+            onDisable = { suiScope.launch { SuiStore.refresh(SuiAction.Disable) } },
+            onRepair = { suiScope.launch { SuiStore.refresh(SuiAction.Repair) } },
+            onOpenPermissions = onOpenSuiPermissions,
+        )
         functionSettingsHideItems(
             flat = flat,
             kPatchReady = kPatchReady,

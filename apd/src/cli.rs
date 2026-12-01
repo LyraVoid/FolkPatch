@@ -115,6 +115,12 @@ enum Commands {
         #[command(subcommand)]
         command: crate::zygisk::Command,
     },
+
+    /// Inspect or configure the built-in Sui extension
+    Sui {
+        #[command(subcommand)]
+        command: crate::sui::Command,
+    },
 }
 
 #[derive(clap::Subcommand, Debug)]
@@ -583,6 +589,8 @@ pub fn run() -> Result<()> {
         Commands::Sepolicy(sepolicy_args) => crate::sepolicy::execute(&sepolicy_args),
 
         Commands::Zygisk { command } => crate::zygisk::run(&command),
+
+        Commands::Sui { command } => crate::sui::run(&command),
     };
 
     if let Err(e) = &result {

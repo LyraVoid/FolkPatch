@@ -30,6 +30,7 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import me.bmax.apatch.ui.component.folk.FolkSettingsDimens
 import me.bmax.apatch.ui.component.folk.folkSupportingColor
@@ -47,12 +48,15 @@ fun SegmentedPreferenceItem(
     title: String,
     modifier: Modifier = Modifier,
     icon: ImageVector? = null,
+    leading: (@Composable () -> Unit)? = null,
     enabled: Boolean = true,
     iconTint: Color = folkIconColor(enabled),
     summary: String? = null,
     selected: Boolean = false,
     onClick: (() -> Unit)? = null,
     onLongClick: (() -> Unit)? = null,
+    titleMaxLines: Int = Int.MAX_VALUE,
+    summaryMaxLines: Int = Int.MAX_VALUE,
     trailing: (@Composable () -> Unit)? = null,
 ) {
     val interactionSource = remember { MutableInteractionSource() }
@@ -78,10 +82,13 @@ fun SegmentedPreferenceItem(
         title = title,
         modifier = modifier.then(clickModifier),
         icon = icon,
+        leading = leading,
         enabled = enabled,
         iconTint = iconTint,
         summary = summary,
         selected = selected,
+        titleMaxLines = titleMaxLines,
+        summaryMaxLines = summaryMaxLines,
         trailing = trailing,
     )
 }
@@ -260,6 +267,39 @@ fun SegmentedSelectableItem(
 }
 
 @Composable
+fun SegmentedRadioItem(
+    title: String,
+    selected: Boolean,
+    onClick: () -> Unit,
+    modifier: Modifier = Modifier,
+    summary: String? = null,
+    enabled: Boolean = true,
+) {
+    val interactionSource = remember { MutableInteractionSource() }
+    val haptics = LocalHapticFeedback.current
+    SegmentedRowContent(
+        title = title,
+        modifier = modifier
+            .folkPressScale(interactionSource, enabled)
+            .selectable(
+                selected = selected,
+                interactionSource = interactionSource,
+                indication = null,
+                enabled = enabled,
+                role = Role.RadioButton,
+                onClick = {
+                    haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                    onClick()
+                },
+            ),
+        summary = summary,
+        selected = selected,
+        enabled = enabled,
+        leading = { RadioButton(selected = selected, onClick = null, enabled = enabled) },
+    )
+}
+
+@Composable
 fun SegmentedChevron(enabled: Boolean = true) {
     Icon(
         imageVector = Icons.AutoMirrored.Outlined.KeyboardArrowRight,
@@ -276,10 +316,13 @@ private fun SegmentedRowContent(
     title: String,
     modifier: Modifier,
     icon: ImageVector? = null,
+    leading: (@Composable () -> Unit)? = null,
     enabled: Boolean = true,
     iconTint: Color = folkIconColor(enabled),
     summary: String? = null,
     selected: Boolean = false,
+    titleMaxLines: Int = Int.MAX_VALUE,
+    summaryMaxLines: Int = Int.MAX_VALUE,
     trailing: (@Composable () -> Unit)? = null,
 ) {
     val titleColor = when {
@@ -305,7 +348,10 @@ private fun SegmentedRowContent(
             ),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (icon != null) {
+        if (leading != null) {
+            leading()
+            Spacer(Modifier.width(FolkSettingsDimens.IconSpacing))
+        } else if (icon != null) {
             Icon(
                 imageVector = icon,
                 contentDescription = null,
@@ -319,6 +365,8 @@ private fun SegmentedRowContent(
                 text = title,
                 style = folkPreferenceTitleStyle(),
                 color = titleColor,
+                maxLines = titleMaxLines,
+                overflow = if (titleMaxLines == Int.MAX_VALUE) TextOverflow.Clip else TextOverflow.Ellipsis,
             )
             if (summary != null) {
                 Spacer(Modifier.height(FolkSettingsDimens.TitleSummarySpacing))
@@ -326,6 +374,8 @@ private fun SegmentedRowContent(
                     text = summary,
                     style = folkPreferenceSummaryStyle(),
                     color = summaryColor,
+                    maxLines = summaryMaxLines,
+                    overflow = if (summaryMaxLines == Int.MAX_VALUE) TextOverflow.Clip else TextOverflow.Ellipsis,
                 )
             }
         }

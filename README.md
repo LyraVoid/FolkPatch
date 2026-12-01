@@ -36,6 +36,7 @@ FolkPatch provides:
 - APM system modules with batch installation and backup support
 - KPM kernel modules, including automatic loading
 - A built-in FolkZygisk engine with manager controls
+- The built-in Sui extension, which serves the Shizuku API to supported apps
 - Lightweight APD Lua plugins
 - Runtime controls for network isolation, path hiding, kernel spoofing, mount hiding, and unmount policies
 - Importable themes, wallpapers, custom fonts, and multiple home layouts
@@ -71,6 +72,10 @@ KPM provides kernel module support for `inline-hook` and `syscall-table-hook` us
 
 FolkZygisk is a built-in Zygisk engine. The manager provides installation, activation and a status panel; when an external Zygisk provider is active, `apd` steps the built-in engine aside so provider modules install and run normally.
 
+### Sui
+
+Sui is the built-in Shizuku API backend for apps that use the Shizuku API. It runs as a Zygisk module and needs a working Zygisk provider; the manager hosts its per-app permission list, default permission, hidden apps and diagnostics.
+
 ### APD Lua Plugins
 
 APD plugins run Lua scripts in the `apd` lifecycle without modifying system files or injecting a kernel module. They support configuration, quick actions, background daemons, and persistent logs.
@@ -102,6 +107,8 @@ English and Chinese are the reference languages. Translation corrections should 
 - [SukiSU-Ultra](https://github.com/SukiSU-Ultra/SukiSU-Ultra) - interface design reference
 - [APatch](https://github.com/bmax121/APatch) - upstream project
 - [ReZygisk](https://github.com/PerformanC/ReZygisk) - FolkZygisk is adapted from it
+- [Sui](https://github.com/XiaoTong6666/Sui) - the built-in Shizuku API backend
+- [Shizuku-API](https://github.com/RikkaApps/Shizuku-API) - the Shizuku client API library
 - [MMRL](https://github.com/MMRLApp/MMRL) - module repository format reference
 - [LoliAPI](https://www.loliapi.com/docs/acg/) - online wallpaper source for the wallpaper gallery
 

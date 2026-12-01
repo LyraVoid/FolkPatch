@@ -34,6 +34,18 @@ pub const ZYGISK_BOOT_GUARD_FILE: &str = concatcp!(WORKING_DIR, "zygisk-boot.jso
 pub const STARTUP_EPOCH_FILE: &str = concatcp!(WORKING_DIR, "startup_epoch.json");
 pub const STARTUP_EPOCH_LOCK: &str = concatcp!(WORKING_DIR, "startup_epoch.lock");
 
+// Built-in Sui extension: the payload is a normal module under MODULE_DIR, while
+// apd owns its enable state, manager identity and daemon supervision.
+pub const SUI_MODULE_ID: &str = "folk-sui";
+pub const SUI_MODULE_DIR: &str = concatcp!(MODULE_DIR, "folk-sui");
+pub const SUI_STATE_DIR: &str = concatcp!(WORKING_DIR, "sui/");
+pub const SUI_STATE_FILE: &str = concatcp!(SUI_STATE_DIR, "state.json");
+pub const SUI_BOOT_MARKER: &str = concatcp!(SUI_STATE_DIR, "boot");
+pub const SUI_DAEMON_LOG: &str = concatcp!(SUI_STATE_DIR, "daemon.log");
+pub const SUI_WATCHDOG_LOCK: &str = concatcp!(SUI_STATE_DIR, "watchdog.lock");
+pub const SUI_MANAGER_IDENTITY: &str = concatcp!(SUI_STATE_DIR, "manager.json");
+pub const SUI_LOCK_FILE: &str = concatcp!(WORKING_DIR, "sui.lock");
+
 pub const PATHHIDE_DIR: &str = concatcp!(WORKING_DIR, "pathhide/");
 pub const PATHHIDE_ENABLE_FILE: &str = concatcp!(PATHHIDE_DIR, "enabled");
 pub const PATHHIDE_PATHS_FILE: &str = concatcp!(PATHHIDE_DIR, "paths");

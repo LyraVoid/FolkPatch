@@ -137,6 +137,13 @@ val navController = rememberNavController()
 val navigator = navController.rememberDestinationsNavigator()
 val navOriginState = rememberNavOriginState()
 val snackBarHostState = remember { SnackbarHostState() }
+
+LaunchedEffect(Unit) {
+    kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
+        me.bmax.apatch.sui.SuiPermissionHost.register(activity)
+    }
+}
+me.bmax.apatch.ui.screen.sui.SuiPermissionRequestDialog()
 val bottomBarRoutes = remember {
     BottomBarDestination.entries.map { it.direction.route }.toSet()
 }
