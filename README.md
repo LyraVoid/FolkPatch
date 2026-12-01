@@ -35,6 +35,7 @@ FolkPatch provides:
 - KernelPatch-based Root without recompiling the kernel
 - APM system modules with batch installation and backup support
 - KPM kernel modules, including automatic loading
+- A built-in FolkZygisk engine with manager controls
 - Lightweight APD Lua plugins
 - Runtime controls for network isolation, path hiding, kernel spoofing, mount hiding, and unmount policies
 - Importable themes, wallpapers, custom fonts, and multiple home layouts
@@ -65,6 +66,10 @@ APM provides a Magisk-like system module system with installation, removal, enab
 ### KPM
 
 KPM provides kernel module support for `inline-hook` and `syscall-table-hook` use cases, including automatic module loading.
+
+### FolkZygisk
+
+FolkZygisk is a built-in Zygisk engine. The manager provides installation, activation and a status panel; when an external Zygisk provider is active, `apd` steps the built-in engine aside so provider modules install and run normally.
 
 ### APD Lua Plugins
 

@@ -35,6 +35,7 @@ FolkPatch 提供：
 - 基于 KernelPatch 的 Root 实现，无需重新编译内核
 - APM 系统模块，支持批量安装与备份
 - KPM 内核模块，支持自动加载
+- 内置 FolkZygisk 引擎，提供管理器控制
 - 轻量级 APD Lua 插件
 - 网络隔离、路径隐藏、内核伪装、挂载隐藏与卸载策略
 - 主题、壁纸、自定义字体与多种首页布局
@@ -65,6 +66,10 @@ APM 提供类 Magisk 的系统模块能力，支持安装、卸载、启用、�
 ### KPM
 
 KPM 提供内核模块支持，适用于 `inline-hook` 和 `syscall-table-hook`，并支持自动加载。
+
+### FolkZygisk
+
+FolkZygisk 是内置的 Zygisk 引擎。管理器提供安装、激活和状态面板；已有外置 Zygisk provider 时，`apd` 会让内置引擎自动让位，因此 provider 模块可正常安装和运行。
 
 ### APD Lua 插件
 
