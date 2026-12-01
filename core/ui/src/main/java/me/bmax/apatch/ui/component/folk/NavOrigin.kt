@@ -49,6 +49,7 @@ class NavOriginState(
     private var pendingOrigin: NavOrigin? = null
     private var pendingAt = 0L
     private val origins = mutableStateMapOf<Any, NavOrigin>()
+    private val seenEntries = mutableSetOf<Any>()
 
     fun hasPendingOrigin(): Boolean =
         pendingOrigin != null && now() - pendingAt <= OriginTimeoutMs
@@ -73,7 +74,21 @@ class NavOriginState(
     fun hasOrigin(key: Any?): Boolean = key != null && origins.containsKey(key)
 
     fun removeOrigin(key: Any?) {
-        if (key != null) origins.remove(key)
+        if (key != null) {
+            origins.remove(key)
+            seenEntries.remove(key)
+        }
+    }
+
+    /** Reports whether [key] composes for the first time, i.e. it is the page being pushed. */
+    fun recordFirstComposition(key: Any?): Boolean {
+        if (key == null) return false
+        val first = seenEntries.add(key)
+        while (seenEntries.size > MaxSeenEntries) {
+            val oldest = seenEntries.firstOrNull() ?: break
+            seenEntries.remove(oldest)
+        }
+        return first
     }
 
     fun recordOrigin(origin: NavOrigin) {
@@ -201,5 +216,6 @@ fun navThemeSignature(colorScheme: ColorScheme): Int {
 
 private const val OriginTimeoutMs = 1_200L
 private const val MaxCachedOrigins = 4
+private const val MaxSeenEntries = 16
 private const val MaxCaptureEdgePx = 1_280f
 private const val MaxCaptureAreaPx = 1_200_000f

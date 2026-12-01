@@ -69,6 +69,97 @@ class NavContainerTransformTest {
     }
 
     @Test
+    fun `a pushed page expands while the covered page stays untouched`() {
+        assertEquals(
+            ContainerTransformBehavior.Push,
+            containerTransformBehavior(
+                isNewEntry = true,
+                inBackStack = true,
+                isTopOfStack = true,
+                targetState = EnterExitState.Visible,
+            ),
+        )
+        assertEquals(
+            ContainerTransformBehavior.None,
+            containerTransformBehavior(
+                isNewEntry = false,
+                inBackStack = true,
+                isTopOfStack = false,
+                targetState = EnterExitState.PostExit,
+            ),
+        )
+    }
+
+    @Test
+    fun `only the popped page shrinks and the revealed page stays untouched`() {
+        assertEquals(
+            ContainerTransformBehavior.Pop,
+            containerTransformBehavior(
+                isNewEntry = false,
+                inBackStack = false,
+                isTopOfStack = false,
+                targetState = EnterExitState.PostExit,
+            ),
+        )
+        assertEquals(
+            ContainerTransformBehavior.None,
+            containerTransformBehavior(
+                isNewEntry = false,
+                inBackStack = true,
+                isTopOfStack = true,
+                targetState = EnterExitState.Visible,
+            ),
+        )
+    }
+
+    @Test
+    fun `a predictive back gesture shrinks the dragged page while it is still on the stack`() {
+        assertEquals(
+            ContainerTransformBehavior.Pop,
+            containerTransformBehavior(
+                isNewEntry = false,
+                inBackStack = true,
+                isTopOfStack = true,
+                targetState = EnterExitState.PostExit,
+            ),
+        )
+        assertEquals(
+            ContainerTransformBehavior.None,
+            containerTransformBehavior(
+                isNewEntry = false,
+                inBackStack = true,
+                isTopOfStack = false,
+                targetState = EnterExitState.Visible,
+            ),
+        )
+    }
+
+    @Test
+    fun `an entry reusing a cached origin is never treated as a push`() {
+        assertEquals(
+            ContainerTransformBehavior.None,
+            containerTransformBehavior(
+                isNewEntry = false,
+                inBackStack = true,
+                isTopOfStack = true,
+                targetState = EnterExitState.Visible,
+            ),
+        )
+    }
+
+    @Test
+    fun `first composition is reported once per page`() {
+        val state = NavOriginState { 1_000L }
+
+        assertEquals(true, state.recordFirstComposition("page"))
+        assertEquals(false, state.recordFirstComposition("page"))
+        assertEquals(true, state.recordFirstComposition("other"))
+
+        state.removeOrigin("page")
+        assertEquals(true, state.recordFirstComposition("page"))
+    }
+
+    @Test
     fun `bounds interpolate from the source card to the page`() {
         val origin = Rect(24f, 180f, 264f, 420f)
         val destination = Rect(0f, 0f, 1080f, 2400f)

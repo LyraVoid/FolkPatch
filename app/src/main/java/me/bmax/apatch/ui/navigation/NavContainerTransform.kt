@@ -4,12 +4,14 @@ import androidx.compose.animation.EnterExitState
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloat
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.State
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -58,14 +60,14 @@ private fun <T> NavContainerTransformEntry(
     val wallpaperActive = LocalFolkWallpaperTokens.current != null
     val transition = (scope as? AnimatedDestinationScope<*>)?.transition
 
-    // Claim the pressed card on the first composition, before the transition spec runs,
-    // so the first frame is already the container instead of a bare full page.
+    // Claim the pressed card before the transition spec runs, so the first frame is the container.
     remember(entryId) {
         if (!state.hasOrigin(entryId) && state.hasPendingOrigin()) {
             state.commitPending(entryId)
         }
     }
     val origin = state.origin(entryId)
+    val isNewEntry = remember(entryId) { state.recordFirstComposition(entryId) }
 
     DisposableEffect(entryId) {
         onDispose {
@@ -75,25 +77,80 @@ private fun <T> NavContainerTransformEntry(
         }
     }
 
+    // One navigation, one container transform: covered and revealed pages stay untouched.
     if (origin == null || wallpaperActive || transition == null) {
         content()
-    } else {
-        val progress = transition.animateFloat(
-            transitionSpec = {
-                tween(
-                    durationMillis = if (targetState == EnterExitState.PostExit) PopDurationMs else ContainerTransformDurationMs,
-                    easing = FastOutSlowInEasing,
-                )
-            },
-            label = "container transform",
-        ) { containerFraction(it) }
-        ContainerTransformLayout(
-            origin = origin,
-            progress = progress,
-            popping = transition.targetState == EnterExitState.PostExit,
-            content = content,
-        )
+        return
     }
+
+    // Predictive back keeps its entry on the stack while dragging, so the stack top marks it.
+    val backStack = scope.navController.currentBackStack.collectAsState().value
+    val inBackStack = backStack.any { it.id == entryId }
+    val isTopOfStack = backStack.lastOrNull()?.id == entryId
+    val behavior = containerTransformBehavior(
+        isNewEntry = isNewEntry,
+        inBackStack = inBackStack,
+        isTopOfStack = isTopOfStack,
+        targetState = transition.targetState,
+    )
+
+    val progress = transition.animateFloat(
+        transitionSpec = {
+            tween(
+                durationMillis = if (targetState == EnterExitState.PostExit) PopDurationMs
+                else ContainerTransformDurationMs,
+                easing = FastOutSlowInEasing,
+            )
+        },
+        label = "container transform",
+    ) { containerFraction(it) }
+
+    when (behavior) {
+        ContainerTransformBehavior.None -> ContainerSurface { content() }
+        ContainerTransformBehavior.Push, ContainerTransformBehavior.Pop ->
+            ContainerTransformLayout(
+                origin = origin,
+                progress = progress,
+                popping = behavior == ContainerTransformBehavior.Pop,
+                content = content,
+            )
+    }
+}
+
+/** Two entries are composed at once during a navigation, so each page needs its own opaque
+ *  background or the outgoing page shows through the incoming one. */
+@Composable
+private fun ContainerSurface(content: @Composable () -> Unit) {
+    Box(
+        modifier = Modifier
+            .fillMaxSize()
+            .background(resolveContainerSurfaceColor()),
+    ) {
+        content()
+    }
+}
+
+@Composable
+private fun resolveContainerSurfaceColor(): androidx.compose.ui.graphics.Color {
+    val pageColor = FolkTheme.palette.groupedBackground
+    return if (pageColor.alpha > 0.99f) pageColor else MaterialTheme.colorScheme.surfaceContainer
+}
+
+internal enum class ContainerTransformBehavior { Push, Pop, None }
+
+internal fun containerTransformBehavior(
+    isNewEntry: Boolean,
+    inBackStack: Boolean,
+    isTopOfStack: Boolean,
+    targetState: EnterExitState,
+): ContainerTransformBehavior = when {
+    targetState == EnterExitState.PostExit && (isTopOfStack || !inBackStack) ->
+        ContainerTransformBehavior.Pop
+
+    inBackStack && isNewEntry && targetState != EnterExitState.PostExit ->
+        ContainerTransformBehavior.Push
+
+    else -> ContainerTransformBehavior.None
 }
 
 internal fun shouldUseContainerTransform(wallpaperActive: Boolean, hasOrigin: Boolean): Boolean =
@@ -112,8 +169,7 @@ private fun ContainerTransformLayout(
     var offsetInRoot by remember { mutableStateOf(Offset.Zero) }
     var contentBoundsInRoot by remember { mutableStateOf(Rect.Zero) }
     val colorScheme = MaterialTheme.colorScheme
-    val pageColor = FolkTheme.palette.groupedBackground
-    val surfaceColor = if (pageColor.alpha > 0.99f) pageColor else colorScheme.surfaceContainer
+    val surfaceColor = resolveContainerSurfaceColor()
     val themeSignature = navThemeSignature(colorScheme)
 
     Box(
