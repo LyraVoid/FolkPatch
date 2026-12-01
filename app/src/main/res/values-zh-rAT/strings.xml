@@ -1206,7 +1206,11 @@
     <!-- Umount Service -->
     <string name="settings_umount_service">Umount Service</string>
     <string name="settings_umount_service_summary">配置祷告自动卸载的神圣连接点</string>
-    <string name="umount_config_title">Umount 圣言</string>
+    <string name="umount_config_title">卸载圣径</string>
+    <string name="umount_path_add">添加圣径</string>
+    <string name="umount_path_label">挂载点路径</string>
+    <string name="umount_path_empty">暂无自定圣径</string>
+    <string name="umount_path_remove_title">移除这条圣径？</string>
     <string name="umount_config_enabled">启用 Umount</string>
     <string name="umount_config_enabled_summary">祷告自动卸载指定的神圣连接点</string>
     <string name="umount_config_paths_label">神圣连接点路径（每行一个）</string>

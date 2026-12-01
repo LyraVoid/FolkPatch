@@ -53,6 +53,18 @@ enum Commands {
     /// Print the current boot feature state without changing it
     BootStatus,
 
+    /// Manage the boot property policy
+    BootHide {
+        #[command(subcommand)]
+        operation: crate::boot_hide::Operation,
+    },
+
+    /// Inspect or run the configured boot mount cleanup
+    MountCleanup {
+        #[command(subcommand)]
+        operation: crate::mount_cleanup::Operation,
+    },
+
     /// Start uid listener for synchronizing root list
     UidListener,
 
@@ -303,6 +315,16 @@ pub fn run() -> Result<()> {
         Commands::BootCompleted => event::on_boot_completed(cli.superkey),
 
         Commands::ManagerBootCompleted => event::on_manager_boot_completed(cli.superkey),
+
+        Commands::BootHide { operation } => crate::boot_hide::run(operation, cli.superkey),
+
+        Commands::MountCleanup { operation } => {
+            if matches!(operation, crate::mount_cleanup::Operation::Run) {
+                anyhow::ensure!(unsafe { libc::geteuid() } == 0, "Root is required");
+                utils::switch_mnt_ns(1)?;
+            }
+            crate::mount_cleanup::run(operation)
+        }
 
         Commands::BootStatus => {
             println!(

@@ -1260,7 +1260,11 @@ KernelPatch 需要修補 boot 映像檔。
     <!-- Umount Service -->
     <string name="settings_umount_service">Umount Service</string>
     <string name="settings_umount_service_summary">配置開機自動卸載的掛載點</string>
-    <string name="umount_config_title">Umount 配置</string>
+    <string name="umount_config_title">掛載清理路徑</string>
+    <string name="umount_path_add">新增路徑</string>
+    <string name="umount_path_label">掛載點路徑</string>
+    <string name="umount_path_empty">尚無自訂路徑</string>
+    <string name="umount_path_remove_title">移除這條路徑？</string>
     <string name="umount_config_enabled">啟用 Umount</string>
     <string name="umount_config_enabled_summary">開機自動卸載指定掛載點</string>
     <string name="umount_config_paths_label">掛載點路徑（每行一個）</string>

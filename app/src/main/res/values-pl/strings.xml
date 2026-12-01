@@ -1115,7 +1115,11 @@ Kontynuować mimo to?</string>
     <!-- Umount Service -->
     <string name="settings_umount_service">Odmontowanie Zig</string>
     <string name="settings_umount_service_summary">Skonfiguruj punkty montowania do automatycznego odmontowania przy uruchamianiu</string>
-    <string name="umount_config_title">Konfiguracja Umount</string>
+    <string name="umount_config_title">Ścieżki do odmontowania</string>
+    <string name="umount_path_add">Dodaj ścieżkę</string>
+    <string name="umount_path_label">Ścieżka punktu montowania</string>
+    <string name="umount_path_empty">Brak własnych ścieżek</string>
+    <string name="umount_path_remove_title">Usunąć tę ścieżkę?</string>
     <string name="umount_config_enabled">Włącz Umount</string>
     <string name="umount_config_enabled_summary">Automatyczne odmontowanie określonych punktów montowania przy uruchamianiu</string>
     <string name="umount_config_paths_label">Ścieżki punktów montowania (jedna na wiersz)</string>

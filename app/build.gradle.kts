@@ -396,30 +396,12 @@ tasks.register<Copy>("mergeScripts") {
     }
 }
 
-// Build fpd (FolkPatch service binary) for arm64
-tasks.register<Exec>("buildFpd") {
-    executable("cargo")
-    args("ndk", "-t", "arm64-v8a", "build", "--release")
-    workingDir("${project.rootDir}/fpd")
-    doFirst {
-        println("Building fpd for arm64...")
-    }
-    doLast {
-        val fpdBinary = file("${project.rootDir}/fpd/target/aarch64-linux-android/release/fpd")
-        val serviceDir = file("src/main/assets/Service")
-        serviceDir.mkdirs()
-        fpdBinary.copyTo(file("${serviceDir}/fpd"), overwrite = true)
-        println("fpd binary built and copied to Service/fpd")
-    }
-}
-
 tasks.getByName("preBuild").dependsOn(
     "downloadKpimg",
     "downloadKptools",
     "downloadCompatKpatch",
     "downloadJailbreakKo",
     "mergeScripts",
-    "buildFpd",
 )
 
 // https://github.com/bbqsrc/cargo-ndk

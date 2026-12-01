@@ -6,16 +6,17 @@ import androidx.compose.material3.SnackbarHostState
 import androidx.compose.runtime.Stable
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import me.bmax.apatch.APApplication
 import me.bmax.apatch.Natives
 import me.bmax.apatch.R
-import me.bmax.apatch.ui.component.UmountConfig
-import me.bmax.apatch.ui.component.UmountConfigManager
 import me.bmax.apatch.util.normalizePathHidePaths
+import me.bmax.apatch.util.isHideServiceEnabled
 import me.bmax.apatch.util.removeUtsSpoofConfig
 import me.bmax.apatch.util.setNetIsolateEnabled
+import me.bmax.apatch.util.setHideServiceEnabled
 import me.bmax.apatch.util.setPathHideEnabled
 import me.bmax.apatch.util.setPathHideFilterSystem
 import me.bmax.apatch.util.setPathHideUidMode
@@ -28,7 +29,7 @@ import me.bmax.apatch.util.writeUtsSpoofConfig
 
 /**
  * Feature-toggle handlers for [FunctionSettingsScreen] (hide service, kernel spoof,
- * path hide, umount, net isolate). Bodies are the same side effects that previously
+ * path hide, net isolate). Bodies are the same side effects that previously
  * lived in the `FunctionSettingsContent` argument lambdas.
  */
 @Stable
@@ -38,8 +39,17 @@ internal class FunctionSettingsActions(
     private val snackBarHost: SnackbarHostState,
     private val state: FunctionSettingsState,
 ) {
+    private var hideWrite: Job? = null
+
     fun onHideServiceChange(enabled: Boolean) {
-        state.isHideServiceEnabled.value = enabled
+        if (hideWrite?.isActive == true) return
+        hideWrite = scope.launch {
+            val (saved, configured) = withContext(Dispatchers.IO) {
+                setHideServiceEnabled(enabled) to isHideServiceEnabled()
+            }
+            state.isHideServiceEnabled.value = configured
+            if (!saved) snackBarHost.showSnackbar(context.getString(R.string.umount_config_save_failed))
+        }
     }
 
     fun onKernelSpoofChange(enabled: Boolean) {
@@ -241,41 +251,6 @@ internal class FunctionSettingsActions(
             writePathHideUids(newSet.joinToString("\n"))
             withContext(Dispatchers.Main) {
                 state.selectedUids.value = newSet
-            }
-        }
-    }
-
-    fun onUmountEnabledChange(enabled: Boolean) {
-        state.isUmountEnabled.value = enabled
-        scope.launch(Dispatchers.IO) {
-            val config = UmountConfig(enabled = enabled, paths = state.umountPaths.value)
-            val success = UmountConfigManager.saveConfig(context, config)
-            withContext(Dispatchers.Main) {
-                if (success) {
-                    showToast(context, context.getString(R.string.umount_config_save_success))
-                } else {
-                    showToast(context, context.getString(R.string.umount_config_save_failed))
-                }
-            }
-        }
-    }
-
-    fun onUmountPathsChange(value: String) {
-        state.umountPaths.value = value
-    }
-
-    fun onUmountSave() {
-        val currentEnabled = state.isUmountEnabled.value
-        val currentPaths = state.umountPaths.value
-        scope.launch(Dispatchers.IO) {
-            val config = UmountConfig(enabled = currentEnabled, paths = currentPaths)
-            val success = UmountConfigManager.saveConfig(context, config)
-            withContext(Dispatchers.Main) {
-                if (success) {
-                    showToast(context, context.getString(R.string.umount_config_save_success))
-                } else {
-                    showToast(context, context.getString(R.string.umount_config_save_failed))
-                }
             }
         }
     }

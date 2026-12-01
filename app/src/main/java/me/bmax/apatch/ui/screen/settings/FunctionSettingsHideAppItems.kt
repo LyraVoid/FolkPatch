@@ -43,7 +43,6 @@ import android.content.Context
 import me.bmax.apatch.ui.component.SegmentedColumnScope
 
 fun SegmentedColumnScope.functionPathHideItem(
-    context: Context,
     flat: Boolean,
     kPatchReady: Boolean,
     aPatchReady: Boolean,
@@ -60,6 +59,7 @@ fun SegmentedColumnScope.functionPathHideItem(
     onUidToggle: (Int) -> Unit,
 ) {
     item(key = "function_path_hide", visible = kPatchReady && aPatchReady) {
+        val context = androidx.compose.ui.platform.LocalContext.current
         val pathHideTitle = stringResource(id = R.string.settings_path_hide)
         val pathHideSummary = stringResource(id = R.string.settings_path_hide_summary)
         val pathsLabel = stringResource(id = R.string.path_hide_paths_label)
@@ -328,7 +328,6 @@ fun SegmentedColumnScope.functionPathHideItem(
 }
 
 fun SegmentedColumnScope.functionNetIsolateItem(
-    context: Context,
     flat: Boolean,
     kPatchReady: Boolean,
     aPatchReady: Boolean,
@@ -338,6 +337,7 @@ fun SegmentedColumnScope.functionNetIsolateItem(
     onNiUidToggle: (Int) -> Unit,
 ) {
     item(key = "function_net_isolate", visible = kPatchReady && aPatchReady) {
+        val context = androidx.compose.ui.platform.LocalContext.current
         val niTitle = stringResource(id = R.string.netisolate_title)
         val niSummary = stringResource(id = R.string.netisolate_enable_summary)
         val noAppsText = stringResource(R.string.netisolate_no_uids)

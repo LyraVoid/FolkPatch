@@ -786,38 +786,14 @@ private fun writeFeatureText(current: String, legacy: String, content: String): 
 }
 
 fun isHideServiceEnabled(): Boolean {
-    return featureFileExists(
-        APApplication.HIDE_SERVICE_FILE,
-        APApplication.LEGACY_HIDE_SERVICE_FILE,
-    )
+    val result = rootShellForResult("${APApplication.APD_PATH} boot-hide status")
+    return result.isSuccess && runCatching {
+        org.json.JSONObject(result.out.joinToString("\n")).getBoolean("configured")
+    }.getOrDefault(false)
 }
 
-fun setHideServiceEnabled(enable: Boolean) {
-    val shell = getRootShell()
-    if (enable) {
-        migrateFeatureFile(
-            APApplication.HIDE_SERVICE_FILE,
-            APApplication.LEGACY_HIDE_SERVICE_FILE,
-        )
-    } else {
-        removeFeatureFile(
-            APApplication.HIDE_SERVICE_FILE,
-            APApplication.LEGACY_HIDE_SERVICE_FILE,
-        )
-    }
-    if (enable) {
-        shell.newJob().add("touch '${APApplication.HIDE_SERVICE_FILE}'")
-        .submit { result ->
-            Log.i(TAG, "setHideServiceEnabled result: ${result.isSuccess} [${result.out}]")
-        }
-    }
-    // 如果启用，异步执行一次 Hide 二进制（避免阻塞 UI 线程）
-    if (enable) {
-        CoroutineScope(Dispatchers.IO).launch {
-            executeHideBinary()
-        }
-    }
-}
+fun setHideServiceEnabled(enable: Boolean): Boolean =
+    execApd("boot-hide ${if (enable) "enable" else "disable"}")
 
 fun isUtsSpoofEnabled(): Boolean {
     return featureFileExists(
@@ -1012,98 +988,6 @@ fun readNetIsolateUids(): String {
         APApplication.NETISOLATE_UIDS_FILE,
         APApplication.LEGACY_NETISOLATE_UIDS_FILE,
     )
-}
-
-fun executeHideBinary(): Boolean {
-    val shell = getRootShell()
-    val context = apApp.applicationContext
-
-    shell.newJob().add("mkdir -p '${File(APApplication.HIDE_BINARY_PATH).parent}'").exec()
-
-    // 从 assets 复制 fpd 二进制文件到可执行目录
-    try {
-        val fpdAsset = context.assets.open("Service/fpd")
-        val tempFile = File(context.cacheDir, "fpd_temp")
-        tempFile.outputStream().use { output ->
-            fpdAsset.copyTo(output)
-        }
-        fpdAsset.close()
-
-        // 复制到目标目录并设置权限，然后执行
-        val cmds = arrayOf(
-            "cp ${tempFile.absolutePath} ${APApplication.HIDE_BINARY_PATH}",
-            "chmod 755 ${APApplication.HIDE_BINARY_PATH}",
-            "restorecon ${APApplication.HIDE_BINARY_PATH}",
-            "rm -f ${APApplication.LEGACY_FPD_PATH}",
-            "rmdir /data/adb/fp/bin /data/adb/fp 2>/dev/null || true",
-            "${APApplication.HIDE_BINARY_PATH} -hide"
-        )
-
-        val result = shell.newJob().add(*cmds).exec()
-        tempFile.delete()
-
-        Log.i(TAG, "executeHideBinary result: ${result.isSuccess} [${result.out}]")
-        return result.isSuccess
-    } catch (e: Exception) {
-        Log.e(TAG, "executeHideBinary failed: ${e.message}", e)
-        return false
-    }
-}
-
-fun isUmountServiceEnabled(): Boolean {
-    val umountService = SuFile(APApplication.UMOUNT_SERVICE_FILE)
-    umountService.shell = getRootShell()
-    return umountService.exists()
-}
-
-fun setUmountServiceEnabled(enabled: Boolean): Boolean {
-    val shell = getRootShell()
-    val result = if (enabled) {
-        shell.newJob().add("touch ${APApplication.UMOUNT_SERVICE_FILE}").exec().isSuccess
-    } else {
-        shell.newJob().add("rm -rf ${APApplication.UMOUNT_SERVICE_FILE}").exec().isSuccess
-    }
-
-    // 如果启用，立即执行一次 Umount 二进制复制
-    if (enabled) {
-        executeUmountBinary()
-    }
-
-    return result
-}
-
-fun executeUmountBinary(): Boolean {
-    val shell = getRootShell()
-    val context = apApp.applicationContext
-
-    shell.newJob().add("mkdir -p '${File(APApplication.UMOUNT_BINARY_PATH).parent}'").exec()
-
-    try {
-        val fpdAsset = context.assets.open("Service/fpd")
-        val tempFile = File(context.cacheDir, "fpd_temp")
-        tempFile.outputStream().use { output ->
-            fpdAsset.copyTo(output)
-        }
-        fpdAsset.close()
-
-        val cmds = arrayOf(
-            "cp ${tempFile.absolutePath} ${APApplication.UMOUNT_BINARY_PATH}",
-            "chmod 755 ${APApplication.UMOUNT_BINARY_PATH}",
-            "restorecon ${APApplication.UMOUNT_BINARY_PATH}",
-            "rm -f ${APApplication.LEGACY_FPD_PATH}",
-            "rmdir /data/adb/fp/bin /data/adb/fp 2>/dev/null || true",
-            "${APApplication.UMOUNT_BINARY_PATH} -umount"
-        )
-
-        val result = shell.newJob().add(*cmds).exec()
-        tempFile.delete()
-
-        Log.i(TAG, "executeUmountBinary result: ${result.isSuccess} [${result.out}]")
-        return result.isSuccess
-    } catch (e: Exception) {
-        Log.e(TAG, "executeUmountBinary failed: ${e.message}", e)
-        return false
-    }
 }
 
 /**

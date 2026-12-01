@@ -636,7 +636,11 @@ KernelPatch は boot イメージをパッチする必要があります。
 <!-- Umount Service -->
     <string name="settings_umount_service">Umount Service</string>
     <string name="settings_umount_service_summary">起動時に自動アンマウントするマウントポイントを構成します。</string>
-    <string name="umount_config_title">アンマウントの構成</string>
+    <string name="umount_config_title">アンマウントするパス</string>
+    <string name="umount_path_add">パスを追加</string>
+    <string name="umount_path_label">マウントポイントのパス</string>
+    <string name="umount_path_empty">カスタムパスはありません</string>
+    <string name="umount_path_remove_title">このパスを削除しますか？</string>
     <string name="umount_config_enabled">アンマウントを有効化</string>
     <string name="umount_config_enabled_summary">起動時に指定したマウントポイントを自動でアンマウントします。</string>
     <string name="umount_config_paths_label">マウントポイントのパス (1 行に 1 つ)</string>

@@ -1215,7 +1215,11 @@ Dưới đây là một số nguyên nhân có thể gây ra thất bại xác t
     <!-- Umount Service -->
     <string name="settings_umount_service">Umount Service</string>
     <string name="settings_umount_service_summary">Cấu hình điểm mount để tự động unmount khi khởi động</string>
-    <string name="umount_config_title">Cấu hình Umount</string>
+    <string name="umount_config_title">Đường dẫn cần tháo gắn kết</string>
+    <string name="umount_path_add">Thêm đường dẫn</string>
+    <string name="umount_path_label">Đường dẫn điểm gắn kết</string>
+    <string name="umount_path_empty">Chưa có đường dẫn tùy chỉnh</string>
+    <string name="umount_path_remove_title">Xóa đường dẫn này?</string>
     <string name="umount_config_enabled">Bật Umount</string>
     <string name="umount_config_enabled_summary">Tự động unmount các điểm mount đã chỉ định khi khởi động</string>
     <string name="umount_config_paths_label">Đường dẫn điểm mount (mỗi dòng một cái)</string>

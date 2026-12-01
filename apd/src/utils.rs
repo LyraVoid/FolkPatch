@@ -230,20 +230,24 @@ pub fn switch_mnt_ns(pid: i32) -> Result<()> {
     Ok(())
 }
 
-#[cfg(any(target_os = "linux", target_os = "android"))]
-pub fn command_in_mnt_ns(command: &mut Command, pid: i32) -> Result<()> {
-    use std::os::{fd::AsRawFd, unix::process::CommandExt};
+pub fn write_runtime_config(path: &str, data: &[u8]) -> Result<()> {
+    use std::{fs::OpenOptions, io::Write, os::unix::fs::OpenOptionsExt};
 
-    let namespace = File::open(format!("/proc/{pid}/ns/mnt"))?;
-    unsafe {
-        command.pre_exec(move || {
-            if libc::setns(namespace.as_raw_fd(), libc::CLONE_NEWNS) != 0 {
-                return Err(std::io::Error::last_os_error());
-            }
-            Ok(())
-        });
+    let temp = format!("{path}.{}.tmp", std::process::id());
+    let mut file = OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .mode(0o600)
+        .open(&temp)?;
+    let result = (|| {
+        file.write_all(data)?;
+        file.sync_all()?;
+        std::fs::rename(&temp, path)
+    })();
+    if result.is_err() {
+        let _ = std::fs::remove_file(&temp);
     }
-    Ok(())
+    Ok(result?)
 }
 
 fn switch_cgroup(grp: &str, pid: u32) {

@@ -1203,7 +1203,11 @@ KernelPatch 大法需要以 boot 灵胎为引。
     <!-- Umount Service -->
     <string name="settings_umount_service">Umount Service</string>
     <string name="settings_umount_service_summary">配置开炉自动撤除的灵力连接点</string>
-    <string name="umount_config_title">Umount 丹方</string>
+    <string name="umount_config_title">卸载丹方路径</string>
+    <string name="umount_path_add">添加路径</string>
+    <string name="umount_path_label">挂载点路径</string>
+    <string name="umount_path_empty">丹方中暂无路径</string>
+    <string name="umount_path_remove_title">移除这条路径？</string>
     <string name="umount_config_enabled">启用 Umount</string>
     <string name="umount_config_enabled_summary">开炉自动撤除指定的灵力连接点</string>
     <string name="umount_config_paths_label">灵力连接点路径（每行一个）</string>

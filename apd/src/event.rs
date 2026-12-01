@@ -46,7 +46,6 @@ fn migrate_legacy_feature_paths() {
         (defs::LEGACY_HIDE_SERVICE_FILE, defs::HIDE_SERVICE_FILE),
         (defs::LEGACY_UMOUNT_SERVICE_FILE, defs::UMOUNT_SERVICE_FILE),
         (defs::LEGACY_UMOUNT_PATH_FILE, defs::UMOUNT_PATH_FILE),
-        (defs::LEGACY_FPD_PATH, defs::HIDE_BINARY_PATH),
         (
             defs::LEGACY_UTS_SPOOF_ENABLE_FILE,
             defs::UTS_SPOOF_ENABLE_FILE,
@@ -95,18 +94,11 @@ fn migrate_legacy_feature_paths() {
     }
     let _ = fs::remove_dir(defs::LEGACY_PATHHIDE_DIR);
     let _ = fs::remove_dir(defs::LEGACY_NETISOLATE_DIR);
+    for path in [defs::RETIRED_FPD_PATH, defs::LEGACY_FPD_PATH] {
+        let _ = fs::remove_file(path);
+    }
     let _ = fs::remove_dir("/data/adb/fp/bin");
     let _ = fs::remove_dir("/data/adb/fp");
-}
-
-fn fpd_path() -> &'static str {
-    if Path::new(defs::HIDE_BINARY_PATH).exists() {
-        defs::HIDE_BINARY_PATH
-    } else if Path::new(defs::LEGACY_FPD_PATH).exists() {
-        defs::LEGACY_FPD_PATH
-    } else {
-        defs::HIDE_BINARY_PATH
-    }
 }
 
 fn uts_is_active() -> bool {
@@ -133,23 +125,6 @@ fn uts_is_active() -> bool {
         && (version.is_empty() || current_version == version)
 }
 
-fn property_policy_unresolved(
-    current: impl IntoIterator<Item = Option<String>>,
-    expected: impl IntoIterator<Item = &'static str>,
-) -> bool {
-    let mut supported = 0usize;
-    let mut mismatched = 0usize;
-    for (current, expected) in current.into_iter().zip(expected) {
-        if let Some(current) = current {
-            supported += 1;
-            if current != expected {
-                mismatched += 1;
-            }
-        }
-    }
-    supported > 0 && mismatched > 0
-}
-
 fn runtime_policy_unresolved(superkey: &Option<String>) -> usize {
     let mut unresolved = 0;
 
@@ -166,20 +141,12 @@ fn runtime_policy_unresolved(superkey: &Option<String>) -> usize {
     if Path::new(defs::UTS_SPOOF_ENABLE_FILE).exists() && !uts_is_active() {
         unresolved += 1;
     }
-    if Path::new(defs::HIDE_SERVICE_FILE).exists() {
-        let expected = [
-            ("ro.boot.vbmeta.device_state", "locked"),
-            ("ro.boot.verifiedbootstate", "green"),
-            ("ro.boot.flash.locked", "1"),
-            ("ro.boot.veritymode", "enforcing"),
-        ];
-        let current = expected.iter().map(|(key, _)| crate::utils::getprop(key));
-        let expected_values = expected.iter().map(|(_, value)| *value);
-        if !Path::new(fpd_path()).exists() || property_policy_unresolved(current, expected_values) {
-            unresolved += 1;
-        }
+    if crate::boot_hide::configured() && !crate::boot_hide::active() {
+        unresolved += 1;
     }
-    if Path::new(defs::UMOUNT_SERVICE_FILE).exists() && !Path::new(fpd_path()).exists() {
+    if crate::mount_cleanup::configured()
+        && crate::mount_cleanup::last_result().is_some_and(|result| !result.is_empty())
+    {
         unresolved += 1;
     }
     unresolved
@@ -209,13 +176,13 @@ pub fn runtime_policy_status(superkey: &Option<String>) -> serde_json::Value {
             "active": uts_is_active(),
         },
         "hide": {
-            "configured": Path::new(defs::HIDE_SERVICE_FILE).exists(),
-            "binary": Path::new(fpd_path()).exists(),
+            "configured": crate::boot_hide::configured(),
+            "active": crate::boot_hide::active(),
         },
         "umount": {
-            "configured": Path::new(defs::UMOUNT_SERVICE_FILE).exists(),
-            "binary": Path::new(fpd_path()).exists(),
+            "configured": crate::mount_cleanup::configured(),
             "paths": Path::new(defs::UMOUNT_PATH_FILE).exists(),
+            "last_error": crate::mount_cleanup::last_result(),
         },
         "unresolved": runtime_policy_unresolved(superkey),
     })
@@ -309,79 +276,6 @@ fn setup_logging() -> Result<()> {
 fn disable_all_modules_safe() {
     if let Err(e) = module::disable_all_modules() {
         warn!("disable all modules failed: {e}");
-    }
-}
-
-fn exec_fpd_hide() {
-    let fpd = fpd_path();
-    if !Path::new(defs::HIDE_SERVICE_FILE).exists() {
-        return;
-    }
-    info!("runtime property policy applying");
-    if !Path::new(fpd).exists() {
-        warn!("fpd binary not found, please install it manually");
-        return;
-    }
-    let result = Command::new(fpd).arg("-hide").status();
-    match result {
-        Ok(status) => {
-            if status.success() {
-                info!("runtime property policy applied");
-            } else {
-                warn!(
-                    "runtime property policy exited with status: {:?}",
-                    status.code()
-                );
-            }
-        }
-        Err(e) => {
-            warn!("runtime property policy failed: {}", e);
-        }
-    }
-}
-
-fn exec_fpd_umount() {
-    let fpd = fpd_path();
-    if !Path::new(defs::UMOUNT_SERVICE_FILE).exists() {
-        return;
-    }
-    info!("runtime mount policy applying");
-    if !Path::new(fpd).exists() {
-        warn!("fpd binary not found, please install it manually");
-        return;
-    }
-    let mut command = Command::new(fpd);
-    command
-        .arg("-umount")
-        .stdout(Stdio::piped())
-        .stderr(Stdio::piped());
-    if let Err(error) = utils::command_in_mnt_ns(&mut command, 1) {
-        warn!("runtime mount namespace unavailable: {error}");
-        return;
-    }
-    let result = command.output();
-    match result {
-        Ok(output) => {
-            let stdout = String::from_utf8_lossy(&output.stdout);
-            let stderr = String::from_utf8_lossy(&output.stderr);
-            if output.status.success() {
-                info!("runtime mount policy applied");
-            } else {
-                warn!(
-                    "runtime mount policy exited with status: {:?}",
-                    output.status.code()
-                );
-            }
-            if !stdout.trim().is_empty() {
-                let _ = stdout;
-            }
-            if !stderr.trim().is_empty() {
-                let _ = stderr;
-            }
-        }
-        Err(e) => {
-            warn!("runtime mount policy failed: {}", e);
-        }
     }
 }
 
@@ -488,7 +382,9 @@ pub fn on_post_data_fs(superkey: Option<String>) -> Result<()> {
         }
     }
 
-    exec_fpd_hide();
+    if let Err(error) = crate::boot_hide::apply(superkey.clone()) {
+        warn!("Boot property policy failed: {error:#}");
+    }
 
     // exec modules post-fs-data scripts
     // TODO: Add timeout
@@ -609,7 +505,11 @@ pub fn on_boot_completed(superkey: Option<String>) -> Result<()> {
         supercall::apply_uts_spoof(&superkey);
     }
 
-    exec_fpd_umount();
+    if !utils::is_safe_mode(superkey.clone())
+        && let Err(error) = crate::mount_cleanup::apply_at_boot()
+    {
+        warn!("Boot mount cleanup failed: {error:#}");
+    }
 
     run_uid_monitor();
     let unresolved = runtime_policy_unresolved(&superkey);
@@ -658,12 +558,9 @@ pub fn on_manager_boot_completed(superkey: Option<String>) -> Result<()> {
         supercall::apply_netisolate(&superkey);
     }
 
-    if Path::new(defs::HIDE_SERVICE_FILE).exists() {
-        exec_fpd_hide();
-    }
-
-    if Path::new(defs::UMOUNT_SERVICE_FILE).exists() {
-        exec_fpd_umount();
+    if !utils::is_safe_mode(superkey.clone()) {
+        crate::boot_hide::apply(superkey.clone())?;
+        crate::mount_cleanup::apply_at_boot()?;
     }
 
     let unresolved = runtime_policy_unresolved(&superkey);
@@ -823,37 +720,5 @@ fn wait_boot_completed(timeout: Duration) {
         }
         thread::sleep(step);
         waited += step;
-    }
-}
-
-#[cfg(test)]
-mod tests {
-    use super::*;
-
-    #[test]
-    fn unsupported_properties_do_not_mask_supported_mismatches() {
-        let expected = ["locked", "green", "1", "enforcing"];
-
-        assert!(!property_policy_unresolved(
-            [None, None, None, None],
-            expected
-        ));
-        assert!(!property_policy_unresolved(
-            [
-                Some("locked".into()),
-                Some("green".into()),
-                Some("1".into()),
-                Some("enforcing".into()),
-            ],
-            expected
-        ));
-        assert!(property_policy_unresolved(
-            [Some("unlocked".into()), None, None, None,],
-            expected
-        ));
-        assert!(property_policy_unresolved(
-            [Some("locked".into()), Some("orange".into()), None, None,],
-            expected
-        ));
     }
 }

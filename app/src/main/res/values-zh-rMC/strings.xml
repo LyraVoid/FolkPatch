@@ -1272,7 +1272,11 @@ KernelPatch 附魔需要 boot 方块作为材料。
     <!-- Umount 服务 -->
     <string name="settings_umount_service">Umount Service</string>
     <string name="settings_umount_service_summary">配置重生时自动卸载的挂载点</string>
-    <string name="umount_config_title">Umount 配置</string>
+    <string name="umount_config_title">掛載清理路徑</string>
+    <string name="umount_path_add">新增路徑</string>
+    <string name="umount_path_label">掛載點路徑</string>
+    <string name="umount_path_empty">暫無自訂路徑</string>
+    <string name="umount_path_remove_title">移除此路徑？</string>
     <string name="umount_config_enabled">启用 Umount</string>
     <string name="umount_config_enabled_summary">重生时自动卸载指定挂载点</string>
     <string name="umount_config_paths_label">挂载点路径（每行一个）</string>

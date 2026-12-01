@@ -756,7 +756,11 @@ Here are some possible reasons for authentication failure—please check which o
     <!-- Umount Service -->
     <string name="settings_umount_service">Umount Service</string>
     <string name="settings_umount_service_summary">Configure mount points to auto-unmount at boot</string>
-    <string name="umount_config_title">Umount Configuration</string>
+    <string name="umount_config_title">Mount cleanup paths</string>
+    <string name="umount_path_add">Add path</string>
+    <string name="umount_path_label">Mount point path</string>
+    <string name="umount_path_empty">No custom paths</string>
+    <string name="umount_path_remove_title">Remove this path?</string>
     <string name="umount_config_enabled">Enable Umount</string>
     <string name="umount_config_enabled_summary">Auto-unmount specified mount points at boot</string>
     <string name="umount_config_paths_label">Mount Point Paths (one per line)</string>

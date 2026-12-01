@@ -104,10 +104,6 @@ class APApplication : Application(), Thread.UncaughtExceptionHandler, ImageLoade
         const val SUCOMPAT_FILE = "/data/adb/ap/sucompat"
         const val SELINUX_HIDE_FILE = APATCH_FOLDER + "selinux_hide"
         const val MAGIC_MOUNT_FILE = "/data/adb/.magic_mount_enable"
-        const val HIDE_SERVICE_FILE = APATCH_FOLDER + "hide_service"
-        const val HIDE_BINARY_PATH = APATCH_BIN_FOLDER + "fpd"
-        const val UMOUNT_SERVICE_FILE = APATCH_FOLDER + "umount_service"
-        const val UMOUNT_BINARY_PATH = APATCH_BIN_FOLDER + "fpd"
         const val UTS_SPOOF_ENABLE_FILE = APATCH_FOLDER + "uts_enable"
         const val UTS_SPOOF_CONFIG_FILE = APATCH_FOLDER + "uts_config"
         const val PATHHIDE_DIR = APATCH_FOLDER + "pathhide/"
@@ -122,9 +118,6 @@ class APApplication : Application(), Thread.UncaughtExceptionHandler, ImageLoade
 
         // Compatibility paths used by earlier FolkPatch builds. They are migrated
         // on demand and removed only after the new path is safely populated.
-        const val LEGACY_HIDE_SERVICE_FILE = "/data/adb/.hide_service_enable"
-        const val LEGACY_FPD_PATH = "/data/adb/fp/bin/fpd"
-        const val LEGACY_UMOUNT_SERVICE_FILE = "/data/adb/.umount_service_enable"
         const val LEGACY_UTS_SPOOF_ENABLE_FILE = "/data/adb/.uts_spoof_enable"
         const val LEGACY_UTS_SPOOF_CONFIG_FILE = "/data/adb/.uts_spoof_config"
         const val LEGACY_PATHHIDE_DIR = "/data/adb/fp/pathhide/"

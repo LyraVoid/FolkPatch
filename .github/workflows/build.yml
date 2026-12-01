@@ -6,7 +6,6 @@ on:
     paths:
       - 'app/**'
       - 'apd/**'
-      - 'fpd/**'
       - 'build.gradle.kts'
       - 'settings.gradle.kts'
       - 'gradle/**'
@@ -18,7 +17,6 @@ on:
     paths:
       - 'app/**'
       - 'apd/**'
-      - 'fpd/**'
       - 'build.gradle.kts'
       - 'settings.gradle.kts'
       - 'gradle/**'

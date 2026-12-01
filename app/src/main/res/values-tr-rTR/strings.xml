@@ -1219,7 +1219,11 @@ Bol şans! Ayrıca, aşağıdaki belge butonuna tıklamak kesinlikle doğru!</st
     <!-- Umount Service -->
     <string name="settings_umount_service">Umount Service</string>
     <string name="settings_umount_service_summary">Önyükleme sırasında otomatik olarak bağlantısı kesilecek bağlama noktalarını yapılandırın</string>
-    <string name="umount_config_title">Umount Yapılandırması</string>
+    <string name="umount_config_title">Ayırma yolları</string>
+    <string name="umount_path_add">Yol ekle</string>
+    <string name="umount_path_label">Bağlama noktası yolu</string>
+    <string name="umount_path_empty">Özel yol yok</string>
+    <string name="umount_path_remove_title">Bu yol kaldırılsın mı?</string>
     <string name="umount_config_enabled">Umount\'u Etkinleştir</string>
     <string name="umount_config_enabled_summary">Önyükleme sırasında belirtilen bağlama noktalarını otomatik olarak bağlantıyı kes</string>
     <string name="umount_config_paths_label">Bağlama Noktası Yolları (satır başına bir)</string>

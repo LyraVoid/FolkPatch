@@ -1195,7 +1195,11 @@
     <!-- Umount Service -->
     <string name="settings_umount_service">Umount Service</string>
     <string name="settings_umount_service_summary">تكوين نقاط التثبيت للإلغاء التلقائي عند التشغيل</string>
-    <string name="umount_config_title">تكوين Umount</string>
+    <string name="umount_config_title">مسارات تنظيف نقاط التركيب</string>
+    <string name="umount_path_add">إضافة مسار</string>
+    <string name="umount_path_label">مسار نقطة التركيب</string>
+    <string name="umount_path_empty">لا توجد مسارات مخصصة</string>
+    <string name="umount_path_remove_title">إزالة هذا المسار؟</string>
     <string name="umount_config_enabled">تفعيل Umount</string>
     <string name="umount_config_enabled_summary">الإلغاء التلقائي لنقاط التثبيت المحددة عند التشغيل</string>
     <string name="umount_config_paths_label">مسارات نقاط التثبيت (واحد في كل سطر)</string>

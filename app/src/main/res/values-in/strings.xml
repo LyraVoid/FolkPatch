@@ -1198,7 +1198,11 @@ Berikut adalah beberapa kemungkinan penyebab kegagalan autentikasi—silakan cek
     <!-- Umount Service -->
     <string name="settings_umount_service">Umount Service</string>
     <string name="settings_umount_service_summary">Konfigurasi titik mount untuk unmount otomatis saat boot</string>
-    <string name="umount_config_title">Konfigurasi Umount</string>
+    <string name="umount_config_title">Jalur pembersihan mount</string>
+    <string name="umount_path_add">Tambah jalur</string>
+    <string name="umount_path_label">Jalur titik mount</string>
+    <string name="umount_path_empty">Belum ada jalur khusus</string>
+    <string name="umount_path_remove_title">Hapus jalur ini?</string>
     <string name="umount_config_enabled">Aktifkan Umount</string>
     <string name="umount_config_enabled_summary">Unmount otomatis titik mount yang ditentukan saat boot</string>
     <string name="umount_config_paths_label">Jalur Titik Mount (satu per baris)</string>

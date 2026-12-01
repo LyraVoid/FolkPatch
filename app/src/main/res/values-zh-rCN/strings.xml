@@ -1322,7 +1322,11 @@ KernelPatch 需要修补 boot 镜像。
     <string name="settings_kernel_spoof_restore">恢复</string>
     <string name="settings_umount_service">Umount Service</string>
     <string name="settings_umount_service_summary">配置开机自动卸载的挂载点</string>
-    <string name="umount_config_title">Umount 配置</string>
+    <string name="umount_config_title">挂载清理路径</string>
+    <string name="umount_path_add">添加路径</string>
+    <string name="umount_path_label">挂载点路径</string>
+    <string name="umount_path_empty">暂无自定义路径</string>
+    <string name="umount_path_remove_title">移除这条路径？</string>
     <string name="umount_config_enabled">启用 Umount</string>
     <string name="umount_config_enabled_summary">开机自动卸载指定挂载点</string>
     <string name="umount_config_paths_label">挂载点路径（每行一个）</string>

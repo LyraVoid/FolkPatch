@@ -32,6 +32,7 @@ import androidx.compose.ui.unit.dp
 import android.system.Os
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.annotation.RootGraph
+import com.ramcosta.composedestinations.generated.destinations.MountCleanupScreenDestination
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.debounce
@@ -41,8 +42,6 @@ import kotlinx.coroutines.withContext
 import me.bmax.apatch.APApplication
 import me.bmax.apatch.Natives
 import me.bmax.apatch.R
-import me.bmax.apatch.ui.component.UmountConfig
-import me.bmax.apatch.ui.component.UmountConfigManager
 import me.bmax.apatch.ui.theme.BackgroundConfig
 import me.bmax.apatch.util.isHideServiceEnabled as checkHideServiceEnabled
 import me.bmax.apatch.util.isUtsSpoofEnabled as checkUtsSpoofEnabled
@@ -94,8 +93,6 @@ fun FunctionSettingsScreen(navigator: DestinationsNavigator, highlightKey: Strin
     var isKernelSpoofEnabled by settings.isKernelSpoofEnabled
     var kernelSpoofVersion by settings.kernelSpoofVersion
     var kernelSpoofBuildTime by settings.kernelSpoofBuildTime
-    var isUmountEnabled by settings.isUmountEnabled
-    var umountPaths by settings.umountPaths
     var isNetIsolateEnabled by settings.isNetIsolateEnabled
     var niSelectedUids by settings.niSelectedUids
     var isPathHideEnabled by settings.isPathHideEnabled
@@ -132,9 +129,6 @@ fun FunctionSettingsScreen(navigator: DestinationsNavigator, highlightKey: Strin
                 }
                 kernelSpoofVersion = savedRelease
                 kernelSpoofBuildTime = savedBuildTime
-                val umountConfig = UmountConfigManager.loadConfig(context)
-                isUmountEnabled = umountConfig.enabled
-                umountPaths = umountConfig.paths
                 // Load netisolate state
                 isNetIsolateEnabled = checkNetIsolateEnabled()
                 val niUidSource = Natives.netIsolateUidList().ifBlank {
@@ -217,17 +211,6 @@ fun FunctionSettingsScreen(navigator: DestinationsNavigator, highlightKey: Strin
                     }
                 }
         }
-
-        launch {
-            snapshotFlow { umountPaths }
-                .drop(1)
-                .debounce(1000L)
-                .collect { paths ->
-                    withContext(Dispatchers.IO) {
-                        UmountConfigManager.saveConfig(context, UmountConfig(enabled = isUmountEnabled, paths = paths))
-                    }
-                }
-        }
     }
 
     val snackBarHost = LocalSnackbarHost.current
@@ -298,11 +281,7 @@ fun FunctionSettingsScreen(navigator: DestinationsNavigator, highlightKey: Strin
                     selectedUids = selectedUids,
                     onUidToggle = actions::onUidToggle,
                     onUidRemoveStale = {},
-                    isUmountEnabled = isUmountEnabled,
-                    onUmountEnabledChange = actions::onUmountEnabledChange,
-                    umountPaths = umountPaths,
-                    onUmountPathsChange = actions::onUmountPathsChange,
-                    onUmountSave = actions::onUmountSave,
+                    onOpenMountCleanup = { navigator.navigate(MountCleanupScreenDestination) },
                     flat = flat,
                     highlightKey = highlightKey,
                     isNetIsolateEnabled = isNetIsolateEnabled,

@@ -1,5 +1,6 @@
 mod apd;
 mod assets;
+mod boot_hide;
 mod cli;
 mod defs;
 mod event;
@@ -12,6 +13,7 @@ mod metamodule;
 mod module;
 mod module_config;
 mod module_icon;
+mod mount_cleanup;
 mod package;
 mod plugin;
 #[cfg(any(target_os = "linux", target_os = "android"))]

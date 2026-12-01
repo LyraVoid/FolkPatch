@@ -1205,7 +1205,11 @@ KernelPatch 魔法阵需要 boot 核心来施展。
     <!-- Umount Service -->
     <string name="settings_umount_service">Umount Service</string>
     <string name="settings_umount_service_summary">配置仪式开始时自动解除的魔法连接点</string>
-    <string name="umount_config_title">Umount 魔法阵设定</string>
+    <string name="umount_config_title">卸载魔法阵路径</string>
+    <string name="umount_path_add">添加路径</string>
+    <string name="umount_path_label">挂载点路径</string>
+    <string name="umount_path_empty">魔法阵中暂无路径</string>
+    <string name="umount_path_remove_title">移除这条路径？</string>
     <string name="umount_config_enabled">启用 Umount</string>
     <string name="umount_config_enabled_summary">仪式开始时自动解除指定的魔法连接点</string>
     <string name="umount_config_paths_label">魔法连接点坐标（每行一个）</string>

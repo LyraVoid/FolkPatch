@@ -1217,7 +1217,11 @@ Aqui estão algumas possíveis razões para a falha de autenticação—verifiqu
     <!-- Umount Service -->
     <string name="settings_umount_service">Umount Service</string>
     <string name="settings_umount_service_summary">Configurar pontos de montagem para desmontar automaticamente na inicialização</string>
-    <string name="umount_config_title">Configuração do Umount</string>
+    <string name="umount_config_title">Caminhos de desmontagem</string>
+    <string name="umount_path_add">Adicionar caminho</string>
+    <string name="umount_path_label">Caminho do ponto de montagem</string>
+    <string name="umount_path_empty">Nenhum caminho personalizado</string>
+    <string name="umount_path_remove_title">Remover este caminho?</string>
     <string name="umount_config_enabled">Ativar Umount</string>
     <string name="umount_config_enabled_summary">Desmontar automaticamente pontos de montagem especificados na inicialização</string>
     <string name="umount_config_paths_label">Caminhos dos pontos de montagem (um por linha)</string>

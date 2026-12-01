@@ -1,6 +1,6 @@
-use anyhow::{bail, Context, Result};
-use clap::error::ErrorKind;
+use anyhow::{Context, Result, bail};
 use clap::Parser;
+use clap::error::ErrorKind;
 use log::info;
 use prop_rs_android::resetprop::ResetProp;
 use prop_rs_android::sys_prop;
@@ -257,6 +257,21 @@ pub fn set_prop(name: &str, value: &str) -> Result<()> {
         .with_context(|| format!("Failed to set {name}"))
 }
 
+pub fn delete_prop(name: &str) -> Result<()> {
+    sys_prop::init().context("Failed to initialize system property API")?;
+    let rp = ResetProp {
+        skip_svc: true,
+        persistent: false,
+        persist_only: false,
+        verbose: false,
+        show_context: false,
+        rebuild: false,
+    };
+    rp.delete(name)
+        .with_context(|| format!("Failed to delete {name}"))?;
+    Ok(())
+}
+
 /// Load system.prop file using internal resetprop API.
 ///
 /// Equivalent to `resetprop -n --file <path>`.
@@ -281,4 +296,3 @@ pub fn load_system_prop_file(path: &Path) -> Result<()> {
     info!("Loaded system.prop from {}", path.display());
     Ok(())
 }
-

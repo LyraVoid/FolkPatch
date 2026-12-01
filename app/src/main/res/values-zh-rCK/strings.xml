@@ -1205,7 +1205,11 @@ KernelPatch 这道菜需要用 boot 主料来烹饪。
     <!-- Umount Service -->
     <string name="settings_umount_service">Umount Service</string>
     <string name="settings_umount_service_summary">配置开炉自动撤回的摆盘位置</string>
-    <string name="umount_config_title">Umount 食谱</string>
+    <string name="umount_config_title">卸载食谱路径</string>
+    <string name="umount_path_add">添加路径</string>
+    <string name="umount_path_label">挂载点路径</string>
+    <string name="umount_path_empty">食谱中暂无路径</string>
+    <string name="umount_path_remove_title">移除这条路径？</string>
     <string name="umount_config_enabled">启用 Umount</string>
     <string name="umount_config_enabled_summary">开炉自动撤回指定的摆盘位置</string>
     <string name="umount_config_paths_label">摆盘位置路径（每行一个）</string>

@@ -746,7 +746,11 @@ KernelPatch 須用 boot 之像以補。
     <!-- Umount Service -->
     <string name="settings_umount_service">卸掛之服務</string>
     <string name="settings_umount_service_summary">設掛載之點，於啟時自卸之</string>
-    <string name="umount_config_title">卸掛之設</string>
+    <string name="umount_config_title">卸掛之徑</string>
+    <string name="umount_path_add">增徑</string>
+    <string name="umount_path_label">掛載之徑</string>
+    <string name="umount_path_empty">尚無自定之徑</string>
+    <string name="umount_path_remove_title">去此徑乎？</string>
     <string name="umount_config_enabled">開卸掛</string>
     <string name="umount_config_enabled_summary">於啟時自卸所定之掛載點</string>
     <string name="umount_config_paths_label">掛載點之徑（每行一者）</string>

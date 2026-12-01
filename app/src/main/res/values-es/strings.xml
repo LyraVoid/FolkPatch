@@ -1210,7 +1210,11 @@ Aquí hay algunas posibles razones para el fallo de autenticación—por favor v
     <!-- Umount Service -->
     <string name="settings_umount_service">Umount Service</string>
     <string name="settings_umount_service_summary">Configurar puntos de montaje para desmontar automáticamente al iniciar</string>
-    <string name="umount_config_title">Configuración de Umount</string>
+    <string name="umount_config_title">Rutas de desmontaje</string>
+    <string name="umount_path_add">Añadir ruta</string>
+    <string name="umount_path_label">Ruta del punto de montaje</string>
+    <string name="umount_path_empty">No hay rutas personalizadas</string>
+    <string name="umount_path_remove_title">¿Quitar esta ruta?</string>
     <string name="umount_config_enabled">Activar Umount</string>
     <string name="umount_config_enabled_summary">Desmontar automáticamente puntos de montaje específicos al iniciar</string>
     <string name="umount_config_paths_label">Rutas de puntos de montaje (uno por línea)</string>

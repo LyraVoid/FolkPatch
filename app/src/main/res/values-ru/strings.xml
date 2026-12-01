@@ -1216,7 +1216,11 @@ KernelPatch требует образ boot для патча.
     <!-- Umount Service -->
     <string name="settings_umount_service">Umount Service</string>
     <string name="settings_umount_service_summary">Настройка точек монтирования для автоматического отключения при загрузке</string>
-    <string name="umount_config_title">Настройка Umount</string>
+    <string name="umount_config_title">Пути для размонтирования</string>
+    <string name="umount_path_add">Добавить путь</string>
+    <string name="umount_path_label">Путь точки монтирования</string>
+    <string name="umount_path_empty">Нет пользовательских путей</string>
+    <string name="umount_path_remove_title">Удалить этот путь?</string>
     <string name="umount_config_enabled">Включить Umount</string>
     <string name="umount_config_enabled_summary">Автоматическое отключение указанных точек монтирования при загрузке</string>
     <string name="umount_config_paths_label">Пути точек монтирования (по одному на строку)</string>

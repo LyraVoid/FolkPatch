@@ -688,7 +688,11 @@ KernelPatch는 boot 이미지를 패치해야 합니다.
 <!-- Umount Service -->
     <string name="settings_umount_service">Umount Service</string>
     <string name="settings_umount_service_summary">부팅 시 자동으로 마운트 해제할 마운트 지점을 구성합니다.</string>
-    <string name="umount_config_title">Umount 구성</string>
+    <string name="umount_config_title">마운트 정리 경로</string>
+    <string name="umount_path_add">경로 추가</string>
+    <string name="umount_path_label">마운트 지점 경로</string>
+    <string name="umount_path_empty">사용자 지정 경로 없음</string>
+    <string name="umount_path_remove_title">이 경로를 삭제할까요?</string>
     <string name="umount_config_enabled">Umount 활성화</string>
     <string name="umount_config_enabled_summary">부팅 시 지정된 마운트 지점을 자동으로 마운트 해제합니다.</string>
     <string name="umount_config_paths_label">마운트 지점 경로 (한 줄에 하나씩)</string>
