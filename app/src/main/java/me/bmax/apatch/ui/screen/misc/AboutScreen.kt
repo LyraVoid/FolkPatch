@@ -1,5 +1,6 @@
 package me.bmax.apatch.ui.screen.misc
 
+import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -16,6 +17,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AutoAwesome
+import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material3.Icon
 import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.ListItemDefaults
@@ -28,6 +30,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
@@ -40,18 +43,44 @@ import com.ramcosta.composedestinations.annotation.RootGraph
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import me.bmax.apatch.BuildConfig
 import me.bmax.apatch.R
+import me.bmax.apatch.ui.component.SegmentedChevron
 import me.bmax.apatch.ui.component.WelcomeGuideDialog
 import me.bmax.apatch.ui.component.folk.FolkScaffold
 import me.bmax.apatch.ui.component.folk.FolkTitleStyle
 import me.bmax.apatch.util.Version
 
-private data class AboutLink(val labelRes: Int, val url: String)
+private sealed interface AboutIcon {
+    data class Resource(@DrawableRes val id: Int) : AboutIcon
+    data class Vector(val imageVector: ImageVector) : AboutIcon
+}
+
+private data class AboutLink(val labelRes: Int, val icon: AboutIcon, val url: String)
 
 private val AboutLinks = listOf(
-    AboutLink(R.string.about_github, "https://github.com/LyraVoid/FolkPatch"),
-    AboutLink(R.string.about_telegram_channel, "https://t.me/FolkPatch"),
-    AboutLink(R.string.about_docs, "https://fp.mysqil.com/"),
+    AboutLink(
+        R.string.about_github,
+        AboutIcon.Resource(R.drawable.github),
+        "https://github.com/LyraVoid/FolkPatch",
+    ),
+    AboutLink(
+        R.string.about_telegram_channel,
+        AboutIcon.Resource(R.drawable.telegram),
+        "https://t.me/FolkPatch",
+    ),
+    AboutLink(
+        R.string.about_docs,
+        AboutIcon.Vector(Icons.Outlined.Language),
+        "https://fp.mysqil.com/",
+    ),
 )
+
+@Composable
+private fun AboutIcon.Icon() {
+    when (this) {
+        is AboutIcon.Resource -> Icon(painterResource(id), contentDescription = null)
+        is AboutIcon.Vector -> Icon(imageVector, contentDescription = null)
+    }
+}
 
 @Destination<RootGraph>(wrappers = [me.bmax.apatch.ui.navigation.NavContainerTransformWrapper::class])
 @Composable
@@ -109,7 +138,9 @@ fun AboutScreen(navigator: DestinationsNavigator) {
                     AboutLinks.forEachIndexed { index, link ->
                         SegmentedListItem(
                             shapes = ListItemDefaults.segmentedShapes(index, AboutLinks.size),
+                            leadingContent = { link.icon.Icon() },
                             content = { Text(stringResource(link.labelRes)) },
+                            trailingContent = { SegmentedChevron() },
                             colors = ListItemDefaults.segmentedColors(),
                             onClick = { uriHandler.openUri(link.url) },
                         )
@@ -131,6 +162,7 @@ fun AboutScreen(navigator: DestinationsNavigator) {
                         supportingContent = {
                             Text(stringResource(R.string.guide_about_entry_summary))
                         },
+                        trailingContent = { SegmentedChevron() },
                         shapes = ListItemDefaults.segmentedShapes(0, 1),
                         colors = ListItemDefaults.segmentedColors(),
                         onClick = { showGuide = true },
