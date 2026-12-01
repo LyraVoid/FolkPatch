@@ -2,7 +2,7 @@
   "items": [
     {
       "title": "소프트웨어 기능",
-      "body": "FolkPatch는 APatch의 포크로, KernelPatch를 사용해 커널 수준의 Root 기능을 제공하고 그 위에 매니저, 모듈 시스템 등을 확장한 프로젝트입니다.\n\n• 슈퍼유저: Root 권한 관리 및 승인\n• APM: Android 모듈\n• KPM: 커널 모듈\n• Magic Mount: 모듈 마운트 기능 제공\n• Meta Module: Meta Module이 모듈 마운트를 대신 처리하도록 지원\n• 모듈 관리: 모듈 설치, 활성화, 비활성화, 제거\n• Shizuku: Shizuku 서비스 지원"
+      "body": "FolkPatch는 APatch의 포크로, KernelPatch를 사용해 커널 수준의 Root 기능을 제공하고 그 위에 매니저, 모듈 시스템 등을 확장한 프로젝트입니다.\n\n• 슈퍼유저: Root 권한 관리 및 승인\n• APM: Android 모듈\n• KPM: 커널 모듈\n• Magic Mount: 모듈 마운트 기능 제공\n• Meta Module: Meta Module이 모듈 마운트를 대신 처리하도록 지원\n• 모듈 관리: 모듈 설치, 활성화, 비활성화, 제거"
     },
     {
       "title": "1. FolkPatch를 사용하려면 부트로더 잠금을 해제해야 하나요?",

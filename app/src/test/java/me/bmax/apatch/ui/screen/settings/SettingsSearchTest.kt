@@ -44,7 +44,7 @@ class SettingsSearchTest {
     @Test
     fun functionSearchRequiresReadyPatchAndVerifiedRoot() {
         val ready = SettingsAvailability(State.KERNELPATCH_INSTALLED, State.ANDROIDPATCH_NEED_UPDATE, true)
-        val setting = SettingEntry("function_shizuku", 0, category = SettingCategory.FUNCTION)
+        val setting = SettingEntry("function_umount", 0, category = SettingCategory.FUNCTION)
         assertTrue(isSearchableSetting(setting, ready))
         assertFalse(isSearchableSetting(setting, ready.copy(rootReady = null)))
         assertFalse(isSearchableSetting(setting, ready.copy(rootReady = false)))

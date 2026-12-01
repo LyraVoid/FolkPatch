@@ -10,14 +10,6 @@
     <!-- 用于访问外部存储上的媒体文件 -->
     <uses-permission android:name="android.permission.READ_MEDIA_IMAGES" />
     <uses-permission android:name="android.permission.RECEIVE_BOOT_COMPLETED" />
-    <!-- Shizuku API: 使本应用能被 Shizuku Server 识别并推送 Binder。
-         注意：不能声明同名 <permission>——官方 Shizuku (moe.shizuku.privileged.api)
-         已声明该权限，重复声明会导致 INSTALL_FAILED_DUPLICATE_PERMISSION。
-         权限检查不依赖它：user-service 进程（shell uid）因 uid 与 server 相同而放行，
-         授权状态以 shizuku.json (ConfigManager) 为权威。 -->
-    <uses-permission
-        android:name="moe.shizuku.manager.permission.API_V23"
-        tools:ignore="ProtectedPermissions" />
     <uses-permission
         android:name="android.permission.QUERY_ALL_PACKAGES"
         tools:ignore="QueryAllPackagesPermission" />
@@ -190,21 +182,6 @@
             android:name=".ui.CrashHandleActivity"
             android:exported="false" />
 
-        <!-- Shizuku 授权确认界面：由 Shizuku Server（root）以 INTERACT_ACROSS_USERS_FULL 权限拉起 -->
-        <activity
-            android:name=".ui.ShizukuPermissionActivity"
-            android:directBootAware="true"
-            android:excludeFromRecents="true"
-            android:exported="true"
-            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL"
-            android:theme="@style/Theme.APatch.Permission">
-            <intent-filter>
-                <action android:name="${applicationId}.intent.action.REQUEST_PERMISSION" />
-
-                <category android:name="android.intent.category.DEFAULT" />
-            </intent-filter>
-        </activity>
-
         <provider
             android:name=".util.SafeFileProvider"
             android:authorities="${applicationId}.fileprovider"
@@ -214,17 +191,6 @@
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths" />
         </provider>
-
-        <!-- ShizukuProvider: 接收 Shizuku Server 推送的 Binder，用于状态检测；
-             自定义实现补充 sendUserService，UserService 进程依赖它完成初始化 -->
-        <provider
-            android:name="me.bmax.apatch.util.ShizukuManagerProvider"
-            android:authorities="${applicationId}.shizuku"
-            android:multiprocess="false"
-            android:enabled="true"
-            android:exported="true"
-            android:directBootAware="true"
-            android:permission="android.permission.INTERACT_ACROSS_USERS_FULL" />
 
         <service
             android:name=".services.RootServices"
@@ -238,17 +204,6 @@
             android:directBootAware="false">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />
-            </intent-filter>
-        </receiver>
-
-        <!-- 旧版 Shizuku 客户端通过广播请求 Binder -->
-        <receiver
-            android:name=".receiver.ShizukuReceiver"
-            android:enabled="true"
-            android:exported="true"
-            android:directBootAware="true">
-            <intent-filter>
-                <action android:name="rikka.shizuku.intent.action.REQUEST_BINDER" />
             </intent-filter>
         </receiver>
 

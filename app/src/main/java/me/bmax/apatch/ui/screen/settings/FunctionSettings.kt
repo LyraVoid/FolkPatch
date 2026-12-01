@@ -1,26 +1,12 @@
 package me.bmax.apatch.ui.screen.settings
 
-import me.bmax.apatch.ui.theme.tokens.FolkDimens
-import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.FolderOff
 import androidx.compose.material.icons.outlined.LockOpen
 import androidx.compose.material.icons.outlined.VisibilityOff
-import androidx.compose.material.icons.outlined.WaterDrop
 import androidx.compose.material3.SnackbarHostState
-import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import me.bmax.apatch.R
 import me.bmax.apatch.ui.component.SegmentedColumn
 import me.bmax.apatch.ui.component.SegmentedSwitchItem
@@ -62,10 +48,6 @@ fun FunctionSettingsContent(
     onNetIsolateChange: (Boolean) -> Unit,
     niSelectedUids: Set<Int>,
     onNiUidToggle: (Int) -> Unit,
-    isShizukuEnabled: Boolean,
-    isShizukuRunning: Boolean,
-    onShizukuToggle: (Boolean) -> Unit,
-    onShizukuManage: () -> Unit,
     flat: Boolean = false,
     highlightKey: String? = null,
 ) {
@@ -93,31 +75,6 @@ fun FunctionSettingsContent(
                 checked = isHideServiceEnabled,
                 onCheckedChange = onHideServiceChange,
             )
-        }
-
-        item(key = "function_shizuku", visible = kPatchReady && aPatchReady) {
-            val shizukuSummary = if (isShizukuRunning) {
-                stringResource(id = R.string.settings_shizuku_service_running)
-            } else {
-                stringResource(id = R.string.settings_shizuku_service_summary)
-            }
-            Column {
-                SegmentedSwitchItem(
-                    icon = Icons.Outlined.WaterDrop,
-                    title = stringResource(id = R.string.settings_shizuku_service),
-                    summary = shizukuSummary,
-                    checked = isShizukuEnabled,
-                    onCheckedChange = onShizukuToggle,
-                )
-                AnimatedVisibility(visible = isShizukuEnabled && isShizukuRunning) {
-                    TextButton(
-                        onClick = onShizukuManage,
-                        modifier = Modifier.fillMaxWidth(),
-                    ) {
-                        Text(stringResource(R.string.shizuku_manage_apps))
-                    }
-                }
-            }
         }
 
         item(key = "function_umount") {

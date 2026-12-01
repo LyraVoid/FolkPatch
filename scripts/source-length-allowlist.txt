@@ -47,5 +47,4 @@ app/src/main/java/me/bmax/apatch/ui/viewmodel/SuperUserViewModel.kt
 app/src/main/java/me/bmax/apatch/ui/viewmodel/ThemeStoreViewModel.kt
 app/src/main/java/me/bmax/apatch/util/APatchCli.kt
 app/src/main/java/me/bmax/apatch/util/ModuleShortcut.kt
-app/src/main/java/me/bmax/apatch/util/ShizukuServiceManager.kt
 app/src/main/java/me/bmax/apatch/util/ThemeDownloader.kt

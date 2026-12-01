@@ -60,9 +60,7 @@ import me.bmax.apatch.util.ui.LocalSnackbarHost
 import me.bmax.apatch.util.ui.NavigationBarsSpacer
 import me.bmax.apatch.ui.component.folk.FolkSettingsScaffold
 import androidx.compose.ui.platform.LocalContext
-import me.bmax.apatch.util.ShizukuServiceManager
 import kotlinx.coroutines.FlowPreview
-import kotlinx.coroutines.delay
 import me.bmax.apatch.ui.component.folk.FolkStateView
 
 @OptIn(FlowPreview::class, ExperimentalMaterial3Api::class)
@@ -104,9 +102,6 @@ fun FunctionSettingsScreen(navigator: DestinationsNavigator, highlightKey: Strin
     var jailbreakEnabled by settings.jailbreakEnabled
     var showJailbreakSoftRebootDialog by settings.showJailbreakSoftRebootDialog
 
-    // Shizuku 服务开关状态
-    var isShizukuEnabled by settings.isShizukuEnabled
-    var isShizukuRunning by settings.isShizukuRunning
 
     val scope = rememberCoroutineScope()
     val context = LocalContext.current
@@ -219,31 +214,8 @@ fun FunctionSettingsScreen(navigator: DestinationsNavigator, highlightKey: Strin
     val actions = remember(settings, context, scope, snackBarHost) {
         FunctionSettingsActions(context, scope, snackBarHost, settings)
     }
-    val serviceActions = remember(settings, context, scope, snackBarHost, navigator) {
-        FunctionSettingsServiceActions(context, scope, snackBarHost, navigator, settings)
-    }
-
-    // 初始化 Shizuku 状态
-    LaunchedEffect(kPatchReady, aPatchReady) {
-        if (kPatchReady && aPatchReady) {
-            withContext(Dispatchers.IO) {
-                isShizukuRunning = ShizukuServiceManager.isServerRunning()
-            }
-        }
-    }
-
-    // 周期轮询 Shizuku Binder 状态；进程存在但 Binder 未就绪时不应显示为运行中。
-    LaunchedEffect(kPatchReady, aPatchReady) {
-        if (!(kPatchReady && aPatchReady)) return@LaunchedEffect
-        while (true) {
-            delay(8000)
-            withContext(Dispatchers.IO) {
-                val running = ShizukuServiceManager.isServerRunning()
-                withContext(Dispatchers.Main) {
-                    isShizukuRunning = running
-                }
-            }
-        }
+    val serviceActions = remember(settings, context, scope) {
+        FunctionSettingsServiceActions(context, scope, settings)
     }
 
     FolkSettingsScaffold(
@@ -288,10 +260,6 @@ fun FunctionSettingsScreen(navigator: DestinationsNavigator, highlightKey: Strin
                     onNetIsolateChange = actions::onNetIsolateChange,
                     niSelectedUids = niSelectedUids,
                     onNiUidToggle = actions::onNiUidToggle,
-                    isShizukuEnabled = isShizukuEnabled,
-                    isShizukuRunning = isShizukuRunning,
-                    onShizukuToggle = serviceActions::onShizukuToggle,
-                    onShizukuManage = serviceActions::onShizukuManage,
                 )
             }
     }

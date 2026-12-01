@@ -2,7 +2,7 @@
   "items": [
     {
       "title": "Software features",
-      "body": "FolkPatch is a fork of APatch that uses KernelPatch to provide kernel-level root, and extends it with a manager, a module system and more.\n\n• Superuser: root permission management and authorization\n• APM: Android modules\n• KPM: kernel modules\n• Magic Mount: provides module mounting\n• Meta Module: allows a meta module to take over module mounting\n• Module management: install, enable, disable and remove modules\n• Shizuku: provides Shizuku service support"
+      "body": "FolkPatch is a fork of APatch that uses KernelPatch to provide kernel-level root, and extends it with a manager, a module system and more.\n\n• Superuser: root permission management and authorization\n• APM: Android modules\n• KPM: kernel modules\n• Magic Mount: provides module mounting\n• Meta Module: allows a meta module to take over module mounting\n• Module management: install, enable, disable and remove modules"
     },
     {
       "title": "1. Do I need to unlock the bootloader to use FolkPatch?",

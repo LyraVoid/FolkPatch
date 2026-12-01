@@ -2,7 +2,7 @@
   "items": [
     {
       "title": "Tính năng phần mềm",
-      "body": "FolkPatch là một bản fork của APatch, sử dụng KernelPatch để cung cấp root ở cấp nhân và mở rộng nó bằng trình quản lý, hệ thống mô-đun và nhiều thứ khác.\n\n• Superuser: quản lý và cấp quyền root\n• APM: mô-đun Android\n• KPM: mô-đun nhân\n• Magic Mount: cung cấp khả năng gắn kết mô-đun\n• Meta Module: cho phép một meta module tiếp quản việc gắn kết mô-đun\n• Quản lý mô-đun: cài đặt, bật, tắt và gỡ bỏ mô-đun\n• Shizuku: cung cấp hỗ trợ dịch vụ Shizuku"
+      "body": "FolkPatch là một bản fork của APatch, sử dụng KernelPatch để cung cấp root ở cấp nhân và mở rộng nó bằng trình quản lý, hệ thống mô-đun và nhiều thứ khác.\n\n• Superuser: quản lý và cấp quyền root\n• APM: mô-đun Android\n• KPM: mô-đun nhân\n• Magic Mount: cung cấp khả năng gắn kết mô-đun\n• Meta Module: cho phép một meta module tiếp quản việc gắn kết mô-đun\n• Quản lý mô-đun: cài đặt, bật, tắt và gỡ bỏ mô-đun"
     },
     {
       "title": "1. Tôi có cần mở khóa bootloader để dùng FolkPatch không?",

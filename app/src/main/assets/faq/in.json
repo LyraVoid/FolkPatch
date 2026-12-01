@@ -2,7 +2,7 @@
   "items": [
     {
       "title": "Fitur perangkat lunak",
-      "body": "FolkPatch adalah fork dari APatch yang menggunakan KernelPatch untuk menyediakan root tingkat kernel, dan memperluasnya dengan manajer, sistem modul, dan lainnya.\n\n• Superuser: manajemen dan otorisasi izin root\n• APM: modul Android\n• KPM: modul kernel\n• Magic Mount: menyediakan pemasangan modul\n• Meta Module: memungkinkan modul meta mengambil alih pemasangan modul\n• Manajemen modul: pasang, aktifkan, nonaktifkan, dan hapus modul\n• Shizuku: menyediakan dukungan layanan Shizuku"
+      "body": "FolkPatch adalah fork dari APatch yang menggunakan KernelPatch untuk menyediakan root tingkat kernel, dan memperluasnya dengan manajer, sistem modul, dan lainnya.\n\n• Superuser: manajemen dan otorisasi izin root\n• APM: modul Android\n• KPM: modul kernel\n• Magic Mount: menyediakan pemasangan modul\n• Meta Module: memungkinkan modul meta mengambil alih pemasangan modul\n• Manajemen modul: pasang, aktifkan, nonaktifkan, dan hapus modul"
     },
     {
       "title": "1. Apakah saya perlu membuka bootloader untuk menggunakan FolkPatch?",

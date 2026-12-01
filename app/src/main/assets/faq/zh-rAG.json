@@ -2,7 +2,7 @@
   "items": [
     {
       "title": "软件功能说明喵",
-      "body": "FolkPatch 是 APatch 的分支喵，借助 KernelPatch 提供内核级 Root 能力，还扩展了管理器、模块系统等功能喵。\n\n• 超级用户：Root 权限管理与授权喵\n• APM：Android 模块喵\n• KPM：内核模块喵\n• Magic Mount：提供模块挂载能力喵\n• Meta Module：可以让元模块接管模块挂载喵\n• 模块管理：安装、启用、禁用、卸载模块喵\n• Shizuku：提供 Shizuku 服务支持喵"
+      "body": "FolkPatch 是 APatch 的分支喵，借助 KernelPatch 提供内核级 Root 能力，还扩展了管理器、模块系统等功能喵。\n\n• 超级用户：Root 权限管理与授权喵\n• APM：Android 模块喵\n• KPM：内核模块喵\n• Magic Mount：提供模块挂载能力喵\n• Meta Module：可以让元模块接管模块挂载喵\n• 模块管理：安装、启用、禁用、卸载模块喵"
     },
     {
       "title": "1. 使用 FolkPatch 需要解锁 Bootloader 吗喵？",

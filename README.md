@@ -9,7 +9,7 @@
 
 **Language:** [English](./README.md) / [中文](./README_CN.md) / [日本語](./README_JA.md)
 
-FolkPatch is a Root management application built on [KernelPatch](https://github.com/LyraVoid/KernelPatch). It combines a KernelPatch-based Root implementation, system and kernel module management, Lua plugins, Shizuku integration, and a configurable modern interface in one manager.
+FolkPatch is a Root management application built on [KernelPatch](https://github.com/LyraVoid/KernelPatch). It combines a KernelPatch-based Root implementation, system and kernel module management, Lua plugins, and a configurable modern interface in one manager.
 
 [Read the full documentation](https://fp.mysqil.com/)
 
@@ -36,7 +36,6 @@ FolkPatch provides:
 - APM system modules with batch installation and backup support
 - KPM kernel modules, including automatic loading
 - Lightweight APD Lua plugins
-- Shizuku service management and startup integration
 - Runtime controls for network isolation, path hiding, kernel spoofing, mount hiding, and unmount policies
 - Importable themes, wallpapers, custom fonts, and multiple home layouts
 - English, Chinese, Japanese, and additional community translations
@@ -98,7 +97,6 @@ English and Chinese are the reference languages. Translation corrections should 
 - [SukiSU-Ultra](https://github.com/SukiSU-Ultra/SukiSU-Ultra) - interface design reference
 - [APatch](https://github.com/bmax121/APatch) - upstream project
 - [MMRL](https://github.com/MMRLApp/MMRL) - module repository format reference
-- [Shizuku](https://github.com/RikkaApps/Shizuku) - built-in Shizuku service
 - [LoliAPI](https://www.loliapi.com/docs/acg/) - online wallpaper source for the wallpaper gallery
 
 ## License

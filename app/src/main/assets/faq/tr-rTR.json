@@ -2,7 +2,7 @@
   "items": [
     {
       "title": "Yazılım özellikleri",
-      "body": "FolkPatch, KernelPatch kullanarak çekirdek düzeyinde root sağlayan ve bunu bir yönetici, modül sistemi ve daha fazlasıyla genişleten bir APatch çatalıdır.\n\n• Superuser: root izni yönetimi ve yetkilendirme\n• APM: Android modülleri\n• KPM: çekirdek modülleri\n• Magic Mount: modül bağlama sağlar\n• Meta Module: bir meta modülün modül bağlamayı devralmasını sağlar\n• Modül yönetimi: modülleri yükleme, etkinleştirme, devre dışı bırakma ve kaldırma\n• Shizuku: Shizuku hizmet desteği sağlar"
+      "body": "FolkPatch, KernelPatch kullanarak çekirdek düzeyinde root sağlayan ve bunu bir yönetici, modül sistemi ve daha fazlasıyla genişleten bir APatch çatalıdır.\n\n• Superuser: root izni yönetimi ve yetkilendirme\n• APM: Android modülleri\n• KPM: çekirdek modülleri\n• Magic Mount: modül bağlama sağlar\n• Meta Module: bir meta modülün modül bağlamayı devralmasını sağlar\n• Modül yönetimi: modülleri yükleme, etkinleştirme, devre dışı bırakma ve kaldırma"
     },
     {
       "title": "1. Bootloader kilidini açmam FolkPatch kullanmak için gerekli mi?",

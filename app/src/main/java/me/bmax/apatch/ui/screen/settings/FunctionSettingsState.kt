@@ -6,7 +6,6 @@ import androidx.compose.runtime.Stable
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.saveable.rememberSaveable
 import me.bmax.apatch.APApplication
-import me.bmax.apatch.util.ShizukuServiceManager
 
 /**
  * State bundle for [FunctionSettingsScreen].
@@ -30,8 +29,6 @@ internal class FunctionSettingsState(
     val selectedUids: MutableState<Set<Int>>,
     val jailbreakEnabled: MutableState<Boolean>,
     val showJailbreakSoftRebootDialog: MutableState<Boolean>,
-    val isShizukuEnabled: MutableState<Boolean>,
-    val isShizukuRunning: MutableState<Boolean>,
 )
 
 @Composable
@@ -52,6 +49,4 @@ internal fun rememberFunctionSettingsState(): FunctionSettingsState = FunctionSe
         mutableStateOf(APApplication.sharedPreferences.getBoolean("jailbreak_enabled", false))
     },
     showJailbreakSoftRebootDialog = rememberSaveable { mutableStateOf(false) },
-    isShizukuEnabled = rememberSaveable { mutableStateOf(ShizukuServiceManager.isEnabled()) },
-    isShizukuRunning = rememberSaveable { mutableStateOf(false) },
 )

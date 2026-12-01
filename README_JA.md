@@ -9,7 +9,7 @@
 
 **言語：** [English](./README.md) / [中文](./README_CN.md) / [日本語](./README_JA.md)
 
-FolkPatch は [KernelPatch](https://github.com/LyraVoid/KernelPatch) を基盤とする Root 管理アプリケーションです。KernelPatch による Root、システムモジュール、カーネルモジュール、Lua プラグイン、Shizuku 管理、カスタマイズ可能な最新 UI をひとつにまとめています。
+FolkPatch は [KernelPatch](https://github.com/LyraVoid/KernelPatch) を基盤とする Root 管理アプリケーションです。KernelPatch による Root、システムモジュール、カーネルモジュール、Lua プラグイン、カスタマイズ可能な最新 UI をひとつにまとめています。
 
 [ドキュメントを読む](https://fp.mysqil.com/)
 
@@ -36,7 +36,6 @@ FolkPatch は以下を提供します。
 - 一括インストールとバックアップに対応する APM システムモジュール
 - 自動読み込みに対応する KPM カーネルモジュール
 - 軽量な APD Lua プラグイン
-- Shizuku サービス管理と起動時の統合
 - ネットワーク分離、パス非表示、カーネル偽装、マウント非表示、アンマウント制御
 - テーマ、壁紙、カスタムフォント、複数のホームレイアウト
 - 英語、中国語、日本語、その他のコミュニティ翻訳
@@ -98,7 +97,6 @@ SuperKey は通常の Root セッションより強い権限を持ちます。�
 - [SukiSU-Ultra](https://github.com/SukiSU-Ultra/SukiSU-Ultra)：インターフェース設計の参考
 - [APatch](https://github.com/bmax121/APatch)：上流プロジェクト
 - [MMRL](https://github.com/MMRLApp/MMRL)：モジュールリポジトリ形式の参考
-- [Shizuku](https://github.com/RikkaApps/Shizuku)：内蔵 Shizuku サービス
 - [LoliAPI](https://www.loliapi.com/docs/acg/)：壁紙図鑑のオンライン壁紙ソース
 
 ## ライセンス

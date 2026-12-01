@@ -6,7 +6,6 @@ import android.content.Intent
 import android.util.Log
 import kotlin.concurrent.thread
 import me.bmax.apatch.util.ApdExecResult
-import me.bmax.apatch.util.ShizukuServiceManager
 import me.bmax.apatch.util.execApdBootFallback
 
 class BootCompletedReceiver : BroadcastReceiver() {
@@ -57,8 +56,6 @@ class BootCompletedReceiver : BroadcastReceiver() {
                 if (!fallbackSucceeded) {
                     Log.e(TAG, "Boot fallback failed after all retry attempts")
                 }
-
-                startShizukuIfEnabled(context)
             } catch (e: InterruptedException) {
                 Thread.currentThread().interrupt()
                 Log.w(TAG, "Boot fallback interrupted", e)
@@ -72,28 +69,6 @@ class BootCompletedReceiver : BroadcastReceiver() {
 
     companion object {
         private const val TAG = "FPBootReceiver"
-
-        private fun startShizukuIfEnabled(context: Context) {
-            if (!ShizukuServiceManager.isEnabled()) {
-                return
-            }
-
-            Log.i(TAG, "Shizuku auto-start begin")
-            for (attempt in 1..2) {
-                if (attempt > 1) {
-                    Thread.sleep(10_000L)
-                }
-                try {
-                    if (ShizukuServiceManager.isServerRunning() || ShizukuServiceManager.start(context)) {
-                        Log.i(TAG, "Shizuku server auto-start succeeded on attempt $attempt")
-                        return
-                    }
-                } catch (t: Throwable) {
-                    Log.w(TAG, "Shizuku auto-start attempt $attempt failed", t)
-                }
-            }
-            Log.w(TAG, "Shizuku server auto-start failed after all attempts")
-        }
 
         private fun formatResult(result: ApdExecResult): String {
             val parts = mutableListOf("command=${result.commandLabel}")

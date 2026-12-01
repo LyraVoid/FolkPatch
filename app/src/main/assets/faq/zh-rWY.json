@@ -2,7 +2,7 @@
   "items": [
     {
       "title": "程式諸能述略",
-      "body": "FolkPatch 者，APatch 之支也。假 KernelPatch 之力，得核級 Root，乃於其上廣主事、件之制，及他諸能。\n\n• 執權者：掌 Root 之授與其禁\n• APM：Android 之件\n• KPM：核之件\n• Magic Mount：予件掛載之能\n• Meta Module：許以元件代掌件之掛載\n• 件之掌：許裝、啟、寢、卸諸事\n• Shizuku：予 Shizuku 之服務"
+      "body": "FolkPatch 者，APatch 之支也。假 KernelPatch 之力，得核級 Root，乃於其上廣主事、件之制，及他諸能。\n\n• 執權者：掌 Root 之授與其禁\n• APM：Android 之件\n• KPM：核之件\n• Magic Mount：予件掛載之能\n• Meta Module：許以元件代掌件之掛載\n• 件之掌：許裝、啟、寢、卸諸事"
     },
     {
       "title": "1. 用 FolkPatch 須先解 Bootloader 乎？",

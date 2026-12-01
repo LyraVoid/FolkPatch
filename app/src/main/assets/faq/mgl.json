@@ -2,7 +2,7 @@
   "items": [
     {
       "title": "魔导器功能说明",
-      "body": "FolkPatch 是以 APatch 为基盘的分支，借助 KernelPatch 释放内核级 Root 之力，并在其上扩展出管理器、模块系统等更多术式。\n\n• 超级用户：Root 权限的管理与授权\n• APM：Android 模块\n• KPM：内核模块\n• Magic Mount：提供模块挂载之力\n• Meta Module：允许元模块接管模块挂载\n• 模块管理：安装、启用、禁用与卸除模块\n• Shizuku：提供 Shizuku 服务支持"
+      "body": "FolkPatch 是以 APatch 为基盘的分支，借助 KernelPatch 释放内核级 Root 之力，并在其上扩展出管理器、模块系统等更多术式。\n\n• 超级用户：Root 权限的管理与授权\n• APM：Android 模块\n• KPM：内核模块\n• Magic Mount：提供模块挂载之力\n• Meta Module：允许元模块接管模块挂载\n• 模块管理：安装、启用、禁用与卸除模块"
     },
     {
       "title": "1. 施展 FolkPatch，需先解封 Bootloader 吗？",

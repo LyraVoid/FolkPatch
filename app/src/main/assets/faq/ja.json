@@ -2,7 +2,7 @@
   "items": [
     {
       "title": "ソフトウェアの機能",
-      "body": "FolkPatch は APatch のフォークで、KernelPatch を利用してカーネルレベルの Root 機能を提供し、さらにマネージャーやモジュールシステムなどを拡張しています。\n\n• スーパーユーザー：Root 権限の管理と認可\n• APM：Android モジュール\n• KPM：カーネルモジュール\n• Magic Mount：モジュールのマウント機能を提供\n• Meta Module：Meta Module によるモジュールマウントの引き継ぎを可能にする\n• モジュール管理：モジュールのインストール、有効化、無効化、削除\n• Shizuku：Shizuku サービスのサポート"
+      "body": "FolkPatch は APatch のフォークで、KernelPatch を利用してカーネルレベルの Root 機能を提供し、さらにマネージャーやモジュールシステムなどを拡張しています。\n\n• スーパーユーザー：Root 権限の管理と認可\n• APM：Android モジュール\n• KPM：カーネルモジュール\n• Magic Mount：モジュールのマウント機能を提供\n• Meta Module：Meta Module によるモジュールマウントの引き継ぎを可能にする\n• モジュール管理：モジュールのインストール、有効化、無効化、削除"
     },
     {
       "title": "1. FolkPatch を使うにはブートローダーのロック解除が必要ですか？",

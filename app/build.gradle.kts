@@ -14,7 +14,6 @@ plugins {
     alias(libs.plugins.lsplugin.apksign)
     alias(libs.plugins.lsplugin.resopt)
     alias(libs.plugins.lsplugin.cmaker)
-    alias(libs.plugins.refine)
     id("kotlin-parcelize")
 }
 
@@ -425,11 +424,6 @@ tasks.configureEach {
     if (name == "mergeDebugJniLibFolders" || name == "mergeReleaseJniLibFolders") {
         dependsOn("buildApd")
     }
-    // fpdrop 由 CMake 编译并经 POST_BUILD 拷贝到 src/main/assets，
-    // 需在 assets 合并前完成，否则首次构建会缺文件。
-    if (name == "mergeDebugAssets" || name == "mergeReleaseAssets") {
-        dependsOn("externalNativeBuildDebug", "externalNativeBuildRelease")
-    }
 }
 
 tasks.register<Exec>("cargoClean") {
@@ -492,13 +486,7 @@ dependencies {
 
     implementation(libs.dev.rikka.rikkax.parcelablelist)
 
-    implementation(libs.dev.rikka.shizuku.api)
-    implementation(libs.dev.rikka.shizuku.provider)
 
-    // Shizuku server 内置所需：hidden API 兼容库与 refine 运行时
-    implementation(libs.dev.rikka.hidden.compat)
-    compileOnly(libs.dev.rikka.hidden.stub)
-    implementation(libs.dev.rikka.refine.runtime)
 
     implementation(libs.io.coil.kt.coil.compose)
     implementation(libs.io.coil.kt.coil.gif)

@@ -2,7 +2,7 @@
   "items": [
     {
       "title": "软件功能一览",
-      "body": "FolkPatch 是以 APatch 为锅底、用 KernelPatch 提鲜的内核级 Root 方案，并在此基础上加入了管理器、模块系统等新配料。\n\n• 超级用户：掌管 Root 权限的授权与分发\n• APM：Android 模块\n• KPM：内核模块\n• Magic Mount：负责模块挂载\n• Meta Module：允许元模块接管模块挂载\n• 模块管理：支持模块的安装、启用、禁用与卸载\n• Shizuku：提供 Shizuku 服务支持"
+      "body": "FolkPatch 是以 APatch 为锅底、用 KernelPatch 提鲜的内核级 Root 方案，并在此基础上加入了管理器、模块系统等新配料。\n\n• 超级用户：掌管 Root 权限的授权与分发\n• APM：Android 模块\n• KPM：内核模块\n• Magic Mount：负责模块挂载\n• Meta Module：允许元模块接管模块挂载\n• 模块管理：支持模块的安装、启用、禁用与卸载"
     },
     {
       "title": "1. 用 FolkPatch 需要先解锁 Bootloader 吗？",

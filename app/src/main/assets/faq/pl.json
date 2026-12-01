@@ -2,7 +2,7 @@
   "items": [
     {
       "title": "Funkcje oprogramowania",
-      "body": "FolkPatch to fork APatch, który wykorzystuje KernelPatch do zapewnienia roota na poziomie jądra, oraz rozszerza go o menedżer, system modułów i nie tylko.\n\n• Superuser: zarządzanie uprawnieniami root i autoryzacja\n• APM: moduły Androida\n• KPM: moduły jądra\n• Magic Mount: zapewnia montowanie modułów\n• Meta Module: pozwala modułowi meta przejąć montowanie modułów\n• Zarządzanie modułami: instalowanie, włączanie, wyłączanie i usuwanie modułów\n• Shizuku: zapewnia obsługę usługi Shizuku"
+      "body": "FolkPatch to fork APatch, który wykorzystuje KernelPatch do zapewnienia roota na poziomie jądra, oraz rozszerza go o menedżer, system modułów i nie tylko.\n\n• Superuser: zarządzanie uprawnieniami root i autoryzacja\n• APM: moduły Androida\n• KPM: moduły jądra\n• Magic Mount: zapewnia montowanie modułów\n• Meta Module: pozwala modułowi meta przejąć montowanie modułów\n• Zarządzanie modułami: instalowanie, włączanie, wyłączanie i usuwanie modułów"
     },
     {
       "title": "1. Czy muszę odblokować bootloader, aby korzystać z FolkPatch?",
