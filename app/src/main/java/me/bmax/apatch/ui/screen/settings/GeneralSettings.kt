@@ -16,7 +16,6 @@ import kotlinx.coroutines.launch
 import com.ramcosta.composedestinations.generated.destinations.LanguagePickerScreenDestination
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import me.bmax.apatch.APApplication
-import me.bmax.apatch.Natives
 import me.bmax.apatch.R
 import me.bmax.apatch.util.LauncherIconUtils
 import me.bmax.apatch.ui.component.UpdateDialog
@@ -111,7 +110,6 @@ fun GeneralSettingsContent(
     val appListLoadingSchemeTitle = stringResource(id = R.string.settings_app_list_loading_scheme)
     var currentScheme by remember { mutableStateOf(prefs.getString("app_list_loading_scheme", "root_service") ?: "root_service") }
     val currentSchemeLabel = if (currentScheme == "root_service") stringResource(R.string.app_list_loading_scheme_root_service) else stringResource(R.string.app_list_loading_scheme_package_manager)
-    val newAppProfileTitle = stringResource(id = R.string.settings_new_app_profile_mode)
 
     val blockUpdateTitle = stringResource(id = R.string.settings_block_kernelpatch_update)
     val blockUpdateSummary = stringResource(id = R.string.settings_block_kernelpatch_update_summary)
@@ -124,30 +122,12 @@ fun GeneralSettingsContent(
     val showCleanStorageDialog = remember { mutableStateOf(false) }
     val showCustomAppTitleDialog = remember { mutableStateOf(false) }
     val showAppListLoadingSchemeDialog = remember { mutableStateOf(false) }
-    val showNewAppProfileModeDialog = remember { mutableStateOf(false) }
     val showSELinuxModeDialog = remember { mutableStateOf(false) }
 
     var autoUpdateCheck by remember { mutableStateOf(prefs.getBoolean("auto_update_check", true)) }
     var blockUpdateChecked by remember { mutableStateOf(prefs.getBoolean(APApplication.PREF_BLOCK_KERNELPATCH_UPDATE, false)) }
     var blockApUpdateChecked by remember { mutableStateOf(prefs.getBoolean(APApplication.PREF_BLOCK_ANDROIDPATCH_UPDATE, false)) }
     var predictiveBackEnabled by remember { mutableStateOf(prefs.getBoolean("predictive_back_enabled", true)) }
-
-    val newAppProfileEnabledTitle = stringResource(id = R.string.settings_new_app_profile_enabled)
-    val newAppProfileEnabledSummary = stringResource(id = R.string.settings_new_app_profile_enabled_summary)
-    var newAppProfileEnabled by remember {
-        mutableStateOf(prefs.getBoolean(APApplication.PREF_NEW_APP_PROFILE_ENABLED, false))
-    }
-    var newAppProfileMode by remember {
-        mutableIntStateOf(prefs.getInt(APApplication.PREF_AUTO_EXCLUDE_NEW_APPS, 0))
-    }
-    LaunchedEffect(Unit) {
-        newAppProfileMode = loadNewAppProfileMode(prefs)
-    }
-    val currentNewAppProfileLabel = when (newAppProfileMode) {
-        1 -> stringResource(R.string.settings_new_app_profile_root)
-        2 -> stringResource(R.string.settings_new_app_profile_exclude)
-        else -> stringResource(R.string.settings_new_app_profile_normal)
-    }
 
     SegmentedSection(title = stringResource(R.string.settings_section_general_basics)) {
      SegmentedColumn(flat = flat, highlightKey = highlightKey) {
@@ -235,48 +215,6 @@ fun GeneralSettingsContent(
     if (kPatchReady) {
     SegmentedSection(title = stringResource(R.string.settings_section_general_root)) {
      SegmentedColumn(flat = flat, highlightKey = highlightKey) {
-
-        item(key = "general_new_app_profile_enabled", visible = kPatchReady) {
-            SegmentedSwitchItem(
-                icon = Icons.Outlined.AppRegistration,
-                title = newAppProfileEnabledTitle,
-                summary = newAppProfileEnabledSummary,
-                checked = newAppProfileEnabled,
-                onCheckedChange = {
-                    if (it) {
-                        val targetMode = prefs.getInt(APApplication.PREF_AUTO_EXCLUDE_NEW_APPS, 0)
-                        val result = runCatching { Natives.setNewAppProfileMode(targetMode) }.getOrDefault(-1L)
-                        if (result == 0L) {
-                            newAppProfileEnabled = true
-                            prefs.edit { putBoolean(APApplication.PREF_NEW_APP_PROFILE_ENABLED, true) }
-                        } else {
-                            newAppProfileEnabled = false
-                            showToast(
-                                context,
-                                context.getString(R.string.settings_new_app_profile_update_failed, result.toString())
-                            )
-                        }
-                    } else {
-                        runCatching { Natives.setNewAppProfileMode(0) }
-                        newAppProfileMode = 0
-                        newAppProfileEnabled = false
-                        prefs.edit {
-                            putBoolean(APApplication.PREF_NEW_APP_PROFILE_ENABLED, false)
-                            putInt(APApplication.PREF_AUTO_EXCLUDE_NEW_APPS, 0)
-                        }
-                    }
-                },
-            )
-        }
-
-        item(key = "general_new_app_profile", visible = kPatchReady && newAppProfileEnabled) {
-            SegmentedValueItem(
-                icon = Icons.Outlined.SettingsApplications,
-                title = newAppProfileTitle,
-                summary = currentNewAppProfileLabel,
-                onClick = { showNewAppProfileModeDialog.value = true },
-            )
-        }
 
         item(key = "general_app_list_scheme", visible = kPatchReady) {
             SegmentedValueItem(
@@ -391,13 +329,6 @@ fun GeneralSettingsContent(
     if (showAppListLoadingSchemeDialog.value) {
         AppListLoadingSchemeDialog(showAppListLoadingSchemeDialog) { newScheme ->
             currentScheme = newScheme
-        }
-    }
-
-    if (showNewAppProfileModeDialog.value) {
-        NewAppProfileModeDialog(showNewAppProfileModeDialog, newAppProfileMode) { mode ->
-            newAppProfileMode = mode
-            prefs.edit { putInt(APApplication.PREF_AUTO_EXCLUDE_NEW_APPS, mode) }
         }
     }
 }

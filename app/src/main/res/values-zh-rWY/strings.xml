@@ -643,13 +643,6 @@ KernelPatch 須用 boot 之像以補。
     <string name="dpi_confirm_message">易應用之 DPI，自 %1$s 至 %2$s 乎？</string>
     <string name="settings_magic_mount">Folk Mount API</string>
     <string name="settings_magic_mount_summary">開自具之件掛載之制</string>
-    <string name="settings_new_app_profile_enabled">自授新應用</string>
-    <string name="settings_new_app_profile_enabled_summary">於新應用，自施預定之授權式</string>
-    <string name="settings_new_app_profile_mode">素定之授權式</string>
-    <string name="settings_new_app_profile_normal">NO ROOT</string>
-    <string name="settings_new_app_profile_root">ROOT</string>
-    <string name="settings_new_app_profile_exclude">除之</string>
-    <string name="settings_new_app_profile_update_failed">新應用之制更新而敗：%s</string>
     <string name="settings_hide_service">FolkPatch 之隱</string>
     <string name="settings_hide_service_summary">於某種程度上，隱 Bootloader 已解之狀</string>
 

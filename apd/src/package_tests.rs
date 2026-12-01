@@ -1,5 +1,7 @@
 use super::*;
 
+const MAGISK_SCONTEXT: &str = "u:r:magisk:s0";
+
 fn config(pkg: &str, uid: i32) -> PackageConfig {
     PackageConfig {
         pkg: pkg.into(),
@@ -79,78 +81,6 @@ fn rejects_incomplete_or_invalid_system_package_list() {
     ] {
         assert!(parse_packages(bytes).is_err());
     }
-}
-
-#[test]
-fn auto_profiles_only_new_packages_after_baseline() {
-    let current = HashSet::from(["new.app".to_string(), "known.app".to_string()]);
-    let known = HashSet::from(["known.app".to_string()]);
-    let uids = HashMap::from([
-        ("new.app".to_string(), 10123),
-        ("known.app".to_string(), 10456),
-    ]);
-
-    let mut first_run = Vec::new();
-    assert!(!apply_auto_exclude_new_apps(
-        &mut first_run,
-        &uids,
-        &current,
-        &HashSet::new(),
-        false,
-        None,
-        1,
-    ));
-    assert!(first_run.is_empty());
-
-    let mut root = Vec::new();
-    assert!(apply_auto_exclude_new_apps(
-        &mut root, &uids, &current, &known, true, None, 1,
-    ));
-    assert_eq!(root, vec![config("new.app", 10123)]);
-
-    let mut excluded = Vec::new();
-    assert!(apply_auto_exclude_new_apps(
-        &mut excluded,
-        &uids,
-        &current,
-        &known,
-        true,
-        None,
-        2,
-    ));
-    assert_eq!(
-        excluded,
-        vec![PackageConfig {
-            pkg: "new.app".into(),
-            uid: 10123,
-            to_uid: 0,
-            allow: 0,
-            exclude: 1,
-            sctx: DEFAULT_SCONTEXT.into(),
-        }]
-    );
-}
-
-#[test]
-fn auto_profiles_skip_manager_and_existing_uids() {
-    let current = HashSet::from(["manager".to_string(), "new.app".to_string()]);
-    let known = HashSet::new();
-    let uids = HashMap::from([
-        ("manager".to_string(), 10001),
-        ("new.app".to_string(), 10123),
-    ]);
-    let existing = vec![config("existing", 10123)];
-    let mut configs = existing.clone();
-    assert!(!apply_auto_exclude_new_apps(
-        &mut configs,
-        &uids,
-        &current,
-        &known,
-        true,
-        Some("manager"),
-        1,
-    ));
-    assert_eq!(configs, existing);
 }
 
 #[test]

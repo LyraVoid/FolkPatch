@@ -42,7 +42,6 @@ internal fun isSearchableSetting(
     localBackup: Boolean = false,
     cloudBackup: Boolean = false,
     musicEnabled: Boolean = false,
-    newAppProfileEnabled: Boolean = false,
     customTitle: Boolean = false,
     predictiveBackSupported: Boolean = true,
     floatingNavigation: Boolean = true,
@@ -75,7 +74,6 @@ internal fun isSearchableSetting(
         "multimedia_music_auto_play", "multimedia_music_looping", "multimedia_music_volume" -> musicEnabled
         "general_custom_app_title" -> customTitle
         "general_predictive_back" -> predictiveBackSupported
-        "general_new_app_profile" -> availability.kernelReady && newAppProfileEnabled
         "general_app_list_scheme", "behavior_hide_su_path", "behavior_hide_kpatch_version",
         "behavior_hide_fingerprint", "behavior_hide_zygisk", "behavior_hide_mount",
         "behavior_badge_count", "behavior_legacy_su_page" -> availability.kernelReady

@@ -629,12 +629,6 @@ Aqui estão algumas possíveis razões para a falha de autenticação—verifiqu
     <string name="dpi_confirm_message">Alterar DPI do app de %1$s para %2$s?</string>
     <string name="settings_magic_mount">Folk Mount API</string>
     <string name="settings_magic_mount_summary">Ativar o sistema de montagem de módulos integrado</string>
-    <string name="settings_new_app_profile_enabled">Autorização automática de novos apps</string>
-    <string name="settings_new_app_profile_enabled_summary">Ao ativar, os aplicativos recém-instalados aplicarão automaticamente o modo de autorização selecionado abaixo</string>
-    <string name="settings_new_app_profile_mode">Modo de autorização padrão</string>
-    <string name="settings_new_app_profile_normal">SEM ROOT</string>
-    <string name="settings_new_app_profile_root">ROOT</string>
-    <string name="settings_new_app_profile_exclude">Excluir</string>
     <string name="settings_hide_service">FolkPatch Hide</string>
     <string name="settings_hide_service_summary">Ocultar o status de desbloqueio do bootloader em certa medida</string>
 
@@ -1352,7 +1346,6 @@ Aqui estão algumas possíveis razões para a falha de autenticação—verifiqu
     <string name="settings_startup_sound_save_failed">Falha ao salvar o som de inicialização</string>
     <string name="script_library_downloaded_to">Baixado em: %s</string>
     <string name="script_library_download_failed">Falha no download: %s</string>
-    <string name="settings_new_app_profile_update_failed">Falha ao atualizar o perfil de novo app: %s</string>
     <string name="settings_info_copy">Toque longo para copiar informações</string>
     <string name="settings_info_copy_summary">Toque e segure um item do painel de informações da tela inicial para copiar seu conteúdo</string>
     <string name="home_info_copied">%1$s copiado</string>

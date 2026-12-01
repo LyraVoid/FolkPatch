@@ -19,8 +19,6 @@ pub const UTS_SPOOF_CONFIG_FILE: &str = concatcp!(WORKING_DIR, "uts_config");
 pub const UTS_SPOOF_BOOT_PENDING: &str = concatcp!(WORKING_DIR, "uts_pending");
 pub const UTS_SPOOF_RETRY_FILE: &str = concatcp!(WORKING_DIR, "uts_retry");
 pub const DAEMON_PATH: &str = concatcp!(ADB_DIR, "apd");
-pub const AUTO_EXCLUDE_KNOWN_PACKAGES_FILE: &str =
-    concatcp!(WORKING_DIR, "auto_exclude_known_packages");
 pub const MANAGER_PACKAGE_FILE: &str = concatcp!(WORKING_DIR, "manager_package");
 
 // Built-in FolkZygisk engine, runtime and boot-protection state. The engine

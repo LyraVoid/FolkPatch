@@ -622,12 +622,6 @@
     <string name="dpi_confirm_message">将天使使清晰度从%1$s更改为%2$s？</string>
     <string name="settings_magic_mount">Folk Mount API</string>
     <string name="settings_magic_mount_summary">启用内置的圣光阵挂载系统</string>
-    <string name="settings_new_app_profile_enabled">新天使使自动圣授</string>
-    <string name="settings_new_app_profile_enabled_summary">开启后，新降临的天使使会自动套用下方预设的圣授权式</string>
-    <string name="settings_new_app_profile_mode">默认圣授权式</string>
-    <string name="settings_new_app_profile_normal">凡人</string>
-    <string name="settings_new_app_profile_root">圣者</string>
-    <string name="settings_new_app_profile_exclude">驱逐</string>
     <string name="settings_hide_service">FolkPatch Hide</string>
     <string name="settings_hide_service_summary">以圣光遮蔽Bootloader解锁状态</string>
 
@@ -1341,7 +1335,6 @@
     <string name="settings_startup_sound_save_failed">启圣之音铭刻失败</string>
     <string name="script_library_downloaded_to">圣典已降于：%s</string>
     <string name="script_library_download_failed">圣典降临失败：%s</string>
-    <string name="settings_new_app_profile_update_failed">新信徒圣谕更新失败：%s</string>
     <string name="settings_info_copy">长按抄录圣典信息</string>
     <string name="settings_info_copy_summary">长按主页信息栏中的条目即可抄录其内容</string>
     <string name="home_info_copied">%1$s 已抄录完毕</string>

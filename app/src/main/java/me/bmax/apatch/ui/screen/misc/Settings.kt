@@ -327,7 +327,6 @@ fun SettingScreen(navigator: DestinationsNavigator) {
             localBackup = prefs.getBoolean("auto_backup_module", false),
             cloudBackup = BackupConfig.isBackupEnabled,
             musicEnabled = MusicConfig.isMusicEnabled,
-            newAppProfileEnabled = prefs.getBoolean(APApplication.PREF_NEW_APP_PROFILE_ENABLED, false),
             customTitle = prefs.getString("app_title", "folkpatch") == "custom",
             predictiveBackSupported = android.os.Build.VERSION.SDK_INT >= 34,
             floatingNavigation = prefs.getString("nav_mode", "floating") == "floating",

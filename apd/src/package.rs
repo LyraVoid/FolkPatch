@@ -1,24 +1,18 @@
 use std::{
-    collections::{HashMap, HashSet},
+    collections::HashMap,
     fs::{self, File, OpenOptions},
     io::{self, Read},
     os::fd::AsRawFd,
     os::unix::fs::OpenOptionsExt,
     path::Path,
-    process::Command,
 };
 
-use log::{info, warn};
 use serde::{Deserialize, Serialize};
-
-use crate::defs;
 
 const CONFIG_PATH: &str = "/data/adb/ap/package_config";
 const PACKAGES_PATH: &str = "/data/system/packages.list";
 const HEADER: [&str; 6] = ["pkg", "exclude", "allow", "uid", "to_uid", "sctx"];
 const MAX_SNAPSHOT_BYTES: u64 = 16 * 1024 * 1024;
-const DEFAULT_SCONTEXT: &str = "u:r:untrusted_app:s0";
-const MAGISK_SCONTEXT: &str = "u:r:magisk:s0";
 
 #[derive(Debug, Deserialize, Serialize, Clone, PartialEq, Eq)]
 pub struct PackageConfig {
@@ -134,151 +128,6 @@ fn reconcile(
     Ok(result)
 }
 
-fn read_known_user_packages() -> HashSet<String> {
-    fs::read_to_string(defs::AUTO_EXCLUDE_KNOWN_PACKAGES_FILE)
-        .map(|content| {
-            content
-                .lines()
-                .map(str::trim)
-                .filter(|line| !line.is_empty())
-                .map(ToOwned::to_owned)
-                .collect()
-        })
-        .unwrap_or_default()
-}
-
-fn write_known_user_packages(packages: &HashSet<String>) -> io::Result<()> {
-    let path = Path::new(defs::AUTO_EXCLUDE_KNOWN_PACKAGES_FILE);
-    let mut sorted_packages: Vec<_> = packages.iter().cloned().collect();
-    sorted_packages.sort();
-    let mut content = sorted_packages.join("\n");
-    if !content.is_empty() {
-        content.push('\n');
-    }
-
-    let temp = path.with_extension("snapshot.tmp");
-    let _ = fs::remove_file(&temp);
-    let result = (|| {
-        let mut file = OpenOptions::new()
-            .write(true)
-            .create_new(true)
-            .mode(0o600)
-            .open(&temp)?;
-        use std::io::Write;
-        file.write_all(content.as_bytes())?;
-        file.sync_all()?;
-        fs::rename(&temp, path)
-    })();
-    if result.is_err() {
-        let _ = fs::remove_file(&temp);
-    }
-    result
-}
-
-fn manager_package() -> Option<String> {
-    fs::read_to_string(defs::MANAGER_PACKAGE_FILE)
-        .ok()
-        .map(|pkg| pkg.trim().to_owned())
-        .filter(|pkg| !pkg.is_empty())
-}
-
-fn list_user_packages() -> HashSet<String> {
-    let commands: [(&str, &[&str]); 2] = [
-        ("cmd", &["package", "list", "packages", "-3"]),
-        ("pm", &["list", "packages", "-3"]),
-    ];
-
-    for (program, args) in commands {
-        let output = match Command::new(program).args(args).output() {
-            Ok(output) if output.status.success() => output,
-            Ok(output) => {
-                warn!(
-                    "User package query {} {:?} failed: {:?}",
-                    program,
-                    args,
-                    output.status.code()
-                );
-                continue;
-            }
-            Err(e) => {
-                warn!("User package query {} {:?} failed: {}", program, args, e);
-                continue;
-            }
-        };
-
-        return String::from_utf8_lossy(&output.stdout)
-            .lines()
-            .filter_map(|line| line.strip_prefix("package:"))
-            .map(str::trim)
-            .filter(|pkg| !pkg.is_empty())
-            .map(ToOwned::to_owned)
-            .collect();
-    }
-
-    HashSet::new()
-}
-
-fn apply_auto_exclude_new_apps(
-    package_configs: &mut Vec<PackageConfig>,
-    uid_map: &HashMap<String, i32>,
-    current_user_packages: &HashSet<String>,
-    known_user_packages: &HashSet<String>,
-    known_initialized: bool,
-    manager_pkg: Option<&str>,
-    mode: i32,
-) -> bool {
-    if mode == 0 || !known_initialized {
-        return false;
-    }
-
-    let mut changed = false;
-    let mut new_packages: Vec<_> = current_user_packages
-        .difference(known_user_packages)
-        .cloned()
-        .collect();
-    new_packages.sort();
-
-    for pkg in new_packages {
-        if manager_pkg == Some(pkg.as_str()) {
-            info!("[auto_exclude] Skipping manager package {}", pkg);
-            continue;
-        }
-        let Some(&uid) = uid_map.get(&pkg) else {
-            warn!("[auto_exclude] Missing uid for package {}, skip", pkg);
-            continue;
-        };
-
-        if package_configs
-            .iter()
-            .any(|config| config.pkg == pkg || config.uid == uid)
-        {
-            continue;
-        }
-
-        let (allow, exclude, sctx, mode_name) = match mode {
-            1 => (1, 0, MAGISK_SCONTEXT, "root"),
-            2 => (0, 1, DEFAULT_SCONTEXT, "exclude"),
-            _ => continue,
-        };
-
-        info!(
-            "[new_app_profile] New package detected, apply {} by default: {} ({})",
-            mode_name, pkg, uid
-        );
-        package_configs.push(PackageConfig {
-            pkg,
-            exclude,
-            allow,
-            uid,
-            to_uid: 0,
-            sctx: sctx.to_owned(),
-        });
-        changed = true;
-    }
-
-    changed
-}
-
 // Java FileChannel.lock uses POSIX record locks, not flock. Keep the lock file
 // separate from the atomically replaced CSV and hold it through kernel refresh.
 fn lock_config(path: &Path) -> io::Result<File> {
@@ -340,33 +189,12 @@ fn synchronize_at(
     packages_path: &Path,
     apply: impl FnOnce(&[PackageConfig]),
 ) -> io::Result<()> {
-    // Querying Android services can take time. Do it before taking the package
-    // config record lock so the manager is never blocked behind package enumeration.
-    let current_user_packages = list_user_packages();
-    let known_path = Path::new(defs::AUTO_EXCLUDE_KNOWN_PACKAGES_FILE);
-    let known_user_packages = read_known_user_packages();
-    let manager_pkg = manager_package();
-    let new_app_profile_mode = crate::supercall::get_new_app_profile_mode();
-
     let _lock = lock_config(config_path)?;
     let original = read_snapshot(config_path)?;
     let configs = parse_config(&original)?;
     let packages_bytes = read_snapshot(packages_path)?;
     let packages = parse_packages(&packages_bytes)?;
-    let mut updated = reconcile(&configs, &packages)?;
-
-    let update_known_packages = !current_user_packages.is_empty();
-    if !current_user_packages.is_empty() {
-        apply_auto_exclude_new_apps(
-            &mut updated,
-            &packages,
-            &current_user_packages,
-            &known_user_packages,
-            known_path.exists(),
-            manager_pkg.as_deref(),
-            new_app_profile_mode,
-        );
-    }
+    let updated = reconcile(&configs, &packages)?;
     validate_configs(&updated)?;
 
     // Also fail closed for legacy writers which do not participate in the lock.
@@ -378,9 +206,6 @@ fn synchronize_at(
     }
     if updated != configs {
         write_config(config_path, &updated)?;
-    }
-    if update_known_packages {
-        write_known_user_packages(&current_user_packages)?;
     }
     apply(&updated);
     Ok(())
