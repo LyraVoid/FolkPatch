@@ -33,6 +33,7 @@ import android.system.Os
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.annotation.RootGraph
 import com.ramcosta.composedestinations.generated.destinations.MountCleanupScreenDestination
+import com.ramcosta.composedestinations.generated.destinations.FolkZygiskPanelScreenDestination
 import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.debounce
@@ -254,6 +255,7 @@ fun FunctionSettingsScreen(navigator: DestinationsNavigator, highlightKey: Strin
                     onUidToggle = actions::onUidToggle,
                     onUidRemoveStale = {},
                     onOpenMountCleanup = { navigator.navigate(MountCleanupScreenDestination) },
+                    onOpenFolkZygiskPanel = { navigator.navigate(FolkZygiskPanelScreenDestination) },
                     flat = flat,
                     highlightKey = highlightKey,
                     isNetIsolateEnabled = isNetIsolateEnabled,

@@ -10,6 +10,7 @@ import com.ramcosta.composedestinations.generated.destinations.BackupSettingsScr
 import com.ramcosta.composedestinations.generated.destinations.BehaviorSettingsScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.ExecuteAPMActionScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.FaqScreenDestination
+import com.ramcosta.composedestinations.generated.destinations.FolkZygiskPanelScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.FunctionSettingsScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.MountCleanupScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.GeneralSettingsScreenDestination
@@ -81,6 +82,7 @@ private fun String.wallpaperOwnerRoute(): String? = when (this) {
     BehaviorSettingsScreenDestination.route,
     FaqScreenDestination.route,
     FunctionSettingsScreenDestination.route,
+    FolkZygiskPanelScreenDestination.route,
     MountCleanupScreenDestination.route,
     GeneralSettingsScreenDestination.route,
     LanguagePickerScreenDestination.route,

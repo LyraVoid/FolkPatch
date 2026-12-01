@@ -44,6 +44,7 @@ fun FunctionSettingsContent(
     onUidToggle: (Int) -> Unit,
     onUidRemoveStale: () -> Unit,
     onOpenMountCleanup: () -> Unit,
+    onOpenFolkZygiskPanel: () -> Unit,
     isNetIsolateEnabled: Boolean,
     onNetIsolateChange: (Boolean) -> Unit,
     niSelectedUids: Set<Int>,
@@ -85,6 +86,7 @@ fun FunctionSettingsContent(
                 onClick = onOpenMountCleanup,
             )
         }
+        functionFolkZygiskItems(onOpenPanel = onOpenFolkZygiskPanel)
         functionSettingsHideItems(
             flat = flat,
             kPatchReady = kPatchReady,

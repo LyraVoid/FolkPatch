@@ -412,6 +412,13 @@ pub fn on_post_data_fs(superkey: Option<String>) -> Result<()> {
         log::error!("Folk Mount failed: {e}");
     }
 
+    // Modules are mounted here, so their libraries are visible to the monitor and daemons it
+    // starts. Startup failures are reported by the guard and never abort post-fs-data.
+    #[cfg(target_os = "android")]
+    if let Err(e) = crate::zygisk::post_fs_data(superkey.clone()) {
+        warn!("FolkZygisk startup failed: {e:#}");
+    }
+
     report_kernel(superkey, "post-fs-data", "after");
 
     env::set_current_dir("/").with_context(|| "failed to chdir to /")?;
@@ -464,6 +471,11 @@ pub fn on_services(superkey: Option<String>) -> Result<()> {
 
     run_stage("service", superkey, false);
 
+    #[cfg(target_os = "android")]
+    if let Err(e) = crate::zygisk::services() {
+        warn!("FolkZygisk service health check failed: {e:#}");
+    }
+
     Ok(())
 }
 
@@ -509,6 +521,12 @@ pub fn on_boot_completed(superkey: Option<String>) -> Result<()> {
         && let Err(error) = crate::mount_cleanup::apply_at_boot()
     {
         warn!("Boot mount cleanup failed: {error:#}");
+    }
+
+    // Only a validated injection receipt clears the startup guard; boot completion alone does not.
+    #[cfg(target_os = "android")]
+    if let Err(error) = crate::zygisk::boot_completed() {
+        warn!("FolkZygisk boot receipt failed: {error:#}");
     }
 
     run_uid_monitor();
@@ -678,10 +696,24 @@ pub fn soft_reboot(superkey: Option<String>) -> Result<()> {
         warn!("reset boot completed failed: {e}");
     }
 
+    // A failed monitor can stay alive without tracing and keeps the runtime lock; end it at the
+    // cycle boundary so the next post-fs-data can make a fresh attempt.
+    #[cfg(target_os = "android")]
+    if let Err(e) = crate::zygisk::prepare_soft_reboot() {
+        warn!("Could not stop failed FolkZygisk monitor before soft reboot: {e:#}");
+    }
+
     info!("stop");
     let status = Command::new("stop").status().context("stop failed")?;
     if !status.success() {
         warn!("stop exited with status: {status}");
+    }
+
+    // The framework restart starts a new userspace cycle; post-fs-data below must be allowed
+    // to attempt startup again within the same kernel boot.
+    #[cfg(target_os = "android")]
+    if let Err(e) = crate::startup_epoch::advance_soft_reboot() {
+        warn!("Could not advance the userspace startup epoch: {e:#}");
     }
 
     info!("post-fs-data");

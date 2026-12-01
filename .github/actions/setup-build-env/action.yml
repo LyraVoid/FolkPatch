@@ -13,6 +13,13 @@ runs:
       with:
         packages: platform-tools
 
+    - name: Install Android NDK
+      shell: bash
+      run: |
+        NDK_VERSION=$(sed -n 's/.*androidCompileNdkVersion by extra("\(.*\)").*/\1/p' build.gradle.kts)
+        [ -n "$NDK_VERSION" ]
+        yes | sdkmanager --install "ndk;$NDK_VERSION" > /dev/null
+
     - uses: gradle/actions/setup-gradle@v6
 
     - uses: dtolnay/rust-toolchain@stable

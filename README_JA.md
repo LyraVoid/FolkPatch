@@ -96,6 +96,7 @@ SuperKey は通常の Root セッションより強い権限を持ちます。�
 - [KernelSU](https://github.com/tiann/KernelSU)：アプリ UI とモジュールシステムの参考
 - [SukiSU-Ultra](https://github.com/SukiSU-Ultra/SukiSU-Ultra)：インターフェース設計の参考
 - [APatch](https://github.com/bmax121/APatch)：上流プロジェクト
+- [ReZygisk](https://github.com/PerformanC/ReZygisk)：FolkZygisk は ReZygisk から移植されています
 - [MMRL](https://github.com/MMRLApp/MMRL)：モジュールリポジトリ形式の参考
 - [LoliAPI](https://www.loliapi.com/docs/acg/)：壁紙図鑑のオンライン壁紙ソース
 

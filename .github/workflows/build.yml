@@ -6,6 +6,7 @@ on:
     paths:
       - 'app/**'
       - 'apd/**'
+      - 'folkzygisk/**'
       - 'build.gradle.kts'
       - 'settings.gradle.kts'
       - 'gradle/**'
@@ -17,6 +18,7 @@ on:
     paths:
       - 'app/**'
       - 'apd/**'
+      - 'folkzygisk/**'
       - 'build.gradle.kts'
       - 'settings.gradle.kts'
       - 'gradle/**'
@@ -96,6 +98,9 @@ jobs:
 
       - name: Verify version
         run: ./gradlew printVersion --no-daemon
+
+      - name: Run FolkZygisk engine tests
+        run: make -C folkzygisk test
 
       - run: ./gradlew assembleDebug --no-daemon
 

@@ -91,6 +91,8 @@ fn main() {
     println!("cargo:rerun-if-changed=../app/src/main/cpp/version");
     println!("cargo:rerun-if-changed=../version.properties");
 
+    generate_zygisk_assets();
+
     let (code, name) = get_git_version().expect("Failed to determine FolkPatch version");
     let out_dir = env::var("OUT_DIR").expect("Failed to get $OUT_DIR");
     println!("out_dir: ${out_dir}");
@@ -118,4 +120,59 @@ fn main() {
             .as_bytes(),
         )
         .expect("Failed to write kp_version.rs");
+}
+
+// Keep this list identical to apd/src/zygisk_assets.rs FILES. Gradle and CI
+// stage the engine here before cargo builds apd; a host-only build embeds
+// nothing and reports the engine as unavailable instead of shipping an empty
+// engine directory.
+const ZYGISK_ASSETS: [&str; 12] = [
+    "bin/zygisk-ptrace64",
+    "bin/zygiskd64",
+    "lib64/libzygisk.so",
+    "bin/zygisk-ptrace32",
+    "bin/zygiskd32",
+    "lib/libzygisk.so",
+    "LICENSE",
+    "NOTICE",
+    "UPSTREAM.md",
+    "AGPL-3.0.txt",
+    "licenses/CSOLoader/LICENSE",
+    "licenses/PLTI/LICENSE",
+];
+
+fn generate_zygisk_assets() {
+    let manifest_dir = env::var("CARGO_MANIFEST_DIR").expect("Failed to get $CARGO_MANIFEST_DIR");
+    let root = Path::new(&manifest_dir).join("assets").join("folkzygisk");
+    println!("cargo:rerun-if-changed={}", root.display());
+    let required = env::var_os("FOLKPATCH_ZYGISK_ASSETS_REQUIRED").is_some_and(|value| value != "0");
+    let mut entries = String::new();
+    let mut missing = Vec::new();
+    for name in ZYGISK_ASSETS {
+        let path = root.join(name);
+        if path.is_file() {
+            entries.push_str(&format!(
+                "    ({name:?}, include_bytes!({path:?}) as &[u8]),\n",
+                name = name,
+                path = path.to_string_lossy()
+            ));
+        } else {
+            missing.push(name);
+        }
+    }
+    if required && !missing.is_empty() {
+        panic!(
+            "Missing FolkZygisk engine assets under {}: {}",
+            root.display(),
+            missing.join(", ")
+        );
+    }
+    let out_dir = env::var("OUT_DIR").expect("Failed to get $OUT_DIR");
+    let mut file = File::create(Path::new(&out_dir).join("zygisk_assets.rs"))
+        .expect("Failed to create zygisk_assets.rs");
+    write!(
+        file,
+        "pub const EMBEDDED: &[(&str, &[u8])] = &[\n{entries}];\n"
+    )
+    .expect("Failed to write zygisk_assets.rs");
 }

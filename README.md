@@ -96,6 +96,7 @@ English and Chinese are the reference languages. Translation corrections should 
 - [KernelSU](https://github.com/tiann/KernelSU) - application UI and module system reference
 - [SukiSU-Ultra](https://github.com/SukiSU-Ultra/SukiSU-Ultra) - interface design reference
 - [APatch](https://github.com/bmax121/APatch) - upstream project
+- [ReZygisk](https://github.com/PerformanC/ReZygisk) - FolkZygisk is adapted from it
 - [MMRL](https://github.com/MMRLApp/MMRL) - module repository format reference
 - [LoliAPI](https://www.loliapi.com/docs/acg/) - online wallpaper source for the wallpaper gallery
 

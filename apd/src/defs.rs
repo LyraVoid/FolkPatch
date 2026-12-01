@@ -23,6 +23,17 @@ pub const AUTO_EXCLUDE_KNOWN_PACKAGES_FILE: &str =
     concatcp!(WORKING_DIR, "auto_exclude_known_packages");
 pub const MANAGER_PACKAGE_FILE: &str = concatcp!(WORKING_DIR, "manager_package");
 
+// Built-in FolkZygisk engine, runtime and boot-protection state. The engine
+// itself lives under BINARY_DIR so it shares the existing root-owned tree.
+pub const ZYGISK_CONFIG_FILE: &str = concatcp!(WORKING_DIR, "zygisk.json");
+pub const ZYGISK_LOCK_FILE: &str = concatcp!(WORKING_DIR, "zygisk.lock");
+pub const ZYGISK_ENGINE_DIR: &str = concatcp!(BINARY_DIR, "folkzygisk");
+pub const ZYGISK_RUNTIME_DIR: &str = concatcp!(WORKING_DIR, ".zygisk");
+pub const ZYGISK_STATE_FILE: &str = concatcp!(ZYGISK_RUNTIME_DIR, "/state.json");
+pub const ZYGISK_BOOT_GUARD_FILE: &str = concatcp!(WORKING_DIR, "zygisk-boot.json");
+pub const STARTUP_EPOCH_FILE: &str = concatcp!(WORKING_DIR, "startup_epoch.json");
+pub const STARTUP_EPOCH_LOCK: &str = concatcp!(WORKING_DIR, "startup_epoch.lock");
+
 pub const PATHHIDE_DIR: &str = concatcp!(WORKING_DIR, "pathhide/");
 pub const PATHHIDE_ENABLE_FILE: &str = concatcp!(PATHHIDE_DIR, "enabled");
 pub const PATHHIDE_PATHS_FILE: &str = concatcp!(PATHHIDE_DIR, "paths");

@@ -405,12 +405,60 @@ tasks.getByName("preBuild").dependsOn(
 
 // https://github.com/bbqsrc/cargo-ndk
 // cargo ndk -t arm64-v8a build --release
+// apd embeds the built-in engine, so the native build must exist before Cargo runs.
+val zygiskBuildType = providers.gradleProperty("folkzygiskBuildType").orElse("debug")
+val zygiskAssetsRoot = rootProject.file("apd/assets")
+val zygiskAssets = File(zygiskAssetsRoot, "folkzygisk")
+
+fun resolveNdkPath(): String {
+    System.getenv("ANDROID_NDK_HOME")?.takeIf { it.isNotBlank() }?.let { return it }
+    val sdk = System.getenv("ANDROID_HOME")?.takeIf { it.isNotBlank() }
+        ?: System.getenv("ANDROID_SDK_ROOT")?.takeIf { it.isNotBlank() }
+        ?: localProperties.getProperty("sdk.dir")
+        ?: "${System.getProperty("user.home")}/Android/Sdk"
+    return File(sdk, "ndk/$androidCompileNdkVersion").absolutePath
+}
+
+tasks.register<Exec>("buildZygiskEngine") {
+    description = "Build the built-in FolkZygisk engine for arm64-v8a and armeabi-v7a"
+    workingDir(rootProject.file("folkzygisk"))
+    commandLine(
+        "make",
+        "BUILD_TYPE=${zygiskBuildType.get()}",
+        "NDK_PATH=${resolveNdkPath()}",
+        "API_LEVEL=26",
+    )
+    inputs.files(rootProject.fileTree("folkzygisk") {
+        include("Makefile", "common.mk", "package.py", "include/**", "loader/**", "zygiskd/**")
+        exclude("build/**")
+    })
+    outputs.dir(rootProject.file("folkzygisk/build/stage/${zygiskBuildType.get()}"))
+}
+
+tasks.register<Exec>("packageZygiskAssets") {
+    description = "Validate and stage FolkZygisk engine assets for embedding into apd"
+    dependsOn("buildZygiskEngine")
+    commandLine(
+        "python3",
+        rootProject.file("folkzygisk/package.py").absolutePath,
+        "--stage", rootProject.file("folkzygisk/build/stage/${zygiskBuildType.get()}").absolutePath,
+        "--assets", zygiskAssetsRoot.absolutePath,
+        "--target", "aarch64",
+    )
+    doFirst { zygiskAssets.deleteRecursively() }
+    inputs.dir(rootProject.file("folkzygisk/build/stage/${zygiskBuildType.get()}"))
+    outputs.dir(zygiskAssets)
+}
+
 tasks.register<Exec>("cargoBuild") {
+    dependsOn("packageZygiskAssets")
     executable("cargo")
     args("ndk", "-t", "arm64-v8a", "build", "--release")
     workingDir("${project.rootDir}/apd")
     environment("APATCH_VERSION_CODE", "${managerVersionCode}")
     environment("APATCH_VERSION_NAME", managerVersionName)
+    // A missing engine must fail the build instead of shipping an apd without assets.
+    environment("FOLKPATCH_ZYGISK_ASSETS_REQUIRED", "1")
 }
 
 tasks.register<Copy>("buildApd") {

@@ -1031,23 +1031,20 @@ fun getFileNameFromUri(context: Context, uri: Uri): String? {
 }
 
 fun getZygiskImplement(): String {
-    val zygiskModuleIds = listOf(
-        "zygisksu",
-        "zygisknext",
-        "rezygisk",
-        "neozygisk",
-        "shirokozygisk",
-        "onyxzygisk"
-    )
+    // Unified source: ask apd which providers are active and whether the built-in engine
+    // provides an implementation. Module names still come from module.prop for display.
+    val status = runCatching { me.bmax.apatch.zygisk.ZygiskCli.status() }.getOrNull()
+    val external = status?.externalProviders?.toSet()
+    val ids = if (status != null) external.orEmpty() else me.bmax.apatch.zygisk.ZygiskProviders.ids.toSet()
 
-    for (moduleId in zygiskModuleIds) {
+    for (moduleId in ids) {
         val shell = getRootShell()
-        
+
         // 检查是否存在
         if (!ShellUtils.fastCmdResult(shell, "test -d /data/adb/modules/$moduleId")) continue
 
         // 忽略禁用/即将删除
-        if (ShellUtils.fastCmdResult(shell, "test -f /data/adb/modules/$moduleId/disable") || 
+        if (ShellUtils.fastCmdResult(shell, "test -f /data/adb/modules/$moduleId/disable") ||
             ShellUtils.fastCmdResult(shell, "test -f /data/adb/modules/$moduleId/remove")) continue
 
         // 读取prop
@@ -1069,6 +1066,11 @@ fun getZygiskImplement(): String {
         } catch (e: Exception) {
             Log.e(TAG, "Failed to parse module.prop for $moduleId", e)
         }
+    }
+
+    if (status?.providesImplementation() == true) {
+        Log.i(TAG, "Zygisk implement: FolkZygisk")
+        return "FolkZygisk"
     }
 
     Log.i(TAG, "Zygisk implement: None")

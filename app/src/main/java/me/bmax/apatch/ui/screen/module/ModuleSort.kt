@@ -26,16 +26,7 @@ enum class ModuleNameOrder(val value: String) {
 
 private val XposedFrameworkNames = listOf("lsposed", "xposed", "vector")
 
-private val ZygiskProviderIds = setOf(
-    "zygisksu",
-    "zygisknext",
-    "rezygisk",
-    "neozygisk",
-    "shirokozygisk",
-    "onyxzygisk",
-    "yukizygisk",
-    "brezygisk",
-)
+private val ZygiskProviderIds = me.bmax.apatch.zygisk.ZygiskProviders.ids.toSet()
 
 data class ModuleSortFacts(
     val id: String,

@@ -96,6 +96,7 @@ SuperKey 的权限高于普通 Root 会话。弱密钥或已泄露的密钥可�
 - [KernelSU](https://github.com/tiann/KernelSU)：应用 UI 与模块系统参考
 - [SukiSU-Ultra](https://github.com/SukiSU-Ultra/SukiSU-Ultra)：界面设计参考
 - [APatch](https://github.com/bmax121/APatch)：上游项目
+- [ReZygisk](https://github.com/PerformanC/ReZygisk)：FolkZygisk 移植自 ReZygisk
 - [MMRL](https://github.com/MMRLApp/MMRL)：模块仓库格式参考
 - [LoliAPI](https://www.loliapi.com/docs/acg/)：壁纸图鉴的在线壁纸来源
 
