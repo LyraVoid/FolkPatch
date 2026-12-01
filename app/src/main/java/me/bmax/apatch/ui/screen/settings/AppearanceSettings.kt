@@ -168,9 +168,8 @@ fun AppearanceSettingsContent(
         }
     }
 
-    val isKernelSuStyle = currentStyle == "kernelsu"
-    val showGridCardSettings = isKernelSuStyle || (isStatsLayout && statsTopLayout == "grid")
-    val isListStyle = currentStyle != "kernelsu" && currentStyle != "focus" && !(isStatsLayout && statsTopLayout == "grid")
+    val showGridCardSettings = showsGridCardSettings(currentStyle, statsTopLayout)
+    val isListStyle = currentStyle != "focus" && !showGridCardSettings
     // Focus布局样式（FocusUI），该样式下4个卡片支持独立壁纸
     val isFocusStyle = currentStyle == "focus"
     val isDashboardStyle = currentStyle == "dashboard_ui"

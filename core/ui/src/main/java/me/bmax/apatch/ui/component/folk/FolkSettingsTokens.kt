@@ -42,10 +42,9 @@ object FolkSettingsDimens {
     val SectionSpacing = 22.dp
 
     /** Gap between a section title and its group surface. */
-    val SectionTitleSpacing = 12.dp
+    val SectionTitleSpacing = 8.dp
 
-    /** Extra indent of the section title relative to the screen edge. */
-    val SectionTitleIndent = 8.dp
+    val SectionTitleIndent = 16.dp
 
     /**
      * Corner radius of a group surface.
@@ -131,7 +130,7 @@ fun folkOverlayContentColor(): Color =
     LocalFolkWallpaperTokens.current?.overlay?.contentColor ?: MaterialTheme.colorScheme.onSurface
 
 @Composable
-fun folkSectionTitleColor(): Color = MaterialTheme.colorScheme.primary.copy(alpha = 0.9f)
+fun folkSectionTitleColor(): Color = MaterialTheme.colorScheme.primary
 
 @Composable
 fun folkSupportingColor(): Color =
@@ -142,14 +141,8 @@ fun folkIconColor(enabled: Boolean = true): Color =
     if (enabled) folkSupportingColor()
     else folkSupportingColor().copy(alpha = 0.38f)
 
-/** Small, letter-spaced section label - brand voice, not a Material label. */
 @Composable
-fun folkSectionTitleStyle(): TextStyle = MaterialTheme.typography.labelLarge.copy(
-    fontSize = 13.sp,
-    lineHeight = 18.sp,
-    fontWeight = FontWeight.SemiBold,
-    letterSpacing = 0.8.sp,
-)
+fun folkSectionTitleStyle(): TextStyle = MaterialTheme.typography.titleSmall
 
 /**
  * Preference title: tighter line height and a slightly heavier weight than the

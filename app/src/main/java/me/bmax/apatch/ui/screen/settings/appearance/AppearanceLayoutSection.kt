@@ -29,7 +29,12 @@ import androidx.compose.material.icons.filled.GridView
 import androidx.compose.material.icons.filled.Badge
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.rounded.Image
+import androidx.compose.material.icons.rounded.Contrast
+import androidx.compose.material.icons.rounded.DarkMode
+import androidx.compose.material.icons.rounded.FileOpen
+import androidx.compose.material.icons.rounded.LightMode
 import androidx.compose.material.icons.rounded.SpaceDashboard
+import androidx.compose.material.icons.rounded.SwapHoriz
 import me.bmax.apatch.ui.LayoutVariant
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -187,9 +192,29 @@ fun AppearanceLayoutSection(
             )
         }
 
-        if (BackgroundConfig.isAdvancedTitleStyleEnabled) {
+        item(key = "appearance_select_title_image") {
+            SegmentedValueItem(
+                icon = Icons.Rounded.FileOpen,
+                title = stringResource(R.string.settings_select_title_image),
+                summary = if (BackgroundConfig.titleImageUri != null) stringResource(R.string.settings_title_image_selected) else null,
+                onClick = {
+                    if (PermissionUtils.hasExternalStoragePermission(context)) {
+                        try {
+                            pickTitleImageLauncher.launch("image/*")
+                        } catch (e: ActivityNotFoundException) {
+                            showToast(context, e.message ?: "")
+                        }
+                    } else {
+                        showToast(context, context.getString(R.string.settings_title_image_permission_required))
+                    }
+                },
+            )
+        }
+
+        group(visible = { BackgroundConfig.isAdvancedTitleStyleEnabled }) {
             item(key = "appearance_title_day_opacity") {
                 SegmentedSliderItem(
+                    icon = Icons.Rounded.LightMode,
                     title = stringResource(id = R.string.settings_title_image_day_opacity),
                     value = BackgroundConfig.titleImageDayOpacity,
                     onValueChange = { BackgroundConfig.setTitleImageDayOpacityValue(it) },
@@ -199,6 +224,7 @@ fun AppearanceLayoutSection(
 
             item(key = "appearance_title_night_opacity") {
                 SegmentedSliderItem(
+                    icon = Icons.Rounded.DarkMode,
                     title = stringResource(id = R.string.settings_title_image_night_opacity),
                     value = BackgroundConfig.titleImageNightOpacity,
                     onValueChange = { BackgroundConfig.setTitleImageNightOpacityValue(it) },
@@ -208,6 +234,7 @@ fun AppearanceLayoutSection(
 
             item(key = "appearance_title_image_dim") {
                 SegmentedSliderItem(
+                    icon = Icons.Rounded.Contrast,
                     title = stringResource(id = R.string.settings_title_image_dim),
                     value = BackgroundConfig.titleImageDim,
                     onValueChange = { BackgroundConfig.setTitleImageDimValue(it) },
@@ -217,57 +244,40 @@ fun AppearanceLayoutSection(
 
             item(key = "appearance_title_image_offset_x") {
                 SegmentedSliderItem(
+                    icon = Icons.Rounded.SwapHoriz,
                     title = stringResource(id = R.string.settings_title_image_offset_x),
                     value = BackgroundConfig.titleImageOffsetX,
-                    valueRange = -1f..1f,
+                    valueRange = -2f..2f,
+                    valueFormat = { "${(it * 100).toInt()} dp" },
                     onValueChange = { BackgroundConfig.setTitleImageOffsetXValue(it) },
                     onValueChangeFinished = { BackgroundConfig.save(context) },
                 )
             }
+        }
 
-            item(key = "appearance_select_title_image") {
-                SegmentedValueItem(
-            icon = Icons.Rounded.Image,
-            title = stringResource(id = R.string.settings_select_title_image),
-            summary = if (!BackgroundConfig.titleImageUri.isNullOrEmpty()) stringResource(id = R.string.settings_title_image_selected) else null,
-            onClick = {                            if (PermissionUtils.hasExternalStoragePermission(context)) {
-                            try {
-                                pickTitleImageLauncher.launch("image/*")
-                            } catch (e: ActivityNotFoundException) {
-                                showToast(context, e.message ?: "")
-                            }
-                        } else {
-                            showToast(context, context.getString(R.string.settings_title_image_permission_required))
-                        }
-                    },
-        )
-            }
-
-            if (!BackgroundConfig.titleImageUri.isNullOrEmpty()) {
-                item(key = "appearance_clear_title_image") {
-                    val clearTitleImageDialog = rememberConfirmDialog(
-                        onConfirm = {
-                            scope.launch {
-                                loadingDialog.show()
-                                BackgroundManager.clearTitleImage(context)
-                                loadingDialog.hide()
-                                snackBarHost.showSnackbar(message = context.getString(R.string.settings_title_image_cleared))
-                                refreshTheme.value = true
-                            }
-                        }
+        item(key = "appearance_clear_title_image", visible = { !BackgroundConfig.titleImageUri.isNullOrEmpty() }) {
+            val clearTitleImageDialog = rememberConfirmDialog(
+                onConfirm = {
+                    scope.launch {
+                        loadingDialog.show()
+                        BackgroundManager.clearTitleImage(context)
+                        loadingDialog.hide()
+                        snackBarHost.showSnackbar(message = context.getString(R.string.settings_title_image_cleared))
+                        refreshTheme.value = true
+                    }
+                },
+            )
+            SegmentedValueItem(
+                icon = Icons.Filled.Delete,
+                title = stringResource(R.string.settings_clear_title_image),
+                onClick = {
+                    clearTitleImageDialog.showConfirm(
+                        title = context.getString(R.string.settings_clear_title_image),
+                        content = context.getString(R.string.settings_clear_title_image_confirm),
+                        markdown = false,
                     )
-                    SegmentedValueItem(
-            icon = Icons.Filled.Delete,
-            title = stringResource(id = R.string.settings_clear_title_image),
-            onClick = {                                clearTitleImageDialog.showConfirm(
-                                title = context.getString(R.string.settings_clear_title_image),
-                                content = context.getString(R.string.settings_clear_title_image_confirm),
-                                markdown = false,
-                            )
-                        },
-        )
-                }
-            }
+                },
+            )
         }
     }
 }

@@ -3,6 +3,13 @@ package me.bmax.apatch.ui.component
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Contrast
 import androidx.compose.runtime.Composable
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
+import androidx.compose.foundation.layout.Column
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.ui.res.stringResource
 import me.bmax.apatch.R
 
@@ -12,7 +19,6 @@ import me.bmax.apatch.R
  */
 @Composable
 fun DualBackgroundSettings(
-    flat: Boolean,
     dualDimEnabled: Boolean,
     onDualDimEnabledChange: (Boolean) -> Unit,
     dim: Float,
@@ -30,7 +36,6 @@ fun DualBackgroundSettings(
     nightOpacity: Float,
     onNightOpacityChange: (Float) -> Unit,
     save: () -> Unit,
-    keyPrefix: String,
     dualDimTitle: String = stringResource(R.string.settings_custom_background_dual_dim),
     dualDimDescription: String = stringResource(R.string.settings_custom_background_dual_dim_desc),
     opacityTitle: String = stringResource(R.string.settings_custom_background_opacity),
@@ -58,17 +63,26 @@ fun DualBackgroundSettings(
         checked = dualOpacityEnabled,
         onCheckedChange = { onDualOpacityEnabledChange(it); save() },
     )
-    if (dualOpacityEnabled) {
-        SliderSettingCard(flat = flat, title = dayOpacityTitle, value = dayOpacity, onValueChange = onDayOpacityChange, onValueChangeFinished = save)
-        SliderSettingCard(flat = flat, title = nightOpacityTitle, value = nightOpacity, onValueChange = onNightOpacityChange, onValueChangeFinished = save)
-    } else {
-        SliderSettingCard(flat = flat, title = opacityTitle, value = opacity, onValueChange = onOpacityChange, onValueChangeFinished = save)
+    val enter = expandVertically(MaterialTheme.motionScheme.defaultSpatialSpec()) + fadeIn(MaterialTheme.motionScheme.defaultEffectsSpec())
+    val exit = shrinkVertically(MaterialTheme.motionScheme.fastSpatialSpec()) + fadeOut(MaterialTheme.motionScheme.fastEffectsSpec())
+    val steps = if (SliderStyleConfig.isDiscrete) 19 else 0
+    AnimatedVisibility(dualOpacityEnabled, enter = enter, exit = exit) {
+        Column {
+            SegmentedSliderItem(title = dayOpacityTitle, value = dayOpacity, steps = steps, onValueChange = onDayOpacityChange, onValueChangeFinished = save)
+            SegmentedSliderItem(title = nightOpacityTitle, value = nightOpacity, steps = steps, onValueChange = onNightOpacityChange, onValueChangeFinished = save)
+        }
+    }
+    AnimatedVisibility(!dualOpacityEnabled, enter = enter, exit = exit) {
+        SegmentedSliderItem(title = opacityTitle, value = opacity, steps = steps, onValueChange = onOpacityChange, onValueChangeFinished = save)
     }
 
-    if (showDualDim && dualDimEnabled) {
-        SliderSettingCard(flat = flat, title = dayDimTitle, value = dayDim, onValueChange = onDayDimChange, onValueChangeFinished = save)
-        SliderSettingCard(flat = flat, title = nightDimTitle, value = nightDim, onValueChange = onNightDimChange, onValueChangeFinished = save)
-    } else {
-        SliderSettingCard(flat = flat, title = stringResource(R.string.settings_custom_background_dim), value = dim, onValueChange = onDimChange, onValueChangeFinished = save)
+    AnimatedVisibility(showDualDim && dualDimEnabled, enter = enter, exit = exit) {
+        Column {
+            SegmentedSliderItem(title = dayDimTitle, value = dayDim, steps = steps, onValueChange = onDayDimChange, onValueChangeFinished = save)
+            SegmentedSliderItem(title = nightDimTitle, value = nightDim, steps = steps, onValueChange = onNightDimChange, onValueChangeFinished = save)
+        }
+    }
+    AnimatedVisibility(!showDualDim || !dualDimEnabled, enter = enter, exit = exit) {
+        SegmentedSliderItem(title = stringResource(R.string.settings_custom_background_dim), value = dim, steps = steps, onValueChange = onDimChange, onValueChangeFinished = save)
     }
 }

@@ -61,7 +61,7 @@ fun AppearanceNightModeSection(
     val prefs = APApplication.sharedPreferences
 
     SegmentedColumn(flat = flat, highlightKey = highlightKey) {
-        if (isNightModeSupported) {
+        group(visible = { isNightModeSupported }) {
             item(key = "appearance_theme_mode") {
                 ThemeModeSelector(
                     selectedMode = themeMode,
@@ -95,7 +95,7 @@ fun AppearanceNightModeSection(
             )
         }
 
-        if (colorGenerationMode == ColorGenerationMode.CUSTOM) {
+        group(visible = { colorGenerationMode == ColorGenerationMode.CUSTOM }) {
             item(key = "appearance_color_standard") {
                 ColorStandardSelector(
                     selectedStandard = colorStandard,
@@ -120,7 +120,7 @@ fun AppearanceNightModeSection(
 
     Spacer(Modifier.height(FolkDimens.Size12))
     SegmentedColumn(title = stringResource(R.string.settings_theme_options), flat = flat, highlightKey = highlightKey) {
-        if (isDarkTheme) {
+        group(visible = { isDarkTheme }) {
             item(key = "appearance_amoled_theme") {
                 val isWallpaperEnabled = BackgroundConfig.isCustomBackgroundEnabled
                 val amoledInteractionSource = remember { MutableInteractionSource() }

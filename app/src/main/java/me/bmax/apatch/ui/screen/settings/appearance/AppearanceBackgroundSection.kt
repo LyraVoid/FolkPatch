@@ -218,8 +218,8 @@ fun AppearanceBackgroundSection(
             )
         }
 
-        if (BackgroundConfig.isCustomBackgroundEnabled) {
-            if (!BackgroundConfig.isVideoBackgroundEnabled) {
+        group(visible = { BackgroundConfig.isCustomBackgroundEnabled }) {
+            group(visible = { !BackgroundConfig.isVideoBackgroundEnabled }) {
                 item(key = "appearance_bg_dual_dim") {
                     SegmentedSwitchItem(
                         icon = Icons.Outlined.Contrast,
@@ -254,7 +254,7 @@ fun AppearanceBackgroundSection(
                     )
                 }
 
-                if (!BackgroundConfig.isDualBackgroundDimEnabled) {
+                group(visible = { !BackgroundConfig.isDualBackgroundDimEnabled }) {
                     item(key = "appearance_bg_dim") {
                         SegmentedSliderItem(
                             title = stringResource(id = R.string.settings_custom_background_dim),
@@ -263,7 +263,8 @@ fun AppearanceBackgroundSection(
                             onValueChangeFinished = { BackgroundConfig.save(context) },
                         )
                     }
-                } else {
+                }
+                group(visible = { BackgroundConfig.isDualBackgroundDimEnabled }) {
                     item(key = "appearance_bg_day_dim") {
                         SegmentedSliderItem(
                             title = stringResource(id = R.string.settings_custom_background_day_dim),
@@ -298,7 +299,7 @@ fun AppearanceBackgroundSection(
                 )
             }
 
-            if (BackgroundConfig.isVideoBackgroundEnabled) {
+            group(visible = { BackgroundConfig.isVideoBackgroundEnabled }) {
                 item(key = "appearance_select_video") {
                     SegmentedValueItem(
             icon = Icons.Outlined.VideoFile,
@@ -313,7 +314,7 @@ fun AppearanceBackgroundSection(
         )
                 }
 
-                if (!BackgroundConfig.videoBackgroundUri.isNullOrEmpty()) {
+                group(visible = { !BackgroundConfig.videoBackgroundUri.isNullOrEmpty() }) {
                     item(key = "appearance_clear_video") {
                         val clearVideoDialog = rememberConfirmDialog(
                             onConfirm = {
@@ -349,7 +350,8 @@ fun AppearanceBackgroundSection(
                         onValueChangeFinished = { BackgroundConfig.save(context) },
                     )
                 }
-            } else {
+            }
+            group(visible = { !BackgroundConfig.isVideoBackgroundEnabled }) {
                 item(key = "appearance_multi_background") {
                     SegmentedSwitchItem(
                         icon = Icons.Outlined.GridView,
@@ -364,7 +366,7 @@ fun AppearanceBackgroundSection(
                     )
                 }
 
-                if (BackgroundConfig.isMultiBackgroundEnabled) {
+                group(visible = { BackgroundConfig.isMultiBackgroundEnabled }) {
                     item(key = "appearance_multi_background_select") {
                         val multiItems = listOf(
                             Triple(R.string.settings_select_home_background, "home", BackgroundConfig.homeBackgroundUri),
@@ -395,7 +397,8 @@ fun AppearanceBackgroundSection(
                             }
                         }
                     }
-                } else {
+                }
+                group(visible = { !BackgroundConfig.isMultiBackgroundEnabled }) {
                     item(key = "appearance_select_background") {
                         SegmentedValueItem(
             icon = Icons.Outlined.Image,
@@ -416,7 +419,7 @@ fun AppearanceBackgroundSection(
         )
                     }
 
-                    if (!BackgroundConfig.customBackgroundUri.isNullOrEmpty()) {
+                    group(visible = { !BackgroundConfig.customBackgroundUri.isNullOrEmpty() }) {
                         item(key = "appearance_clear_background") {
                             val clearBackgroundDialog = rememberConfirmDialog(
                                 onConfirm = {

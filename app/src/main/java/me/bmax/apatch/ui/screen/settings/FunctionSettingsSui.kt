@@ -22,9 +22,6 @@ import me.bmax.apatch.ui.component.SegmentedSwitchItem
 /**
  * Sui is a Zygisk module, so its switch stays disabled until apd reports a usable provider.
  * The permission UI itself stays Sui's own; these rows only own install, enable and diagnosis.
- *
- * The caller owns the Sui store, so these rows are rebuilt with fresh state whenever the
- * store changes; reading the store inside the column content would leave the item list stale.
  */
 internal fun SegmentedColumnScope.functionSuiItems(
     state: SuiUiState,
@@ -64,80 +61,71 @@ internal fun SegmentedColumnScope.functionSuiItems(
 
     if (status == null) return
 
-    if (status.installed) {
-        item(key = "function_sui_manage") {
-            SegmentedNavigationItem(
-                icon = Icons.AutoMirrored.Filled.OpenInNew,
-                title = stringResource(R.string.sui_manage),
-                summary = stringResource(R.string.sui_manage_summary),
-                enabled = !state.busy,
-                onClick = onOpenPermissions,
-            )
-        }
+    item(key = "function_sui_manage", visible = { status.installed }) {
+        SegmentedNavigationItem(
+            icon = Icons.AutoMirrored.Filled.OpenInNew,
+            title = stringResource(R.string.sui_manage),
+            summary = stringResource(R.string.sui_manage_summary),
+            enabled = !state.busy,
+            onClick = onOpenPermissions,
+        )
     }
 
-    if (status.needsDiagnostics) {
-        item(key = "sui_diag_injection") {
-            SegmentedPreferenceItem(
-                icon = Icons.Filled.Extension,
-                title = stringResource(R.string.sui_diag_injection),
-                summary = stringResource(zygiskStateRes(status)),
-            )
+    item(key = "sui_diag_injection", visible = { status.needsDiagnostics }) {
+        SegmentedPreferenceItem(
+            icon = Icons.Filled.Extension,
+            title = stringResource(R.string.sui_diag_injection),
+            summary = stringResource(zygiskStateRes(status)),
+        )
+    }
+    item(key = "sui_diag_payload", visible = { status.needsDiagnostics }) {
+        val payload = when {
+            !status.installed -> stringResource(R.string.sui_diag_payload_absent)
+            status.payloadCurrent -> stringResource(R.string.sui_diag_payload_ok)
+            else -> stringResource(R.string.sui_diag_payload_stale)
         }
-        item(key = "sui_diag_payload") {
-            val payload = when {
-                !status.installed -> stringResource(R.string.sui_diag_payload_absent)
-                status.payloadCurrent -> stringResource(R.string.sui_diag_payload_ok)
-                else -> stringResource(R.string.sui_diag_payload_stale)
-            }
-            SegmentedPreferenceItem(
-                icon = Icons.Filled.Download,
-                title = stringResource(R.string.sui_diag_payload),
-                summary = "$payload · ${status.payloadVersion.ifBlank { DEFAULT_VERSION }}",
-            )
-        }
-        item(key = "sui_diag_daemons") {
-            SegmentedPreferenceItem(
-                icon = Icons.Filled.Memory,
-                title = stringResource(R.string.sui_diag_daemons),
-                summary = stringResource(
-                    if (status.daemonHealthy) R.string.sui_diag_daemons_ok
-                    else R.string.sui_diag_daemons_stopped,
-                ),
-            )
-        }
-        if (status.conflicts.isNotEmpty()) {
-            item(key = "sui_diag_conflicts") {
-                SegmentedPreferenceItem(
-                    icon = Icons.Filled.Warning,
-                    title = stringResource(R.string.sui_diag_conflicts),
-                    summary = status.conflicts.joinToString(),
-                )
-            }
-        }
-        state.managementAvailable?.let { available ->
-            item(key = "sui_diag_management") {
-                SegmentedPreferenceItem(
-                    icon = Icons.Filled.AdminPanelSettings,
-                    title = stringResource(R.string.sui_diag_management),
-                    summary = stringResource(
-                        if (available) R.string.sui_management_ok
-                        else R.string.sui_management_unavailable,
-                    ),
-                )
-            }
-        }
-        if (!status.installed || !status.payloadCurrent) {
-            item(key = "sui_repair") {
-                SegmentedNavigationItem(
-                    icon = Icons.Filled.Build,
-                    title = stringResource(R.string.sui_repair),
-                    summary = stringResource(R.string.sui_repair_summary),
-                    enabled = !state.busy,
-                    onClick = onRepair,
-                )
-            }
-        }
+        SegmentedPreferenceItem(
+            icon = Icons.Filled.Download,
+            title = stringResource(R.string.sui_diag_payload),
+            summary = "$payload · ${status.payloadVersion.ifBlank { DEFAULT_VERSION }}",
+        )
+    }
+    item(key = "sui_diag_daemons", visible = { status.needsDiagnostics }) {
+        SegmentedPreferenceItem(
+            icon = Icons.Filled.Memory,
+            title = stringResource(R.string.sui_diag_daemons),
+            summary = stringResource(
+                if (status.daemonHealthy) R.string.sui_diag_daemons_ok
+                else R.string.sui_diag_daemons_stopped,
+            ),
+        )
+    }
+    item(key = "sui_diag_conflicts", visible = { status.needsDiagnostics && status.conflicts.isNotEmpty() }) {
+        SegmentedPreferenceItem(
+            icon = Icons.Filled.Warning,
+            title = stringResource(R.string.sui_diag_conflicts),
+            summary = status.conflicts.joinToString(),
+        )
+    }
+    item(key = "sui_diag_management", visible = { status.needsDiagnostics && state.managementAvailable != null }) {
+        val available = state.managementAvailable == true
+        SegmentedPreferenceItem(
+            icon = Icons.Filled.AdminPanelSettings,
+            title = stringResource(R.string.sui_diag_management),
+            summary = stringResource(
+                if (available) R.string.sui_management_ok
+                else R.string.sui_management_unavailable,
+            ),
+        )
+    }
+    item(key = "sui_repair", visible = { status.needsDiagnostics && (!status.installed || !status.payloadCurrent) }) {
+        SegmentedNavigationItem(
+            icon = Icons.Filled.Build,
+            title = stringResource(R.string.sui_repair),
+            summary = stringResource(R.string.sui_repair_summary),
+            enabled = !state.busy,
+            onClick = onRepair,
+        )
     }
 }
 

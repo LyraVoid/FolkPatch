@@ -3,6 +3,11 @@ package me.bmax.apatch.ui.screen.settings.appearance
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.expandVertically
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.shrinkVertically
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -75,8 +80,11 @@ fun SegmentedColumnScope.appearanceNavCustomIconsItem(
             }
         )
 
-        if (customNavIconsEnabled.value) {
-            Spacer(Modifier.height(FolkDimens.Size8))
+        AnimatedVisibility(
+            visible = customNavIconsEnabled.value,
+            enter = expandVertically(MaterialTheme.motionScheme.defaultSpatialSpec()) + fadeIn(MaterialTheme.motionScheme.defaultEffectsSpec()),
+            exit = shrinkVertically(MaterialTheme.motionScheme.fastSpatialSpec()) + fadeOut(MaterialTheme.motionScheme.fastEffectsSpec()),
+        ) {
             val navDestinations = listOf(
                 Triple("Home", R.string.nav_icon_home, BottomBarDestination.Home.iconSelected),
                 Triple("KModule", R.string.nav_icon_kpm, BottomBarDestination.KModule.iconSelected),
@@ -86,6 +94,7 @@ fun SegmentedColumnScope.appearanceNavCustomIconsItem(
             )
 
             Column {
+                Spacer(Modifier.height(FolkDimens.Size8))
                 navDestinations.forEach { (destName, labelRes, defaultIcon) ->
                     val customUri = remember(iconRevision, destName) { prefs.getString("nav_icon_$destName", null) }
                     TonalCard(

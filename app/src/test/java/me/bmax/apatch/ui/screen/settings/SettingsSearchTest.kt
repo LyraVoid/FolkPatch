@@ -42,6 +42,25 @@ class SettingsSearchTest {
         assertTrue(isSearchableSetting(glass, ready, navigationGlass = true))
     }
     @Test
+    fun badgeTextSearchTargetsTheVisibleLayoutAndPage() {
+        val entries = SettingsRegistry.allSettings.associateBy { it.key }
+        val list = entries.getValue("appearance_custom_badge_text_list")
+        val grid = entries.getValue("appearance_grid_badge_text")
+        val ready = SettingsAvailability(State.KERNELPATCH_INSTALLED, State.ANDROIDPATCH_INSTALLED, true)
+
+        assertEquals(null, SettingsRegistry.appearanceSection(list.key))
+        assertEquals("wallpaper", SettingsRegistry.appearanceSection(grid.key))
+        assertTrue(isSearchableSetting(list, ready, homeLayout = "stats", statsTopLayout = "list"))
+        assertFalse(isSearchableSetting(grid, ready, homeLayout = "stats", statsTopLayout = "list"))
+        assertTrue(isSearchableSetting(grid, ready, homeLayout = "stats", statsTopLayout = "grid"))
+        assertFalse(isSearchableSetting(list, ready, homeLayout = "stats", statsTopLayout = "grid"))
+        assertTrue(isSearchableSetting(grid, ready, homeLayout = "kernelsu"))
+        assertFalse(isSearchableSetting(grid, ready, homeLayout = "kernelsu", gridBadgeHidden = true))
+        assertFalse(isSearchableSetting(list, ready, homeLayout = "circle", listBadgeHidden = true))
+        assertFalse(isSearchableSetting(list, ready, homeLayout = "focus"))
+    }
+
+    @Test
     fun functionSearchRequiresReadyPatchAndVerifiedRoot() {
         val ready = SettingsAvailability(State.KERNELPATCH_INSTALLED, State.ANDROIDPATCH_NEED_UPDATE, true)
         val setting = SettingEntry("function_umount", 0, category = SettingCategory.FUNCTION)

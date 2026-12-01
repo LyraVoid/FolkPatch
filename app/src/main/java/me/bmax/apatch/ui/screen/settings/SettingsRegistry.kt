@@ -39,7 +39,7 @@ object SettingsRegistry {
         "appearance_amoled_theme", "appearance_switch_icon", "appearance_discrete_slider" -> "theme"
         "appearance_custom_background", "appearance_video_background", "appearance_multi_background",
         "appearance_grid_card_bg", "appearance_grid_card_check", "appearance_grid_card_text",
-        "appearance_grid_card_mode", "appearance_save_theme", "appearance_import_theme",
+        "appearance_grid_card_mode", "appearance_grid_badge_text", "appearance_save_theme", "appearance_import_theme",
         "appearance_reset_theme" -> "wallpaper"
         "appearance_font_mode_custom" -> "font"
         else -> null
@@ -81,7 +81,8 @@ object SettingsRegistry {
             add(SettingEntry("appearance_stats_top_layout", R.string.settings_stats_top_layout, category = SettingCategory.APPEARANCE))
             add(SettingEntry("appearance_layout_variant", R.string.settings_layout_variant, R.string.settings_layout_variant_summary, SettingCategory.APPEARANCE))
             add(SettingEntry("appearance_list_card_badge", R.string.settings_list_card_hide_status_badge, R.string.settings_list_card_hide_status_badge_summary, SettingCategory.APPEARANCE))
-            add(SettingEntry("appearance_custom_badge_text", R.string.settings_custom_badge_text, category = SettingCategory.APPEARANCE))
+            add(SettingEntry("appearance_custom_badge_text_list", R.string.settings_custom_badge_text, category = SettingCategory.APPEARANCE))
+            add(SettingEntry("appearance_grid_badge_text", R.string.settings_custom_badge_text, category = SettingCategory.APPEARANCE))
             add(SettingEntry("appearance_list_info_icons", R.string.settings_list_info_show_icons, R.string.settings_list_info_show_icons_summary, SettingCategory.APPEARANCE))
             add(SettingEntry("appearance_advanced_title", R.string.settings_advanced_title_style, R.string.settings_advanced_title_style_summary, SettingCategory.APPEARANCE))
             add(SettingEntry("appearance_custom_background", R.string.settings_custom_background, R.string.settings_custom_background_summary, SettingCategory.APPEARANCE))

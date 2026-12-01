@@ -100,10 +100,9 @@ fun AppearanceDashboardCardSection(
             )
         }
 
-        if (BackgroundConfig.isDashboardCardBackgroundEnabled) {
+        group(visible = { BackgroundConfig.isDashboardCardBackgroundEnabled }) {
             item(key = "appearance_dashboard_card_dual_background") {
                 DualBackgroundSettings(
-                    flat = true,
                     dualDimEnabled = BackgroundConfig.isDashboardCardDualDimEnabled,
                     onDualDimEnabledChange = { BackgroundConfig.setDashboardCardDualDimEnabledState(it) },
                     dim = BackgroundConfig.dashboardCardBgDim,
@@ -121,7 +120,6 @@ fun AppearanceDashboardCardSection(
                     nightOpacity = BackgroundConfig.dashboardCardBgNightOpacity,
                     onNightOpacityChange = { BackgroundConfig.setDashboardCardBgNightOpacityValue(it) },
                     save = { BackgroundConfig.save(context) },
-                    keyPrefix = "dashboard_card",
                     dualDimTitle = stringResource(R.string.settings_dashboard_card_dual_dim),
                     dualDimDescription = stringResource(R.string.settings_dashboard_card_dual_dim_desc),
                     opacityTitle = stringResource(R.string.settings_dashboard_card_opacity),

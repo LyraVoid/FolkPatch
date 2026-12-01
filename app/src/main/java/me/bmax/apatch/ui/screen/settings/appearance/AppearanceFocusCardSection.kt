@@ -100,10 +100,9 @@ fun AppearanceFocusCardSection(
             )
         }
 
-        if (BackgroundConfig.isFocusCardBackgroundEnabled) {
+        group(visible = { BackgroundConfig.isFocusCardBackgroundEnabled }) {
         item(key = "appearance_focus_card_dual_background") {
             DualBackgroundSettings(
-                flat = flat,
                 dualDimEnabled = BackgroundConfig.isFocusCardDualDimEnabled,
                 onDualDimEnabledChange = { BackgroundConfig.setFocusCardDualDimEnabledState(it) },
                 dim = BackgroundConfig.focusCardBgDim,
@@ -121,7 +120,6 @@ fun AppearanceFocusCardSection(
                 nightOpacity = BackgroundConfig.focusCardBgNightOpacity,
                 onNightOpacityChange = { BackgroundConfig.setFocusCardBgNightOpacityValue(it) },
                 save = { BackgroundConfig.save(context) },
-                keyPrefix = "focus_card",
                 dualDimTitle = stringResource(R.string.settings_focus_card_dual_dim),
                 dualDimDescription = stringResource(R.string.settings_focus_card_dual_dim_desc),
                 opacityTitle = stringResource(R.string.settings_focus_card_opacity),
@@ -143,11 +141,9 @@ fun AppearanceFocusCardSection(
         )
 
         focusCards.forEach { (cardId, nameRes) ->
-            // 当前卡片是否已设置壁纸
-            val hasWallpaper = BackgroundConfig.getFocusCardBgUri(cardId) != null
-
             // 每个卡片一个设置项：点击卡片主体选择壁纸，右侧叉叉图标清除已有壁纸
             item(key = "appearance_focus_card_$cardId") {
+                val hasWallpaper = BackgroundConfig.getFocusCardBgUri(cardId) != null
                 // 清除壁纸确认对话框（点击叉叉后弹出）
                 val clearFocusBgDialog = rememberConfirmDialog(
                     onConfirm = {

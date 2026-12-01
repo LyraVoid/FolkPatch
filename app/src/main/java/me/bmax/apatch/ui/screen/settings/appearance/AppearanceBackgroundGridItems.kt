@@ -44,7 +44,7 @@ fun SegmentedColumnScope.appearanceBackgroundGridItems(
 ) {
     if (!showGridCardSettings) return
 
-        item(key = "appearance_grid_card_bg") {
+    item(key = "appearance_grid_card_bg") {
             SegmentedSwitchItem(
                 icon = Icons.Outlined.GridView,
                 title = stringResource(id = R.string.settings_grid_working_card_background),
@@ -57,10 +57,8 @@ fun SegmentedColumnScope.appearanceBackgroundGridItems(
             )
         }
 
-        if (BackgroundConfig.isGridWorkingCardBackgroundEnabled) {
-            item(key = "appearance_grid_dim") {
+        item(key = "appearance_grid_dim", visible = { BackgroundConfig.isGridWorkingCardBackgroundEnabled }) {
                 DualBackgroundSettings(
-                    flat = flat,
                     dualDimEnabled = false,
                     onDualDimEnabledChange = {},
                     dim = BackgroundConfig.gridWorkingCardBackgroundDim,
@@ -78,7 +76,6 @@ fun SegmentedColumnScope.appearanceBackgroundGridItems(
                     nightOpacity = BackgroundConfig.gridWorkingCardBackgroundNightOpacity,
                     onNightOpacityChange = { BackgroundConfig.setGridWorkingCardBackgroundNightOpacityValue(it) },
                     save = { BackgroundConfig.save(context) },
-                    keyPrefix = "grid_card",
                     showDualDim = false,
                 )
             }
@@ -101,7 +98,7 @@ fun SegmentedColumnScope.appearanceBackgroundGridItems(
     )
             }
 
-            item(key = "appearance_grid_clear_image") {
+            item(key = "appearance_grid_clear_image", visible = { !BackgroundConfig.gridWorkingCardBackgroundUri.isNullOrEmpty() }) {
                 val clearGridBackgroundDialog = rememberConfirmDialog(
                     onConfirm = {
                         scope.launch {
@@ -123,7 +120,6 @@ fun SegmentedColumnScope.appearanceBackgroundGridItems(
                     },
     )
             }
-        }
 
         item(key = "appearance_grid_card_check") {
             SegmentedSwitchItem(
@@ -164,7 +160,7 @@ fun SegmentedColumnScope.appearanceBackgroundGridItems(
             )
         }
 
-        item(key = "appearance_grid_badge_text", visible = !BackgroundConfig.isGridWorkingCardModeHidden) {
+        item(key = "appearance_grid_badge_text", visible = { !BackgroundConfig.isGridWorkingCardModeHidden }) {
             SegmentedValueItem(
         icon = Icons.Outlined.Badge,
         title = stringResource(id = R.string.settings_custom_badge_text),

@@ -34,6 +34,9 @@ internal val LocalSettingsAvailability = staticCompositionLocalOf {
     SettingsAvailability(State.UNKNOWN_STATE, State.UNKNOWN_STATE, null)
 }
 
+internal fun showsGridCardSettings(homeLayout: String?, statsTopLayout: String?): Boolean =
+    homeLayout == "kernelsu" || (homeLayout == "stats" && statsTopLayout == "grid")
+
 internal fun isSearchableSetting(
     entry: SettingEntry,
     availability: SettingsAvailability,
@@ -49,11 +52,18 @@ internal fun isSearchableSetting(
     moduleBanners: Boolean = false,
     customModuleBanners: Boolean = false,
     homeLayout: String? = null,
+    statsTopLayout: String? = null,
+    listBadgeHidden: Boolean = false,
+    gridBadgeHidden: Boolean = false,
+    customBackground: Boolean = false,
+    videoBackground: Boolean = false,
 ): Boolean {
     if (entry.category == SettingCategory.FUNCTION) {
         return availability.functionsReady &&
             (entry.key != "function_jailbreak" || availability.jailbreakAvailable)
     }
+    val gridCard = showsGridCardSettings(homeLayout, statsTopLayout)
+    val listCard = homeLayout != "focus" && !gridCard
     return when (entry.key) {
         "appearance_nav_layout", "module_kpm_status_badge", "security_clear_superkey",
         "security_no_store_superkey" -> availability.kernelReady
@@ -66,6 +76,13 @@ internal fun isSearchableSetting(
         "appearance_folk_banner", "appearance_banner_opacity" -> moduleBanners
         "appearance_banner_api_mode" -> moduleBanners && customModuleBanners
         "appearance_stats_top_layout" -> homeLayout == "stats"
+        "appearance_list_card_badge" -> listCard
+        "appearance_custom_badge_text_list" -> listCard && !listBadgeHidden
+        "appearance_grid_badge_text" -> gridCard && !gridBadgeHidden
+        "appearance_grid_card_bg", "appearance_grid_card_check", "appearance_grid_card_text",
+        "appearance_grid_card_mode" -> gridCard
+        "appearance_video_background" -> customBackground
+        "appearance_multi_background" -> customBackground && !videoBackground
         "behavior_hide_apatch_card" -> homeLayout != "focus"
         "security_biometric_login" -> canAuthenticate
         "security_strong_biometric" -> canAuthenticate && biometricLogin

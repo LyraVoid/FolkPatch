@@ -59,7 +59,7 @@ fun AppearanceFontSection(
             )
         }
 
-        if (fontMode == FontMode.CUSTOM) {
+        group(visible = { fontMode == FontMode.CUSTOM }) {
             item(key = "appearance_select_font") {
                 SegmentedValueItem(
                     icon = Icons.Filled.FontDownload,
@@ -74,7 +74,7 @@ fun AppearanceFontSection(
                 )
             }
 
-            if (FontConfig.customFontFilename != null) {
+            group(visible = { FontConfig.customFontFilename != null }) {
                 item(key = "appearance_clear_font") {
                     val clearFontDialog = rememberConfirmDialog(
                         onConfirm = {

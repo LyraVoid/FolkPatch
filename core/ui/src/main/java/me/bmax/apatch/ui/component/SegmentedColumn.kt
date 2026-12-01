@@ -9,11 +9,14 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.animation.shrinkVertically
 import androidx.compose.foundation.focusable
+import androidx.compose.foundation.gestures.awaitEachGesture
+import androidx.compose.foundation.gestures.awaitFirstDown
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.relocation.BringIntoViewRequester
+import androidx.compose.foundation.relocation.bringIntoViewRequester
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -23,6 +26,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -30,6 +34,8 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Shape
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.zIndex
 import kotlinx.coroutines.delay
@@ -48,15 +54,26 @@ private val ConnectionCorner = 5.dp
 
 data class SegmentedItem(
     val key: Any?,
-    val visible: Boolean,
+    val visible: () -> Boolean,
     val content: @Composable () -> Unit,
 )
 
-class SegmentedColumnScope {
-    internal val items = mutableListOf<SegmentedItem>()
+class SegmentedColumnScope private constructor(
+    internal val items: MutableList<SegmentedItem>,
+    private val groupVisible: () -> Boolean,
+) {
+    internal constructor() : this(mutableListOf(), { true })
+
+    fun group(visible: () -> Boolean, content: SegmentedColumnScope.() -> Unit) {
+        SegmentedColumnScope(items) { groupVisible() && visible() }.content()
+    }
 
     fun item(key: Any? = null, visible: Boolean = true, content: @Composable () -> Unit) {
-        items.add(SegmentedItem(key ?: items.size, visible, content))
+        item(key = key, visible = { visible }, content = content)
+    }
+
+    fun item(key: Any? = null, visible: () -> Boolean, content: @Composable () -> Unit) {
+        items.add(SegmentedItem(key ?: items.size, { groupVisible() && visible() }, content))
     }
 }
 
@@ -68,22 +85,21 @@ fun SegmentedColumn(
     highlightKey: String? = null,
     shape: Shape? = null,
     horizontalPadding: androidx.compose.ui.unit.Dp = FolkSettingsDimens.ScreenPadding,
-    content: @Composable SegmentedColumnScope.() -> Unit,
+    content: SegmentedColumnScope.() -> Unit,
 ) {
-    val scope = SegmentedColumnScope()
-    scope.content()
-    val visibleItems = scope.items.filter { it.visible }
-    if (visibleItems.isEmpty() && title == null) return
+    val scope = SegmentedColumnScope().apply(content)
+    val visibility = scope.items.map { it.visible() }
+    if (scope.items.isEmpty()) return
 
     val highlightColor = MaterialTheme.colorScheme.primary
     val atLeastTiramisu = Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU
-    val firstVisible = scope.items.indexOfFirst { it.visible }
-    val lastVisible = scope.items.indexOfLast { it.visible }
+    val firstVisible = visibility.indexOfFirst { it }
+    val lastVisible = visibility.indexOfLast { it }
 
     Column(
         modifier = modifier.padding(horizontal = horizontalPadding),
     ) {
-        if (title != null) {
+        if (title != null && firstVisible != -1) {
             Text(
                 text = title,
                 style = folkSectionTitleStyle(),
@@ -99,9 +115,11 @@ fun SegmentedColumn(
             Column(verticalArrangement = Arrangement.Top) {
                 scope.items.forEachIndexed { index, item ->
                     key(item.key) {
+                        val itemVisible = visibility[index]
+                        val visibleNow by rememberUpdatedState(itemVisible)
                         AnimatedVisibility(
-                            visible = item.visible,
-                            modifier = Modifier.zIndex(if (item.visible) 0f else 1f),
+                            visible = itemVisible,
+                            modifier = Modifier.zIndex(if (itemVisible) 0f else -1f),
                             enter = expandVertically(
                                 animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec(),
                                 expandFrom = Alignment.Top,
@@ -134,7 +152,7 @@ fun SegmentedColumn(
                                 bottomTarget
                             }
                             val itemShape = when {
-                                visibleItems.size == 1 && shape != null -> shape
+                                isFirst && isLast && shape != null -> shape
                                 else -> ContinuousCornerShape(
                                     topStart = top,
                                     topEnd = top,
@@ -144,12 +162,14 @@ fun SegmentedColumn(
                             }
                             val isHighlighted = highlightKey != null && item.key?.toString() == highlightKey
                             val focusRequester = remember { FocusRequester() }
+                            val bringIntoViewRequester = remember { BringIntoViewRequester() }
                             var highlightAlpha by remember { mutableStateOf(0f) }
                             val highlightIn = MaterialTheme.motionScheme.defaultEffectsSpec<Float>()
                             val highlightOut = MaterialTheme.motionScheme.slowEffectsSpec<Float>()
 
                             if (isHighlighted) {
                                 LaunchedEffect(Unit) {
+                                    bringIntoViewRequester.bringIntoView()
                                     runCatching { focusRequester.requestFocus() }
                                     delay(600)
                                     animate(
@@ -170,9 +190,25 @@ fun SegmentedColumn(
                                 role = WallpaperSurfaceRole.Group,
                                 modifier = Modifier
                                     .padding(top = if (isFirst) 0.dp else 2.dp)
+                                    .pointerInput(Unit) {
+                                        awaitEachGesture {
+                                            val down = awaitFirstDown(
+                                                requireUnconsumed = false,
+                                                pass = PointerEventPass.Initial,
+                                            )
+                                            if (!visibleNow) {
+                                                down.consume()
+                                                do {
+                                                    val event = awaitPointerEvent(PointerEventPass.Initial)
+                                                    event.changes.forEach { it.consume() }
+                                                } while (event.changes.any { it.pressed })
+                                            }
+                                        }
+                                    }
                                     .then(
                                         if (isHighlighted) {
-                                            Modifier.focusRequester(focusRequester).focusable()
+                                            Modifier.bringIntoViewRequester(bringIntoViewRequester)
+                                                .focusRequester(focusRequester).focusable()
                                         } else {
                                             Modifier
                                         },

@@ -81,6 +81,8 @@ import me.bmax.apatch.ui.component.rememberSystemCropLauncher
 import me.bmax.apatch.ui.component.SearchAppBar
 import me.bmax.apatch.ui.screen.home.getDeviceInfo
 import me.bmax.apatch.ui.screen.settings.ResolvedEntry
+import me.bmax.apatch.util.rememberBoolPref
+import me.bmax.apatch.util.rememberStringPref
 import me.bmax.apatch.ui.screen.settings.SettingCategory
 import me.bmax.apatch.ui.screen.settings.SettingsRegistry
 import me.bmax.apatch.ui.screen.settings.SettingsSearchResults
@@ -318,22 +320,33 @@ fun SettingScreen(navigator: DestinationsNavigator) {
         )
     }
     val visibleCategories = secondaryEntries.mapTo(mutableSetOf(SettingCategory.HUB)) { it.category }
+    val biometricLogin by rememberBoolPref("biometric_login")
+    val localBackup by rememberBoolPref("auto_backup_module")
+    val appTitle by rememberStringPref("app_title", "folkpatch")
+    val navMode by rememberStringPref("nav_mode", "floating")
+    val homeLayout by rememberStringPref("home_layout_style", APApplication.HOME_LAYOUT_STYLE_DEFAULT)
+    val statsTopLayout by rememberStringPref("stats_top_layout", "list")
     val searchableEntries = resolvedEntries.filter { result ->
         isSearchableSetting(
             entry = result.entry,
             availability = availability,
             canAuthenticate = canAuthenticate,
-            biometricLogin = prefs.getBoolean("biometric_login", false),
-            localBackup = prefs.getBoolean("auto_backup_module", false),
+            biometricLogin = biometricLogin,
+            localBackup = localBackup,
             cloudBackup = BackupConfig.isBackupEnabled,
             musicEnabled = MusicConfig.isMusicEnabled,
-            customTitle = prefs.getString("app_title", "folkpatch") == "custom",
+            customTitle = appTitle == "custom",
             predictiveBackSupported = android.os.Build.VERSION.SDK_INT >= 34,
-            floatingNavigation = prefs.getString("nav_mode", "floating") == "floating",
+            floatingNavigation = navMode == "floating",
             navigationGlass = BackgroundConfig.isNavBarGlassEnabled,
             moduleBanners = BackgroundConfig.isBannerEnabled,
             customModuleBanners = BackgroundConfig.isFolkBannerEnabled,
-            homeLayout = prefs.getString("home_layout_style", APApplication.HOME_LAYOUT_STYLE_DEFAULT),
+            homeLayout = homeLayout,
+            statsTopLayout = statsTopLayout,
+            listBadgeHidden = BackgroundConfig.isListWorkingCardModeHidden,
+            gridBadgeHidden = BackgroundConfig.isGridWorkingCardModeHidden,
+            customBackground = BackgroundConfig.isCustomBackgroundEnabled,
+            videoBackground = BackgroundConfig.isVideoBackgroundEnabled,
         )
     }
 

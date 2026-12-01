@@ -47,7 +47,7 @@ fun AppearanceBannerSection(
             )
         }
 
-        if (BackgroundConfig.isBannerEnabled) {
+        group(visible = { BackgroundConfig.isBannerEnabled }) {
             item(key = "appearance_folk_banner") {
                 SegmentedSwitchItem(
                     icon = Icons.Outlined.Image,
@@ -61,7 +61,7 @@ fun AppearanceBannerSection(
                 )
             }
 
-            if (BackgroundConfig.isFolkBannerEnabled) {
+            group(visible = { BackgroundConfig.isFolkBannerEnabled }) {
                 item(key = "appearance_banner_api_mode") {
                     SegmentedSwitchItem(
                         icon = Icons.Outlined.Api,
@@ -75,7 +75,7 @@ fun AppearanceBannerSection(
                     )
                 }
 
-                if (BackgroundConfig.isBannerApiModeEnabled) {
+                group(visible = { BackgroundConfig.isBannerApiModeEnabled }) {
                     item(key = "appearance_banner_api_source") {
                         val showBannerApiConfigDialog = remember { mutableStateOf(false) }
                         val apiSourceSummary = if (BackgroundConfig.bannerApiSource.isNotBlank()) {
@@ -139,7 +139,7 @@ fun AppearanceBannerSection(
                 )
             }
 
-            if (BackgroundConfig.isBannerCustomOpacityEnabled) {
+            group(visible = { BackgroundConfig.isBannerCustomOpacityEnabled }) {
                 item(key = "appearance_banner_opacity_slider") {
                     SegmentedSliderItem(
                         title = stringResource(id = R.string.settings_banner_opacity),

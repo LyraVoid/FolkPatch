@@ -148,30 +148,26 @@ internal fun HomeDisplaySettingsSection(
 }
 
 @Composable
-fun BehaviorSettingsContent(
+internal fun BehaviorSettingsContent(
     kPatchReady: Boolean,
     aPatchReady: Boolean,
     flat: Boolean = false,
     highlightKey: String? = null,
 ) {
     val prefs = APApplication.sharedPreferences
+    var badgeExpanded by remember { mutableStateOf(false) }
     SegmentedSection(title = stringResource(R.string.settings_section_behavior_actions)) {
         SegmentedColumn(flat = flat, highlightKey = highlightKey) {
             item(key = "behavior_badge_count", visible = kPatchReady) {
-                var enableSuperUserBadge by remember { mutableStateOf(prefs.getBoolean("badge_superuser", true)) }
-                var enableApmBadge by remember { mutableStateOf(prefs.getBoolean("badge_apm", true)) }
-                var enableKernelBadge by remember { mutableStateOf(prefs.getBoolean("badge_kernel", true)) }
-                var expanded by remember { mutableStateOf(false) }
                 val rotationState by animateFloatAsState(
-                    targetValue = if (expanded) 180f else 0f,
-                    label = "ArrowRotation"
+                    targetValue = if (badgeExpanded) 180f else 0f,
+                    label = "ArrowRotation",
                 )
-
                 SegmentedPreferenceItem(
                     icon = Icons.Outlined.Badge,
                     title = stringResource(id = R.string.enable_badge_count),
                     summary = stringResource(id = R.string.enable_badge_count_summary),
-                    onClick = { expanded = !expanded },
+                    onClick = { badgeExpanded = !badgeExpanded },
                     trailing = {
                         Icon(
                             imageVector = Icons.Outlined.KeyboardArrowDown,
@@ -183,33 +179,39 @@ fun BehaviorSettingsContent(
                         )
                     },
                 )
-
-                if (expanded) {
-                    SegmentedCheckboxItem(
-                        title = stringResource(id = R.string.badge_superuser),
-                        checked = enableSuperUserBadge,
-                        onCheckedChange = {
-                            enableSuperUserBadge = it
-                            prefs.edit().putBoolean("badge_superuser", it).apply()
-                        },
-                    )
-                    SegmentedCheckboxItem(
-                        title = stringResource(id = R.string.badge_apm),
-                        checked = enableApmBadge,
-                        onCheckedChange = {
-                            enableApmBadge = it
-                            prefs.edit().putBoolean("badge_apm", it).apply()
-                        },
-                    )
-                    SegmentedCheckboxItem(
-                        title = stringResource(id = R.string.badge_kernel),
-                        checked = enableKernelBadge,
-                        onCheckedChange = {
-                            enableKernelBadge = it
-                            prefs.edit().putBoolean("badge_kernel", it).apply()
-                        },
-                    )
-                }
+            }
+            item(key = "behavior_badge_superuser", visible = { kPatchReady && badgeExpanded }) {
+                var enableSuperUserBadge by remember { mutableStateOf(prefs.getBoolean("badge_superuser", true)) }
+                SegmentedCheckboxItem(
+                    title = stringResource(id = R.string.badge_superuser),
+                    checked = enableSuperUserBadge,
+                    onCheckedChange = {
+                        enableSuperUserBadge = it
+                        prefs.edit().putBoolean("badge_superuser", it).apply()
+                    },
+                )
+            }
+            item(key = "behavior_badge_apm", visible = { kPatchReady && badgeExpanded }) {
+                var enableApmBadge by remember { mutableStateOf(prefs.getBoolean("badge_apm", true)) }
+                SegmentedCheckboxItem(
+                    title = stringResource(id = R.string.badge_apm),
+                    checked = enableApmBadge,
+                    onCheckedChange = {
+                        enableApmBadge = it
+                        prefs.edit().putBoolean("badge_apm", it).apply()
+                    },
+                )
+            }
+            item(key = "behavior_badge_kernel", visible = { kPatchReady && badgeExpanded }) {
+                var enableKernelBadge by remember { mutableStateOf(prefs.getBoolean("badge_kernel", true)) }
+                SegmentedCheckboxItem(
+                    title = stringResource(id = R.string.badge_kernel),
+                    checked = enableKernelBadge,
+                    onCheckedChange = {
+                        enableKernelBadge = it
+                        prefs.edit().putBoolean("badge_kernel", it).apply()
+                    },
+                )
             }
             item(key = "behavior_install_confirm", visible = aPatchReady) {
                 var installConfirm by remember { mutableStateOf(prefs.getBoolean("apm_install_confirm_enabled", true)) }
