@@ -55,4 +55,12 @@
     <string name="theme_store_download_complete_message">\"%1$s\" готова в разделе «Мои темы»</string>
     <string name="theme_store_go_my_themes">Перейти в «Мои темы»</string>
     <string name="my_themes_refresh">Обновить</string>
+
+    <string name="plugin_search_hint">Поиск плагинов</string>
+    <string name="plugin_dependencies">Требуется</string>
+    <string name="plugin_config_reset">Сбросить</string>
+    <string name="plugin_config_unset">Не задано</string>
+    <string name="plugin_save">Сохранить</string>
+    <string name="plugin_store_no_matches">Нет подходящих плагинов</string>
+    <string name="plugin_store_empty">Пока нечего устанавливать</string>
 </resources>

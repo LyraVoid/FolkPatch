@@ -468,7 +468,6 @@ KernelPatch 須用 boot 之像以補。
     <string name="plugin_empty">未有裝之外掛</string>
     <string name="plugin_empty_hint">置 main.lua 於 /data/adb/plugins/&lt;id&gt;/ 之下，乃得一外掛。</string>
     <string name="plugin_load_failed">載諸外掛而敗</string>
-    <string name="plugin_manage_summary">掌 APD Lua 之外掛</string>
     <string name="plugin_install">裝外掛</string>
     <string name="plugin_install_success">外掛已裝</string>
     <string name="plugin_install_failed">裝外掛不成</string>
@@ -487,11 +486,6 @@ KernelPatch 須用 boot 之像以補。
     <string name="plugin_config_saved">所設已存</string>
     <string name="plugin_log_title">行之所出</string>
     <string name="plugin_log_empty">尚未有行之籍</string>
-    <string name="plugin_log_page_title">外掛之籍</string>
-    <string name="plugin_log_all_empty">尚未有外掛出籍</string>
-    <string name="plugin_log_clear">清籍</string>
-    <string name="plugin_log_cleared">籍已清</string>
-    <string name="plugin_log_export">出籍</string>
 
     <string name="home_dialog_uninstall_title">卸去</string>
     

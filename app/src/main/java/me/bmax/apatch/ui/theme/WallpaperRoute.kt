@@ -24,7 +24,6 @@ import com.ramcosta.composedestinations.generated.destinations.OnlineModuleScree
 import com.ramcosta.composedestinations.generated.destinations.OnlinePluginScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.OnlineScriptScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.PatchesDestination
-import com.ramcosta.composedestinations.generated.destinations.PluginLogScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.PluginScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.RepoModuleDetailScreenDestination
 import com.ramcosta.composedestinations.generated.destinations.ScriptExecutionLogScreenDestination
@@ -89,7 +88,6 @@ private fun String.wallpaperOwnerRoute(): String? = when (this) {
     MultimediaSettingsScreenDestination.route,
     MyThemesScreenDestination.route,
     PluginScreenDestination.route,
-    PluginLogScreenDestination.route,
     OnlinePluginScreenDestination.route,
     SecuritySettingsScreenDestination.route,
     ShizukuLogScreenDestination.route,

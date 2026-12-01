@@ -465,7 +465,6 @@ KernelPatch 需要修補 boot 映像檔。
     <string name="plugin_empty">尚未安裝外掛</string>
     <string name="plugin_empty_hint">將 main.lua 放到 /data/adb/plugins/&lt;id&gt;/ 即可新增外掛。</string>
     <string name="plugin_load_failed">外掛載入失敗</string>
-    <string name="plugin_manage_summary">管理輕量級 Lua 外掛</string>
     <string name="plugin_install">安裝外掛</string>
     <string name="plugin_install_success">外掛安裝成功</string>
     <string name="plugin_install_failed">外掛安裝失敗</string>
@@ -484,11 +483,6 @@ KernelPatch 需要修補 boot 映像檔。
     <string name="plugin_config_saved">設定已儲存</string>
     <string name="plugin_log_title">執行輸出</string>
     <string name="plugin_log_empty">暫無執行日誌</string>
-    <string name="plugin_log_page_title">外掛日誌</string>
-    <string name="plugin_log_all_empty">所有外掛均暫無日誌</string>
-    <string name="plugin_log_clear">清除日誌</string>
-    <string name="plugin_log_cleared">日誌已清除</string>
-    <string name="plugin_log_export">匯出日誌</string>
 
     <string name="home_dialog_uninstall_title">解除安裝</string>
     <string name="home_dialog_uninstall_ap_only">僅移除系統修補</string>

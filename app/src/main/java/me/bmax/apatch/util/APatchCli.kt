@@ -400,27 +400,32 @@ fun undoUninstallModule(id: String): Boolean {
     return result
 }
 
-fun listPlugins(): String = runCatching {
-    val shell = getRootShell()
-    shell.newJob().add("${APApplication.APD_PATH} plugin list").to(ArrayList(), null).exec().out
-        .joinToString("\n")
-}.getOrElse { e ->
-    Log.e(TAG, "listPlugins failed: ${e.message}")
-    ""
+class PluginCommandException(val code: Int, message: String) : Exception(message)
+
+fun pluginCommand(vararg arguments: String): String {
+    val command = (listOf(APApplication.APD_PATH, "plugin") + arguments).joinToString(" ") {
+        "'" + it.replace("'", "'\"'\"'") + "'"
+    }
+    val result = rootShellForResult(command)
+    if (!result.isSuccess) {
+        throw PluginCommandException(
+            result.code,
+            result.err.joinToString("\n").trim().ifBlank { "Plugin command failed (${result.code})" },
+        )
+    }
+    return result.out.joinToString("\n")
 }
 
+fun listPlugins(): String = pluginCommand("list")
+
 fun setPluginState(id: String, enable: Boolean): Boolean {
-    val cmd = if (enable) "plugin enable $id" else "plugin disable $id"
-    val result = execApd(cmd, true)
-    Log.i(TAG, "$cmd result: $result")
-    return result
+    pluginCommand(if (enable) "enable" else "disable", id)
+    return true
 }
 
 fun runPluginCallback(id: String, function: String): Boolean {
-    val cmd = "plugin run $id $function"
-    val result = execApd(cmd, true)
-    Log.i(TAG, "run plugin $id $function result: $result")
-    return result
+    pluginCommand("run", id, function)
+    return true
 }
 
 /**
@@ -428,62 +433,41 @@ fun runPluginCallback(id: String, function: String): Boolean {
  * Returns a pair of (success, output).
  */
 fun runPluginCallbackWithOutput(id: String, function: String): Pair<Boolean, String> {
-    val cmd = "${APApplication.APD_PATH} plugin run $id $function"
-    return runCatching {
-        val result = rootShellForResult(cmd)
-        val output = result.out.joinToString("\n").trim()
-        val success = result.isSuccess
-        Log.i(TAG, "run plugin $id $function success=$success output_len=${output.length}")
-        success to output
-    }.getOrElse { e ->
-        Log.e(TAG, "runPluginCallbackWithOutput failed: ${e.message}")
-        false to ""
-    }
+    return true to pluginCommand("run", id, function)
 }
 
 fun installPlugin(zipPath: String): Boolean {
-    val cmd = "plugin install $zipPath"
-    val result = execApd(cmd, true)
-    Log.i(TAG, "install plugin $zipPath result: $result")
-    return result
+    pluginCommand("install", zipPath)
+    return true
 }
 
 fun uninstallPlugin(id: String): Boolean {
-    val cmd = "plugin uninstall $id"
-    val result = execApd(cmd, true)
-    Log.i(TAG, "uninstall plugin $id result: $result")
-    return result
+    pluginCommand("uninstall", id)
+    return true
 }
 
 fun getPluginConfig(id: String, key: String): String {
-    val cmd = "${APApplication.APD_PATH} plugin config --id $id get $key"
-    return runCatching {
-        rootShellForResult(cmd).out.joinToString("\n").trim()
-    }.getOrElse { e ->
-        Log.e(TAG, "getPluginConfig failed: ${e.message}")
-        ""
-    }
+    return pluginCommand("config", "--id", id, "get", key).trimEnd('\n')
 }
 
 fun setPluginConfig(id: String, key: String, value: String): Boolean {
-    // Escape single quotes for safe shell passing.
-    val escaped = value.replace("'", "'\\''")
-    val cmd = "plugin config --id $id set $key '$escaped'"
-    val result = execApd(cmd, true)
-    Log.i(TAG, "setPluginConfig $id $key result: $result")
-    return result
+    pluginCommand("config", "--id", id, "set", key, value)
+    return true
+}
+
+fun deletePluginConfig(id: String, key: String) {
+    pluginCommand("config", "--id", id, "delete", key)
+}
+
+fun listPluginConfig(id: String): Map<String, String> {
+    val values = org.json.JSONObject(pluginCommand("config", "--id", id, "list", "--json"))
+    return values.keys().asSequence().associateWith { values.optString(it) }
 }
 
 fun runPluginAction(id: String): Boolean = runPluginCallback(id, "action")
 
 fun getPluginLog(id: String): String {
-    val cmd = "${APApplication.APD_PATH} plugin log $id"
-    return runCatching {
-        rootShellForResult(cmd).out.joinToString("\n").trim()
-    }.getOrElse { e ->
-        Log.e(TAG, "getPluginLog failed: ${e.message}")
-        ""
-    }
+    return pluginCommand("log", id)
 }
 
 fun installModule(

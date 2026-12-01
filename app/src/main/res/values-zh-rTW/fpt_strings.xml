@@ -55,4 +55,12 @@
     <string name="theme_store_download_complete_message">「%1$s」已就緒，可在我的主題中查看</string>
     <string name="theme_store_go_my_themes">前往我的主題</string>
     <string name="my_themes_refresh">重新整理</string>
+
+    <string name="plugin_search_hint">搜尋外掛</string>
+    <string name="plugin_dependencies">需要</string>
+    <string name="plugin_config_reset">回復預設</string>
+    <string name="plugin_config_unset">未設定</string>
+    <string name="plugin_save">儲存設定</string>
+    <string name="plugin_store_no_matches">沒有符合的外掛</string>
+    <string name="plugin_store_empty">目前沒有可安裝的外掛</string>
 </resources>

@@ -465,7 +465,6 @@ Dưới đây là một số nguyên nhân có thể gây ra thất bại xác t
     <string name="plugin_empty">Chưa cài đặt plugin</string>
     <string name="plugin_empty_hint">Đặt main.lua vào /data/adb/plugins/&lt;id&gt;/ để thêm plugin.</string>
     <string name="plugin_load_failed">Không thể tải plugin</string>
-    <string name="plugin_manage_summary">Quản lý plugin Lua nhẹ</string>
     <string name="plugin_install">Cài đặt plugin</string>
     <string name="plugin_install_success">Đã cài đặt plugin</string>
     <string name="plugin_install_failed">Cài đặt plugin thất bại</string>
@@ -484,11 +483,6 @@ Dưới đây là một số nguyên nhân có thể gây ra thất bại xác t
     <string name="plugin_config_saved">Đã lưu cấu hình</string>
     <string name="plugin_log_title">Kết quả thực thi</string>
     <string name="plugin_log_empty">Chưa có nhật ký thực thi</string>
-    <string name="plugin_log_page_title">Nhật ký Plugin</string>
-    <string name="plugin_log_all_empty">Chưa có plugin nào tạo nhật ký</string>
-    <string name="plugin_log_clear">Xóa nhật ký</string>
-    <string name="plugin_log_cleared">Đã xóa nhật ký</string>
-    <string name="plugin_log_export">Xuất nhật ký</string>
 
     <string name="home_dialog_uninstall_title">Gỡ cài đặt</string>
     

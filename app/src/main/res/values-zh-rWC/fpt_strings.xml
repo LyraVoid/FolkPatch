@@ -55,4 +55,12 @@
     <string name="theme_store_download_complete_message">「%1$s」已就绪，可于吾之道韵中观之</string>
     <string name="theme_store_go_my_themes">往吾之道韵</string>
     <string name="my_themes_refresh">刷新</string>
+
+    <string name="plugin_search_hint">搜寻法宝</string>
+    <string name="plugin_dependencies">需</string>
+    <string name="plugin_config_reset">归元</string>
+    <string name="plugin_config_unset">未定</string>
+    <string name="plugin_save">铭刻</string>
+    <string name="plugin_store_no_matches">无契合之法宝</string>
+    <string name="plugin_store_empty">此刻无法宝可铭刻</string>
 </resources>

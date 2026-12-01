@@ -8,6 +8,12 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import kotlinx.coroutines.CancellationException
+import me.bmax.apatch.R
+import me.bmax.apatch.util.installPlugin
+import okhttp3.Request
+import java.io.File
 import me.bmax.apatch.apApp
 import me.bmax.apatch.util.FolkApiClient
 import org.json.JSONArray
@@ -52,7 +58,45 @@ class OnlinePluginViewModel : ViewModel() {
     var errorMessage by mutableStateOf<String?>(null)
         private set
 
+    var installing by mutableStateOf<Set<String>>(emptySet())
+        private set
+    var notice by mutableStateOf<String?>(null)
+        private set
+    var hasLoaded by mutableStateOf(false)
+        private set
+
+    fun clearNotice() { notice = null }
+
+    fun install(plugin: OnlinePlugin) {
+        if (plugin.url in installing) return
+        installing = installing + plugin.url
+        viewModelScope.launch {
+            try {
+                withContext(Dispatchers.IO) {
+                    val file = File.createTempFile("online-plugin-", ".zip", apApp.cacheDir)
+                    try {
+                        apApp.okhttpClient.newCall(Request.Builder().url(plugin.url).build()).execute().use { response ->
+                            check(response.isSuccessful) { "HTTP ${response.code}" }
+                            response.body.byteStream().use { input -> file.outputStream().use { input.copyTo(it) } }
+                        }
+                        installPlugin(file.absolutePath)
+                    } finally {
+                        file.delete()
+                    }
+                }
+                notice = apApp.getString(R.string.plugin_install_success)
+            } catch (error: CancellationException) {
+                throw error
+            } catch (error: Exception) {
+                notice = "${apApp.getString(R.string.plugin_install_failed)}: ${error.message}"
+            } finally {
+                installing = installing - plugin.url
+            }
+        }
+    }
+
     fun fetchPlugins() {
+        if (isRefreshing) return
         viewModelScope.launch(Dispatchers.IO) {
             isRefreshing = true
             errorMessage = null
@@ -98,6 +142,7 @@ class OnlinePluginViewModel : ViewModel() {
                     }
                     allPlugins = list
                     onSearchQueryChange(searchQuery)
+                    hasLoaded = true
                 } else {
                     val exception = result.exceptionOrNull()
                     Log.e(TAG, "Failed to fetch plugins: ${exception?.message}")

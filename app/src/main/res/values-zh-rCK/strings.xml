@@ -457,7 +457,6 @@ KernelPatch 这道菜需要用 boot 主料来烹饪。
     <string name="plugin_empty">菜单上还没有插件</string>
     <string name="plugin_empty_hint">将 main.lua 放入 /data/adb/plugins/&lt;id&gt;/ 即可上架新菜。</string>
     <string name="plugin_load_failed">菜单加载失败</string>
-    <string name="plugin_manage_summary">管理轻量 Lua 调味插件</string>
     <string name="plugin_install">上架插件</string>
     <string name="plugin_install_success">插件已上架</string>
     <string name="plugin_install_failed">插件上架失败</string>
@@ -476,11 +475,6 @@ KernelPatch 这道菜需要用 boot 主料来烹饪。
     <string name="plugin_config_saved">调味完成</string>
     <string name="plugin_log_title">烹饪日志</string>
     <string name="plugin_log_empty">暂无烹饪记录</string>
-    <string name="plugin_log_page_title">插件日志</string>
-    <string name="plugin_log_all_empty">所有插件都还没开过火</string>
-    <string name="plugin_log_clear">清空日志</string>
-    <string name="plugin_log_cleared">日志已清空</string>
-    <string name="plugin_log_export">导出日志</string>
 
     <string name="home_dialog_uninstall_title">撤下菜品</string>
 

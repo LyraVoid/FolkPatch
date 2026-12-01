@@ -474,7 +474,6 @@ Aqui estão algumas possíveis razões para a falha de autenticação—verifiqu
     <string name="plugin_empty">Nenhum plugin instalado</string>
     <string name="plugin_empty_hint">Coloque um main.lua em /data/adb/plugins/&lt;id&gt;/ para adicionar um.</string>
     <string name="plugin_load_failed">Falha ao carregar plugins</string>
-    <string name="plugin_manage_summary">Gerenciar plugins Lua leves</string>
     <string name="plugin_install">Instalar plugin</string>
     <string name="plugin_install_success">Plugin instalado</string>
     <string name="plugin_install_failed">Falha na instalação do plugin</string>
@@ -493,11 +492,6 @@ Aqui estão algumas possíveis razões para a falha de autenticação—verifiqu
     <string name="plugin_config_saved">Configuração salva</string>
     <string name="plugin_log_title">Saída da Execução</string>
     <string name="plugin_log_empty">Ainda sem registro de execução</string>
-    <string name="plugin_log_page_title">Registros de Plugins</string>
-    <string name="plugin_log_all_empty">Nenhum plugin gerou registros ainda</string>
-    <string name="plugin_log_clear">Limpar registros</string>
-    <string name="plugin_log_cleared">Registros limpos</string>
-    <string name="plugin_log_export">Exportar registros</string>
 
     <string name="home_dialog_uninstall_title">Desinstalar</string>
     

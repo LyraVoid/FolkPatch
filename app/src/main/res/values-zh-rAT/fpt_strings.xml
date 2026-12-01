@@ -55,4 +55,12 @@
     <string name="theme_store_download_complete_message">「%1$s」已降临，可于我的圣域中查阅</string>
     <string name="theme_store_go_my_themes">前往我的圣域</string>
     <string name="my_themes_refresh">更新神谕</string>
+
+    <string name="plugin_search_hint">搜寻圣符</string>
+    <string name="plugin_dependencies">需</string>
+    <string name="plugin_config_reset">归元</string>
+    <string name="plugin_config_unset">未蒙启示</string>
+    <string name="plugin_save">铭刻</string>
+    <string name="plugin_store_no_matches">无契合之圣符</string>
+    <string name="plugin_store_empty">此刻无圣符可铭刻</string>
 </resources>

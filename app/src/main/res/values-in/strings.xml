@@ -468,7 +468,6 @@ Berikut adalah beberapa kemungkinan penyebab kegagalan autentikasi—silakan cek
     <string name="plugin_empty">Belum ada plugin terpasang</string>
     <string name="plugin_empty_hint">Letakkan main.lua di /data/adb/plugins/&lt;id&gt;/ untuk menambahnya.</string>
     <string name="plugin_load_failed">Gagal memuat plugin</string>
-    <string name="plugin_manage_summary">Kelola plugin Lua ringan</string>
     <string name="plugin_install">Pasang plugin</string>
     <string name="plugin_install_success">Plugin terpasang</string>
     <string name="plugin_install_failed">Pemasangan plugin gagal</string>
@@ -487,11 +486,6 @@ Berikut adalah beberapa kemungkinan penyebab kegagalan autentikasi—silakan cek
     <string name="plugin_config_saved">Konfigurasi disimpan</string>
     <string name="plugin_log_title">Keluaran Eksekusi</string>
     <string name="plugin_log_empty">Belum ada log eksekusi</string>
-    <string name="plugin_log_page_title">Log Plugin</string>
-    <string name="plugin_log_all_empty">Belum ada plugin yang menghasilkan log</string>
-    <string name="plugin_log_clear">Bersihkan log</string>
-    <string name="plugin_log_cleared">Log dibersihkan</string>
-    <string name="plugin_log_export">Ekspor log</string>
 
     <string name="home_dialog_uninstall_title">Hapus Instalasi</string>
 

@@ -55,4 +55,12 @@
     <string name="theme_store_download_complete_message">\"%1$s\"이(가) 내 테마에 준비되었습니다</string>
     <string name="theme_store_go_my_themes">내 테마로 이동</string>
     <string name="my_themes_refresh">새로 고침</string>
+
+    <string name="plugin_search_hint">플러그인 검색</string>
+    <string name="plugin_dependencies">필요</string>
+    <string name="plugin_config_reset">초기화</string>
+    <string name="plugin_config_unset">설정 안 됨</string>
+    <string name="plugin_save">저장</string>
+    <string name="plugin_store_no_matches">일치하는 플러그인이 없습니다</string>
+    <string name="plugin_store_empty">지금 설치할 항목이 없습니다</string>
 </resources>

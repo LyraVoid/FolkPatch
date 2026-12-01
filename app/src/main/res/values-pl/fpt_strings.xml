@@ -55,4 +55,12 @@
     <string name="theme_store_download_complete_message">\"%1$s\" jest gotowy w Moich motywach</string>
     <string name="theme_store_go_my_themes">Przejdź do Moich motywów</string>
     <string name="my_themes_refresh">Odśwież</string>
+
+    <string name="plugin_search_hint">Szukaj wtyczek</string>
+    <string name="plugin_dependencies">Wymaga</string>
+    <string name="plugin_config_reset">Przywróć domyślne</string>
+    <string name="plugin_config_unset">Nie ustawiono</string>
+    <string name="plugin_save">Zapisz</string>
+    <string name="plugin_store_no_matches">Brak pasujących wtyczek</string>
+    <string name="plugin_store_empty">Na razie nie ma nic do zainstalowania</string>
 </resources>

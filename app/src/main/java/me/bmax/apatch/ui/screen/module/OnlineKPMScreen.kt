@@ -11,21 +11,16 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.foundation.lazy.grid.rememberLazyGridState
 import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBarDefaults
-import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.ramcosta.composedestinations.annotation.Destination
 import com.ramcosta.composedestinations.annotation.RootGraph
@@ -33,9 +28,7 @@ import com.ramcosta.composedestinations.navigation.DestinationsNavigator
 import me.bmax.apatch.R
 import me.bmax.apatch.ui.component.folk.FolkLoadingIndicator
 import me.bmax.apatch.ui.component.OnlineModuleCard
-import me.bmax.apatch.ui.component.SearchAppBar
-import me.bmax.apatch.ui.component.folk.FolkScaffold
-import me.bmax.apatch.ui.component.rememberSearchAppBarScrollBehavior
+import me.bmax.apatch.ui.component.OnlineDownloadScaffold
 import me.bmax.apatch.ui.viewmodel.OnlineKPMViewModel
 import me.bmax.apatch.util.download
 import me.bmax.apatch.util.ui.showToast
@@ -50,11 +43,6 @@ import androidx.compose.material.icons.Icons
 fun OnlineKPMScreen(navigator: DestinationsNavigator) {
     val viewModel = viewModel<OnlineKPMViewModel>()
     val context = LocalContext.current
-    val topAppBarScrollBehavior =
-        TopAppBarDefaults.exitUntilCollapsedScrollBehavior(rememberTopAppBarState())
-    val searchBarScrollBehavior = rememberSearchAppBarScrollBehavior(topAppBarScrollBehavior)
-    val moduleGridState = rememberLazyGridState()
-    val searchGridState = rememberLazyGridState()
 
     LaunchedEffect(Unit) {
         if (viewModel.modules.isEmpty()) {
@@ -62,49 +50,13 @@ fun OnlineKPMScreen(navigator: DestinationsNavigator) {
         }
     }
 
-    FolkScaffold(
-        topBar = {
-            SearchAppBar(
-                largeTitle = true,
-                collapsibleSearch = true,
-                scrollBehavior = searchBarScrollBehavior,
-                title = { Text(stringResource(R.string.online_kpm_title)) },
-                searchText = viewModel.searchQuery,
-                onSearchTextChange = viewModel::onSearchQueryChange,
-                onClearClick = { viewModel.onSearchQueryChange("") },
-                onBackClick = { navigator.popBackStack() },
-                defaultContent = { bottomPadding, _ ->
-                    OnlineKPMContent(
-                        viewModel = viewModel,
-                        context = context,
-                        state = searchGridState,
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(bottom = bottomPadding),
-                    )
-                },
-                searchContent = { bottomPadding, _ ->
-                    OnlineKPMContent(
-                        viewModel = viewModel,
-                        context = context,
-                        state = searchGridState,
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .padding(bottom = bottomPadding),
-                    )
-                },
-            )
-        }
-    ) { innerPadding ->
-        OnlineKPMContent(
-            viewModel = viewModel,
-            context = context,
-            state = moduleGridState,
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding)
-                .nestedScroll(searchBarScrollBehavior.nestedScrollConnection),
-        )
+    OnlineDownloadScaffold(
+        title = stringResource(R.string.online_kpm_title),
+        query = viewModel.searchQuery,
+        onQueryChange = viewModel::onSearchQueryChange,
+        onBack = { navigator.popBackStack() },
+    ) { state, modifier, _, _ ->
+        OnlineKPMContent(viewModel, context, state, modifier)
     }
 }
 

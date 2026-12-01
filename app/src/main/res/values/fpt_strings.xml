@@ -55,4 +55,12 @@
     <string name="theme_store_download_complete_message">\"%1$s\" is ready in My themes</string>
     <string name="theme_store_go_my_themes">Go to My themes</string>
     <string name="my_themes_refresh">Refresh</string>
+
+    <string name="plugin_search_hint">Search plugins</string>
+    <string name="plugin_dependencies">Requires</string>
+    <string name="plugin_config_reset">Reset</string>
+    <string name="plugin_config_unset">Not set</string>
+    <string name="plugin_save">Save configuration</string>
+    <string name="plugin_store_no_matches">No matching plugins</string>
+    <string name="plugin_store_empty">Nothing to install right now</string>
 </resources>

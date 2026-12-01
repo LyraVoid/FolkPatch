@@ -429,7 +429,6 @@ Kontynuować mimo to?</string>
     <string name="plugin_empty">Brak zainstalowanych wtyczek</string>
     <string name="plugin_empty_hint">Umieść main.lua w /data/adb/plugins/&lt;id&gt;/ aby dodać wtyczkę.</string>
     <string name="plugin_load_failed">Nie udało się załadować wtyczek</string>
-    <string name="plugin_manage_summary">Zarządzaj lekkimi wtyczkami Lua</string>
     <string name="plugin_install">Zainstaluj wtyczkę</string>
     <string name="plugin_install_success">Wtyczka zainstalowana</string>
     <string name="plugin_install_failed">Instalacja wtyczki nie powiodła się</string>
@@ -448,11 +447,6 @@ Kontynuować mimo to?</string>
     <string name="plugin_config_saved">Konfiguracja zapisana</string>
     <string name="plugin_log_title">Dane wyjściowe</string>
     <string name="plugin_log_empty">Brak dziennika wykonania</string>
-    <string name="plugin_log_page_title">Dzienniki wtyczek</string>
-    <string name="plugin_log_all_empty">Żadna wtyczka nie wygenerowała jeszcze dziennika</string>
-    <string name="plugin_log_clear">Wyczyść dzienniki</string>
-    <string name="plugin_log_cleared">Dzienniki wyczyszczone</string>
-    <string name="plugin_log_export">Eksportuj dzienniki</string>
 
     <string name="home_dialog_uninstall_title">Odinstaluj</string>
     <string name="home_dialog_uninstall_ap_only">Odinstaluj tylko łatkę</string>

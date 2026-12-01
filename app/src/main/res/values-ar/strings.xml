@@ -468,7 +468,6 @@
     <string name="plugin_empty">لا توجد مكونات إضافية مثبتة</string>
     <string name="plugin_empty_hint">ضع main.lua في /data/adb/plugins/&lt;id&gt;/ لإضافة مكوّن.</string>
     <string name="plugin_load_failed">فشل تحميل المكونات الإضافية</string>
-    <string name="plugin_manage_summary">إدارة مكونات Lua خفيفة الوزن</string>
     <string name="plugin_install">تثبيت المكوّن</string>
     <string name="plugin_install_success">تم تثبيت المكوّن</string>
     <string name="plugin_install_failed">فشل تثبيت المكوّن</string>
@@ -487,11 +486,6 @@
     <string name="plugin_config_saved">تم حفظ الإعدادات</string>
     <string name="plugin_log_title">مخرجات التنفيذ</string>
     <string name="plugin_log_empty">لا توجد سجلات تنفيذ بعد</string>
-    <string name="plugin_log_page_title">سجلات المكونات</string>
-    <string name="plugin_log_all_empty">لم تُنتج أي مكونات سجلات بعد</string>
-    <string name="plugin_log_clear">مسح السجلات</string>
-    <string name="plugin_log_cleared">تم مسح السجلات</string>
-    <string name="plugin_log_export">تصدير السجلات</string>
 
     <string name="home_dialog_uninstall_title">إلغاء التثبيت</string>
     

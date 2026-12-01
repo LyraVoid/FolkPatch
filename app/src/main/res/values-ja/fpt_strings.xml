@@ -55,4 +55,12 @@
     <string name="theme_store_download_complete_message">\"%1$s\" がマイテーマで利用可能になりました</string>
     <string name="theme_store_go_my_themes">マイテーマへ移動</string>
     <string name="my_themes_refresh">更新</string>
+
+    <string name="plugin_search_hint">プラグインを検索</string>
+    <string name="plugin_dependencies">必要</string>
+    <string name="plugin_config_reset">初期化</string>
+    <string name="plugin_config_unset">未設定</string>
+    <string name="plugin_save">保存</string>
+    <string name="plugin_store_no_matches">一致するプラグインがありません</string>
+    <string name="plugin_store_empty">今インストールできるものはありません</string>
 </resources>

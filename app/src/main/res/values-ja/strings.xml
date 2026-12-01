@@ -418,7 +418,6 @@ KernelPatch は boot イメージをパッチする必要があります。
     <string name="plugin_empty">プラグインはインストールされていません</string>
     <string name="plugin_empty_hint">/data/adb/plugins/&lt;id&gt;/ に main.lua を配置すると追加できます。</string>
     <string name="plugin_load_failed">プラグインの読み込みに失敗しました</string>
-    <string name="plugin_manage_summary">軽量 Lua プラグインを管理</string>
     <string name="plugin_install">プラグインをインストール</string>
     <string name="plugin_install_success">プラグインをインストールしました</string>
     <string name="plugin_install_failed">プラグインのインストールに失敗</string>
@@ -437,11 +436,6 @@ KernelPatch は boot イメージをパッチする必要があります。
     <string name="plugin_config_saved">設定を保存しました</string>
     <string name="plugin_log_title">実行出力</string>
     <string name="plugin_log_empty">実行ログはまだありません</string>
-    <string name="plugin_log_page_title">プラグインログ</string>
-    <string name="plugin_log_all_empty">プラグインはまだログを出力していません</string>
-    <string name="plugin_log_clear">ログをクリア</string>
-    <string name="plugin_log_cleared">ログをクリアしました</string>
-    <string name="plugin_log_export">ログをエクスポート</string>
 
     <string name="home_dialog_uninstall_title">アンインストール</string>
     <string name="home_dialog_uninstall_ap_only">パッチのアンインストールのみ</string>

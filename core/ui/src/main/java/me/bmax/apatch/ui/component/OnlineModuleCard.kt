@@ -13,6 +13,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.FilledTonalIconButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
@@ -41,6 +42,7 @@ fun OnlineModuleCard(
     downloadContentDescription: String,
     onDownload: () -> Unit,
     onClick: (() -> Unit)? = null,
+    downloading: Boolean = false,
 ) {
     val wallpaper = LocalFolkWallpaperTokens.current
     if (onClick != null) {
@@ -57,6 +59,7 @@ fun OnlineModuleCard(
                 capabilityLabel = capabilityLabel,
                 downloadContentDescription = downloadContentDescription,
                 onDownload = onDownload,
+                downloading = downloading,
             )
         }
     } else {
@@ -69,6 +72,7 @@ fun OnlineModuleCard(
             capabilityLabel = capabilityLabel,
             downloadContentDescription = downloadContentDescription,
             onDownload = onDownload,
+            downloading = downloading,
         )
     }
 }
@@ -83,6 +87,7 @@ private fun OnlineModuleCardContent(
     capabilityLabel: String? = null,
     downloadContentDescription: String,
     onDownload: () -> Unit,
+    downloading: Boolean,
 ) {
     val wallpaper = LocalFolkWallpaperTokens.current
     Card(
@@ -140,9 +145,11 @@ private fun OnlineModuleCardContent(
 
                 FilledTonalIconButton(
                     onClick = onDownload,
+                    enabled = !downloading,
                     modifier = Modifier.size(48.dp),
                 ) {
-                    Icon(
+                    if (downloading) CircularProgressIndicator(Modifier.size(20.dp), strokeWidth = 2.dp)
+                    else Icon(
                         imageVector = Icons.Outlined.Download,
                         contentDescription = downloadContentDescription,
                     )

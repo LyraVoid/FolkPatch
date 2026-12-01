@@ -467,7 +467,6 @@
     <string name="plugin_empty">尚未祝福插件</string>
     <string name="plugin_empty_hint">将 main.lua 置于 /data/adb/plugins/&lt;id&gt;/ 即可祝福插件。</string>
     <string name="plugin_load_failed">圣光引渡失败</string>
-    <string name="plugin_manage_summary">管理轻量 Lua 圣光插件</string>
     <string name="plugin_install">祝祷插件</string>
     <string name="plugin_install_success">插件祝祷成功</string>
     <string name="plugin_install_failed">插件祝祷失败</string>
@@ -486,11 +485,6 @@
     <string name="plugin_config_saved">圣设已存</string>
     <string name="plugin_log_title">圣光输出</string>
     <string name="plugin_log_empty">暂无施行日志</string>
-    <string name="plugin_log_page_title">插件圣录</string>
-    <string name="plugin_log_all_empty">诸插件皆无日志</string>
-    <string name="plugin_log_clear">涤净日志</string>
-    <string name="plugin_log_cleared">日志已涤净</string>
-    <string name="plugin_log_export">导出日志</string>
 
     <string name="home_dialog_uninstall_title">解除祝福</string>
     

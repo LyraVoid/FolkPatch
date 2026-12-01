@@ -13,17 +13,12 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.ui.graphics.Brush
-import coil.compose.AsyncImage
 import coil.request.ImageRequest
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.foundation.background
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Delete
@@ -35,6 +30,7 @@ import androidx.compose.material.icons.rounded.DragHandle
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import me.bmax.apatch.ui.component.ExpressiveSwitch
+import me.bmax.apatch.ui.component.ModuleCardBanner
 import me.bmax.apatch.ui.component.ModuleLabel
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -55,7 +51,6 @@ import me.bmax.apatch.ui.component.ModuleButtonConfig
 import me.bmax.apatch.ui.viewmodel.APModuleViewModel
 import androidx.compose.material.icons.Icons
 import me.bmax.apatch.util.CustomModuleInfo
-import me.bmax.apatch.ui.theme.bannerFadeColor
 
 @Composable
 fun ModuleItemContent(
@@ -85,46 +80,9 @@ fun ModuleItemContent(
     val context = LocalContext.current
     val shortcutAdd = stringResource(id = R.string.module_shortcut_add)
     Box(modifier = Modifier.fillMaxWidth()) {
-        val bannerUrl = bannerInfo?.url
-        val bannerData = bannerInfo?.bytes
-        val hasBannerUrl = !bannerUrl.isNullOrEmpty()
-        if (bannerData != null || hasBannerUrl) {
-            val fadeColor = bannerFadeColor()
-
-            Box(
-                modifier = Modifier.matchParentSize(),
-                contentAlignment = Alignment.Center
-            ) {
-                AsyncImage(
-                    model = if (hasBannerUrl) {
-                        bannerUrl
-                    } else {
-                        ImageRequest.Builder(context)
-                            .data(bannerData)
-                            .build()
-                     },
-                     contentDescription = null,
-                     modifier = Modifier.fillMaxSize(),
-                     contentScale = ContentScale.Crop,
-                     alpha = bannerImageAlpha
-                 )
-                val gradientAlpha = if (isWallpaperMode) 0.5f else 0.8f
-                Box(
-                    modifier = Modifier
-                        .fillMaxSize()
-                        .background(
-                            Brush.verticalGradient(
-                                colors = listOf(
-                                    fadeColor.copy(alpha = 0.0f),
-                                    fadeColor.copy(alpha = gradientAlpha)
-                                ),
-                                startY = 0f,
-                                endY = Float.POSITIVE_INFINITY
-                            )
-                        )
-                )
-            }
-        }
+        val bannerModel = bannerInfo?.url?.takeIf { it.isNotEmpty() }
+            ?: bannerInfo?.bytes?.let { ImageRequest.Builder(context).data(it).build() }
+        ModuleCardBanner(bannerModel, isWallpaperMode, bannerImageAlpha)
 
         Column(
             modifier = Modifier

@@ -455,7 +455,6 @@ KernelPatch 附魔需要 boot 方块作为材料。
     <string name="plugin_empty">背包里还没有插件</string>
     <string name="plugin_empty_hint">把 main.lua 放进 /data/adb/plugins/&lt;id&gt;/ 就能装进背包。</string>
     <string name="plugin_load_failed">插件加载失败</string>
-    <string name="plugin_manage_summary">管理轻量级 Lua 插件</string>
     <string name="plugin_install">装进背包</string>
     <string name="plugin_install_success">插件装好了</string>
     <string name="plugin_install_failed">插件没装上</string>
@@ -474,11 +473,6 @@ KernelPatch 附魔需要 boot 方块作为材料。
     <string name="plugin_config_saved">配置已保存</string>
     <string name="plugin_log_title">执行输出</string>
     <string name="plugin_log_empty">暂无执行日志</string>
-    <string name="plugin_log_page_title">插件日志</string>
-    <string name="plugin_log_all_empty">所有插件都还没产生日志</string>
-    <string name="plugin_log_clear">清除日志</string>
-    <string name="plugin_log_cleared">日志已清除</string>
-    <string name="plugin_log_export">导出日志</string>
 
     <string name="home_dialog_uninstall_title">卸载模组</string>
 

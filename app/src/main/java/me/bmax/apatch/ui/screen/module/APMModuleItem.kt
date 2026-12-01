@@ -46,6 +46,7 @@ import me.bmax.apatch.ui.component.folk.folkPressScale
 import me.bmax.apatch.ui.component.folk.navOrigin
 import me.bmax.apatch.ui.component.BackgroundOptionsDialog
 import me.bmax.apatch.ui.component.ModuleInfoData
+import me.bmax.apatch.ui.component.moduleCardBannerAlpha
 import me.bmax.apatch.ui.component.rememberLoadingDialog
 import me.bmax.apatch.ui.viewmodel.APModuleViewModel
 import me.bmax.apatch.util.ModuleShortcut
@@ -149,16 +150,8 @@ fun ModuleItem(
         1f
     }
 
-    val bannerImageAlpha = if (BackgroundConfig.isBannerCustomOpacityEnabled) {
-        BackgroundConfig.bannerCustomOpacity
-    } else {
-        if (isWallpaperMode) {
-            (0.35f + (opacity - 0.2f) * 0.5f).coerceIn(0.25f, 0.6f)
-        } else {
-            0.18f
-        }
-    }
-    
+    val bannerImageAlpha = moduleCardBannerAlpha(isWallpaperMode, opacity)
+
     var showShortcutDialog by remember { mutableStateOf(false) }
     var shortcutName by rememberSaveable(module.id) { mutableStateOf(module.name) }
     var shortcutIconUri by remember { mutableStateOf<String?>(null) }

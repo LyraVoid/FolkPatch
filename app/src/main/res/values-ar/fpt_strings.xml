@@ -55,4 +55,12 @@
     <string name="theme_store_download_complete_message">\"%1$s\" جاهز في مظاهري</string>
     <string name="theme_store_go_my_themes">الانتقال إلى مظاهري</string>
     <string name="my_themes_refresh">تحديث</string>
+
+    <string name="plugin_search_hint">ابحث عن الملحقات</string>
+    <string name="plugin_dependencies">يتطلب</string>
+    <string name="plugin_config_reset">إعادة التعيين</string>
+    <string name="plugin_config_unset">غير محدد</string>
+    <string name="plugin_save">حفظ</string>
+    <string name="plugin_store_no_matches">لا توجد ملحقات مطابقة</string>
+    <string name="plugin_store_empty">لا يوجد شيء لتثبيته حالياً</string>
 </resources>

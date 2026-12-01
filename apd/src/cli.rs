@@ -204,7 +204,10 @@ enum Plugin {
 #[derive(clap::Subcommand, Debug)]
 enum PluginConfigCmd {
     /// List all config entries of the current plugin
-    List,
+    List {
+        #[arg(long)]
+        json: bool,
+    },
     /// Get a config value
     Get { key: String },
     /// Set a config value
@@ -461,8 +464,6 @@ pub fn run() -> Result<()> {
                     if log_path.exists() {
                         let content = std::fs::read_to_string(&log_path)?;
                         print!("{content}");
-                    } else {
-                        println!("No log found for plugin '{id}'");
                     }
                     Ok(())
                 }
@@ -500,14 +501,16 @@ pub fn run() -> Result<()> {
                         })?,
                     };
                     match command {
-                        PluginConfigCmd::List => {
+                        PluginConfigCmd::List { json } => {
                             let map = plugin::read_user_config(&plugin_id)?;
-                            if map.is_empty() {
+                            if json {
+                                println!("{}", serde_json::to_string(&map)?);
+                            } else if map.is_empty() {
                                 println!("No config entries found");
                             } else {
                                 for (key, value) in map {
-                                    let raw = match &value {
-                                        serde_json::Value::String(s) => s.clone(),
+                                    let raw = match value {
+                                        serde_json::Value::String(value) => value,
                                         other => other.to_string(),
                                     };
                                     println!("{key}={raw}");

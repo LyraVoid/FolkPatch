@@ -25,6 +25,9 @@ val kpmBannerStorage by lazy { ModuleBannerStorage(apApp.applicationContext, KPM
 
 val scriptBannerStorage by lazy { ModuleBannerStorage(apApp.applicationContext, SCRIPT_BANNER_DIR_NAME) }
 
+val pluginBannerStorage by lazy { ModuleBannerStorage(apApp.applicationContext, "plugin_banners") }
+val pluginCustomInfoStorage by lazy { CustomModuleInfoStorage(apApp.applicationContext, "plugin_custom_info") }
+
 // ==================== Key Sanitization ====================
 
 fun sanitizeModuleKey(raw: String): String {

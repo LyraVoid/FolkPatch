@@ -10,7 +10,6 @@ import me.bmax.apatch.util.ui.showToast
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.animation.AnimatedVisibility
-import androidx.compose.animation.animateContentSize
 import androidx.compose.animation.expandVertically
 import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
@@ -21,7 +20,6 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
@@ -39,10 +37,7 @@ import androidx.compose.runtime.produceState
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
@@ -50,36 +45,28 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import androidx.compose.foundation.background
-import androidx.compose.foundation.combinedClickable
-import androidx.compose.foundation.interaction.MutableInteractionSource
-import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.layout.ContentScale
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.withPermit
 import kotlinx.coroutines.withContext
 import me.bmax.apatch.R
 import me.bmax.apatch.ui.component.ExpressiveSwitch
-import me.bmax.apatch.ui.component.folk.folkPressScale
-import me.bmax.apatch.ui.component.folk.navOrigin
+import me.bmax.apatch.ui.component.ModuleCardBanner
+import me.bmax.apatch.ui.component.ModuleCardFrame
+import me.bmax.apatch.ui.component.moduleCardBannerAlpha
 import me.bmax.apatch.ui.component.ModuleLabel
 import me.bmax.apatch.ui.component.rememberLoadingDialog
 import me.bmax.apatch.ui.viewmodel.KPModel
 import me.bmax.apatch.ui.viewmodel.KPModuleViewModel
 import me.bmax.apatch.ui.theme.BackgroundConfig
 import me.bmax.apatch.ui.theme.tokens.LocalFolkWallpaperTokens
-import me.bmax.apatch.ui.theme.tokens.WallpaperSurfaceRole
-import me.bmax.apatch.ui.theme.bannerFadeColor
 import androidx.compose.material3.ButtonDefaults
 import me.bmax.apatch.util.kpmBannerStorage
 import me.bmax.apatch.util.CustomModuleInfo
 import me.bmax.apatch.util.kpmCustomModuleInfoStorage
 import me.bmax.apatch.ui.component.BackgroundOptionsDialog
 import me.bmax.apatch.ui.component.ModuleInfoData
-import coil.compose.AsyncImage
 import coil.request.ImageRequest
-import me.bmax.apatch.ui.theme.tokens.FolkShape
 
 @Composable
 fun KPModuleItem(
@@ -151,22 +138,7 @@ fun KPModuleItem(
         1f
     }
     
-    val wallpaper = LocalFolkWallpaperTokens.current
-    val cardColor = if (wallpaper != null) {
-        wallpaper.material(WallpaperSurfaceRole.Group, minimumAlpha = 0.35f).fill
-    } else {
-        MaterialTheme.colorScheme.secondaryContainer.copy(alpha = 0.2f)
-    }
-
-    val bannerImageAlpha = if (BackgroundConfig.isBannerCustomOpacityEnabled) {
-        BackgroundConfig.bannerCustomOpacity
-    } else {
-        if (isWallpaperMode) {
-            (0.35f + (opacity - 0.2f) * 0.5f).coerceIn(0.25f, 0.6f)
-        } else {
-            0.18f
-        }
-    }
+    val bannerImageAlpha = moduleCardBannerAlpha(isWallpaperMode, opacity)
 
     val cachedBanner = if (preview == null && BackgroundConfig.isBannerApiModeEnabled && BackgroundConfig.getEffectiveBannerApiSource().isNotBlank()) {
         BannerApiService.loadSync(context, "kpm_${module.name}", BackgroundConfig.getEffectiveBannerApiSource())
@@ -218,72 +190,10 @@ fun KPModuleItem(
         }
     }
 
-    val insideSplicedGroup = me.bmax.apatch.ui.component.LocalInsideSplicedGroup.current
-
-    val cardShape = FolkShape.Corner20
-
-    val cardInteractionSource = remember { MutableInteractionSource() }
-    val haptics = LocalHapticFeedback.current
-
-    val clickModifier = Modifier
-        .fillMaxWidth()
-        .animateContentSize(animationSpec = MaterialTheme.motionScheme.defaultSpatialSpec())
-        .navOrigin(
-            cornerRadius = FolkDimens.Size20,
-            color = cardColor,
-            interactionSource = cardInteractionSource,
-        )
-        .folkPressScale(cardInteractionSource)
-        .combinedClickable(
-            interactionSource = cardInteractionSource,
-            indication = null,
-            onClick = {
-                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                if (foldSystemModule) {
-                    onExpandToggle()
-                }
-            },
-            onLongClick = {
-                haptics.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                showFolkBannerDialog = true
-            }
-        )
-
     val contentBlock: @Composable () -> Unit = {
         Box(modifier = Modifier.fillMaxWidth()) {
-            if (bannerData != null) {
-                val fadeColor = bannerFadeColor()
-
-                Box(
-                    modifier = Modifier.matchParentSize(),
-                    contentAlignment = Alignment.Center
-                ) {
-                    AsyncImage(
-                        model = ImageRequest.Builder(context)
-                            .data(bannerData)
-                            .build(),
-                        contentDescription = null,
-                        modifier = Modifier.fillMaxSize(),
-                        contentScale = ContentScale.Crop,
-                        alpha = bannerImageAlpha
-                    )
-                    val gradientAlpha = if (isWallpaperMode) 0.5f else 0.8f
-                    Box(
-                        modifier = Modifier
-                            .fillMaxSize()
-                            .background(
-                                Brush.verticalGradient(
-                                    colors = listOf(
-                                        fadeColor.copy(alpha = 0.0f),
-                                        fadeColor.copy(alpha = gradientAlpha)
-                                    ),
-                                    startY = 0f,
-                                    endY = Float.POSITIVE_INFINITY
-                                )
-                            )
-                    )
-                }
-            }
+            val bannerModel = bannerData?.let { ImageRequest.Builder(context).data(it).build() }
+            ModuleCardBanner(bannerModel, isWallpaperMode, bannerImageAlpha)
 
             Column(
                 modifier = Modifier
@@ -445,23 +355,12 @@ fun KPModuleItem(
         }
     }
 
-    // Render: inside spliced group → no Surface wrapper; standalone → Surface card
-    if (insideSplicedGroup) {
-        Box(modifier = modifier.then(clickModifier)) {
-            contentBlock()
-        }
-    } else {
-        Surface(
-            modifier = modifier
-                .clip(cardShape)
-                .then(clickModifier),
-            shape = cardShape,
-            color = cardColor,
-            tonalElevation = FolkDimens.Size0
-        ) {
-            contentBlock()
-        }
-    }
+    ModuleCardFrame(
+        modifier = modifier,
+        onClick = { if (foldSystemModule) onExpandToggle() },
+        onLongClick = { showFolkBannerDialog = true },
+        content = contentBlock,
+    )
 
     // 自定义模块信息状态
     var customName by remember { mutableStateOf("") }

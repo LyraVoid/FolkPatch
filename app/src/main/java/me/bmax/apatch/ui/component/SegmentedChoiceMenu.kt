@@ -32,10 +32,12 @@ import androidx.compose.ui.unit.round
 @Composable
 internal fun <T> SegmentedChoiceMenu(
     title: String,
-    icon: ImageVector,
+    icon: ImageVector? = null,
     choices: List<Pair<T, String>>,
     selected: T?,
     summary: String? = null,
+    valueLabel: String? = null,
+    enabled: Boolean = true,
     onSelect: (T) -> Unit,
 ) {
     var expanded by remember { mutableStateOf(false) }
@@ -58,9 +60,9 @@ internal fun <T> SegmentedChoiceMenu(
             title = title,
             icon = icon,
             summary = summary,
-            value = choices.firstOrNull { it.first == selected }?.second,
+            value = valueLabel ?: choices.firstOrNull { it.first == selected }?.second,
             showChevron = false,
-            enabled = choices.isNotEmpty(),
+            enabled = enabled && choices.isNotEmpty(),
             onClick = {
                 anchor = press
                 expanded = true
@@ -74,7 +76,7 @@ internal fun <T> SegmentedChoiceMenu(
             }
         }) {
             DropdownMenuPopup(
-                expanded = expanded && choices.isNotEmpty(),
+                expanded = expanded && enabled && choices.isNotEmpty(),
                 onDismissRequest = { expanded = false },
             ) {
                 DropdownMenuGroup(

@@ -55,4 +55,12 @@
     <string name="theme_store_download_complete_message">「%1$s」已就绪，可在我的主题中查看</string>
     <string name="theme_store_go_my_themes">前往我的主题</string>
     <string name="my_themes_refresh">刷新</string>
+
+    <string name="plugin_search_hint">搜索魔导器</string>
+    <string name="plugin_dependencies">需要</string>
+    <string name="plugin_config_reset">复原</string>
+    <string name="plugin_config_unset">未设定</string>
+    <string name="plugin_save">铭刻</string>
+    <string name="plugin_store_no_matches">无契合之魔导器</string>
+    <string name="plugin_store_empty">此刻无物可铭刻</string>
 </resources>

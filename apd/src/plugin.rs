@@ -42,10 +42,13 @@ pub struct PluginManifest {
     /// single callback with one tap.
     #[serde(default)]
     pub quick_action: Option<QuickAction>,
+    #[serde(default)]
+    pub callbacks: Vec<String>,
 }
 
 /// A quick action: a one-tap button that runs a plugin callback.
 #[derive(Debug, Clone, Serialize, Deserialize)]
+#[serde(from = "QuickActionInput")]
 pub struct QuickAction {
     /// Callback function name to run.
     pub function: String,
@@ -55,6 +58,40 @@ pub struct QuickAction {
     /// Localized labels keyed by language code (e.g. "zh", "ja", "tr").
     #[serde(default)]
     pub labels: std::collections::HashMap<String, String>,
+}
+
+#[derive(Deserialize)]
+#[serde(untagged)]
+enum QuickActionInput {
+    Function(String),
+    Object {
+        function: String,
+        #[serde(default)]
+        label: String,
+        #[serde(default)]
+        labels: std::collections::HashMap<String, String>,
+    },
+}
+
+impl From<QuickActionInput> for QuickAction {
+    fn from(value: QuickActionInput) -> Self {
+        match value {
+            QuickActionInput::Function(function) => Self {
+                function,
+                label: String::new(),
+                labels: Default::default(),
+            },
+            QuickActionInput::Object {
+                function,
+                label,
+                labels,
+            } => Self {
+                function,
+                label,
+                labels,
+            },
+        }
+    }
 }
 
 /// A user-editable configuration field, shown in the manager UI.
@@ -100,6 +137,10 @@ pub struct PluginInfo {
     pub has_action: bool,
     pub quick_action: Option<QuickAction>,
     pub config: Vec<ConfigField>,
+    pub entry: String,
+    pub callbacks: Vec<String>,
+    pub depends: Vec<String>,
+    pub error: Option<String>,
 }
 
 pub fn plugin_path(id: &str) -> Result<PathBuf> {
@@ -337,11 +378,31 @@ pub fn list_plugins_json() -> Result<()> {
                 continue;
             };
             let enabled = !path.join(defs::DISABLE_FILE_NAME).exists();
-            let manifest = read_manifest_optional(id);
+            let manifest_result = read_manifest(id);
+            let error = manifest_result
+                .as_ref()
+                .err()
+                .map(|error| format!("{error:#}"));
+            let manifest = manifest_result.ok();
+            let entry = manifest
+                .as_ref()
+                .map(|m| plugin_entry_name(m).to_owned())
+                .unwrap_or_default();
+            let depends = manifest
+                .as_ref()
+                .map(|m| m.depends.clone())
+                .unwrap_or_default();
+            let mut callbacks = manifest
+                .as_ref()
+                .map(|m| m.callbacks.clone())
+                .unwrap_or_default();
             let has_action = manifest
                 .as_ref()
                 .map(|_| crate::lua::plugin_has_callback(id, "action"))
                 .unwrap_or(false);
+            if has_action && !callbacks.iter().any(|callback| callback == "action") {
+                callbacks.push("action".into());
+            }
             let (
                 name,
                 author,
@@ -389,6 +450,10 @@ pub fn list_plugins_json() -> Result<()> {
                 has_action,
                 quick_action,
                 config,
+                entry,
+                callbacks,
+                depends,
+                error,
             });
         }
     }
@@ -399,6 +464,20 @@ pub fn list_plugins_json() -> Result<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn accepts_both_quick_action_forms_and_declared_callbacks() {
+        for raw in [
+            r#"{"id":"demo","quick_action":"clean","callbacks":["action"]}"#,
+            r#"{"id":"demo","quick_action":{"function":"clean","label":"Clean","labels":{"zh":"清理"}},"callbacks":["action"]}"#,
+        ] {
+            let manifest: PluginManifest = serde_json::from_str(raw).unwrap();
+            assert_eq!(manifest.quick_action.unwrap().function, "clean");
+            assert_eq!(manifest.callbacks, ["action"]);
+        }
+        let legacy: PluginManifest = serde_json::from_str(r#"{"id":"demo"}"#).unwrap();
+        assert!(legacy.callbacks.is_empty());
+    }
 
     #[test]
     fn rejects_plugin_ids_and_entries_that_escape_the_plugin_directory() {

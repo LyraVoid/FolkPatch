@@ -467,7 +467,6 @@ Aquí hay algunas posibles razones para el fallo de autenticación—por favor v
     <string name="plugin_empty">No hay complementos instalados</string>
     <string name="plugin_empty_hint">Coloca un main.lua en /data/adb/plugins/&lt;id&gt;/ para añadir uno.</string>
     <string name="plugin_load_failed">Error al cargar los complementos</string>
-    <string name="plugin_manage_summary">Gestionar complementos Lua ligeros</string>
     <string name="plugin_install">Instalar complemento</string>
     <string name="plugin_install_success">Complemento instalado</string>
     <string name="plugin_install_failed">Error al instalar el complemento</string>
@@ -486,11 +485,6 @@ Aquí hay algunas posibles razones para el fallo de autenticación—por favor v
     <string name="plugin_config_saved">Configuración guardada</string>
     <string name="plugin_log_title">Salida de ejecución</string>
     <string name="plugin_log_empty">Aún no hay registro de ejecución</string>
-    <string name="plugin_log_page_title">Registros de complementos</string>
-    <string name="plugin_log_all_empty">Ningún complemento ha generado registros aún</string>
-    <string name="plugin_log_clear">Borrar registros</string>
-    <string name="plugin_log_cleared">Registros borrados</string>
-    <string name="plugin_log_export">Exportar registros</string>
 
     <string name="home_dialog_uninstall_title">Desinstalar</string>
     

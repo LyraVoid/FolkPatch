@@ -55,4 +55,12 @@
     <string name="theme_store_download_complete_message">\"%1$s\" siap di Tema saya</string>
     <string name="theme_store_go_my_themes">Buka Tema saya</string>
     <string name="my_themes_refresh">Segarkan</string>
+
+    <string name="plugin_search_hint">Cari plugin</string>
+    <string name="plugin_dependencies">Memerlukan</string>
+    <string name="plugin_config_reset">Reset</string>
+    <string name="plugin_config_unset">Belum diatur</string>
+    <string name="plugin_save">Simpan</string>
+    <string name="plugin_store_no_matches">Tidak ada plugin yang cocok</string>
+    <string name="plugin_store_empty">Belum ada yang bisa dipasang</string>
 </resources>

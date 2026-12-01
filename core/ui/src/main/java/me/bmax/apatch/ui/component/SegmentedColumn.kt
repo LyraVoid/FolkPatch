@@ -67,6 +67,7 @@ fun SegmentedColumn(
     flat: Boolean = false,
     highlightKey: String? = null,
     shape: Shape? = null,
+    horizontalPadding: androidx.compose.ui.unit.Dp = FolkSettingsDimens.ScreenPadding,
     content: SegmentedColumnScope.() -> Unit,
 ) {
     val scope = SegmentedColumnScope().apply(content)
@@ -79,7 +80,7 @@ fun SegmentedColumn(
     val lastVisible = scope.items.indexOfLast { it.visible }
 
     Column(
-        modifier = modifier.padding(horizontal = FolkSettingsDimens.ScreenPadding),
+        modifier = modifier.padding(horizontal = horizontalPadding),
     ) {
         if (title != null) {
             Text(

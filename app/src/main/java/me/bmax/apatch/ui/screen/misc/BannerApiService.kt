@@ -1,7 +1,9 @@
 package me.bmax.apatch.ui.screen.misc
 
 import android.content.Context
+import android.graphics.BitmapFactory
 import android.util.Log
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import me.bmax.apatch.apApp
@@ -57,12 +59,15 @@ object BannerApiService {
                 getFromApi(context, moduleId, trimmedSource)
             }
 
-            if (bannerData != null) {
-                // 缓存图片（包含source hash）
-                cacheBanner(context, moduleId, sourceHash, bannerData)
+            if (bannerData == null || !isImage(bannerData)) {
+                if (bannerData != null) Log.w(TAG, "Ignoring invalid banner for module $moduleId")
+                return null
             }
 
+            cacheBanner(context, moduleId, sourceHash, bannerData)
             bannerData
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.e(TAG, "Failed to get banner for module $moduleId: ${e.message}", e)
             null
@@ -145,20 +150,25 @@ object BannerApiService {
                 .url(urlWithSeed)
                 .build()
 
-            val response = apApp.okhttpClient.newCall(request).execute()
-
-            if (!response.isSuccessful) {
-                Log.w(TAG, "API request failed with code: ${response.code}")
-                return@withContext null
+            apApp.okhttpClient.newCall(request).execute().use { response ->
+                if (!response.isSuccessful) {
+                    Log.w(TAG, "API request failed with code: ${response.code}")
+                    return@withContext null
+                }
+                response.body.bytes()
             }
-
-            response.body?.bytes()?.also {
-                Log.d(TAG, "Successfully loaded banner from API for module $moduleId, size: ${it.size}")
-            }
+        } catch (e: CancellationException) {
+            throw e
         } catch (e: Exception) {
             Log.e(TAG, "Failed to fetch banner from API: ${e.message}", e)
             null
         }
+    }
+
+    private fun isImage(data: ByteArray): Boolean {
+        val bounds = BitmapFactory.Options().apply { inJustDecodeBounds = true }
+        BitmapFactory.decodeByteArray(data, 0, data.size, bounds)
+        return bounds.outWidth > 0 && bounds.outHeight > 0
     }
 
     /**
@@ -229,7 +239,7 @@ object BannerApiService {
                     Log.d(TAG, "Cache expired for module $moduleId (source: $sourceHash)")
                     return@withContext null
                 }
-                file.readBytes()
+                readCachedImage(file)
             } else {
                 null
             }
@@ -253,11 +263,18 @@ object BannerApiService {
                     file.delete()
                     return null
                 }
-                return file.readBytes()
+                return readCachedImage(file)
             }
         } catch (e: Exception) {
             Log.e(TAG, "Failed to load cached banner synchronously: ${e.message}", e)
         }
+        return null
+    }
+
+    private fun readCachedImage(file: File): ByteArray? {
+        val data = file.readBytes()
+        if (isImage(data)) return data
+        file.delete()
         return null
     }
 

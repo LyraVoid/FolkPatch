@@ -289,7 +289,17 @@ pub fn get_config_lua(lua: &Lua) -> LuaResult<Function> {
         match map.get(&key) {
             Some(serde_json::Value::String(s)) => Ok(s.clone()),
             Some(v) => Ok(v.to_string()),
-            None => Ok(String::new()),
+            None => {
+                let default = crate::plugin::read_manifest(&id)
+                    .ok()
+                    .and_then(|manifest| manifest.config.into_iter().find(|field| field.key == key))
+                    .and_then(|field| field.default);
+                Ok(match default {
+                    Some(serde_json::Value::String(value)) => value,
+                    Some(value) => value.to_string(),
+                    None => String::new(),
+                })
+            }
         }
     })
 }
@@ -515,7 +525,7 @@ pub fn exec_plugin_stage(stage: &str) -> Result<()> {
     Ok(())
 }
 
-fn run_plugin(id: &str, function: &str) -> LuaResult<()> {
+fn run_plugin(id: &str, function: &str) -> LuaResult<bool> {
     let path =
         crate::plugin::plugin_path(id).map_err(|error| mlua::Error::external(error.to_string()))?;
     let entry = crate::plugin::read_manifest_optional(id)
@@ -534,12 +544,15 @@ fn run_plugin(id: &str, function: &str) -> LuaResult<()> {
         .eval()?;
     if let Ok(callback) = plugin.get::<Function>(function) {
         callback.call::<()>(())?;
+        return Ok(true);
     }
-    Ok(())
+    Ok(false)
 }
 
 pub fn run_plugin_callback(id: &str, function: &str) -> Result<()> {
-    run_plugin(id, function).map_err(|error| anyhow::anyhow!(error.to_string()))
+    let found = run_plugin(id, function).map_err(|error| anyhow::anyhow!(error.to_string()))?;
+    anyhow::ensure!(found, "Plugin {id} has no callback '{function}'");
+    Ok(())
 }
 
 fn valid_daemon_function(function: &str) -> bool {
@@ -686,6 +699,114 @@ pub fn run_lua(id: &str, function: &str, on_each_module: bool, _wait: bool) -> m
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn lua55_version_and_plugin_api() {
+        let lua = Lua::new();
+        bind_plugin_api(&lua).unwrap();
+        assert_eq!(lua.globals().get::<String>("_VERSION").unwrap(), "Lua 5.5");
+        for name in [
+            "info",
+            "warn",
+            "getprop",
+            "setprop",
+            "exec",
+            "read_file",
+            "write_file",
+            "sysctl",
+            "chmod",
+            "mkdir",
+            "rm",
+            "list_dir",
+            "file_exists",
+            "get_config",
+            "set_config",
+            "json_decode",
+            "json_encode",
+            "start_daemon",
+        ] {
+            assert!(lua.globals().get::<Function>(name).is_ok(), "{name}");
+        }
+        lua.load("local global = 1; assert(global == 1)")
+            .exec()
+            .unwrap();
+        assert!(
+            lua.load("for i = 1, 2 do i = 3 end")
+                .into_function()
+                .is_err()
+        );
+        assert!(
+            lua.load("for k in pairs({a=1}) do k = 'b' end")
+                .into_function()
+                .is_err()
+        );
+    }
+
+    #[test]
+    fn lua54_source_callbacks_and_json_still_work() {
+        let lua = Lua::new();
+        bind_plugin_api(&lua).unwrap();
+        let callbacks: Table = lua
+            .load(
+                r#"
+            local count = 0
+            return {
+                action = function() count = count + 1 end,
+                post_fs_data = function() count = count + 2 end,
+                service = function() count = count + 4 end,
+                count = function() return count end,
+            }
+        "#,
+            )
+            .eval()
+            .unwrap();
+        for name in ["action", "post_fs_data", "service"] {
+            callbacks
+                .get::<Function>(name)
+                .unwrap()
+                .call::<()>(())
+                .unwrap();
+        }
+        assert_eq!(
+            callbacks
+                .get::<Function>("count")
+                .unwrap()
+                .call::<i64>(())
+                .unwrap(),
+            7
+        );
+        lua.load(r#"assert(json_decode(json_encode({value=42})).value == 42)"#)
+            .exec()
+            .unwrap();
+        lua.load("local ok, err = pcall(error, nil); assert(not ok and type(err) == 'string')")
+            .exec()
+            .unwrap();
+    }
+
+    #[test]
+    #[ignore = "requires an isolated /data tree; run with the smoke script"]
+    fn isolated_module_stage_smoke() {
+        run_lua("smoke", "action", false, true).unwrap();
+        exec_stage_lua("post-fs-data", true).unwrap();
+        exec_stage_lua("service", true).unwrap();
+        crate::plugin::install_plugin("/fixtures/plugin.zip").unwrap();
+        run_plugin_callback("smoke", "action").unwrap();
+        assert!(run_plugin_callback("smoke", "missing").is_err());
+        exec_plugin_stage("post-fs-data").unwrap();
+        exec_plugin_stage("service").unwrap();
+        crate::plugin::set_user_config("smoke", "mode", "fast").unwrap();
+        run_plugin_callback("smoke", "check").unwrap();
+        crate::plugin::delete_user_config("smoke", "mode").unwrap();
+        run_plugin_callback("smoke", "action").unwrap();
+        crate::plugin::list_plugins_json().unwrap();
+        let log = fs::read_to_string("/data/adb/plugins/smoke/last_output.log").unwrap();
+        assert!(log.contains("plugin action passed"));
+        set_plugin_state("smoke", false).unwrap();
+        assert!(Path::new("/data/adb/plugins/smoke/disable").exists());
+        set_plugin_state("smoke", true).unwrap();
+        crate::plugin::uninstall_plugin("smoke").unwrap();
+        assert!(!Path::new("/data/adb/plugins/smoke").exists());
+    }
 
     #[test]
     fn daemon_function_names_cannot_escape_the_lock_directory() {
