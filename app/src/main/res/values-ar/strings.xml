@@ -140,7 +140,6 @@
     <string name="support_or_donate">دعم / تبرع</string>
 
     <string name="super_key">المفتاح الخارق</string>
-    <string name="clear_super_key">مسح المفتاح الخارق</string>
     <string name="patch_set_superkey">تعيين المفتاح الخارق</string>
     <string name="home_patch_set_key_desc">بيانات الاعتماد لـ KernelPatch فقط</string>
     <string name="home_patch_next_step">الخطوة التالية</string>
@@ -413,7 +412,6 @@
     <string name="settings_banner_custom_opacity_summary">استخدام عتامة مخصصة لللافتات بدلاً من اتباع وضع خلفية الشاشة</string>
     <string name="settings_banner_opacity">شفافية اللافتة</string>
 
-    <string name="settings_donot_store_superkey">عدم تخزين المفتاح الخارق محليًا</string>
     <string name="settings_donot_store_superkey_summary">المصادقة على المفتاح الخارق في كل مرة يبدأ فيها المدير
 </string>
 

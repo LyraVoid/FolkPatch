@@ -115,7 +115,6 @@
     <string name="support_or_donate">投喂绿宝石 / 赞助</string>
 
     <string name="super_key">OP密钥</string>
-    <string name="clear_super_key">注销OP密钥</string>
     <string name="patch_set_superkey">绑定OP密钥</string>
     <string name="home_patch_set_key_desc">KernelPatch 的唯一身份凭证</string>
     <string name="home_patch_next_step">下一步</string>
@@ -401,8 +400,6 @@
     <string name="settings_banner_custom_opacity_summary">自定义横幅透明度，不再跟随壁纸模式</string>
     <string name="settings_banner_opacity">横幅不透明度</string>
 
-    <string name="settings_donot_store_superkey">不把OP密钥存本地箱子</string>
-    <string name="settings_donot_store_superkey_summary">每次打开管理器都得重新验证OP密钥，安全第一</string>
 
     <string name="mode_select_page_title">合成安装</string>
     <string name="mode_select_page_patch_and_install">锻造并安装到设备</string>

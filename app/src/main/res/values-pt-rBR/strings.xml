@@ -140,7 +140,6 @@
     <string name="support_or_donate">Apoiar / Doar</string>
 
     <string name="super_key">SuperKey</string>
-    <string name="clear_super_key">Limpar SuperKey</string>
     <string name="patch_set_superkey">Definir SuperKey</string>
     <string name="home_patch_set_key_desc">Única credencial para o KernelPatch</string>
     <string name="home_patch_next_step">Próximo passo</string>
@@ -422,8 +421,6 @@
     <string name="settings_banner_custom_opacity_summary">Usar opacidade personalizada para banners em vez de seguir o modo de papel de parede</string>
     <string name="settings_banner_opacity">Transparência do banner</string>
 
-    <string name="settings_donot_store_superkey">Não armazenar SuperKey localmente</string>
-    <string name="settings_donot_store_superkey_summary">Autenticar a SuperKey toda vez que o gerenciador iniciar</string>
 
     <string name="mode_select_page_title">Instalar</string>
     <string name="mode_select_page_patch_and_install">Aplicar Patch e Instalar</string>

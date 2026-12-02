@@ -119,7 +119,6 @@
     <string name="support_or_donate">Support / Donate</string>
 
     <string name="super_key">SuperKey</string>
-    <string name="clear_super_key">Clear SuperKey</string>
     <string name="patch_set_superkey">Set SuperKey</string>
     <string name="home_patch_set_key_desc">Only credential for KernelPatch</string>
     <string name="home_patch_next_step">Next step</string>
@@ -419,8 +418,6 @@
     <string name="settings_banner_custom_opacity_summary">Use custom opacity for banners instead of following wallpaper mode</string>
     <string name="settings_banner_opacity">Banner transparency</string>
 
-    <string name="settings_donot_store_superkey">Don\'t store SuperKey in local</string>
-    <string name="settings_donot_store_superkey_summary">Authenticate the SuperKey every time the manager starts</string>
 
 
 

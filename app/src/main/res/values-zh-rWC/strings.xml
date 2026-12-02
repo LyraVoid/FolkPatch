@@ -108,7 +108,6 @@
     <string name="support_or_donate">道力支持 / 仙石捐赠</string>
 
     <string name="super_key">登仙秘钥</string>
-    <string name="clear_super_key">碎毁登仙秘钥</string>
     <string name="patch_set_superkey">凝炼登仙秘钥</string>
     <string name="home_patch_set_key_desc">KernelPatch仙法之唯一登仙凭证</string>
     <string name="home_patch_next_step">下一道劫</string>
@@ -414,8 +413,6 @@
     <string name="settings_banner_custom_opacity_summary">自定仙阵横幅透度，不随凡界背景而变</string>
     <string name="settings_banner_opacity">仙阵横幅不透法</string>
 
-    <string name="settings_donot_store_superkey">不藏登仙秘钥于凡界</string>
-    <string name="settings_donot_store_superkey_summary">每启仙府辖器，皆验登仙秘钥</string>
 
     <string name="mode_select_page_title">引仙入道</string>
     <string name="mode_select_page_patch_and_install">炼符且引仙入道</string>

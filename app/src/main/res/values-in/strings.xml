@@ -115,7 +115,6 @@
     <string name="support_or_donate">Dukung / Donasi</string>
 
     <string name="super_key">SuperKey</string>
-    <string name="clear_super_key">Hapus SuperKey</string>
     <string name="patch_set_superkey">Atur SuperKey</string>
     <string name="home_patch_set_key_desc">Kredensial tunggal untuk KernelPatch</string>
     <string name="home_patch_next_step">Langkah Selanjutnya</string>
@@ -417,8 +416,6 @@
     <string name="settings_banner_custom_opacity_summary">Gunakan opasitas kustom untuk banner alih-alih mengikuti mode latar belakang</string>
     <string name="settings_banner_opacity">Transparansi banner</string>
 
-    <string name="settings_donot_store_superkey">Jangan simpan SuperKey secara lokal</string>
-    <string name="settings_donot_store_superkey_summary">Autentikasi SuperKey setiap kali manajer diluncurkan</string>
 
     <string name="mode_select_page_title">Instalasi</string>
     <string name="mode_select_page_patch_and_install">Patch dan instal</string>

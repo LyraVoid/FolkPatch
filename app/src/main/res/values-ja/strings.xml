@@ -103,7 +103,6 @@
     <string name="safe_mode">セーフモード</string>
     <string name="support_or_donate">サポート / 寄付</string>
     <string name="super_key">SuperKey</string>
-    <string name="clear_super_key">SuperKey を消去</string>
     <string name="patch_set_superkey">SuperKey を設定</string>
     <string name="home_patch_set_key_desc">KernelPatch の認証情報のみです</string>
     <string name="home_patch_next_step">次のステップ</string>
@@ -370,8 +369,6 @@
     <string name="settings_banner_custom_opacity">バナーの透過</string>
     <string name="settings_banner_custom_opacity_summary">壁紙モードを使用する代わりにカスタム可能な透過バナーを使用します。</string>
     <string name="settings_banner_opacity">バナーの透過率</string>
-    <string name="settings_donot_store_superkey">SuperKey をローカルに保存しない</string>
-    <string name="settings_donot_store_superkey_summary">マネージャーを起動するたびに SuperKey の認証を要求します。</string>
     <string name="mode_select_page_title">インストール</string>
     <string name="mode_select_page_patch_and_install">パッチとインストール</string>
     <string name="mode_select_page_select_file">boot イメージを選択でパッチ</string>

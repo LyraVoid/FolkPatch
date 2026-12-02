@@ -103,7 +103,6 @@
     <string name="telegram">Telegram</string>
     <string name="support_or_donate">Wsparcie / Darowizna</string>
     <string name="super_key">SuperKey</string>
-    <string name="clear_super_key">Wyczyść SuperKey</string>
     <string name="patch_set_superkey">Ustaw SuperKey</string>
     <string name="home_patch_set_key_desc">Tylko dane uwierzytelniające dla KernelPatch</string>
     <string name="home_patch_next_step">Kolejny krok</string>
@@ -385,8 +384,6 @@
     <string name="settings_banner_custom_opacity">Nieprzezroczystość banera</string>
     <string name="settings_banner_custom_opacity_summary">Użyj niestandardowej nieprzezroczystości dla banerów zamiast trybu tapety</string>
     <string name="settings_banner_opacity">Przezroczystość banera</string>
-    <string name="settings_donot_store_superkey">Nie przechowuj SuperKey lokalnie</string>
-    <string name="settings_donot_store_superkey_summary">Uwierzytelniaj SuperKey przy każdym uruchomieniu menadżera</string>
     <string name="mode_select_page_title">Zainstaluj</string>
     <string name="mode_select_page_patch_and_install">Załataj i zainstaluj</string>
     <string name="mode_select_page_select_file">Wybierz obraz boot do załatania</string>

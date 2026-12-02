@@ -109,7 +109,6 @@
     <string name="support_or_donate">Hỗ trợ / Quyên góp</string>
 
     <string name="super_key">Khóa siêu cấp</string>
-    <string name="clear_super_key">Xóa khóa siêu cấp</string>
     <string name="patch_set_superkey">Đặt khóa siêu cấp</string>
     <string name="home_patch_set_key_desc">Bản ghi chứng thực duy nhất của KernelPatch</string>
     <string name="home_patch_next_step">Bước tiếp theo</string>
@@ -413,8 +412,6 @@
     <string name="settings_banner_custom_opacity_summary">Sử dụng độ mờ tùy chỉnh cho banner thay vì theo chế độ hình nền</string>
     <string name="settings_banner_opacity">Độ đặc của banner</string>
 
-    <string name="settings_donot_store_superkey">Không lưu khóa siêu cấp tại địa phương</string>
-    <string name="settings_donot_store_superkey_summary">Xác thực khóa siêu cấp mỗi khi khởi chạy trình quản lý</string>
 
     <string name="mode_select_page_title">Cài đặt</string>
     <string name="mode_select_page_patch_and_install">Vá và cài đặt</string>

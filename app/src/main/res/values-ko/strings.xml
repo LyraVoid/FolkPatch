@@ -117,7 +117,6 @@
     <string name="support_or_donate">지원 / 후원</string>
 
     <string name="super_key">SuperKey</string>
-    <string name="clear_super_key">SuperKey 지우기</string>
     <string name="patch_set_superkey">SuperKey 설정</string>
     <string name="home_patch_set_key_desc">KernelPatch를 위한 유일한 자격 증명입니다.</string>
     <string name="home_patch_next_step">다음 단계</string>
@@ -403,8 +402,6 @@
     <string name="settings_banner_custom_opacity_summary">배경화면 모드를 따르지 않고 배너에 사용자 지정 투명도를 사용합니다.</string>
     <string name="settings_banner_opacity">배너 불투명도</string>
 
-    <string name="settings_donot_store_superkey">로컬에 SuperKey를 저장하지 않음</string>
-    <string name="settings_donot_store_superkey_summary">매니저를 시작할 때마다 SuperKey를 인증합니다.</string>
 
 
 

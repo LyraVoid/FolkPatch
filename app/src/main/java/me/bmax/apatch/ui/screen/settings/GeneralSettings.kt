@@ -34,8 +34,6 @@ import me.bmax.apatch.ui.screen.settings.general.*
 fun GeneralSettingsContent(
     kPatchReady: Boolean,
     aPatchReady: Boolean,
-    currentSELinuxMode: String,
-    onSELinuxModeChange: (String) -> Unit,
     isGlobalNamespaceEnabled: Boolean,
     namespaceLoaded: Boolean,
     onGlobalNamespaceChange: (Boolean) -> Unit,
@@ -82,15 +80,7 @@ fun GeneralSettingsContent(
     val magicMountTitle = stringResource(id = R.string.settings_magic_mount)
     val magicMountSummary = stringResource(id = R.string.settings_magic_mount_summary)
 
-    val selinuxModeTitle = stringResource(id = R.string.settings_selinux_mode)
     val selinuxModeSummary = stringResource(id = R.string.settings_selinux_mode_summary)
-    val selinuxModeValue = when (currentSELinuxMode) {
-        "Enforcing" -> stringResource(R.string.settings_selinux_mode_enforcing)
-        "Permissive" -> stringResource(R.string.settings_selinux_mode_permissive)
-        else -> stringResource(R.string.home_selinux_status_unknown)
-    }
-
-    val resetSuPathTitle = stringResource(id = R.string.setting_reset_su_path)
 
     val appTitleTitle = stringResource(id = R.string.settings_app_title)
     var currentAppTitle by remember { mutableStateOf(prefs.getString("app_title", "folkpatch") ?: "folkpatch") }
@@ -118,11 +108,9 @@ fun GeneralSettingsContent(
     val blockApUpdateSummary = stringResource(id = R.string.settings_block_androidpatch_update_summary)
 
     val showUpdateDialog = remember { mutableStateOf(false) }
-    val showResetSuPathDialog = remember { mutableStateOf(false) }
     val showCleanStorageDialog = remember { mutableStateOf(false) }
     val showCustomAppTitleDialog = remember { mutableStateOf(false) }
     val showAppListLoadingSchemeDialog = remember { mutableStateOf(false) }
-    val showSELinuxModeDialog = remember { mutableStateOf(false) }
 
     var autoUpdateCheck by remember { mutableStateOf(prefs.getBoolean("auto_update_check", true)) }
     var blockUpdateChecked by remember { mutableStateOf(prefs.getBoolean(APApplication.PREF_BLOCK_KERNELPATCH_UPDATE, false)) }
@@ -225,15 +213,6 @@ fun GeneralSettingsContent(
             )
         }
 
-        item(key = "general_selinux_mode", visible = kPatchReady && aPatchReady) {
-            SegmentedValueItem(
-                icon = Icons.Outlined.Security,
-                title = selinuxModeTitle,
-                summary = stringResource(R.string.settings_selinux_current_mode, selinuxModeValue),
-                onClick = { showSELinuxModeDialog.value = true },
-            )
-        }
-
         item(key = "general_global_namespace", visible = kPatchReady && aPatchReady) {
             SegmentedSwitchItem(
                 icon = Icons.Outlined.Public,
@@ -259,8 +238,6 @@ fun GeneralSettingsContent(
             magicMountSummary = magicMountSummary,
             isMagicMountEnabled = isMagicMountEnabled,
             onMagicMountChange = onMagicMountChange,
-            resetSuPathTitle = resetSuPathTitle,
-            showResetSuPathDialog = showResetSuPathDialog,
         )
 
     }
@@ -304,21 +281,10 @@ fun GeneralSettingsContent(
         )
     }
 
-    if (showResetSuPathDialog.value) {
-        ResetSUPathDialog(showResetSuPathDialog)
-    }
-
     if (showCleanStorageDialog.value) {
         CleanStorageDialog(showCleanStorageDialog, R.string.settings_clear_cache)
     }
 
-    if (showSELinuxModeDialog.value) {
-        SELinuxModeDialog(
-            showDialog = showSELinuxModeDialog,
-            currentMode = currentSELinuxMode,
-            onModeChanged = onSELinuxModeChange
-        )
-    }
 
     if (showCustomAppTitleDialog.value) {
         CustomAppTitleDialog(showCustomAppTitleDialog, snackBarHost) { newTitle ->

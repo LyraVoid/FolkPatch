@@ -14,7 +14,6 @@ import kotlinx.coroutines.withContext
 import me.bmax.apatch.R
 import me.bmax.apatch.ui.component.folk.FolkSettingsScaffold
 import me.bmax.apatch.ui.theme.BackgroundConfig
-import me.bmax.apatch.util.getSELinuxMode
 import me.bmax.apatch.util.isGlobalNamespaceEnabled as checkGlobalNamespaceEnabled
 import me.bmax.apatch.util.isMagicMountEnabled as checkMagicMountEnabled
 import me.bmax.apatch.util.ui.LocalSnackbarHost
@@ -28,14 +27,12 @@ fun GeneralSettingsScreen(navigator: Navigator, highlightKey: String? = null) {
     var isGlobalNamespaceEnabled by rememberSaveable { mutableStateOf(false) }
     var namespaceLoaded by remember { mutableStateOf(false) }
     var isMagicMountEnabled by rememberSaveable { mutableStateOf(false) }
-    var currentSELinuxMode by rememberSaveable { mutableStateOf("Unknown") }
 
     LaunchedEffect(kPatchReady, aPatchReady) {
         if (kPatchReady && aPatchReady) {
             withContext(Dispatchers.IO) {
                 isGlobalNamespaceEnabled = checkGlobalNamespaceEnabled()
                 isMagicMountEnabled = checkMagicMountEnabled()
-                currentSELinuxMode = getSELinuxMode()
             }
             namespaceLoaded = true
         }
@@ -53,8 +50,6 @@ fun GeneralSettingsScreen(navigator: Navigator, highlightKey: String? = null) {
             GeneralSettingsContent(
                 kPatchReady = kPatchReady,
                 aPatchReady = aPatchReady,
-                currentSELinuxMode = currentSELinuxMode,
-                onSELinuxModeChange = { currentSELinuxMode = it },
                 isGlobalNamespaceEnabled = isGlobalNamespaceEnabled,
                 namespaceLoaded = namespaceLoaded,
                 onGlobalNamespaceChange = { isGlobalNamespaceEnabled = it },

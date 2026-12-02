@@ -55,11 +55,12 @@ object SettingsRegistry {
             add(SettingEntry("general_block_ap_update", R.string.settings_block_androidpatch_update, R.string.settings_block_androidpatch_update_summary, SettingCategory.GENERAL))
             add(SettingEntry("general_predictive_back", R.string.settings_predictive_back, R.string.settings_predictive_back_summary, SettingCategory.GENERAL))
             add(SettingEntry("general_app_list_scheme", R.string.settings_app_list_loading_scheme, category = SettingCategory.GENERAL))
-            add(SettingEntry("general_selinux_mode", R.string.settings_selinux_mode, R.string.settings_selinux_mode_summary, SettingCategory.GENERAL))
+            add(SettingEntry("general_selinux_mode", R.string.settings_selinux_mode, R.string.settings_selinux_mode_summary, SettingCategory.SECURITY))
+            add(SettingEntry("general_selinux_hide", R.string.settings_selinux_hide, R.string.settings_selinux_hide_summary, SettingCategory.SECURITY))
             add(SettingEntry("general_global_namespace", R.string.settings_global_namespace_mode, R.string.settings_global_namespace_mode_summary, SettingCategory.GENERAL))
             add(SettingEntry("general_magic_mount", R.string.settings_magic_mount, R.string.settings_magic_mount_summary, SettingCategory.GENERAL))
             add(SettingEntry("general_alt_icon", R.string.settings_launcher_icon, category = SettingCategory.APPEARANCE))
-            add(SettingEntry("general_reset_su_path", R.string.setting_reset_su_path, category = SettingCategory.GENERAL))
+            add(SettingEntry("general_reset_su_path", R.string.setting_reset_su_path, category = SettingCategory.SECURITY))
             add(SettingEntry("general_app_title", R.string.settings_app_title, category = SettingCategory.GENERAL))
             add(SettingEntry("general_custom_app_title", R.string.settings_custom_app_title, category = SettingCategory.GENERAL))
             add(SettingEntry("general_desktop_app_name", R.string.desktop_app_name, category = SettingCategory.GENERAL))
@@ -133,8 +134,6 @@ object SettingsRegistry {
             add(SettingEntry("security_default_method", R.string.security_default_method, R.string.security_default_method_summary, SettingCategory.AUTHENTICATION))
             add(SettingEntry("security_pin", R.string.security_pin_set, R.string.security_pin_subtitle, SettingCategory.AUTHENTICATION))
             add(SettingEntry("security_pattern", R.string.security_pattern_set, R.string.security_pattern_subtitle, SettingCategory.AUTHENTICATION))
-            add(SettingEntry("security_clear_superkey", R.string.clear_super_key, category = SettingCategory.SECURITY))
-            add(SettingEntry("security_no_store_superkey", R.string.settings_donot_store_superkey, R.string.settings_donot_store_superkey_summary, SettingCategory.SECURITY))
 
             // === Backup ===
             add(SettingEntry("backup_local", R.string.settings_enable_local_backup, R.string.settings_enable_local_backup_summary, SettingCategory.BACKUP))

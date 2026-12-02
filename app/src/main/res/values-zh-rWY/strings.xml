@@ -118,7 +118,6 @@
     <string name="support_or_donate">贊助</string>
 
     <string name="super_key">SuperKey</string>
-    <string name="clear_super_key">清 SuperKey</string>
     <string name="patch_set_superkey">置 SuperKey</string>
     <string name="home_patch_set_key_desc">KernelPatch 之惟一憑信</string>
     <string name="home_patch_next_step">次步</string>
@@ -414,8 +413,6 @@
     <string name="settings_banner_custom_opacity_summary">題圖用自定之濃淡，不循壁飾之式</string>
     <string name="settings_banner_opacity">題圖之透度</string>
 
-    <string name="settings_donot_store_superkey">不存 SuperKey 於本地</string>
-    <string name="settings_donot_store_superkey_summary">每啟主事，皆須驗 SuperKey</string>
 
 
 

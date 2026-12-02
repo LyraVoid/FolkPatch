@@ -43,60 +43,6 @@ import me.bmax.apatch.data.security.CredentialResult
 import me.bmax.apatch.data.security.Credentials
 import me.bmax.apatch.data.security.SecurityRepository
 
-/** Both sides are capped so the prompt stays a compact card instead of a full-height sheet. */
-private val DialogMaxWidth = 360.dp
-private val PatternMaxWidth = 200.dp
-
-/** Every credential dialog shares one secure, screen-sized surface; a credential is never stored. */
-@Composable
-private fun CredentialDialogFrame(content: @Composable () -> Unit) {
-    Dialog(
-        onDismissRequest = {},
-        properties = DialogProperties(
-            dismissOnClickOutside = false,
-            securePolicy = SecureFlagPolicy.SecureOn,
-            usePlatformDefaultWidth = false,
-        ),
-    ) {
-        BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-            Surface(
-                modifier = Modifier
-                    .fillMaxWidth(0.9f)
-                    .widthIn(max = DialogMaxWidth)
-                    .heightIn(max = maxHeight * 0.9f),
-                shape = MaterialTheme.shapes.extraLarge,
-                color = MaterialTheme.colorScheme.surfaceContainer,
-            ) {
-                Column(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .imePadding()
-                        .verticalScroll(rememberScrollState())
-                        .padding(24.dp),
-                    horizontalAlignment = Alignment.CenterHorizontally,
-                    verticalArrangement = Arrangement.spacedBy(16.dp),
-                ) { content() }
-            }
-        }
-    }
-}
-
-@Composable
-private fun CredentialHeader(title: String, subtitle: String) {
-    Column(
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(4.dp),
-    ) {
-        Text(title, style = MaterialTheme.typography.titleLarge, textAlign = TextAlign.Center)
-        Text(
-            subtitle,
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center,
-        )
-    }
-}
-
 @Composable
 private fun CredentialInput(
     kind: CredentialKind,

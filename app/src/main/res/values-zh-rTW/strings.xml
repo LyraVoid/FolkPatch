@@ -111,7 +111,6 @@
     <string name="support_or_donate">支持 / 捐贈</string>
 
     <string name="super_key">超級密鑰</string>
-    <string name="clear_super_key">清除超級密鑰</string>
     <string name="patch_set_superkey">設定超級密鑰</string>
     <string name="home_patch_set_key_desc">執行 KernelPatch 所需的唯一憑證</string>
     <string name="home_patch_next_step">下一步</string>
@@ -390,8 +389,6 @@
     <string name="settings_banner_custom_opacity_summary">自訂橫幅透明度，不再跟隨桌布模式</string>
     <string name="settings_banner_opacity">橫幅不透明度</string>
 
-    <string name="settings_donot_store_superkey">停用管理器儲存密鑰</string>
-    <string name="settings_donot_store_superkey_summary">每次管理器啟動時驗證超級密鑰</string>
     <string name="settings_show_more_module_info">顯示模組資訊詳情</string>
     <string name="settings_show_more_module_info_summary">在模組列表中顯示模組 ID、大小等訊息</string>
     <string name="module_sort">排序方式</string>

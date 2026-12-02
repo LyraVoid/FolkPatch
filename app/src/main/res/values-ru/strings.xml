@@ -115,7 +115,6 @@
     <string name="support_or_donate">Поддержка / Пожертвование</string>
 
     <string name="super_key">SuperKey</string>
-    <string name="clear_super_key">Очистить SuperKey</string>
     <string name="patch_set_superkey">Установить SuperKey</string>
     <string name="home_patch_set_key_desc">Единственные учётные данные для KernelPatch</string>
     <string name="home_patch_next_step">Следующий шаг</string>
@@ -417,8 +416,6 @@
     <string name="settings_banner_custom_opacity_summary">Использовать пользовательскую непрозрачность для баннеров вместо режима обоев</string>
     <string name="settings_banner_opacity">Прозрачность баннера</string>
 
-    <string name="settings_donot_store_superkey">Не сохранять SuperKey локально</string>
-    <string name="settings_donot_store_superkey_summary">Аутентифицировать SuperKey каждый раз при запуске менеджера</string>
 
     <string name="mode_select_page_title">Установка</string>
     <string name="mode_select_page_patch_and_install">Патч и установка</string>

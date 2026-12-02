@@ -109,7 +109,6 @@
     <string name="support_or_donate">神力支持 / 圣光捐赠</string>
 
     <string name="super_key">圣光之心</string>
-    <string name="clear_super_key">净化圣光之心</string>
     <string name="patch_set_superkey">祝祷圣光之心</string>
     <string name="home_patch_set_key_desc">灵魂之力的唯一神谕密印</string>
     <string name="home_patch_next_step">下一步神谕</string>
@@ -415,8 +414,6 @@
     <string name="settings_banner_custom_opacity_summary">自定义圣光阵横幅透明度，不再跟随天界背景模式</string>
     <string name="settings_banner_opacity">圣光阵横幅不透明度</string>
 
-    <string name="settings_donot_store_superkey">不在本地存储圣光之心</string>
-    <string name="settings_donot_store_superkey_summary">每次启动圣光工坊时验证圣光之心</string>
 
     <string name="mode_select_page_title">蒙恩</string>
     <string name="mode_select_page_patch_and_install">加持并蒙恩</string>
