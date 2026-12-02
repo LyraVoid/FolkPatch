@@ -47,9 +47,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
-import com.ramcosta.composedestinations.annotation.Destination
-import com.ramcosta.composedestinations.annotation.RootGraph
-import com.ramcosta.composedestinations.navigation.DestinationsNavigator
+import me.bmax.apatch.ui.navigation.Navigator
 import kotlinx.coroutines.launch
 import me.bmax.apatch.R
 import me.bmax.apatch.ui.component.folk.FolkLoadingIndicator
@@ -64,10 +62,9 @@ import me.bmax.apatch.ui.wallpaper.WallpaperDevice
 import me.bmax.apatch.ui.wallpaper.WallpaperItem
 import me.bmax.apatch.util.WallpaperDownloader
 
-@Destination<RootGraph>(wrappers = [me.bmax.apatch.ui.navigation.NavContainerTransformWrapper::class])
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun WallpaperGalleryScreen(navigator: DestinationsNavigator) {
+fun WallpaperGalleryScreen(navigator: Navigator) {
     val context = LocalContext.current
     val app = context.applicationContext as Application
     val viewModel = viewModel<WallpaperGalleryViewModel>(factory = WallpaperGalleryViewModel.Factory(app))
@@ -95,7 +92,7 @@ fun WallpaperGalleryScreen(navigator: DestinationsNavigator) {
     FolkScaffold(
         title = stringResource(R.string.settings_wallpaper_gallery),
         titleStyle = FolkTitleStyle.Flexible,
-        onBack = { navigator.navigateUp() },
+        onBack = { navigator.popBackStack() },
         snackbarHostState = snackbarHostState,
         actions = {
             IconButton(onClick = { showDisplayOptions = true }) {

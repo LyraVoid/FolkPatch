@@ -1,13 +1,7 @@
 package me.bmax.apatch.ui.theme
 
-import com.ramcosta.composedestinations.generated.destinations.APModuleScreenDestination
-import com.ramcosta.composedestinations.generated.destinations.AppearanceSettingsScreenDestination
-import com.ramcosta.composedestinations.generated.destinations.HomeScreenDestination
-import com.ramcosta.composedestinations.generated.destinations.OnlinePluginScreenDestination
-import com.ramcosta.composedestinations.generated.destinations.RepoModuleDetailScreenDestination
-import com.ramcosta.composedestinations.generated.destinations.SettingScreenDestination
-import com.ramcosta.composedestinations.generated.destinations.SuperUserScreenDestination
-import com.ramcosta.composedestinations.generated.destinations.SuAuditLogScreenDestination
+import me.bmax.apatch.ui.navigation.Route
+
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
@@ -15,14 +9,14 @@ class WallpaperRouteTest {
     @Test
     fun settingsChildUsesSettingsWallpaper() {
         assertEquals(
-            SettingScreenDestination.route,
+            Route.Settings,
             wallpaperRouteFor(
                 backStack = listOf(
-                    HomeScreenDestination.route,
-                    SettingScreenDestination.route,
-                    AppearanceSettingsScreenDestination.route,
+                    Route.Home,
+                    Route.Settings,
+                    Route.Appearance(),
                 ),
-                fallbackRoute = HomeScreenDestination.route,
+                fallbackRoute = Route.Home,
             ),
         )
     }
@@ -30,14 +24,14 @@ class WallpaperRouteTest {
     @Test
     fun unmappedChildInheritsNearestParent() {
         assertEquals(
-            SettingScreenDestination.route,
+            Route.Settings,
             wallpaperRouteFor(
                 backStack = listOf(
-                    HomeScreenDestination.route,
-                    SettingScreenDestination.route,
-                    "temporary_preview",
+                    Route.Home,
+                    Route.Settings,
+                    Route.Install("content://example/module.zip", me.bmax.apatch.ui.screen.patches.MODULE_TYPE.APM),
                 ),
-                fallbackRoute = HomeScreenDestination.route,
+                fallbackRoute = Route.Home,
             ),
         )
     }
@@ -45,20 +39,20 @@ class WallpaperRouteTest {
     @Test
     fun routeWithItsOwnSectionOverridesVisibleParent() {
         assertEquals(
-            SuperUserScreenDestination.route,
+            Route.SuperUser,
             wallpaperRouteFor(
-                backStack = listOf(HomeScreenDestination.route, SuAuditLogScreenDestination.route),
-                fallbackRoute = HomeScreenDestination.route,
+                backStack = listOf(Route.Home, Route.SuAuditLog),
+                fallbackRoute = Route.Home,
             ),
         )
         assertEquals(
-            APModuleScreenDestination.route,
+            Route.APM,
             wallpaperRouteFor(
                 backStack = listOf(
-                    HomeScreenDestination.route,
-                    RepoModuleDetailScreenDestination.route,
+                    Route.Home,
+                    Route.RepoModuleDetail("example"),
                 ),
-                fallbackRoute = HomeScreenDestination.route,
+                fallbackRoute = Route.Home,
             ),
         )
     }
@@ -66,10 +60,10 @@ class WallpaperRouteTest {
     @Test
     fun pluginChildrenStayWithSettingsBecauseFolkPatchHasNoPluginWallpaperSlot() {
         assertEquals(
-            SettingScreenDestination.route,
+            Route.Settings,
             wallpaperRouteFor(
-                backStack = listOf(OnlinePluginScreenDestination.route),
-                fallbackRoute = HomeScreenDestination.route,
+                backStack = listOf(Route.OnlinePlugin),
+                fallbackRoute = Route.Home,
             ),
         )
     }
@@ -77,10 +71,10 @@ class WallpaperRouteTest {
     @Test
     fun fallbackIsUsedWhenNoRouteOwnsAWallpaper() {
         assertEquals(
-            HomeScreenDestination.route,
+            Route.Home,
             wallpaperRouteFor(
-                backStack = listOf("temporary_preview"),
-                fallbackRoute = HomeScreenDestination.route,
+                backStack = listOf(Route.Install("content://example/module.zip", me.bmax.apatch.ui.screen.patches.MODULE_TYPE.APM)),
+                fallbackRoute = Route.Home,
             ),
         )
     }

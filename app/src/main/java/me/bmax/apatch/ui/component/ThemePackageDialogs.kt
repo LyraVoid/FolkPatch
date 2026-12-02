@@ -59,7 +59,11 @@ import me.bmax.apatch.ui.theme.ThemeSelection
 import me.bmax.apatch.ui.theme.tokens.ContinuousCornerShape
 
 @Composable
-fun rememberThemeImportRequest(onResult: (Result<Unit>) -> Unit): (Uri) -> Unit {
+fun rememberThemeImportRequest(
+    directRead: Boolean = false,
+    onDismiss: () -> Unit = {},
+    onResult: (Result<Unit>) -> Unit,
+): (Uri) -> Unit {
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
     var pending by remember { mutableStateOf<PreparedTheme?>(null) }
@@ -79,6 +83,7 @@ fun rememberThemeImportRequest(onResult: (Result<Unit>) -> Unit): (Uri) -> Unit 
                 if (!busy) {
                     pending = null
                     theme.close()
+                    onDismiss()
                 }
             },
             onPreview = { selection ->
@@ -106,7 +111,9 @@ fun rememberThemeImportRequest(onResult: (Result<Unit>) -> Unit): (Uri) -> Unit 
             scope.launch {
                 busy = true
                 try {
-                    ThemeImportService.prepare(context.applicationContext, uri)
+                    val result = if (directRead) ThemeImportService.preparePreview(context.applicationContext, uri)
+                    else ThemeImportService.prepare(context.applicationContext, uri)
+                    result
                         .onSuccess {
                             pending?.close()
                             pending = it

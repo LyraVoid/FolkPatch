@@ -21,6 +21,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.saveable.rememberSaveable
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.withResumed
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
@@ -33,19 +36,18 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
-import com.ramcosta.composedestinations.annotation.Destination
-import com.ramcosta.composedestinations.annotation.RootGraph
-import com.ramcosta.composedestinations.navigation.DestinationsNavigator
+import me.bmax.apatch.ui.navigation.Navigator
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import me.bmax.apatch.APApplication
 import me.bmax.apatch.R
 import me.bmax.apatch.apApp
-import me.bmax.apatch.data.ScriptInfo
+import me.bmax.apatch.ui.navigation.Route
 import me.bmax.apatch.ui.component.folk.FolkScaffold
 import me.bmax.apatch.ui.component.folk.FolkTitleStyle
 import me.bmax.apatch.util.getSafeDownloadsDir
+import me.bmax.apatch.util.ScriptLibraryManager
 import me.bmax.apatch.util.ui.AnsiUtils
 import me.bmax.apatch.util.ui.LocalSnackbarHost
 import java.io.File
@@ -55,12 +57,13 @@ import java.util.Date
 import java.util.Locale
 import me.bmax.apatch.core.ui.R as CoreR
 
-@Destination<RootGraph>(wrappers = [me.bmax.apatch.ui.navigation.NavContainerTransformWrapper::class])
 @Composable
 fun ScriptExecutionLogScreen(
-    navigator: DestinationsNavigator,
-    scriptInfo: ScriptInfo
+    navigator: Navigator,
+    scriptId: String
 ) {
+    var started by rememberSaveable { mutableStateOf(false) }
+    var scriptAlias by rememberSaveable { mutableStateOf<String?>(null) }
     val logLines = remember { mutableStateListOf<AnnotatedString>() }
     val fullLogBuffer = remember { StringBuffer() }
 
@@ -72,8 +75,21 @@ fun ScriptExecutionLogScreen(
     
     var process by remember { mutableStateOf<Process?>(null) }
     var inputCmd by remember { mutableStateOf("") }
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val route = Route.ScriptExecution(scriptId)
 
     LaunchedEffect(Unit) {
+        lifecycle.withResumed { }
+        if (navigator.current != route) return@LaunchedEffect
+        if (started) return@LaunchedEffect
+        val scriptInfo = ScriptLibraryManager.loadScripts().find { it.id == scriptId }
+        if (navigator.current != route) return@LaunchedEffect
+        if (scriptInfo == null) {
+            navigator.popBackStack()
+            return@LaunchedEffect
+        }
+        scriptAlias = scriptInfo.alias
+        started = true
         withContext(Dispatchers.IO) {
             var p: Process? = null
             try {
@@ -164,6 +180,7 @@ fun ScriptExecutionLogScreen(
         onBack = { navigator.popBackStack() },
         actions = {
             IconButton(
+                enabled = scriptAlias != null,
                 onClick = {
                     scope.launch {
                         try {
@@ -171,7 +188,7 @@ fun ScriptExecutionLogScreen(
                             val date = format.format(Date())
                             val file = File(
                                 getSafeDownloadsDir(context),
-                                "FolkPatch/${scriptInfo.alias}_${date}.log"
+                                "FolkPatch/${scriptAlias}_${date}.log"
                             )
                             file.writeText(fullLogBuffer.toString())
                             snackBarHost.showSnackbar("Log saved to ${file.absolutePath}")

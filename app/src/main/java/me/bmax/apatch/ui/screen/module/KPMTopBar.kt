@@ -1,5 +1,6 @@
 package me.bmax.apatch.ui.screen.module
 
+import me.bmax.apatch.ui.navigation.Route
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Cloud
 import androidx.compose.material3.Icon
@@ -9,8 +10,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.lifecycle.compose.dropUnlessResumed
-import com.ramcosta.composedestinations.generated.destinations.OnlineKPMScreenDestination
-import com.ramcosta.composedestinations.navigation.DestinationsNavigator
+import me.bmax.apatch.ui.navigation.Navigator
 import me.bmax.apatch.R
 import me.bmax.apatch.ui.component.SearchAppBar
 import me.bmax.apatch.ui.component.SearchAppBarScrollBehavior
@@ -21,7 +21,7 @@ import me.bmax.apatch.ui.component.folk.navOrigin
 
 @Composable
 fun KPMTopBar(
-    navigator: DestinationsNavigator,
+    navigator: Navigator,
     searchQuery: String,
     onSearchQueryChange: (String) -> Unit,
     scrollBehavior: SearchAppBarScrollBehavior?,
@@ -41,7 +41,7 @@ fun KPMTopBar(
         navigationIcon = {
             PreviewBackSlot {
                 IconButton(
-                    onClick = dropUnlessResumed { navigator.navigate(OnlineKPMScreenDestination) },
+                    onClick = dropUnlessResumed { navigator.navigate(Route.OnlineKPM) },
                     modifier = androidx.compose.ui.Modifier.navOrigin(captureBitmap = true),
                 ) {
                     Icon(Icons.Outlined.Cloud, stringResource(R.string.online_kpm_title))

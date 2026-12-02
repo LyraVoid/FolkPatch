@@ -15,8 +15,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.ramcosta.composedestinations.navigation.DestinationsNavigator
-import com.ramcosta.composedestinations.generated.NavGraphs
+import me.bmax.apatch.ui.navigation.Navigator
 import me.bmax.apatch.APApplication
 import me.bmax.apatch.apApp
 import me.bmax.apatch.R
@@ -31,7 +30,7 @@ import me.bmax.apatch.ui.theme.tokens.FolkType
 @Composable
 fun HomeScreenCircle(
     innerPadding: PaddingValues,
-    navigator: DestinationsNavigator,
+    navigator: Navigator,
     kpState: APApplication.State,
     apState: APApplication.State
 ) {
@@ -87,13 +86,7 @@ fun HomeScreenCircle(
                         modifier = Modifier
                             .fillMaxWidth()
                             .clickable {
-                                navigator.navigate(BottomBarDestination.SuperUser.direction) {
-                                    popUpTo(NavGraphs.root) {
-                                        saveState = true
-                                    }
-                                    launchSingleTop = true
-                                    restoreState = true
-                                }
+                                navigator.selectTab(BottomBarDestination.SuperUser.direction)
                             }
                             .padding(horizontal = FolkDimens.Size20, vertical = FolkDimens.Size16),
                         verticalAlignment = Alignment.CenterVertically
@@ -127,13 +120,7 @@ fun HomeScreenCircle(
                         modifier = Modifier
                             .fillMaxWidth()
                             .clickable {
-                                navigator.navigate(BottomBarDestination.AModule.direction) {
-                                    popUpTo(NavGraphs.root) {
-                                        saveState = true
-                                    }
-                                    launchSingleTop = true
-                                    restoreState = true
-                                }
+                                navigator.selectTab(BottomBarDestination.AModule.direction)
                             }
                             .padding(horizontal = FolkDimens.Size20, vertical = FolkDimens.Size16),
                         verticalAlignment = Alignment.CenterVertically

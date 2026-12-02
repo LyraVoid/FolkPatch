@@ -11,7 +11,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
-import com.ramcosta.composedestinations.navigation.DestinationsNavigator
+import me.bmax.apatch.ui.navigation.Navigator
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import me.bmax.apatch.APApplication
@@ -25,7 +25,7 @@ import me.bmax.apatch.util.ui.HomeBottomSpacer
 @Composable
 fun HomeScreenV3(
     paddingValues: PaddingValues,
-    navigator: DestinationsNavigator,
+    navigator: Navigator,
     kpState: APApplication.State,
     apState: APApplication.State
 ) {

@@ -1,5 +1,6 @@
 package me.bmax.apatch.ui.screen.home
 
+import me.bmax.apatch.ui.navigation.Route
 import me.bmax.apatch.ui.theme.tokens.FolkColors
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import android.content.ActivityNotFoundException
@@ -47,8 +48,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
-import com.ramcosta.composedestinations.generated.destinations.InstallModeSelectScreenDestination
-import com.ramcosta.composedestinations.navigation.DestinationsNavigator
+import me.bmax.apatch.ui.navigation.Navigator
 import kotlinx.coroutines.launch
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -73,7 +73,7 @@ import me.bmax.apatch.ui.component.folk.navOrigin
 fun HeroStatusCard(
     kpState: APApplication.State,
     apState: APApplication.State,
-    navigator: DestinationsNavigator,
+    navigator: Navigator,
     showUninstallDialog: MutableState<Boolean>,
 ) {
     val context = LocalContext.current
@@ -164,7 +164,7 @@ fun HeroStatusCard(
                         onClick = {
                             if (!isWorking && !isJailbreak) {
                                 if (isUnknown && isPermissive) jailbreakState.performPrimaryAction()
-                                else navigator.navigate(InstallModeSelectScreenDestination)
+                                else navigator.navigate(Route.InstallMode)
                             }
                         },
                         onLongClick = if (wallpaperEnabled) ({ showBackgroundOptions = true }) else null,

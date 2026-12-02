@@ -56,12 +56,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.navigation.NavHostController
-import androidx.navigation.compose.currentBackStackEntryAsState
 import coil.compose.AsyncImage
-import com.ramcosta.composedestinations.generated.NavGraphs
-import com.ramcosta.composedestinations.utils.isRouteOnBackStackAsState
-import com.ramcosta.composedestinations.utils.rememberDestinationsNavigator
 import me.bmax.apatch.APApplication
 import me.bmax.apatch.ui.component.folk.FolkChromeEdge
 import me.bmax.apatch.ui.component.folk.FolkWallpaperChromeZone
@@ -85,13 +80,12 @@ fun BottomBarContent(
     enableSuperUserBadge: Boolean,
     enableApmBadge: Boolean,
     enableKernelBadge: Boolean,
-    currentRoute: String?,
-    navController: NavHostController,
+    currentRoute: Route,
+    navigator: Navigator,
     context: android.content.Context,
     onUserInteraction: (() -> Unit)? = null,
     isDrawer: Boolean = false,
 ) {
-    val navigator = navController.rememberDestinationsNavigator()
     val wallpaper = LocalFolkWallpaperTokens.current
     val preview = LocalThemePreviewSnapshot.current != null
     if (isDrawer) {
@@ -108,18 +102,14 @@ fun BottomBarContent(
             },
             onSelect = { destination ->
                 onUserInteraction?.invoke()
-                if (destination.direction.route != currentRoute) {
+                if (destination.direction != currentRoute) {
                     if (!preview && me.bmax.apatch.ui.theme.SoundEffectConfig.scope == me.bmax.apatch.ui.theme.SoundEffectConfig.SCOPE_BOTTOM_BAR) {
                         me.bmax.apatch.util.SoundEffectManager.play(context)
                     }
                     if (!preview && me.bmax.apatch.ui.theme.VibrationConfig.scope == me.bmax.apatch.ui.theme.VibrationConfig.SCOPE_BOTTOM_BAR) {
                         me.bmax.apatch.util.VibrationManager.vibrate(context)
                     }
-                    navigator.navigate(destination.direction) {
-                        popUpTo(NavGraphs.root) { saveState = true }
-                        launchSingleTop = true
-                        restoreState = true
-                    }
+                    navigator.selectTab(destination.direction)
                 }
             },
         )
@@ -262,7 +252,7 @@ fun BottomBarContent(
                             .selectable(selected = isSelected, role = Role.Tab) {
                                 onUserInteraction?.invoke()
                                 // If already on this destination, do nothing
-                                if (destination.direction.route == currentRoute) return@selectable
+                                if (destination.direction == currentRoute) return@selectable
 
                                 if (!preview && me.bmax.apatch.ui.theme.SoundEffectConfig.scope == me.bmax.apatch.ui.theme.SoundEffectConfig.SCOPE_BOTTOM_BAR) {
                                     me.bmax.apatch.util.SoundEffectManager.play(context)
@@ -271,13 +261,7 @@ fun BottomBarContent(
                                     me.bmax.apatch.util.VibrationManager.vibrate(context)
                                 }
 
-                                navigator.navigate(destination.direction) {
-                                    popUpTo(NavGraphs.root) {
-                                        saveState = true
-                                    }
-                                    launchSingleTop = true
-                                    restoreState = true
-                                }
+                                navigator.selectTab(destination.direction)
                             },
                         contentAlignment = Alignment.Center
                     ) {
@@ -316,11 +300,10 @@ fun BottomBarContent(
 }
 
 @Composable
-fun NavigationRailBar(navController: NavHostController) {
+fun NavigationRailBar(navigator: Navigator) {
     val context = LocalContext.current
     val availability = LocalSettingsAvailability.current
     val preview = LocalThemePreviewSnapshot.current != null
-    val navigator = navController.rememberDestinationsNavigator()
 
     val prefs = APApplication.sharedPreferences
     var showNavApm by remember { mutableStateOf(prefs.getBoolean("show_nav_apm", true)) }
@@ -367,18 +350,7 @@ fun NavigationRailBar(navController: NavHostController) {
             }
         }
 
-        val currentBackStackEntry by navController.currentBackStackEntryAsState()
-        val currentRoute = currentBackStackEntry?.destination?.route
-
-        val isOnBackStack = visibleDestinations.map { destination ->
-            navController.isRouteOnBackStackAsState(destination.direction).value
-        }
-
-        val selectedIndex = run {
-            val exactMatch = visibleDestinations.indexOfFirst { it.direction.route == currentRoute }
-            if (exactMatch != -1) exactMatch
-            else isOnBackStack.indexOfLast { it }
-        }
+        val selectedIndex = visibleDestinations.indexOfFirst { it.direction == navigator.tab }
 
         val wallpaper = LocalFolkWallpaperTokens.current
         FolkWallpaperChromeZone(
@@ -394,7 +366,6 @@ fun NavigationRailBar(navController: NavHostController) {
 
             visibleDestinations.forEachIndexed { index, destination ->
                 key(destination) {
-                    val isCurrentDestOnBackStack by navController.isRouteOnBackStackAsState(destination.direction)
                     val isSelected = index == selectedIndex
 
                     NavigationRailItem(
@@ -406,16 +377,7 @@ fun NavigationRailBar(navController: NavHostController) {
                             if (!preview && me.bmax.apatch.ui.theme.VibrationConfig.scope == me.bmax.apatch.ui.theme.VibrationConfig.SCOPE_BOTTOM_BAR) {
                                 me.bmax.apatch.util.VibrationManager.vibrate(context)
                             }
-                            if (isCurrentDestOnBackStack) {
-                                navigator.popBackStack(destination.direction, false)
-                            }
-                            navigator.navigate(destination.direction) {
-                                popUpTo(NavGraphs.root) {
-                                    saveState = true
-                                }
-                                launchSingleTop = true
-                                restoreState = true
-                            }
+                            navigator.selectTab(destination.direction, reset = true)
                         },
                         icon = {
                             val badgeContent = when {

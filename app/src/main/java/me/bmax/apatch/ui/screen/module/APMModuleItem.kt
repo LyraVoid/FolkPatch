@@ -1,5 +1,6 @@
 package me.bmax.apatch.ui.screen.module
 
+import me.bmax.apatch.ui.navigation.Route
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import me.bmax.apatch.ui.screen.misc.BannerApiService
 
@@ -35,8 +36,7 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.ramcosta.composedestinations.generated.destinations.ExecuteAPMActionScreenDestination
-import com.ramcosta.composedestinations.navigation.DestinationsNavigator
+import me.bmax.apatch.ui.navigation.Navigator
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.sync.withPermit
@@ -66,7 +66,7 @@ import androidx.compose.foundation.interaction.collectIsPressedAsState
 
 @Composable
 fun ModuleItem(
-    navigator: DestinationsNavigator,
+    navigator: Navigator,
     module: APModuleViewModel.ModuleInfo,
     isChecked: Boolean,
     updateUrl: String,
@@ -364,7 +364,7 @@ fun ModuleItem(
             onUninstall = onUninstall,
             onUndoUninstall = onUndoUninstall,
             onNavigateAction = {
-                navigator.navigate(ExecuteAPMActionScreenDestination(it.id))
+                navigator.navigate(Route.ModuleAction(it.id))
                 viewModel.markNeedRefresh()
             },
             onAddShortcut = {

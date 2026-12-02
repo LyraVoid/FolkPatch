@@ -25,7 +25,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
-import com.ramcosta.composedestinations.navigation.DestinationsNavigator
+import me.bmax.apatch.ui.navigation.Navigator
 import me.bmax.apatch.APApplication
 import me.bmax.apatch.R
 import me.bmax.apatch.apApp
@@ -36,7 +36,7 @@ import me.bmax.apatch.ui.theme.LocalThemePreviewSnapshot
 @Composable
 fun HomeScreenV4(
     innerPadding: PaddingValues,
-    navigator: DestinationsNavigator,
+    navigator: Navigator,
     kpState: APApplication.State,
     apState: APApplication.State
 ) {
@@ -121,11 +121,7 @@ fun HomeScreenV4(
                     count = superuserCount,
                     modifier = Modifier.weight(1f),
                     onClick = {
-                        navigator.navigate(me.bmax.apatch.ui.navigation.BottomBarDestination.SuperUser.direction) {
-                            popUpTo(com.ramcosta.composedestinations.generated.NavGraphs.root) { saveState = true }
-                            launchSingleTop = true
-                            restoreState = true
-                        }
+                        navigator.selectTab(me.bmax.apatch.ui.navigation.BottomBarDestination.SuperUser.direction)
                     },
                 )
                 HomeCountCard(
@@ -134,11 +130,7 @@ fun HomeScreenV4(
                     count = moduleCount,
                     modifier = Modifier.weight(1f),
                     onClick = {
-                        navigator.navigate(me.bmax.apatch.ui.navigation.BottomBarDestination.AModule.direction) {
-                            popUpTo(com.ramcosta.composedestinations.generated.NavGraphs.root) { saveState = true }
-                            launchSingleTop = true
-                            restoreState = true
-                        }
+                        navigator.selectTab(me.bmax.apatch.ui.navigation.BottomBarDestination.AModule.direction)
                     },
                 )
             }

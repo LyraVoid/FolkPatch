@@ -1,5 +1,6 @@
 package me.bmax.apatch.ui.screen.patches
 
+import me.bmax.apatch.ui.navigation.Route
 import me.bmax.apatch.ui.theme.tokens.FolkColors
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import android.app.Activity
@@ -57,10 +58,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.dropUnlessResumed
-import com.ramcosta.composedestinations.annotation.Destination
-import com.ramcosta.composedestinations.annotation.RootGraph
-import com.ramcosta.composedestinations.generated.destinations.PatchesDestination
-import com.ramcosta.composedestinations.navigation.DestinationsNavigator
+import me.bmax.apatch.ui.navigation.Navigator
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import me.bmax.apatch.R
@@ -81,9 +79,8 @@ import me.bmax.apatch.ui.component.folk.folkPressScale
 var selectedBootImage: Uri? = null
 var selectedKPImg: Uri? = null
 
-@Destination<RootGraph>(wrappers = [me.bmax.apatch.ui.navigation.NavContainerTransformWrapper::class])
 @Composable
-fun InstallModeSelectScreen(navigator: DestinationsNavigator) {
+fun InstallModeSelectScreen(navigator: Navigator) {
     var installMethod by remember {
         mutableStateOf<InstallMethod?>(null)
     }
@@ -143,7 +140,7 @@ sealed class InstallMethod {
 @Composable
 private fun SelectInstallMethod(
     onSelected: (InstallMethod) -> Unit = {},
-    navigator: DestinationsNavigator
+    navigator: Navigator
 ) {
     val context = LocalContext.current
     val rootAvailable = rootAvailable()
@@ -303,23 +300,23 @@ private fun SelectInstallMethod(
             when (option) {
                 is InstallMethod.SelectFile -> {
                     if (selectedBootImage != null) {
-                         navigator.navigate(PatchesDestination(PatchesViewModel.PatchMode.PATCH_ONLY))
+                         navigator.navigate(Route.Patches(PatchesViewModel.PatchMode.PATCH_ONLY))
                     }
                 }
                 is InstallMethod.SelectKPImg -> {
                     if (selectedKPImg != null) {
-                         navigator.navigate(PatchesDestination(PatchesViewModel.PatchMode.PATCH_ONLY))
+                         navigator.navigate(Route.Patches(PatchesViewModel.PatchMode.PATCH_ONLY))
                     }
                 }
                 is InstallMethod.DirectInstall -> {
-                    navigator.navigate(PatchesDestination(PatchesViewModel.PatchMode.PATCH_AND_INSTALL))
+                    navigator.navigate(Route.Patches(PatchesViewModel.PatchMode.PATCH_AND_INSTALL))
                 }
                  is InstallMethod.DirectInstallToInactiveSlot -> {
-                     navigator.navigate(PatchesDestination(PatchesViewModel.PatchMode.INSTALL_TO_NEXT_SLOT))
+                     navigator.navigate(Route.Patches(PatchesViewModel.PatchMode.INSTALL_TO_NEXT_SLOT))
                 }
                 is InstallMethod.Restore -> {
                     if (selectedBootImage != null) {
-                        navigator.navigate(PatchesDestination(PatchesViewModel.PatchMode.RESTORE))
+                        navigator.navigate(Route.Patches(PatchesViewModel.PatchMode.RESTORE))
                     }
                 }
             }

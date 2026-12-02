@@ -1,5 +1,6 @@
 package me.bmax.apatch.ui.screen.home
 
+import me.bmax.apatch.ui.navigation.Route
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import android.os.Build
 import android.system.Os
@@ -42,7 +43,7 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.ramcosta.composedestinations.navigation.DestinationsNavigator
+import me.bmax.apatch.ui.navigation.Navigator
 import me.bmax.apatch.APApplication
 import me.bmax.apatch.Natives
 import me.bmax.apatch.R
@@ -66,7 +67,7 @@ import me.bmax.apatch.ui.theme.tokens.FolkType
 fun StatusCardCircle(
     kpState: APApplication.State,
     apState: APApplication.State,
-    navigator: DestinationsNavigator,
+    navigator: Navigator,
     showUninstallDialog: MutableState<Boolean>,
     modifier: Modifier = Modifier,
 ) {
@@ -104,7 +105,7 @@ fun StatusCardCircle(
                         showUninstallDialog.value = true
                     }
                 }
-                else -> navigator.navigate(com.ramcosta.composedestinations.generated.destinations.InstallModeSelectScreenDestination)
+                else -> navigator.navigate(Route.InstallMode)
             }
         },
     ) {

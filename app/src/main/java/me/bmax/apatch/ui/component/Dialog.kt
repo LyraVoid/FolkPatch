@@ -443,6 +443,11 @@ private fun LoadingDialog() {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
+internal fun ConfirmDialog(title: String, message: String, onConfirm: () -> Unit, onDismiss: () -> Unit) {
+    ConfirmDialog(ConfirmDialogVisualsImpl(title, message, false, null, null), onConfirm, onDismiss)
+}
+
+@Composable
 private fun ConfirmDialog(visuals: ConfirmDialogVisuals, confirm: () -> Unit, dismiss: () -> Unit) {
     ExpressiveDialog(
         onDismissRequest = {

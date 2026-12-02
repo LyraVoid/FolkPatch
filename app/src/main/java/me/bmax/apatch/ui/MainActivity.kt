@@ -2,7 +2,6 @@ package me.bmax.apatch.ui
 
 import android.annotation.SuppressLint
 import android.content.Intent
-import android.net.Uri
 import android.os.Build
 import android.os.Bundle
 import android.os.Handler
@@ -13,19 +12,16 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.appcompat.app.AppCompatActivity
 import androidx.lifecycle.Observer
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.setValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import me.bmax.apatch.APApplication
-import me.bmax.apatch.BuildConfig
 import me.bmax.apatch.util.PermissionRequestHandler
 import me.bmax.apatch.util.PermissionUtils
 import me.bmax.apatch.R
 import me.bmax.apatch.ui.navigation.CommitOnlyBackDispatcher
 import me.bmax.apatch.ui.navigation.installNonPredictiveBackFallback
 
-import android.provider.OpenableColumns
+import androidx.compose.runtime.mutableStateListOf
 
 class MainActivity : AppCompatActivity() {
     private var commitOnlyBackDispatcher: CommitOnlyBackDispatcher? = null
@@ -33,49 +29,15 @@ class MainActivity : AppCompatActivity() {
         APApplication.sharedPreferences.getBoolean("predictive_back_enabled", true)
     }
     private var isLoading = true
-    internal var installUri: Uri? = null
-    internal var installUris: ArrayList<Uri>? = null
+    internal val incomingIntents = mutableStateListOf<Intent>()
     private lateinit var permissionHandler: PermissionRequestHandler
-    internal val isLocked = mutableStateOf(false)
+    internal val isLocked = mutableStateOf(true)
     private var isAuthenticated = false
+    private var skipStartupAuthenticationForShare = false
+    internal var coldFileEntry = false
+        private set
     private var biometricPromptShowing = false
     private var startupSoundPlayed = false
-    internal var pendingActionModuleId by mutableStateOf<String?>(null)
-    internal var pendingScriptId by mutableStateOf<String?>(null)
-
-    /**
-     * Debug builds only: a route handed in through `--es debug_route <route>`, so a page can be
-     * opened by script, so a page can be reached without walking the UI.
-     */
-    internal var pendingDebugRoute by mutableStateOf<String?>(null)
-
-    internal fun getFileName(context: android.content.Context, uri: Uri): String {
-        var result: String? = null
-        if (uri.scheme == "content") {
-            val cursor = context.contentResolver.query(uri, null, null, null, null)
-            try {
-                if (cursor != null && cursor.moveToFirst()) {
-                    val index = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
-                    if (index >= 0) {
-                        result = cursor.getString(index)
-                    }
-                }
-            } catch (e: Exception) {
-                e.printStackTrace()
-            } finally {
-                cursor?.close()
-            }
-        }
-        if (result == null) {
-            result = uri.path
-            val cut = result?.lastIndexOf('/')
-            if (cut != null && cut != -1) {
-                result = result?.substring(cut + 1)
-            }
-        }
-        return result ?: "unknown"
-    }
-
     override fun dispatchTouchEvent(ev: android.view.MotionEvent?): Boolean {
         if (ev?.action == android.view.MotionEvent.ACTION_UP) {
             if (me.bmax.apatch.ui.theme.SoundEffectConfig.scope == me.bmax.apatch.ui.theme.SoundEffectConfig.SCOPE_GLOBAL) {
@@ -102,28 +64,14 @@ class MainActivity : AppCompatActivity() {
     override fun onNewIntent(intent: Intent) {
         super.onNewIntent(intent)
         setIntent(intent)
-        updatePendingActionFromIntent(intent)
+        coldFileEntry = false
+        incomingIntents.add(intent)
     }
 
-    private fun updatePendingActionFromIntent(intent: Intent?) {
-        if (intent?.getBooleanExtra("from_action_shortcut", false) == true) {
-            val id = intent.getStringExtra("apm_action_module_id")
-            if (!id.isNullOrEmpty()) {
-                pendingActionModuleId = id
-            }
-        }
-        if (intent?.getBooleanExtra("from_script_shortcut", false) == true) {
-            val id = intent.getStringExtra("script_id")
-            if (!id.isNullOrEmpty()) {
-                pendingScriptId = id
-            }
-        }
-        if (BuildConfig.DEBUG) {
-            intent?.getStringExtra("debug_route")?.takeIf { it.isNotEmpty() }?.let {
-                android.util.Log.d("FolkDebugRoute", "opening $it")
-                pendingDebugRoute = it
-            }
-        }
+    override fun onSaveInstanceState(outState: Bundle) {
+        outState.putParcelableArrayList("pending_navigation_intents", ArrayList(incomingIntents))
+        outState.putBoolean("cold_file_entry", coldFileEntry)
+        super.onSaveInstanceState(outState)
     }
 
     @SuppressLint("UnusedMaterial3ScaffoldPaddingParameter")
@@ -149,33 +97,14 @@ class MainActivity : AppCompatActivity() {
             // Register before the UI so page, search and selection callbacks retain priority.
             installNonPredictiveBackFallback()
         }
-        updatePendingActionFromIntent(intent)
-        
-        installUri = if (intent.action == Intent.ACTION_SEND) {
-             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                intent.getParcelableExtra(Intent.EXTRA_STREAM, Uri::class.java)
-            } else {
-                @Suppress("DEPRECATION")
-                intent.getParcelableExtra<Uri>(Intent.EXTRA_STREAM)
-            }
+        if (savedInstanceState == null) {
+            intent?.let(incomingIntents::add)
+            coldFileEntry = intent.action == Intent.ACTION_VIEW || intent.action == Intent.ACTION_SEND
+            skipStartupAuthenticationForShare = intent.action == Intent.ACTION_SEND || intent.action == Intent.ACTION_SEND_MULTIPLE
         } else {
-            intent.data ?: run {
-                if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                    intent.getParcelableArrayListExtra("uris", Uri::class.java)?.firstOrNull()
-                } else {
-                    @Suppress("DEPRECATION")
-                    intent.getParcelableArrayListExtra<Uri>("uris")?.firstOrNull()
-                }
-            }
-        }
-
-        if (intent.action == Intent.ACTION_SEND_MULTIPLE) {
-            installUris = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-                intent.getParcelableArrayListExtra(Intent.EXTRA_STREAM, Uri::class.java)
-            } else {
-                @Suppress("DEPRECATION")
-                intent.getParcelableArrayListExtra<Uri>(Intent.EXTRA_STREAM)
-            }
+            coldFileEntry = savedInstanceState.getBoolean("cold_file_entry")
+            @Suppress("DEPRECATION")
+            incomingIntents.addAll(savedInstanceState.getParcelableArrayList<Intent>("pending_navigation_intents").orEmpty())
         }
 
         // 初始化权限处理器
@@ -200,7 +129,7 @@ class MainActivity : AppCompatActivity() {
                     androidx.biometric.BiometricManager.Authenticators.DEVICE_CREDENTIAL
         ) == androidx.biometric.BiometricManager.BIOMETRIC_SUCCESS
 
-        val isShareIntent = intent.action == Intent.ACTION_SEND || intent.action == Intent.ACTION_SEND_MULTIPLE
+        val isShareIntent = skipStartupAuthenticationForShare
         if (biometricLogin && canAuthenticate && !isShareIntent) {
             isLocked.value = true
             biometricPromptShowing = true

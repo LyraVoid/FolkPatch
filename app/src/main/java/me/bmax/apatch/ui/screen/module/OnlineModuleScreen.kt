@@ -1,5 +1,6 @@
 package me.bmax.apatch.ui.screen.module
 
+import me.bmax.apatch.ui.navigation.Route
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import me.bmax.apatch.ui.screen.patches.MODULE_TYPE
 
@@ -63,10 +64,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.ramcosta.composedestinations.annotation.Destination
-import com.ramcosta.composedestinations.annotation.RootGraph
-import com.ramcosta.composedestinations.navigation.DestinationsNavigator
-import com.ramcosta.composedestinations.generated.destinations.InstallScreenDestination
+import me.bmax.apatch.ui.navigation.Navigator
 import me.bmax.apatch.APApplication
 import me.bmax.apatch.R
 import me.bmax.apatch.ui.component.SegmentedColumn
@@ -87,9 +85,8 @@ import me.bmax.apatch.ui.theme.tokens.FolkShape
 import androidx.compose.material.icons.outlined.Warning
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
-@Destination<RootGraph>(wrappers = [me.bmax.apatch.ui.navigation.NavContainerTransformWrapper::class])
 @Composable
-fun OnlineModuleScreen(navigator: DestinationsNavigator) {
+fun OnlineModuleScreen(navigator: Navigator) {
     val viewModel = viewModel<OnlineModuleViewModel>()
     val repoViewModel = viewModel<RepoModuleViewModel>()
     val context = LocalContext.current
@@ -228,7 +225,7 @@ fun OnlineModuleScreen(navigator: DestinationsNavigator) {
         }
 
         DownloadListener(context) { uri ->
-            navigator.navigate(InstallScreenDestination(uri, MODULE_TYPE.APM))
+            navigator.navigate(Route.Install(uri.toString(), MODULE_TYPE.APM))
         }
     }
 

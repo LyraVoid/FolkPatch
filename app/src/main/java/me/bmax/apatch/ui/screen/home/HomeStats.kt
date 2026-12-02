@@ -18,7 +18,7 @@ import androidx.compose.ui.platform.LocalConfiguration
 import androidx.lifecycle.compose.LifecycleStartEffect
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.ramcosta.composedestinations.navigation.DestinationsNavigator
+import me.bmax.apatch.ui.navigation.Navigator
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import me.bmax.apatch.APApplication
@@ -33,7 +33,7 @@ import me.bmax.apatch.util.ui.HomeBottomSpacer
 @Composable
 fun HomeScreenStats(
     innerPadding: PaddingValues,
-    navigator: DestinationsNavigator,
+    navigator: Navigator,
     kpState: APApplication.State,
     apState: APApplication.State,
 ) {
@@ -93,18 +93,10 @@ fun HomeScreenStats(
     val useGridTop = (preview?.statsTopLayout ?: APApplication.sharedPreferences.getString("stats_top_layout", "list")) == "grid"
     val wide = LocalConfiguration.current.screenWidthDp >= 600
     val openSuperUser = {
-        navigator.navigate(BottomBarDestination.SuperUser.direction) {
-            popUpTo(com.ramcosta.composedestinations.generated.NavGraphs.root) { saveState = true }
-            launchSingleTop = true
-            restoreState = true
-        }
+        navigator.selectTab(BottomBarDestination.SuperUser.direction)
     }
     val openModules = {
-        navigator.navigate(BottomBarDestination.AModule.direction) {
-            popUpTo(com.ramcosta.composedestinations.generated.NavGraphs.root) { saveState = true }
-            launchSingleTop = true
-            restoreState = true
-        }
+        navigator.selectTab(BottomBarDestination.AModule.direction)
     }
 
     if (wide) {

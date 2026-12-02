@@ -30,6 +30,7 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableIntStateOf
@@ -49,9 +50,8 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
-import com.ramcosta.composedestinations.annotation.Destination
-import com.ramcosta.composedestinations.annotation.RootGraph
-import com.ramcosta.composedestinations.navigation.DestinationsNavigator
+import me.bmax.apatch.ui.navigation.Navigator
+import me.bmax.apatch.ui.navigation.Route
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import me.bmax.apatch.APApplication
@@ -69,10 +69,9 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import me.bmax.apatch.ui.component.folk.folkPressScale
 
-@Destination<RootGraph>(wrappers = [me.bmax.apatch.ui.navigation.NavContainerTransformWrapper::class])
 @Composable
 fun AppProfileScreen(
-    navigator: DestinationsNavigator,
+    navigator: Navigator,
     packageName: String,
     uid: Int
 ) {
@@ -87,7 +86,12 @@ fun AppProfileScreen(
     }
     val appInfo = appInfoState.value
     if (appInfo == null) {
-        navigator.popBackStack()
+        LaunchedEffect(packageName, uid) {
+            viewModel.fetchAppList()
+            if (SuperUserViewModel.apps.none { it.packageName == packageName && it.uid == uid } &&
+                navigator.current == Route.AppProfile(packageName, uid)
+            ) navigator.popBackStack()
+        }
         return
     }
 

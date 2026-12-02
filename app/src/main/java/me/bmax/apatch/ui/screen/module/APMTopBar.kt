@@ -1,5 +1,6 @@
 package me.bmax.apatch.ui.screen.module
 
+import me.bmax.apatch.ui.navigation.Route
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Sort
@@ -23,12 +24,11 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
-import com.ramcosta.composedestinations.navigation.DestinationsNavigator
+import me.bmax.apatch.ui.navigation.Navigator
 import me.bmax.apatch.R
 import me.bmax.apatch.ui.component.SearchAppBar
 import me.bmax.apatch.ui.component.SearchAppBarScrollBehavior
 import me.bmax.apatch.ui.viewmodel.APModuleViewModel
-import com.ramcosta.composedestinations.generated.destinations.OnlineModuleScreenDestination
 import me.bmax.apatch.ui.component.TopLevelPageTitle
 import me.bmax.apatch.ui.navigation.PreviewBackSlot
 import me.bmax.apatch.ui.navigation.LocalPreviewBackSlot
@@ -38,7 +38,7 @@ import me.bmax.apatch.ui.component.folk.navOrigin
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TopBar(
-    navigator: DestinationsNavigator,
+    navigator: Navigator,
     viewModel: APModuleViewModel,
     snackBarHost: SnackbarHostState,
     searchQuery: String,
@@ -61,7 +61,7 @@ fun TopBar(
         navigationIcon = {
             PreviewBackSlot {
                 IconButton(
-                    onClick = { navigator.navigate(OnlineModuleScreenDestination) },
+                    onClick = { navigator.navigate(Route.OnlineModule) },
                     modifier = Modifier.navOrigin(captureBitmap = true),
                 ) {
                     Icon(Icons.Outlined.Cloud, stringResource(R.string.online_module_title))

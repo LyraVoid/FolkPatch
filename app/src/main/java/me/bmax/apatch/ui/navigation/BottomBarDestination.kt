@@ -13,16 +13,10 @@ import androidx.compose.material.icons.outlined.Memory
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.ui.graphics.vector.ImageVector
-import com.ramcosta.composedestinations.generated.destinations.APModuleScreenDestination
-import com.ramcosta.composedestinations.generated.destinations.HomeScreenDestination
-import com.ramcosta.composedestinations.generated.destinations.KPModuleScreenDestination
-import com.ramcosta.composedestinations.generated.destinations.SettingScreenDestination
-import com.ramcosta.composedestinations.generated.destinations.SuperUserScreenDestination
-import com.ramcosta.composedestinations.spec.DirectionDestinationSpec
 import me.bmax.apatch.R
 
 enum class BottomBarDestination(
-    val direction: DirectionDestinationSpec,
+    val direction: Route,
     @param:StringRes val label: Int,
     val iconSelected: ImageVector,
     val iconNotSelected: ImageVector,
@@ -30,7 +24,7 @@ enum class BottomBarDestination(
     val aPatchRequired: Boolean,
 ) {
     Home(
-        HomeScreenDestination,
+        Route.Home,
         R.string.home,
         Icons.Filled.Home,
         Icons.Outlined.Home,
@@ -38,7 +32,7 @@ enum class BottomBarDestination(
         false
     ),
     KModule(
-        KPModuleScreenDestination,
+        Route.KPM,
         R.string.kpm,
         Icons.Filled.Memory,
         Icons.Outlined.Memory,
@@ -46,7 +40,7 @@ enum class BottomBarDestination(
         false
     ),
     SuperUser(
-        SuperUserScreenDestination,
+        Route.SuperUser,
         R.string.su_title,
         Icons.Filled.Shield,
         Icons.Outlined.Shield,
@@ -54,7 +48,7 @@ enum class BottomBarDestination(
         false
     ),
     AModule(
-        APModuleScreenDestination,
+        Route.APM,
         R.string.apm,
         Icons.Filled.Extension,
         Icons.Outlined.Extension,
@@ -62,7 +56,7 @@ enum class BottomBarDestination(
         true
     ),
     Settings(
-        SettingScreenDestination,
+        Route.Settings,
         R.string.settings,
         Icons.Filled.Settings,
         Icons.Outlined.Settings,

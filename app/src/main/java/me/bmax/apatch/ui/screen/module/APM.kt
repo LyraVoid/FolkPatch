@@ -1,5 +1,6 @@
 package me.bmax.apatch.ui.screen.module
 
+import me.bmax.apatch.ui.navigation.Route
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import me.bmax.apatch.ui.screen.patches.MODULE_TYPE
 
@@ -61,10 +62,7 @@ import androidx.compose.ui.unit.dp
 import androidx.core.net.toUri
 import androidx.lifecycle.compose.dropUnlessResumed
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.ramcosta.composedestinations.annotation.Destination
-import com.ramcosta.composedestinations.annotation.RootGraph
-import com.ramcosta.composedestinations.generated.destinations.InstallScreenDestination
-import com.ramcosta.composedestinations.navigation.DestinationsNavigator
+import me.bmax.apatch.ui.navigation.Navigator
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -78,7 +76,6 @@ import me.bmax.apatch.ui.viewmodel.APModuleViewModel
 import me.bmax.apatch.util.hasMagisk
 import me.bmax.apatch.util.ui.LocalSnackbarHost
 
-import com.ramcosta.composedestinations.generated.destinations.ApmBulkInstallScreenDestination
 import androidx.compose.material.icons.automirrored.outlined.PlaylistAdd
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Close
@@ -95,9 +92,8 @@ import me.bmax.apatch.ui.LayoutVariant
 import me.bmax.apatch.ui.component.rememberSearchAppBarScrollBehavior
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
-@Destination<RootGraph>(wrappers = [me.bmax.apatch.ui.navigation.NavContainerTransformWrapper::class])
 @Composable
-fun APModuleScreen(navigator: DestinationsNavigator) {
+fun APModuleScreen(navigator: Navigator) {
     val preview = me.bmax.apatch.ui.theme.LocalThemePreviewSnapshot.current != null
     val snackBarHost = LocalSnackbarHost.current
     val context = LocalContext.current
@@ -181,7 +177,7 @@ fun APModuleScreen(navigator: DestinationsNavigator) {
     val installConfirmDialog = rememberConfirmDialog(
         onConfirm = {
             pendingInstallUri?.let { uri ->
-                navigator.navigate(InstallScreenDestination(uri, MODULE_TYPE.APM))
+                navigator.navigate(Route.Install(uri.toString(), MODULE_TYPE.APM))
                 viewModel.markNeedRefresh()
             }
             pendingInstallUri = null
@@ -248,7 +244,7 @@ fun APModuleScreen(navigator: DestinationsNavigator) {
                         .padding(bottom = bottomPadding),
                     state = searchModuleListState,
                     onInstallModule = {
-                        navigator.navigate(InstallScreenDestination(it, MODULE_TYPE.APM))
+                        navigator.navigate(Route.Install(it.toString(), MODULE_TYPE.APM))
                     },
                     onClickModule = { id, name, hasWebUi ->
                         if (hasWebUi) {
@@ -301,7 +297,7 @@ fun APModuleScreen(navigator: DestinationsNavigator) {
                         markdown = false
                     )
                 } else {
-                    navigator.navigate(InstallScreenDestination(uri, MODULE_TYPE.APM))
+                    navigator.navigate(Route.Install(uri.toString(), MODULE_TYPE.APM))
                     viewModel.markNeedRefresh()
                 }
             }
@@ -352,7 +348,7 @@ fun APModuleScreen(navigator: DestinationsNavigator) {
                     FloatingActionButtonMenuItem(
                         onClick = dropUnlessResumed {
                             fabExpanded = false
-                            navigator.navigate(ApmBulkInstallScreenDestination())
+                            navigator.navigate(Route.BulkInstall())
                         },
                         icon = { Icon(Icons.AutoMirrored.Outlined.PlaylistAdd, contentDescription = null, modifier = Modifier.size(FolkDimens.Size18)) },
                         text = { Text(text = stringResource(R.string.apm_bulk_install_action), style = MaterialTheme.typography.bodyMedium) },
@@ -422,7 +418,7 @@ fun APModuleScreen(navigator: DestinationsNavigator) {
                     scrollToTopOnSort = true,
                     state = moduleListState,
                     onInstallModule = {
-                        navigator.navigate(InstallScreenDestination(it, MODULE_TYPE.APM))
+                        navigator.navigate(Route.Install(it.toString(), MODULE_TYPE.APM))
                     },
                     onClickModule = { id, name, hasWebUi ->
                         if (hasWebUi) {

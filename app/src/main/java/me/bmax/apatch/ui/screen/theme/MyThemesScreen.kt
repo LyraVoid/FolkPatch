@@ -37,9 +37,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.ramcosta.composedestinations.annotation.Destination
-import com.ramcosta.composedestinations.annotation.RootGraph
-import com.ramcosta.composedestinations.navigation.DestinationsNavigator
+import me.bmax.apatch.ui.navigation.Navigator
 import java.io.File
 import kotlinx.coroutines.launch
 import me.bmax.apatch.R
@@ -52,9 +50,8 @@ import me.bmax.apatch.ui.theme.tokens.FolkType
 import me.bmax.apatch.ui.ThemePreviewActivity
 import me.bmax.apatch.ui.viewmodel.ThemeStoreViewModel
 
-@Destination<RootGraph>(wrappers = [me.bmax.apatch.ui.navigation.NavContainerTransformWrapper::class])
 @Composable
-fun MyThemesScreen(navigator: DestinationsNavigator) {
+fun MyThemesScreen(navigator: Navigator) {
     val context = LocalContext.current
     val viewModel = viewModel<ThemeStoreViewModel>(
         factory = ThemeStoreViewModel.Factory(context),

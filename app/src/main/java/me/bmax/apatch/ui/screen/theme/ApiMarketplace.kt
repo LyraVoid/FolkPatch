@@ -22,9 +22,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import coil.compose.AsyncImage
 import coil.compose.AsyncImagePainter
-import com.ramcosta.composedestinations.annotation.Destination
-import com.ramcosta.composedestinations.annotation.RootGraph
-import com.ramcosta.composedestinations.navigation.DestinationsNavigator
+import me.bmax.apatch.ui.navigation.Navigator
 import me.bmax.apatch.R
 import me.bmax.apatch.ui.component.folk.FolkLoadingIndicator
 import me.bmax.apatch.ui.component.folk.FolkScaffold
@@ -37,11 +35,10 @@ import androidx.compose.material.icons.outlined.Api
 import androidx.compose.material.icons.outlined.Warning
 import me.bmax.apatch.ui.theme.tokens.FolkShape
 
-@Destination<RootGraph>(wrappers = [me.bmax.apatch.ui.navigation.NavContainerTransformWrapper::class])
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ApiMarketplaceScreen(
-    navigator: DestinationsNavigator
+    navigator: Navigator
 ) {
     val viewModel = viewModel<ApiMarketplaceViewModel>()
     val context = LocalContext.current

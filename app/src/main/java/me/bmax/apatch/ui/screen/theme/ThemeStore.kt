@@ -1,5 +1,6 @@
 package me.bmax.apatch.ui.screen.theme
 
+import me.bmax.apatch.ui.navigation.Route
 import android.net.Uri
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -47,6 +48,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import me.bmax.apatch.ui.component.folk.rememberNavOriginClick
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalUriHandler
@@ -54,10 +56,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.ramcosta.composedestinations.annotation.Destination
-import com.ramcosta.composedestinations.annotation.RootGraph
-import com.ramcosta.composedestinations.generated.destinations.MyThemesScreenDestination
-import com.ramcosta.composedestinations.navigation.DestinationsNavigator
+import me.bmax.apatch.ui.navigation.Navigator
 import java.io.File
 import kotlinx.coroutines.launch
 import me.bmax.apatch.R
@@ -74,9 +73,8 @@ import me.bmax.apatch.ui.theme.tokens.FolkType
 import me.bmax.apatch.ui.ThemePreviewActivity
 import me.bmax.apatch.ui.viewmodel.ThemeStoreViewModel
 
-@Destination<RootGraph>(wrappers = [me.bmax.apatch.ui.navigation.NavContainerTransformWrapper::class])
 @Composable
-fun ThemeStoreScreen(navigator: DestinationsNavigator) {
+fun ThemeStoreScreen(navigator: Navigator) {
     val context = LocalContext.current
     val viewModel = viewModel<ThemeStoreViewModel>(
         factory = ThemeStoreViewModel.Factory(androidx.compose.ui.platform.LocalContext.current),
@@ -145,7 +143,10 @@ fun ThemeStoreScreen(navigator: DestinationsNavigator) {
                 },
                 actions = {
                     if (!viewModel.isCompatMode) {
-                        IconButton(onClick = { navigator.navigate(MyThemesScreenDestination) }) {
+                        val (anchor, open) = rememberNavOriginClick {
+                            navigator.navigate(Route.MyThemes)
+                        }
+                        IconButton(onClick = open, modifier = anchor) {
                             Icon(
                                 Icons.Filled.ColorLens,
                                 contentDescription = stringResource(R.string.my_themes_title),
@@ -303,7 +304,7 @@ fun ThemeStoreScreen(navigator: DestinationsNavigator) {
             dismissButton = {
                 TextButton(onClick = {
                     completedTheme = null
-                    navigator.navigate(MyThemesScreenDestination)
+                    navigator.navigate(Route.MyThemes)
                 }) {
                     Text(stringResource(R.string.theme_store_go_my_themes))
                 }

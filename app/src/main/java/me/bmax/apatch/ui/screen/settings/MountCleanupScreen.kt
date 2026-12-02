@@ -28,9 +28,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
-import com.ramcosta.composedestinations.annotation.Destination
-import com.ramcosta.composedestinations.annotation.RootGraph
-import com.ramcosta.composedestinations.navigation.DestinationsNavigator
+import me.bmax.apatch.ui.navigation.Navigator
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -46,9 +44,8 @@ import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import me.bmax.apatch.util.rootShellForResult
 import org.json.JSONObject
 
-@Destination<RootGraph>(wrappers = [me.bmax.apatch.ui.navigation.NavContainerTransformWrapper::class])
 @Composable
-fun MountCleanupScreen(navigator: DestinationsNavigator) {
+fun MountCleanupScreen(navigator: Navigator) {
     val scope = rememberCoroutineScope()
     val snackbar = remember { SnackbarHostState() }
     var config by remember { mutableStateOf<MountCleanupConfig?>(null) }

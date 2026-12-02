@@ -26,9 +26,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.ramcosta.composedestinations.annotation.Destination
-import com.ramcosta.composedestinations.annotation.RootGraph
-import com.ramcosta.composedestinations.navigation.DestinationsNavigator
+import me.bmax.apatch.ui.navigation.Navigator
 import me.bmax.apatch.R
 import me.bmax.apatch.ui.component.OnlineDownloadScaffold
 import me.bmax.apatch.ui.component.OnlineModuleCard
@@ -38,9 +36,8 @@ import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import me.bmax.apatch.ui.viewmodel.OnlinePluginViewModel
 
 @OptIn(ExperimentalMaterial3Api::class)
-@Destination<RootGraph>(wrappers = [me.bmax.apatch.ui.navigation.NavContainerTransformWrapper::class])
 @Composable
-fun OnlinePluginScreen(navigator: DestinationsNavigator) {
+fun OnlinePluginScreen(navigator: Navigator) {
     val model = viewModel<OnlinePluginViewModel>()
     val snackbar = remember { SnackbarHostState() }
     val haptic = LocalHapticFeedback.current

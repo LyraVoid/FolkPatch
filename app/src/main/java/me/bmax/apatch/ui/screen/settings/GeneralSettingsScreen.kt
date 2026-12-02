@@ -8,9 +8,7 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
-import com.ramcosta.composedestinations.annotation.Destination
-import com.ramcosta.composedestinations.annotation.RootGraph
-import com.ramcosta.composedestinations.navigation.DestinationsNavigator
+import me.bmax.apatch.ui.navigation.Navigator
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import me.bmax.apatch.R
@@ -21,9 +19,8 @@ import me.bmax.apatch.util.isGlobalNamespaceEnabled as checkGlobalNamespaceEnabl
 import me.bmax.apatch.util.isMagicMountEnabled as checkMagicMountEnabled
 import me.bmax.apatch.util.ui.LocalSnackbarHost
 
-@Destination<RootGraph>(wrappers = [me.bmax.apatch.ui.navigation.NavContainerTransformWrapper::class])
 @Composable
-fun GeneralSettingsScreen(navigator: DestinationsNavigator, highlightKey: String? = null) {
+fun GeneralSettingsScreen(navigator: Navigator, highlightKey: String? = null) {
     val availability = LocalSettingsAvailability.current
     val kPatchReady = availability.kernelReady
     val aPatchReady = availability.functionsReady

@@ -1,7 +1,5 @@
 package me.bmax.apatch.ui
 
-import android.net.Uri
-import androidx.activity.compose.BackHandler
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.compose.LifecycleEventEffect
 import androidx.compose.animation.AnimatedVisibility
@@ -32,28 +30,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.platform.LocalDensity
 import me.bmax.apatch.ui.theme.DisplaySettings
-import androidx.navigation.compose.currentBackStackEntryAsState
-import androidx.navigation.compose.rememberNavController
-import com.ramcosta.composedestinations.generated.destinations.InstallScreenDestination
-import com.ramcosta.composedestinations.generated.destinations.ApmBulkInstallScreenDestination
-import com.ramcosta.composedestinations.generated.destinations.AppearanceSettingsScreenDestination
-import com.ramcosta.composedestinations.generated.destinations.BackupSettingsScreenDestination
-import com.ramcosta.composedestinations.generated.destinations.BehaviorSettingsScreenDestination
-import com.ramcosta.composedestinations.generated.destinations.FunctionSettingsScreenDestination
-import com.ramcosta.composedestinations.generated.destinations.GeneralSettingsScreenDestination
-import com.ramcosta.composedestinations.generated.destinations.LanguagePickerScreenDestination
-import com.ramcosta.composedestinations.generated.destinations.ModuleSettingsScreenDestination
-import com.ramcosta.composedestinations.generated.destinations.MultimediaSettingsScreenDestination
-import com.ramcosta.composedestinations.generated.destinations.SecuritySettingsScreenDestination
-import com.ramcosta.composedestinations.generated.destinations.SettingScreenDestination
-import com.ramcosta.composedestinations.DestinationsNavHost
-import com.ramcosta.composedestinations.generated.NavGraphs
-import com.ramcosta.composedestinations.rememberNavHostEngine
-import com.ramcosta.composedestinations.utils.rememberDestinationsNavigator
 import me.bmax.apatch.APApplication
 import me.bmax.apatch.BuildConfig
 import me.bmax.apatch.ui.navigation.BottomBarDestination
-import me.bmax.apatch.ui.screen.patches.MODULE_TYPE
+import me.bmax.apatch.util.rememberBoolPref
 import me.bmax.apatch.ui.viewmodel.SuperUserViewModel
 import me.bmax.apatch.ui.theme.APatchThemeWithBackground
 import me.bmax.apatch.ui.theme.BackgroundConfig
@@ -76,10 +56,7 @@ import me.bmax.apatch.ui.component.DebugBuildRibbon
 import me.bmax.apatch.ui.component.UpdateDialog
 import me.bmax.apatch.ui.theme.ThemeManager
 import me.bmax.apatch.ui.theme.tokens.FolkTheme
-import me.bmax.apatch.ui.component.rememberConfirmDialog
 import me.bmax.apatch.ui.component.rememberLoadingDialog
-import me.bmax.apatch.ui.component.rememberThemeImportRequest
-import me.bmax.apatch.util.BiometricUtils
 import me.bmax.apatch.ui.navigation.BottomBar
 import me.bmax.apatch.ui.navigation.NavigationRailBar
 import me.bmax.apatch.ui.navigation.LocalScrollState
@@ -89,7 +66,10 @@ import me.bmax.apatch.ui.navigation.ScrollState
 import me.bmax.apatch.ui.screen.settings.LocalSettingsAvailability
 import me.bmax.apatch.ui.screen.settings.rememberSettingsAvailability
 import me.bmax.apatch.ui.navigation.rememberScrollConnection
-import me.bmax.apatch.ui.navigation.createNavTransitions
+import me.bmax.apatch.ui.navigation.AppNavDisplay
+import me.bmax.apatch.ui.navigation.Route
+import me.bmax.apatch.ui.navigation.mainTabs
+import me.bmax.apatch.ui.navigation.rememberNavigator
 import me.bmax.apatch.ui.component.folk.LocalNavOriginState
 import me.bmax.apatch.ui.component.folk.rememberNavOriginState
 import me.bmax.apatch.ui.component.folk.trackNavPointer
@@ -98,10 +78,11 @@ import me.bmax.apatch.util.ui.navBarLiquefiable
 import me.bmax.apatch.util.ui.rememberNavBarGlassLiquidState
 import me.bmax.apatch.util.ui.isRealTimeBlurAvailable
 import me.bmax.apatch.ui.navigation.useNavigationRail
-import me.bmax.apatch.util.ui.showToast
 
 @Composable
 fun MainActivityContent(activity: MainActivity) {
+val navOriginState = rememberNavOriginState()
+val navigator = rememberNavigator(navOriginState)
 val locked by remember { activity.isLocked }
 if (locked) {
     Box(
@@ -133,9 +114,6 @@ DisposableEffect(Unit) {
     }
 }
 
-val navController = rememberNavController()
-val navigator = navController.rememberDestinationsNavigator()
-val navOriginState = rememberNavOriginState()
 val snackBarHostState = remember { SnackbarHostState() }
 
 LaunchedEffect(Unit) {
@@ -144,58 +122,6 @@ LaunchedEffect(Unit) {
     }
 }
 me.bmax.apatch.ui.screen.sui.SuiPermissionRequestDialog()
-val bottomBarRoutes = remember {
-    BottomBarDestination.entries.map { it.direction.route }.toSet()
-}
-val settingsRoutes = remember {
-    setOf(
-        SettingScreenDestination.route,
-        GeneralSettingsScreenDestination.route,
-        LanguagePickerScreenDestination.route,
-        AppearanceSettingsScreenDestination.route,
-        BehaviorSettingsScreenDestination.route,
-        SecuritySettingsScreenDestination.route,
-        BackupSettingsScreenDestination.route,
-        ModuleSettingsScreenDestination.route,
-        FunctionSettingsScreenDestination.route,
-        MultimediaSettingsScreenDestination.route,
-    )
-}
-
-LaunchedEffect(activity.pendingActionModuleId) {
-    val id = activity.pendingActionModuleId
-    if (!id.isNullOrEmpty()) {
-        navigator.navigate(com.ramcosta.composedestinations.generated.destinations.ExecuteAPMActionScreenDestination(id))
-        activity.pendingActionModuleId = null
-    }
-}
-
-LaunchedEffect(activity.pendingScriptId) {
-    val id = activity.pendingScriptId
-    if (!id.isNullOrEmpty()) {
-        kotlinx.coroutines.withContext(kotlinx.coroutines.Dispatchers.IO) {
-            me.bmax.apatch.util.ScriptLibraryManager.loadScripts().find { it.id == id }
-        }?.let { scriptInfo ->
-            navigator.navigate(com.ramcosta.composedestinations.generated.destinations.ScriptExecutionLogScreenDestination(scriptInfo))
-        }
-        activity.pendingScriptId = null
-    }
-}
-
-if (BuildConfig.DEBUG) {
-    LaunchedEffect(activity.pendingDebugRoute) {
-        val route = activity.pendingDebugRoute
-        if (!route.isNullOrEmpty()) {
-            // A route that takes an argument, such as `patches/{mode}`, cannot be given
-            // as a bare base route. Report that instead of taking the app down.
-            runCatching { navController.navigate(route) }.onFailure {
-                android.util.Log.w("FolkDebugRoute", "cannot open $route", it)
-            }
-            activity.pendingDebugRoute = null
-        }
-    }
-}
-
 LaunchedEffect(Unit) {
     if (SuperUserViewModel.apps.isEmpty()) {
         SuperUserViewModel().fetchAppList()
@@ -247,81 +173,13 @@ CompositionLocalProvider(
     LocalSettingsAvailability provides rememberSettingsAvailability(),
 ) {
     APatchThemeWithBackground(
-        navController = navController,
+        backStack = navigator.backStack,
     ) {
     
     val showUpdateDialog = remember { mutableStateOf(false) }
     val context = LocalContext.current
 
-    val scope = androidx.compose.runtime.rememberCoroutineScope()
-    val requestThemeImport = rememberThemeImportRequest { result ->
-        showToast(
-            context,
-            if (result.isSuccess) {
-                context.getString(R.string.settings_theme_imported)
-            } else {
-                context.getString(R.string.settings_theme_import_failed) + ": " +
-                    result.exceptionOrNull()?.message.orEmpty()
-            },
-        )
-    }
-
-    var pendingExternalInstallUri by remember { mutableStateOf<Uri?>(null) }
-    val externalInstallConfirmDialog = rememberConfirmDialog(
-        onConfirm = {
-            pendingExternalInstallUri?.let { u ->
-                navigator.navigate(InstallScreenDestination(u, MODULE_TYPE.APM))
-            }
-            pendingExternalInstallUri = null
-        },
-        onDismiss = {
-            pendingExternalInstallUri = null
-        }
-    )
-
-    val uri = activity.installUri
-    val uris = activity.installUris
-    val lastHandledExternalKey = rememberSaveable { mutableStateOf<String?>(null) }
-    LaunchedEffect(uri, uris) {
-        val key = when {
-            uris != null && uris.isNotEmpty() -> uris.joinToString("|") { it.toString() }
-            uri != null -> uri.toString()
-            else -> null
-        }
-        if (key == null || key == lastHandledExternalKey.value) {
-            return@LaunchedEffect
-        }
-        lastHandledExternalKey.value = key
-
-        if (uris != null && uris.isNotEmpty()) {
-            navigator.navigate(ApmBulkInstallScreenDestination(initialUris = uris))
-            activity.installUris = null
-            activity.installUri = null
-        } else if (uri != null) {
-            val fileName = withContext(Dispatchers.IO) {
-                activity.getFileName(context, uri)
-            }
-            if (fileName.endsWith(".fpt", ignoreCase = true)) {
-                requestThemeImport(uri)
-            } else {
-                if (prefs.getBoolean("strong_biometric", false) && prefs.getBoolean("biometric_login", false)) {
-                    if (!BiometricUtils.authenticate(activity)) return@LaunchedEffect
-                }
-                if (prefs.getBoolean("apm_install_confirm_enabled", true)) {
-                    pendingExternalInstallUri = uri
-                    externalInstallConfirmDialog.showConfirm(
-                        title = context.getString(R.string.apm_install_confirm_title),
-                        content = context.getString(R.string.apm_install_confirm_content, fileName),
-                        markdown = false
-                    )
-                } else {
-                    navigator.navigate(InstallScreenDestination(uri, MODULE_TYPE.APM))
-                }
-            }
-            activity.installUri = null
-            activity.installUris = null
-        }
-    }
+    ExternalNavigation(activity, navigator)
 
     LaunchedEffect(Unit) {
         if (prefs.getBoolean("auto_update_check", true)) {
@@ -391,9 +249,7 @@ CompositionLocalProvider(
     // Remember the last valid navbar selection (persists across navbar hide/show)
     val lastValidNavbarSelection = remember { mutableStateOf(0) }
 
-    val currentBackStackEntry by navController.currentBackStackEntryAsState()
-    val currentRoute = currentBackStackEntry?.destination?.route
-    val homeRoute = bottomBarRoutes.first()
+    val currentRoute = navigator.current
 
     // Show bottom bar logic: hide when scrolling down in floating mode,
     // plus 3s auto-hide after last interaction.
@@ -415,7 +271,7 @@ CompositionLocalProvider(
     }
 
     // Auto-hide floating bar on secondary/detail pages (non-main-tab routes)
-    val isOnMainTabPage = currentRoute in bottomBarRoutes
+    val isOnMainTabPage = currentRoute in mainTabs
 
     val showBottomBar = if (isFloatingMode) {
         if (!isOnMainTabPage) false
@@ -431,11 +287,11 @@ CompositionLocalProvider(
 
     // Returning from a secondary page to a main tab: show the bar
     // immediately with scroll state reset
-    val previousRoute = remember { mutableStateOf<String?>(null) }
+    val previousRoute = remember { mutableStateOf<Route?>(null) }
     LaunchedEffect(currentRoute, isFloatingMode) {
         if (isFloatingMode) {
-            val isCurrentTab = currentRoute in bottomBarRoutes
-            val wasPreviousTab = previousRoute.value in bottomBarRoutes
+            val isCurrentTab = currentRoute in mainTabs
+            val wasPreviousTab = previousRoute.value in mainTabs
             if (isCurrentTab && !wasPreviousTab && previousRoute.value != null) {
                 resetBottomBarFully()
             }
@@ -446,10 +302,22 @@ CompositionLocalProvider(
     // 使用 BoxWithConstraints 检测屏幕宽度
     BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
         val useNavigationRail = useNavigationRail(navMode, maxWidth, maxHeight)
+        val availability = LocalSettingsAvailability.current
+        val showApm by rememberBoolPref("show_nav_apm", true)
+        val showKpm by rememberBoolPref("show_nav_kpm", true)
+        val showSuperUser by rememberBoolPref("show_nav_superuser", true)
+        val pagerTabs = mainTabs.filter { tab ->
+            tab == navigator.tab || when (tab) {
+                Route.APM -> availability.androidReady && showApm
+                Route.KPM -> availability.kernelReady && showKpm
+                Route.SuperUser -> availability.kernelReady && showSuperUser
+                else -> true
+            }
+        }
 
         val bottomBarVisibleState = remember { mutableStateOf(showBottomBar) }
         bottomBarVisibleState.value = showBottomBar
-        val shouldExposeContentToLiquid = currentRoute !in settingsRoutes
+        val shouldExposeContentToLiquid = navigator.tab != Route.Settings
         val floatingLiquidState = if (
             isFloatingMode &&
             showBottomBar &&
@@ -461,20 +329,6 @@ CompositionLocalProvider(
         } else null
 
         val wallpaperActive = LocalFolkWallpaperTokens.current != null
-        val navTransitions = remember(
-            bottomBarRoutes,
-            useNavigationRail,
-            navOriginState,
-            wallpaperActive,
-        ) {
-            createNavTransitions(
-                bottomBarRoutes = bottomBarRoutes,
-                useNavigationRail = useNavigationRail,
-                navOriginState = navOriginState,
-                wallpaperActive = wallpaperActive,
-            )
-        }
-
         val scrollConnection = rememberScrollConnection(
             isScrollingDown, scrollOffset, previousScrollOffset,
             onUserScroll = { resetBottomBarAutoHide() }
@@ -493,36 +347,8 @@ CompositionLocalProvider(
                     }
                 )
 
-            if (useNavigationRail) {
-                Row(modifier = Modifier.fillMaxSize()) {
-                    NavigationRailBar(navController)
-                    CompositionLocalProvider(
-                        LocalSnackbarHost provides snackBarHostState,
-                        LocalScrollState provides if (isFloatingMode) ScrollState(
-                            isScrollingDown = isScrollingDown,
-                            scrollOffset = scrollOffset,
-                            previousScrollOffset = previousScrollOffset
-                        ) else null,
-                        LocalBottomBarVisible provides bottomBarVisibleState,
-                        LocalIsFloatingNavMode provides isFloatingMode
-                    ) {
-                        BackHandler(enabled = currentRoute in bottomBarRoutes && currentRoute != homeRoute) {
-                            navController.navigate(homeRoute) {
-                                popUpTo(NavGraphs.root.route) { saveState = true }
-                                launchSingleTop = true
-                                restoreState = true
-                            }
-                        }
-                        DestinationsNavHost(
-                            modifier = Modifier.weight(1f).then(baseContentModifier),
-                            navGraph = NavGraphs.root,
-                            navController = navController,
-                            engine = rememberNavHostEngine(navHostContentAlignment = Alignment.TopCenter),
-                            defaultTransitions = navTransitions
-                        )
-                    }
-                }
-            } else {
+            Row(modifier = Modifier.fillMaxSize()) {
+                if (useNavigationRail) NavigationRailBar(navigator)
                 CompositionLocalProvider(
                     LocalSnackbarHost provides snackBarHostState,
                     LocalScrollState provides if (isFloatingMode) ScrollState(
@@ -533,29 +359,24 @@ CompositionLocalProvider(
                     LocalBottomBarVisible provides bottomBarVisibleState,
                     LocalIsFloatingNavMode provides isFloatingMode
                 ) {
-                    DestinationsNavHost(
-                        modifier = Modifier.fillMaxSize().then(baseContentModifier),
-                        navGraph = NavGraphs.root,
-                        navController = navController,
-                        engine = rememberNavHostEngine(navHostContentAlignment = Alignment.TopCenter),
-                        defaultTransitions = navTransitions
+                    AppNavDisplay(
+                        navigator = navigator,
+                        modifier = Modifier.weight(1f).then(baseContentModifier),
+                        useRail = useNavigationRail,
+                        wallpaperActive = wallpaperActive,
+                        origins = navOriginState,
+                        backToHome = useNavigationRail || isFloatingMode,
+                        pagerTabs = pagerTabs,
+                        onBack = {
+                            if (isFloatingMode && navigator.current in mainTabs) resetBottomBarFully()
+                            navigator.popBackStack()
+                        },
                     )
                 }
             }
 
             if (!useNavigationRail) {
                 if (isFloatingMode) {
-                    // Back press on a non-home tab returns to the home tab
-                    // with the floating bar reset; back on the home tab keeps
-                    // the system default (predictive back) behavior
-                    BackHandler(enabled = currentRoute in bottomBarRoutes && currentRoute != homeRoute) {
-                        resetBottomBarFully()
-                        navController.navigate(homeRoute) {
-                            popUpTo(NavGraphs.root.route) { saveState = true }
-                            launchSingleTop = true
-                            restoreState = true
-                        }
-                    }
                     AnimatedVisibility(
                         visible = showBottomBar,
                         modifier = Modifier.align(Alignment.BottomCenter),
@@ -563,7 +384,7 @@ CompositionLocalProvider(
                         exit = slideOutVertically(targetOffsetY = { it }) + fadeOut()
                     ) {
                         BottomBar(
-                            navController = navController,
+                            navigator = navigator,
                             isFloating = true,
                             lastValidSelection = lastValidNavbarSelection,
                             onUserInteraction = { resetBottomBarAutoHide() },
@@ -578,7 +399,7 @@ CompositionLocalProvider(
                         exit = slideOutVertically(targetOffsetY = { it }) + fadeOut()
                     ) {
                         BottomBar(
-                            navController = navController,
+                            navigator = navigator,
                             isFloating = false,
                             lastValidSelection = lastValidNavbarSelection
                         )

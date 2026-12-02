@@ -38,9 +38,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.dropUnlessResumed
-import com.ramcosta.composedestinations.annotation.Destination
-import com.ramcosta.composedestinations.annotation.RootGraph
-import com.ramcosta.composedestinations.navigation.DestinationsNavigator
+import me.bmax.apatch.ui.navigation.Navigator
 import me.bmax.apatch.BuildConfig
 import me.bmax.apatch.R
 import me.bmax.apatch.ui.component.SegmentedChevron
@@ -82,9 +80,8 @@ private fun AboutIcon.Icon() {
     }
 }
 
-@Destination<RootGraph>(wrappers = [me.bmax.apatch.ui.navigation.NavContainerTransformWrapper::class])
 @Composable
-fun AboutScreen(navigator: DestinationsNavigator) {
+fun AboutScreen(navigator: Navigator) {
     val uriHandler = LocalUriHandler.current
     var showGuide by remember { mutableStateOf(false) }
     FolkScaffold(

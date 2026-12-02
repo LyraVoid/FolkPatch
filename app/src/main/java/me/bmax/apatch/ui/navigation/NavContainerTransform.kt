@@ -1,5 +1,6 @@
 package me.bmax.apatch.ui.navigation
 
+import androidx.navigation3.ui.LocalNavAnimatedContentScope
 import androidx.compose.animation.EnterExitState
 import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.animateFloat
@@ -11,10 +12,11 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.State
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.movableContentOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.drawWithContent
@@ -33,9 +35,6 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.zIndex
-import com.ramcosta.composedestinations.scope.AnimatedDestinationScope
-import com.ramcosta.composedestinations.scope.DestinationScope
-import com.ramcosta.composedestinations.wrapper.DestinationWrapper
 import me.bmax.apatch.ui.component.folk.LocalNavOriginState
 import me.bmax.apatch.ui.component.folk.NavOrigin
 import me.bmax.apatch.ui.component.folk.navThemeSignature
@@ -43,50 +42,39 @@ import me.bmax.apatch.ui.theme.tokens.LocalFolkWallpaperTokens
 import me.bmax.apatch.ui.theme.tokens.FolkTheme
 import kotlin.math.roundToInt
 
-object NavContainerTransformWrapper : DestinationWrapper {
-    @Composable
-    override fun <T> DestinationScope<T>.Wrap(screenContent: @Composable () -> Unit) {
-        NavContainerTransformEntry(this, screenContent)
-    }
-}
-
 @Composable
-private fun <T> NavContainerTransformEntry(
-    scope: DestinationScope<T>,
+internal fun NavContainerTransformEntry(
+    root: Route,
+    route: Route,
+    navigator: Navigator,
     content: @Composable () -> Unit,
 ) {
+    val entryId = root to route
     val state = LocalNavOriginState.current
-    val entryId = scope.navBackStackEntry.id
     val wallpaperActive = LocalFolkWallpaperTokens.current != null
-    val transition = (scope as? AnimatedDestinationScope<*>)?.transition
-
-    // Claim the pressed card before the transition spec runs, so the first frame is the container.
-    remember(entryId) {
-        if (!state.hasOrigin(entryId) && state.hasPendingOrigin()) {
-            state.commitPending(entryId)
-        }
-    }
+    val transition = LocalNavAnimatedContentScope.current.transition
     val origin = state.origin(entryId)
     val isNewEntry = remember(entryId) { state.recordFirstComposition(entryId) }
+    val latestContent = rememberUpdatedState(content)
+    val page = remember { movableContentOf { latestContent.value() } }
 
     DisposableEffect(entryId) {
         onDispose {
-            if (scope.navController.currentBackStack.value.none { it.id == entryId }) {
+            if (!navigator.contains(root, route)) {
                 state.removeOrigin(entryId)
             }
         }
     }
 
     // One navigation, one container transform: covered and revealed pages stay untouched.
-    if (origin == null || wallpaperActive || transition == null) {
-        content()
+    if (origin == null || wallpaperActive) {
+        if (wallpaperActive) page() else ContainerSurface(page)
         return
     }
 
     // Predictive back keeps its entry on the stack while dragging, so the stack top marks it.
-    val backStack = scope.navController.currentBackStack.collectAsState().value
-    val inBackStack = backStack.any { it.id == entryId }
-    val isTopOfStack = backStack.lastOrNull()?.id == entryId
+    val inBackStack = navigator.contains(root, route)
+    val isTopOfStack = navigator.tab == root && navigator.current == route
     val behavior = containerTransformBehavior(
         isNewEntry = isNewEntry,
         inBackStack = inBackStack,
@@ -106,13 +94,13 @@ private fun <T> NavContainerTransformEntry(
     ) { containerFraction(it) }
 
     when (behavior) {
-        ContainerTransformBehavior.None -> ContainerSurface { content() }
+        ContainerTransformBehavior.None -> ContainerSurface(page)
         ContainerTransformBehavior.Push, ContainerTransformBehavior.Pop ->
             ContainerTransformLayout(
                 origin = origin,
                 progress = progress,
                 popping = behavior == ContainerTransformBehavior.Pop,
-                content = content,
+                content = page,
             )
     }
 }

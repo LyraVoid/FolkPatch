@@ -42,9 +42,7 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.dropUnlessResumed
-import com.ramcosta.composedestinations.annotation.Destination
-import com.ramcosta.composedestinations.annotation.RootGraph
-import com.ramcosta.composedestinations.navigation.DestinationsNavigator
+import me.bmax.apatch.ui.navigation.Navigator
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import me.bmax.apatch.R
@@ -69,9 +67,8 @@ private val FAQ_LANGUAGE_ALIASES = mapOf("id" to "in", "he" to "iw", "yi" to "ji
 
 internal data class FaqItem(val title: String, val body: String)
 
-@Destination<RootGraph>(wrappers = [me.bmax.apatch.ui.navigation.NavContainerTransformWrapper::class])
 @Composable
-fun FaqScreen(navigator: DestinationsNavigator) {
+fun FaqScreen(navigator: Navigator) {
     val context = LocalContext.current
     val items by produceState(initialValue = emptyList<FaqItem>()) {
         value = withContext(Dispatchers.IO) { loadFaqItems(context) }

@@ -1,5 +1,6 @@
 package me.bmax.apatch.ui.screen.plugin
 
+import me.bmax.apatch.ui.navigation.Route
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
 
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -29,10 +30,7 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.LifecycleResumeEffect
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.ramcosta.composedestinations.annotation.Destination
-import com.ramcosta.composedestinations.annotation.RootGraph
-import com.ramcosta.composedestinations.generated.destinations.OnlinePluginScreenDestination
-import com.ramcosta.composedestinations.navigation.DestinationsNavigator
+import me.bmax.apatch.ui.navigation.Navigator
 import kotlinx.coroutines.flow.collectLatest
 import me.bmax.apatch.APApplication
 import me.bmax.apatch.R
@@ -48,10 +46,9 @@ import me.bmax.apatch.ui.navigation.LocalBottomBarVisible
 import me.bmax.apatch.ui.navigation.LocalIsFloatingNavMode
 import me.bmax.apatch.ui.viewmodel.PluginViewModel
 
-@Destination<RootGraph>(wrappers = [me.bmax.apatch.ui.navigation.NavContainerTransformWrapper::class])
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun PluginScreen(navigator: DestinationsNavigator) {
+fun PluginScreen(navigator: Navigator) {
     val model: PluginViewModel = viewModel()
     val context = LocalContext.current
     val state by APApplication.apStateLiveData.observeAsState(APApplication.State.UNKNOWN_STATE)
@@ -123,7 +120,7 @@ fun PluginScreen(navigator: DestinationsNavigator) {
                 onBackClick = { navigator.popBackStack() },
                 snackbarHostState = snackbar,
                 actions = {
-                    IconButton(onClick = { navigator.navigate(OnlinePluginScreenDestination) }, modifier = Modifier.navOrigin(captureBitmap = true)) {
+                    IconButton(onClick = { navigator.navigate(Route.OnlinePlugin) }, modifier = Modifier.navOrigin(captureBitmap = true)) {
                         Icon(Icons.Outlined.Cloud, stringResource(R.string.online_plugin_title))
                     }
                 },

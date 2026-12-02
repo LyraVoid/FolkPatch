@@ -1,5 +1,6 @@
 package me.bmax.apatch.ui.screen.home
 
+import me.bmax.apatch.ui.navigation.Route
 import android.animation.ValueAnimator
 import me.bmax.apatch.ui.theme.tokens.FolkColors
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
@@ -36,8 +37,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import coil.compose.rememberAsyncImagePainter
-import com.ramcosta.composedestinations.generated.destinations.InstallModeSelectScreenDestination
-import com.ramcosta.composedestinations.navigation.DestinationsNavigator
+import me.bmax.apatch.ui.navigation.Navigator
 import me.bmax.apatch.APApplication
 import me.bmax.apatch.R
 import me.bmax.apatch.ui.theme.BackgroundConfig
@@ -66,7 +66,7 @@ private val managerVersion = getManagerVersion()
 @Composable
 fun HomeScreenV2(
     paddingValues: PaddingValues,
-    navigator: DestinationsNavigator,
+    navigator: Navigator,
     kpState: APApplication.State,
     apState: APApplication.State
 ) {
@@ -117,10 +117,10 @@ fun HomeScreenV2(
                 apState = apState,
                 onClick = {
                     when (kpState) {
-                        APApplication.State.UNKNOWN_STATE -> navigator.navigate(InstallModeSelectScreenDestination)
-                        APApplication.State.KERNELPATCH_NEED_UPDATE -> navigator.navigate(InstallModeSelectScreenDestination)
+                        APApplication.State.UNKNOWN_STATE -> navigator.navigate(Route.InstallMode)
+                        APApplication.State.KERNELPATCH_NEED_UPDATE -> navigator.navigate(Route.InstallMode)
                         APApplication.State.KERNELPATCH_INSTALLED -> {} 
-                        else -> navigator.navigate(InstallModeSelectScreenDestination)
+                        else -> navigator.navigate(Route.InstallMode)
                     }
                 }
             )
@@ -140,7 +140,7 @@ fun HomeScreenV2(
                     icon = Icons.Filled.Extension,
                     onClick = {
                         if (kpState == APApplication.State.KERNELPATCH_NEED_UPDATE) {
-                             navigator.navigate(InstallModeSelectScreenDestination)
+                             navigator.navigate(Route.InstallMode)
                         }
                     }
                 )

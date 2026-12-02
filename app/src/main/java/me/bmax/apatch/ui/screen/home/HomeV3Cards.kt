@@ -1,5 +1,6 @@
 package me.bmax.apatch.ui.screen.home
 
+import me.bmax.apatch.ui.navigation.Route
 import me.bmax.apatch.ui.theme.tokens.FolkColors
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import me.bmax.apatch.ui.theme.tokens.FolkType
@@ -26,8 +27,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.repeatOnLifecycle
-import com.ramcosta.composedestinations.generated.destinations.InstallModeSelectScreenDestination
-import com.ramcosta.composedestinations.navigation.DestinationsNavigator
+import me.bmax.apatch.ui.navigation.Navigator
 import me.bmax.apatch.APApplication
 import me.bmax.apatch.Natives
 import me.bmax.apatch.R
@@ -43,7 +43,7 @@ private val managerVersion = getManagerVersion()
 @Composable
 fun KernelPatchCard(
     kpState: APApplication.State,
-    navigator: DestinationsNavigator,
+    navigator: Navigator,
     isWallpaperMode: Boolean,
     zygiskImplement: String,
     mountImplement: String,
@@ -68,7 +68,7 @@ fun KernelPatchCard(
             if (isJailbreak || kpState == APApplication.State.UNKNOWN_STATE && isPermissive) {
                 jailbreakState.performPrimaryAction()
             } else {
-                navigator.navigate(InstallModeSelectScreenDestination)
+                navigator.navigate(Route.InstallMode)
             }
         },
         modifier = modifier,

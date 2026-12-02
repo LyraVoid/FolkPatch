@@ -1,5 +1,7 @@
 package me.bmax.apatch.ui.theme
 
+import me.bmax.apatch.ui.navigation.Route
+
 import android.content.Context
 import android.net.Uri
 import androidx.compose.foundation.Image
@@ -22,12 +24,6 @@ import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.VideoView
 import androidx.compose.ui.viewinterop.AndroidView
-import com.ramcosta.composedestinations.generated.destinations.APModuleScreenDestination
-import com.ramcosta.composedestinations.generated.destinations.AppProfileScreenDestination
-import com.ramcosta.composedestinations.generated.destinations.HomeScreenDestination
-import com.ramcosta.composedestinations.generated.destinations.KPModuleScreenDestination
-import com.ramcosta.composedestinations.generated.destinations.SettingScreenDestination
-import com.ramcosta.composedestinations.generated.destinations.SuperUserScreenDestination
 
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.tween
@@ -42,28 +38,27 @@ internal data class WallpaperAppearance(
     val enabled: Boolean,
     val imageUri: String?,
     val multi: Boolean,
-    val pages: Map<String, String?>,
+    val pages: Map<Route, String?>,
     val videoUri: String?,
     val videoVolume: Float,
     val opacity: Float,
     val blur: Float,
     val dim: DayNightValue,
 ) {
-    fun imageFor(route: String?): String? = if (!multi) imageUri else when (route) {
-        AppProfileScreenDestination.route -> pages[SuperUserScreenDestination.route]
+    fun imageFor(route: Route?): String? = if (!multi) imageUri else when (route) {
         in pageWallpaperSlots -> pages[route]
-        else -> pages[HomeScreenDestination.route]
+        else -> pages[Route.Home]
     }
 
-    fun activeUri(route: String?): String? = if (enabled) videoUri ?: imageFor(route) else null
+    fun activeUri(route: Route?): String? = if (enabled) videoUri ?: imageFor(route) else null
 }
 
 internal val pageWallpaperSlots = mapOf(
-    HomeScreenDestination.route to "background_home",
-    KPModuleScreenDestination.route to "background_kernel",
-    SuperUserScreenDestination.route to "background_superuser",
-    APModuleScreenDestination.route to "background_system_module",
-    SettingScreenDestination.route to "background_settings",
+    Route.Home to "background_home",
+    Route.KPM to "background_kernel",
+    Route.SuperUser to "background_superuser",
+    Route.APM to "background_system_module",
+    Route.Settings to "background_settings",
 )
 
 internal fun currentWallpaperAppearance() = WallpaperAppearance(
@@ -71,11 +66,11 @@ internal fun currentWallpaperAppearance() = WallpaperAppearance(
     imageUri = BackgroundConfig.customBackgroundUri,
     multi = BackgroundConfig.isMultiBackgroundEnabled,
     pages = mapOf(
-        HomeScreenDestination.route to BackgroundConfig.homeBackgroundUri,
-        KPModuleScreenDestination.route to BackgroundConfig.kernelBackgroundUri,
-        SuperUserScreenDestination.route to BackgroundConfig.superuserBackgroundUri,
-        APModuleScreenDestination.route to BackgroundConfig.systemModuleBackgroundUri,
-        SettingScreenDestination.route to BackgroundConfig.settingsBackgroundUri,
+        Route.Home to BackgroundConfig.homeBackgroundUri,
+        Route.KPM to BackgroundConfig.kernelBackgroundUri,
+        Route.SuperUser to BackgroundConfig.superuserBackgroundUri,
+        Route.APM to BackgroundConfig.systemModuleBackgroundUri,
+        Route.Settings to BackgroundConfig.settingsBackgroundUri,
     ),
     videoUri = BackgroundConfig.videoBackgroundUri?.takeIf { it.isNotEmpty() && BackgroundConfig.isVideoBackgroundEnabled },
     videoVolume = BackgroundConfig.videoVolume,
@@ -91,7 +86,7 @@ internal fun currentWallpaperAppearance() = WallpaperAppearance(
  */
 @Composable
 fun BackgroundLayer(
-    currentRoute: String? = null,
+    currentRoute: Route? = null,
 ) {
     val appearance = LocalThemePreviewSnapshot.current?.wallpaper ?: currentWallpaperAppearance()
     val isDarkTheme = LocalThemeDark.current

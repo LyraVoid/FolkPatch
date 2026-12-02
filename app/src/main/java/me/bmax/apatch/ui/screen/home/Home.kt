@@ -1,5 +1,6 @@
 package me.bmax.apatch.ui.screen.home
 
+import me.bmax.apatch.ui.navigation.Route
 import me.bmax.apatch.ui.theme.tokens.FolkColors
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import android.os.Build
@@ -58,11 +59,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogWindowProvider
 import androidx.lifecycle.compose.dropUnlessResumed
-import com.ramcosta.composedestinations.annotation.Destination
-import com.ramcosta.composedestinations.annotation.RootGraph
-import com.ramcosta.composedestinations.generated.destinations.InstallModeSelectScreenDestination
-import com.ramcosta.composedestinations.generated.destinations.PatchesDestination
-import com.ramcosta.composedestinations.navigation.DestinationsNavigator
+import me.bmax.apatch.ui.navigation.Navigator
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import me.bmax.apatch.APApplication
@@ -92,9 +89,8 @@ private enum class ApatchUninstallOption(
     ),
 }
 
-@Destination<RootGraph>(start = true, wrappers = [me.bmax.apatch.ui.navigation.NavContainerTransformWrapper::class])
 @Composable
-fun HomeScreen(navigator: DestinationsNavigator) {
+fun HomeScreen(navigator: Navigator) {
     var showPatchFloatAction by remember { mutableStateOf(true) }
     val preview = LocalThemePreviewSnapshot.current
 
@@ -157,7 +153,7 @@ fun HomeScreen(navigator: DestinationsNavigator) {
         addBottomClearance = false,
         topBar = {
             HomeTopBar(onInstallClick = dropUnlessResumed {
-                navigator.navigate(InstallModeSelectScreenDestination)
+                navigator.navigate(Route.InstallMode)
             }, navigator, kpState)
         },
     ) { innerPadding ->
@@ -177,7 +173,7 @@ fun HomeScreen(navigator: DestinationsNavigator) {
 @Composable
 fun HomeScreenV1(
     innerPadding: PaddingValues,
-    navigator: DestinationsNavigator,
+    navigator: Navigator,
     kpState: APApplication.State,
     apState: APApplication.State,
     showInfoIcons: Boolean = false
@@ -205,7 +201,7 @@ fun HomeScreenV1(
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun UninstallDialog(showDialog: MutableState<Boolean>, navigator: DestinationsNavigator) {
+fun UninstallDialog(showDialog: MutableState<Boolean>, navigator: Navigator) {
     if (!showDialog.value) return
 
     val options = remember { listOf(ApatchUninstallOption.PATCH_ONLY, ApatchUninstallOption.FULL) }
@@ -305,7 +301,7 @@ fun UninstallDialog(showDialog: MutableState<Boolean>, navigator: DestinationsNa
                             ApatchUninstallOption.FULL -> {
                                 showDialog.value = false
                                 APApplication.uninstallApatch()
-                                navigator.navigate(PatchesDestination(PatchesViewModel.PatchMode.UNPATCH))
+                                navigator.navigate(Route.Patches(PatchesViewModel.PatchMode.UNPATCH))
                             }
 
                             null -> Unit

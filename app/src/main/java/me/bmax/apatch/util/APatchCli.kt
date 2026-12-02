@@ -471,11 +471,13 @@ fun getPluginLog(id: String): String {
 }
 
 fun installModule(
-    uri: Uri, type: MODULE_TYPE, onFinish: (Boolean) -> Unit, onStdout: (String) -> Unit, onStderr: (String) -> Unit
+    uri: Uri, type: MODULE_TYPE, onFinish: (Boolean) -> Unit, onStdout: (String) -> Unit, onStderr: (String) -> Unit,
+    requireDirectRead: Boolean = false,
 ): Boolean {
     val permissionMessage = apApp.getString(R.string.file_picker_permission_desc)
     val inputStream = try {
-        SafeUriResolver.openInputStream(apApp, uri)
+        if (requireDirectRead) apApp.contentResolver.openInputStream(uri) ?: error(permissionMessage)
+        else SafeUriResolver.openInputStream(apApp, uri)
     } catch (e: Exception) {
         Log.e(TAG, "Failed to open input stream", e)
         Handler(Looper.getMainLooper()).post {

@@ -59,7 +59,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.style.TextAlign
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.ramcosta.composedestinations.navigation.DestinationsNavigator
+import me.bmax.apatch.ui.navigation.Navigator
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -91,7 +91,7 @@ import sh.calvin.reorderable.rememberReorderableLazyStaggeredGridState
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun ModuleList(
-    navigator: DestinationsNavigator,
+    navigator: Navigator,
     viewModel: APModuleViewModel,
     modules: List<APModuleViewModel.ModuleInfo>,
     showMoreModuleInfo: Boolean,

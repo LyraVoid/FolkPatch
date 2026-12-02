@@ -52,12 +52,6 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.Density
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
-import androidx.navigation.compose.rememberNavController
-import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
-import androidx.navigation.compose.currentBackStackEntryAsState
-import com.ramcosta.composedestinations.generated.NavGraphs
-import com.ramcosta.composedestinations.navigation.EmptyDestinationsNavigator
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import java.io.File
@@ -72,13 +66,12 @@ import me.bmax.apatch.ui.navigation.LocalBottomBarVisible
 import me.bmax.apatch.ui.navigation.LocalIsFloatingNavMode
 import me.bmax.apatch.ui.navigation.LocalPreviewBackSlot
 import me.bmax.apatch.ui.navigation.NavigationRailBar
-import me.bmax.apatch.ui.navigation.createNavTransitions
+import me.bmax.apatch.ui.navigation.AppNavDisplay
+import me.bmax.apatch.ui.navigation.Navigator
+import me.bmax.apatch.ui.navigation.Route
+import me.bmax.apatch.ui.navigation.RouteContent
+import me.bmax.apatch.ui.navigation.rememberNavigator
 import me.bmax.apatch.ui.navigation.useNavigationRail
-import me.bmax.apatch.ui.screen.home.HomeScreen
-import me.bmax.apatch.ui.screen.module.KPModuleScreen
-import me.bmax.apatch.ui.screen.module.APModuleScreen
-import me.bmax.apatch.ui.screen.superuser.SuperUserScreen
-import me.bmax.apatch.ui.screen.misc.SettingScreen
 import me.bmax.apatch.ui.screen.settings.LocalSettingsAvailability
 import me.bmax.apatch.ui.screen.settings.rememberSettingsAvailability
 import me.bmax.apatch.util.ui.LocalSnackbarHost
@@ -217,12 +210,9 @@ private fun ThemePreviewContent(snapshot: ThemePreviewSnapshot, onBack: () -> Un
     }
     val navMode = prefs.getString("nav_mode", "floating") ?: "floating"
     val floating = navMode == "floating"
-    val navController = rememberNavController()
+    val navigator = rememberNavigator()
     val navOriginState = rememberNavOriginState()
     val snackbarHostState = remember { androidx.compose.material3.SnackbarHostState() }
-    val bottomBarRoutes = remember {
-        BottomBarDestination.entries.map { it.direction.route }.toSet()
-    }
     val availability = rememberSettingsAvailability(checkRoot = false)
 
     CompositionLocalProvider(
@@ -237,57 +227,34 @@ private fun ThemePreviewContent(snapshot: ThemePreviewSnapshot, onBack: () -> Un
         LocalIsFloatingNavMode provides floating,
         LocalNavOriginState provides navOriginState,
     ) {
-        APatchThemeWithBackground(navController, snapshot) {
+        APatchThemeWithBackground(navigator.backStack, snapshot) {
             BoxWithConstraints(Modifier.fillMaxSize()) {
                 val useRail = useNavigationRail(navMode, maxWidth, maxHeight)
                 val wallpaperActive = LocalFolkWallpaperTokens.current != null
-                val transitions = remember(bottomBarRoutes, useRail, navOriginState, wallpaperActive) {
-                    createNavTransitions(bottomBarRoutes, useRail, navOriginState, wallpaperActive)
-                }
-                val route by navController.currentBackStackEntryAsState()
                 val liquidState = if (floating && BackgroundConfig.isNavBarGlassEnabled && isRealTimeBlurAvailable()) {
                     rememberNavBarGlassLiquidState()
                 } else null
-                val content: @Composable (Modifier) -> Unit = { modifier ->
-                    NavHost(
-                        navController = navController,
-                        startDestination = BottomBarDestination.Home.direction.route,
-                        route = NavGraphs.root.route,
-                        modifier = modifier.navBarLiquefiable(liquidState.takeUnless {
-                            route?.destination?.route == BottomBarDestination.Settings.direction.route
-                        }),
-                        contentAlignment = Alignment.TopCenter,
-                        enterTransition = transitions.enterTransition,
-                        exitTransition = transitions.exitTransition,
-                        popEnterTransition = transitions.popEnterTransition,
-                        popExitTransition = transitions.popExitTransition,
-                    ) {
-                        BottomBarDestination.entries.forEach { page ->
-                            composable(page.direction.route) {
-                                ReadOnlyPreviewPage(page, stringResource(page.label)) {
-                                    val navigator = EmptyDestinationsNavigator
-                                    when (page) {
-                                        BottomBarDestination.Home -> HomeScreen(navigator)
-                                        BottomBarDestination.KModule -> KPModuleScreen(navigator)
-                                        BottomBarDestination.SuperUser -> SuperUserScreen(navigator)
-                                        BottomBarDestination.AModule -> APModuleScreen(navigator)
-                                        BottomBarDestination.Settings -> SettingScreen(navigator)
-                                    }
-                                }
-                            }
+                Row(Modifier.fillMaxSize()) {
+                    if (useRail) NavigationRailBar(navigator)
+                    AppNavDisplay(
+                        navigator = navigator,
+                        modifier = Modifier.weight(1f)
+                            .padding(bottom = if (floating || useRail) 0.dp else 80.dp)
+                            .navBarLiquefiable(liquidState.takeUnless { navigator.current == Route.Settings }),
+                        useRail = useRail,
+                        wallpaperActive = wallpaperActive,
+                        backToHome = false,
+                    ) { route ->
+                        val page = BottomBarDestination.entries.first { it.direction == route }
+                        ReadOnlyPreviewPage(page, stringResource(page.label)) {
+                            RouteContent(route, Navigator.ReadOnly)
                         }
                     }
                 }
-                if (useRail) {
-                    Row(Modifier.fillMaxSize()) {
-                        NavigationRailBar(navController)
-                        content(Modifier.weight(1f))
-                    }
-                } else {
-                    content(Modifier.fillMaxSize().padding(bottom = if (floating) 0.dp else 80.dp))
+                if (!useRail) {
                     BottomBar(
                         modifier = Modifier.align(Alignment.BottomCenter),
-                        navController = navController,
+                        navigator = navigator,
                         isFloating = floating,
                         liquidState = liquidState,
                     )

@@ -1,5 +1,6 @@
 package me.bmax.apatch.ui.screen.home
 
+import me.bmax.apatch.ui.navigation.Route
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -36,9 +37,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import com.ramcosta.composedestinations.generated.destinations.InstallModeSelectScreenDestination
-import com.ramcosta.composedestinations.generated.destinations.PatchesDestination
-import com.ramcosta.composedestinations.navigation.DestinationsNavigator
+import me.bmax.apatch.ui.navigation.Navigator
 import me.bmax.apatch.APApplication
 import me.bmax.apatch.R
 import me.bmax.apatch.apApp
@@ -77,7 +76,7 @@ fun StatusBadge(
 
 @Composable
 fun KStatusCard(
-    kpState: APApplication.State, apState: APApplication.State, navigator: DestinationsNavigator
+    kpState: APApplication.State, apState: APApplication.State, navigator: Navigator
 ) {
 
     val showUninstallDialog = remember { mutableStateOf(false) }
@@ -147,7 +146,7 @@ fun KStatusCard(
     Card(
         onClick = {
             if (!isJailbreak && kpState != APApplication.State.KERNELPATCH_INSTALLED) {
-                navigator.navigate(InstallModeSelectScreenDestination)
+                navigator.navigate(Route.InstallMode)
             }
         },
         shape = FolkShape.Corner20,
@@ -273,15 +272,15 @@ fun KStatusCard(
                             isJailbreak -> jailbreakState.performPrimaryAction()
 
                             kpState == APApplication.State.UNKNOWN_STATE -> {
-                                navigator.navigate(InstallModeSelectScreenDestination)
+                                navigator.navigate(Route.InstallMode)
                             }
 
                             kpState == APApplication.State.KERNELPATCH_NEED_UPDATE -> {
                                 // todo: remove legacy compact for kp < 0.9.0
                                 if (Version.installedKPVUInt() < 0x900u) {
-                                    navigator.navigate(PatchesDestination(PatchesViewModel.PatchMode.PATCH_ONLY))
+                                    navigator.navigate(Route.Patches(PatchesViewModel.PatchMode.PATCH_ONLY))
                                 } else {
-                                    navigator.navigate(InstallModeSelectScreenDestination)
+                                    navigator.navigate(Route.InstallMode)
                                 }
                             }
 
@@ -297,7 +296,7 @@ fun KStatusCard(
                                 if (apState == APApplication.State.ANDROIDPATCH_INSTALLED) {
                                     showUninstallDialog.value = true
                                 } else {
-                                    navigator.navigate(PatchesDestination(PatchesViewModel.PatchMode.UNPATCH))
+                                    navigator.navigate(Route.Patches(PatchesViewModel.PatchMode.UNPATCH))
                                 }
                             }
                         }

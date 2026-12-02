@@ -10,7 +10,7 @@ import java.util.IdentityHashMap
 
 /**
  * Keeps AndroidX callback ordering while withholding predictive gesture progress.
- * A plain callback receives only completed gestures, so Navigation Compose performs
+ * A plain callback receives only completed gestures, so the navigation host performs
  * its normal pop transition and a cancelled gesture does not change the back stack.
  */
 @RequiresApi(Build.VERSION_CODES.TIRAMISU)

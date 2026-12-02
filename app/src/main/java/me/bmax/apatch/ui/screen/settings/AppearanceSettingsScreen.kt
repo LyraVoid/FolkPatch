@@ -1,25 +1,21 @@
 package me.bmax.apatch.ui.screen.settings
 
+import me.bmax.apatch.ui.navigation.Route
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
-import com.ramcosta.composedestinations.annotation.Destination
-import com.ramcosta.composedestinations.annotation.RootGraph
-import com.ramcosta.composedestinations.generated.destinations.ThemeStoreScreenDestination
-import com.ramcosta.composedestinations.generated.destinations.AppearanceSettingsScreenDestination
-import com.ramcosta.composedestinations.navigation.DestinationsNavigator
+import me.bmax.apatch.ui.navigation.Navigator
 import me.bmax.apatch.APApplication
 import me.bmax.apatch.R
 import me.bmax.apatch.ui.component.folk.FolkSettingsScaffold
 import me.bmax.apatch.ui.theme.BackgroundConfig
 import me.bmax.apatch.util.ui.LocalSnackbarHost
 
-@Destination<RootGraph>(wrappers = [me.bmax.apatch.ui.navigation.NavContainerTransformWrapper::class])
 @Composable
-fun AppearanceSettingsScreen(navigator: DestinationsNavigator, highlightKey: String? = null, section: String? = null) {
+fun AppearanceSettingsScreen(navigator: Navigator, highlightKey: String? = null, section: String? = null) {
     val kPatchReady = LocalSettingsAvailability.current.kernelReady
     val targetKey = if (highlightKey == "appearance_custom_font") "appearance_font_mode_custom" else highlightKey
     val currentSection = section ?: targetKey?.let(SettingsRegistry::appearanceSection)
@@ -46,9 +42,9 @@ fun AppearanceSettingsScreen(navigator: DestinationsNavigator, highlightKey: Str
             AppearanceSettingsContent(
                 snackBarHost = snackBarHost,
                 kPatchReady = kPatchReady,
-                onNavigateToThemeStore = { navigator.navigate(ThemeStoreScreenDestination) },
+                onNavigateToThemeStore = { navigator.navigate(Route.ThemeStore) },
                 section = currentSection,
-                onOpenSection = { navigator.navigate(AppearanceSettingsScreenDestination(section = it)) },
+                onOpenSection = { navigator.navigate(Route.Appearance(section = it)) },
                 flat = flat,
                 highlightKey = targetKey,
                 themeStoreMode = themeMode,

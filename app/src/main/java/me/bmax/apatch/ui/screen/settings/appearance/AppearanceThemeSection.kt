@@ -24,8 +24,6 @@ import me.bmax.apatch.ui.component.SegmentedColumn
 import me.bmax.apatch.ui.component.SegmentedColumnScope
 import me.bmax.apatch.ui.component.SegmentedNavigationItem
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
-import me.bmax.apatch.ui.component.folk.folkGroupColor
-import me.bmax.apatch.ui.component.folk.navOrigin
 import me.bmax.apatch.ui.component.rememberConfirmDialog
 import me.bmax.apatch.ui.theme.ThemeManager
 
@@ -100,7 +98,6 @@ internal fun SegmentedColumnScope.themeStoreItems(
             icon = Icons.Filled.ShoppingBag,
             title = stringResource(R.string.theme_store_title),
             summary = stringResource(if (themeStoreMode == "compat") R.string.theme_mode_compat_desc else R.string.theme_store_subtitle),
-            modifier = Modifier.navOrigin(color = folkGroupColor()),
             onClick = onNavigateToThemeStore,
         )
     }

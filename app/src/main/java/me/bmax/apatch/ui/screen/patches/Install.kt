@@ -1,8 +1,7 @@
 package me.bmax.apatch.ui.screen.patches
 
+import me.bmax.apatch.ui.navigation.Route
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
-import android.content.Intent
-import android.net.Uri
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.layout.Column
@@ -34,10 +33,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.dropUnlessResumed
-import com.ramcosta.composedestinations.annotation.Destination
-import com.ramcosta.composedestinations.annotation.RootGraph
-import com.ramcosta.composedestinations.navigation.DestinationsNavigator
-import com.ramcosta.composedestinations.generated.destinations.InstallScreenDestination
+import me.bmax.apatch.ui.navigation.Navigator
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -48,7 +44,9 @@ import me.bmax.apatch.ui.component.folk.FolkTitleStyle
 import me.bmax.apatch.ui.theme.tokens.FolkMotion
 import me.bmax.apatch.util.getSafeDownloadsDir
 import me.bmax.apatch.util.installModule
-import me.bmax.apatch.util.BulkInstallManager
+import androidx.core.net.toUri
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.withResumed
 import me.bmax.apatch.util.reboot
 import me.bmax.apatch.util.ui.LocalSnackbarHost
 import java.io.File
@@ -62,9 +60,11 @@ enum class MODULE_TYPE {
 }
 
 @Composable
-@Destination<RootGraph>(wrappers = [me.bmax.apatch.ui.navigation.NavContainerTransformWrapper::class])
-fun InstallScreen(navigator: DestinationsNavigator, uri: Uri, type: MODULE_TYPE) {
+fun InstallScreen(navigator: Navigator, route: Route.Install) {
+    val uri = route.uri.toUri()
+    val type = route.moduleType
     var text by rememberSaveable { mutableStateOf("") }
+    var started by rememberSaveable { mutableStateOf(false) }
     val displayBuffer = remember { StringBuffer() }
     val fullLogBuffer = remember { StringBuffer() }
     var showFloatAction by rememberSaveable { mutableStateOf(false) }
@@ -100,17 +100,15 @@ fun InstallScreen(navigator: DestinationsNavigator, uri: Uri, type: MODULE_TYPE)
 
     val context = LocalContext.current
     val activity = context as? ComponentActivity
-
-    val isExternalInstall = remember(activity) {
-        activity?.intent?.let { intent ->
-            intent.action == Intent.ACTION_VIEW || intent.action == Intent.ACTION_SEND
-        } ?: false
-    }
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
 
     LaunchedEffect(Unit) {
-        if (text.isNotEmpty()) {
+        lifecycle.withResumed { }
+        if (navigator.current != route) return@LaunchedEffect
+        if (started) {
             return@LaunchedEffect
         }
+        started = true
 
         val updaterJob = launch {
             while (true) {
@@ -140,7 +138,7 @@ fun InstallScreen(navigator: DestinationsNavigator, uri: Uri, type: MODULE_TYPE)
                 val tempText = "$it\n"
                 appendDisplay(tempText)
                 appendLog(it)
-            })
+            }, requireDirectRead = route.external)
         }
     }
 
@@ -148,10 +146,9 @@ fun InstallScreen(navigator: DestinationsNavigator, uri: Uri, type: MODULE_TYPE)
         title = stringResource(R.string.apm_install),
         titleStyle = FolkTitleStyle.Flexible,
         onBack = dropUnlessResumed {
-            if (isExternalInstall) {
+            if (route.finishOnBack) {
                 activity?.finish()
             } else {
-                BulkInstallManager.clear()
                 navigator.popBackStack()
             }
         },
@@ -176,15 +173,12 @@ fun InstallScreen(navigator: DestinationsNavigator, uri: Uri, type: MODULE_TYPE)
         snackbarHostState = snackBarHost,
         floatingActionButton = {
             if (showFloatAction) {
-                if (BulkInstallManager.hasNext()) {
+                if (route.remaining.isNotEmpty()) {
                     val nextText = stringResource(id = R.string.next_module)
                     ExtendedFloatingActionButton(
                         onClick = {
-                            val nextUri = BulkInstallManager.popNext()
-                            if (nextUri != null) {
-                                navigator.popBackStack()
-                                navigator.navigate(InstallScreenDestination(nextUri, type))
-                            }
+                            navigator.popBackStack()
+                            navigator.navigate(route.copy(uri = route.remaining.first(), remaining = route.remaining.drop(1)))
                         },
                         icon = { Icon(Icons.AutoMirrored.Outlined.ArrowForward, nextText) },
                         text = { Text(text = nextText) },

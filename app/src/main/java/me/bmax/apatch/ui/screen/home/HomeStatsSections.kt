@@ -1,5 +1,6 @@
 package me.bmax.apatch.ui.screen.home
 
+import me.bmax.apatch.ui.navigation.Route
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -28,8 +29,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
-import com.ramcosta.composedestinations.generated.destinations.InstallModeSelectScreenDestination
-import com.ramcosta.composedestinations.navigation.DestinationsNavigator
+import me.bmax.apatch.ui.navigation.Navigator
 import me.bmax.apatch.APApplication
 import me.bmax.apatch.R
 import me.bmax.apatch.ui.component.TonalCard
@@ -43,7 +43,7 @@ import me.bmax.apatch.ui.theme.tokens.LocalFolkWallpaperTokens
 internal fun StatsStatusSection(
     kpState: APApplication.State,
     apState: APApplication.State,
-    navigator: DestinationsNavigator,
+    navigator: Navigator,
     showUninstallDialog: MutableState<Boolean>,
     countsAvailable: Boolean,
     superuserCount: Int,
@@ -102,7 +102,7 @@ internal fun StatsStatusSection(
 private fun StatsGridStatusCard(
     kpState: APApplication.State,
     apState: APApplication.State,
-    navigator: DestinationsNavigator,
+    navigator: Navigator,
     showUninstallDialog: MutableState<Boolean>,
     modifier: Modifier = Modifier,
 ) {
@@ -154,7 +154,7 @@ private fun StatsGridStatusCard(
                 working && apState == APApplication.State.ANDROIDPATCH_INSTALLED -> {
                     showUninstallDialog.value = true
                 }
-                !working -> navigator.navigate(InstallModeSelectScreenDestination)
+                !working -> navigator.navigate(Route.InstallMode)
             }
         },
     ) {

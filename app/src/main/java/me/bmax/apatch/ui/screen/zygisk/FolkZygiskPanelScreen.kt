@@ -21,9 +21,7 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import com.ramcosta.composedestinations.annotation.Destination
-import com.ramcosta.composedestinations.annotation.RootGraph
-import com.ramcosta.composedestinations.navigation.DestinationsNavigator
+import me.bmax.apatch.ui.navigation.Navigator
 import java.text.DateFormat
 import java.util.Date
 import kotlinx.coroutines.launch
@@ -43,9 +41,8 @@ import me.bmax.apatch.zygisk.failureHint
 import org.json.JSONObject
 
 @OptIn(ExperimentalMaterial3Api::class)
-@Destination<RootGraph>(wrappers = [me.bmax.apatch.ui.navigation.NavContainerTransformWrapper::class])
 @Composable
-fun FolkZygiskPanelScreen(navigator: DestinationsNavigator) {
+fun FolkZygiskPanelScreen(navigator: Navigator) {
     val state by FolkZygiskStore.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val scope = rememberCoroutineScope()

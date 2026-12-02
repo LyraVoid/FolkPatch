@@ -1,11 +1,9 @@
 package me.bmax.apatch.ui.screen.settings
 
+import me.bmax.apatch.ui.navigation.Route
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
-import com.ramcosta.composedestinations.annotation.Destination
-import com.ramcosta.composedestinations.annotation.RootGraph
-import com.ramcosta.composedestinations.navigation.DestinationsNavigator
-import com.ramcosta.composedestinations.generated.destinations.ApiMarketplaceScreenDestination
+import me.bmax.apatch.ui.navigation.Navigator
 import me.bmax.apatch.R
 import me.bmax.apatch.ui.component.folk.FolkSettingsScaffold
 import me.bmax.apatch.ui.theme.BackgroundConfig
@@ -13,9 +11,8 @@ import me.bmax.apatch.ui.component.rememberLoadingDialog
 import me.bmax.apatch.ui.screen.settings.appearance.AppearanceBannerSection
 import me.bmax.apatch.util.ui.LocalSnackbarHost
 
-@Destination<RootGraph>(wrappers = [me.bmax.apatch.ui.navigation.NavContainerTransformWrapper::class])
 @Composable
-fun BehaviorSettingsScreen(navigator: DestinationsNavigator, highlightKey: String? = null) {
+fun BehaviorSettingsScreen(navigator: Navigator, highlightKey: String? = null) {
     val availability = LocalSettingsAvailability.current
     val kPatchReady = availability.kernelReady
     val aPatchReady = availability.androidReady
@@ -40,7 +37,7 @@ fun BehaviorSettingsScreen(navigator: DestinationsNavigator, highlightKey: Strin
             if (kPatchReady) {
                 ModuleSettingsContent(aPatchReady, flat, highlightKey)
             }
-            AppearanceBannerSection(flat, highlightKey, { navigator.navigate(ApiMarketplaceScreenDestination) }, loadingDialog)
+            AppearanceBannerSection(flat, highlightKey, { navigator.navigate(Route.ApiMarketplace) }, loadingDialog)
         }
     }
 }

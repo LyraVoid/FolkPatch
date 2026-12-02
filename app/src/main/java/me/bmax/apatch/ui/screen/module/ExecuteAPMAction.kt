@@ -27,9 +27,10 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.dropUnlessResumed
-import com.ramcosta.composedestinations.annotation.Destination
-import com.ramcosta.composedestinations.annotation.RootGraph
-import com.ramcosta.composedestinations.navigation.DestinationsNavigator
+import me.bmax.apatch.ui.navigation.Navigator
+import me.bmax.apatch.ui.navigation.Route
+import androidx.lifecycle.compose.LocalLifecycleOwner
+import androidx.lifecycle.withResumed
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -48,15 +49,17 @@ import java.util.Date
 import java.util.Locale
 
 @Composable
-@Destination<RootGraph>(wrappers = [me.bmax.apatch.ui.navigation.NavContainerTransformWrapper::class])
-fun ExecuteAPMActionScreen(navigator: DestinationsNavigator, moduleId: String) {
+fun ExecuteAPMActionScreen(navigator: Navigator, moduleId: String) {
     var text by rememberSaveable { mutableStateOf("") }
+    var started by rememberSaveable { mutableStateOf(false) }
     val displayBuffer = remember { StringBuffer() }
     val fullLogBuffer = remember { StringBuffer() }
     val snackBarHost = LocalSnackbarHost.current
     val scope = rememberCoroutineScope()
     val scrollState = rememberScrollState()
     var actionResult: Boolean
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val route = Route.ModuleAction(moduleId)
 
     val clearScreenSequence = "\u001B[H\u001B[J"
 
@@ -84,9 +87,12 @@ fun ExecuteAPMActionScreen(navigator: DestinationsNavigator, moduleId: String) {
     }
 
     LaunchedEffect(Unit) {
-        if (text.isNotEmpty()) {
+        lifecycle.withResumed { }
+        if (navigator.current != route) return@LaunchedEffect
+        if (started) {
             return@LaunchedEffect
         }
+        started = true
 
         val updaterJob = launch {
             while (true) {
@@ -121,7 +127,9 @@ fun ExecuteAPMActionScreen(navigator: DestinationsNavigator, moduleId: String) {
         }
 
         if (actionResult) {
-            if (!APApplication.sharedPreferences.getBoolean("apm_action_stay_on_page", true)) {
+            if (navigator.current == route &&
+                !APApplication.sharedPreferences.getBoolean("apm_action_stay_on_page", true)
+            ) {
                 navigator.popBackStack()
             }
         }

@@ -174,6 +174,35 @@ private class NavOriginGeometry {
     var root = Rect.Zero
 }
 
+private class NavOriginAnchor {
+    private var bounds = Rect.Zero
+    val modifier = Modifier.onGloballyPositioned { bounds = it.boundsInRoot() }
+
+    fun record(state: NavOriginState, radius: Float, color: Color, signature: Int) {
+        if (bounds.isFinite && !bounds.isEmpty) {
+            state.recordOrigin(NavOrigin(bounds, radius, color, signature))
+        } else {
+            state.clearPending()
+        }
+    }
+}
+
+@Composable
+fun rememberNavOriginClick(
+    cornerRadius: Dp = FolkDimens.Size20,
+    color: Color = MaterialTheme.colorScheme.surfaceContainer,
+    onClick: () -> Unit,
+): Pair<Modifier, () -> Unit> {
+    val anchor = remember { NavOriginAnchor() }
+    val state = LocalNavOriginState.current
+    val radius = with(LocalDensity.current) { cornerRadius.toPx() }
+    val signature = navThemeSignature(MaterialTheme.colorScheme)
+    return anchor.modifier to {
+        anchor.record(state, radius, color, signature)
+        onClick()
+    }
+}
+
 private fun captureOriginBitmap(view: android.view.View, rect: Rect): ImageBitmap? {
     if (!rect.isFinite || rect.width <= 0f || rect.height <= 0f) return null
     val edgeScale = MaxCaptureEdgePx / maxOf(rect.width, rect.height)

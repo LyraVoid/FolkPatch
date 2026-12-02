@@ -36,10 +36,6 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
-import androidx.navigation.NavHostController
-import androidx.navigation.compose.currentBackStackEntryAsState
-import com.ramcosta.composedestinations.utils.isRouteOnBackStackAsState
-import com.ramcosta.composedestinations.utils.rememberDestinationsNavigator
 import kotlinx.coroutines.coroutineScope
 import kotlinx.coroutines.launch
 import me.bmax.apatch.APApplication
@@ -62,7 +58,7 @@ internal fun useNavigationRail(mode: String, width: Dp, height: Dp): Boolean = w
 @Composable
 fun BottomBar(
     modifier: Modifier = Modifier,
-    navController: NavHostController,
+    navigator: Navigator,
     isFloating: Boolean = false,
     lastValidSelection: MutableState<Int> = mutableStateOf(0),
     onUserInteraction: (() -> Unit)? = null,
@@ -71,7 +67,6 @@ fun BottomBar(
     val context = LocalContext.current
     val availability = LocalSettingsAvailability.current
     val preview = LocalThemePreviewSnapshot.current != null
-    val navigator = navController.rememberDestinationsNavigator()
 
     val prefs = APApplication.sharedPreferences
     var isDrawer by remember {
@@ -128,19 +123,10 @@ fun BottomBar(
             }
         }
 
-        val currentBackStackEntry by navController.currentBackStackEntryAsState()
-        val currentRoute = currentBackStackEntry?.destination?.route
-
-        val isOnBackStack = visibleDestinations.map { destination ->
-            navController.isRouteOnBackStackAsState(destination.direction).value
-        }
+        val currentRoute = navigator.current
 
         // Prefer an exact current-route match; fall back to whichever tab is on the back stack.
-        val selectedIndex = run {
-            val exactMatch = visibleDestinations.indexOfFirst { it.direction.route == currentRoute }
-            if (exactMatch != -1) exactMatch
-            else isOnBackStack.indexOfLast { it }
-        }
+        val selectedIndex = visibleDestinations.indexOfFirst { it.direction == navigator.tab }
 
         // Persist the selection so the indicator doesn't jump while the navbar is animating out/in.
         if (selectedIndex != -1) {
@@ -261,7 +247,7 @@ fun BottomBar(
                                 enableApmBadge = enableApmBadge,
                                 enableKernelBadge = enableKernelBadge,
                                 currentRoute = currentRoute,
-                                navController = navController,
+                                navigator = navigator,
                                 context = context,
                                 onUserInteraction = onUserInteraction
                             )
@@ -299,7 +285,7 @@ fun BottomBar(
                                 enableApmBadge = enableApmBadge,
                                 enableKernelBadge = enableKernelBadge,
                                 currentRoute = currentRoute,
-                                navController = navController,
+                                navigator = navigator,
                                 context = context,
                                 onUserInteraction = onUserInteraction
                             )
@@ -319,7 +305,7 @@ fun BottomBar(
                     enableSuperUserBadge = enableSuperUserBadge,
                     enableApmBadge = enableApmBadge,
                     enableKernelBadge = enableKernelBadge,
-                    navController = navController,
+                    navigator = navigator,
                     onUserInteraction = onUserInteraction
                 )
             }

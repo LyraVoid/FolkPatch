@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.filled.AutoFixHigh
 import androidx.compose.material.icons.filled.DeveloperMode
 import androidx.compose.material.icons.filled.Download
@@ -48,7 +49,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
-import com.ramcosta.composedestinations.navigation.DestinationsNavigator
+import me.bmax.apatch.ui.navigation.Navigator
 import me.bmax.apatch.APApplication
 import me.bmax.apatch.R
 import me.bmax.apatch.ui.component.WallpaperAwareDropdownMenu
@@ -76,7 +77,7 @@ fun getRebootOptions(): List<RebootOption> = listOf(
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun HomeTopBar(
-    onInstallClick: () -> Unit, navigator: DestinationsNavigator, kpState: APApplication.State
+    onInstallClick: () -> Unit, navigator: Navigator, kpState: APApplication.State
 ) {
     val uriHandler = LocalUriHandler.current
     val context = androidx.compose.ui.platform.LocalContext.current
@@ -143,6 +144,11 @@ fun HomeTopBar(
             Text(if (isCustomTitle) customAppTitle else stringResource(titleResId!!))
         }
     }, actions = {
+        if (preview == null && !me.bmax.apatch.ui.screen.settings.LocalSettingsAvailability.current.kernelReady) {
+            IconButton(onClick = { navigator.selectTab(me.bmax.apatch.ui.navigation.Route.Settings) }) {
+                Icon(Icons.Outlined.Settings, contentDescription = stringResource(R.string.settings))
+            }
+        }
         if (preview?.musicEnabled ?: MusicConfig.isMusicEnabled) {
             val isPlaying by MusicManager.isPlaying.collectAsStateWithLifecycle()
             IconButton(onClick = { MusicManager.toggle() }) {

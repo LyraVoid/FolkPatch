@@ -1,11 +1,10 @@
 package me.bmax.apatch.ui.screen.module
 
+import me.bmax.apatch.ui.navigation.Route
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import me.bmax.apatch.ui.screen.patches.MODULE_TYPE
 
 import android.net.Uri
-import android.provider.OpenableColumns
-import android.content.Context
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.background
@@ -45,12 +44,11 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalResources
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
-import com.ramcosta.composedestinations.annotation.Destination
-import com.ramcosta.composedestinations.annotation.RootGraph
-import com.ramcosta.composedestinations.navigation.DestinationsNavigator
+import me.bmax.apatch.ui.navigation.Navigator
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -64,49 +62,24 @@ import me.bmax.apatch.util.installModule
 import me.bmax.apatch.util.reboot
 
 import me.bmax.apatch.util.BiometricUtils
-import me.bmax.apatch.util.BulkInstallManager
-import com.ramcosta.composedestinations.generated.destinations.InstallScreenDestination
+import me.bmax.apatch.util.getFileNameFromUri
 import me.bmax.apatch.ui.component.folk.FolkStateView
 import androidx.compose.material.icons.outlined.Extension
 import me.bmax.apatch.ui.theme.tokens.FolkShape
 import me.bmax.apatch.ui.component.folk.folkInsetColor
 
-@Destination<RootGraph>(wrappers = [me.bmax.apatch.ui.navigation.NavContainerTransformWrapper::class])
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun ApmBulkInstallScreen(navigator: DestinationsNavigator, initialUris: ArrayList<Uri>? = null) {
+fun ApmBulkInstallScreen(navigator: Navigator, initialUris: ArrayList<Uri>) {
     val context = LocalContext.current
+    val resources = LocalResources.current
     val scope = rememberCoroutineScope()
-    var moduleUris by remember { mutableStateOf<List<Uri>>(initialUris ?: emptyList()) }
+    var moduleUris by androidx.compose.runtime.saveable.rememberSaveable {
+        mutableStateOf(initialUris)
+    }
     var isInstalling by remember { mutableStateOf(false) }
     var installLog by remember { mutableStateOf("") }
     var showLogDialog by remember { mutableStateOf(false) }
-    
-    // Helper function to get filename from Uri
-    fun getFileName(context: Context, uri: Uri): String {
-        var result: String? = null
-        if (uri.scheme == "content") {
-            val cursor = context.contentResolver.query(uri, null, null, null, null)
-            try {
-                if (cursor != null && cursor.moveToFirst()) {
-                    val index = cursor.getColumnIndex(OpenableColumns.DISPLAY_NAME)
-                    if (index >= 0) {
-                        result = cursor.getString(index)
-                    }
-                }
-            } finally {
-                cursor?.close()
-            }
-        }
-        if (result == null) {
-            result = uri.path
-            val cut = result?.lastIndexOf('/')
-            if (cut != null && cut != -1) {
-                result = result?.substring(cut + 1)
-            }
-        }
-        return result ?: uri.toString()
-    }
     
     // First use dialog state
     val prefs = remember { APApplication.sharedPreferences }
@@ -118,7 +91,7 @@ fun ApmBulkInstallScreen(navigator: DestinationsNavigator, initialUris: ArrayLis
     val filePickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenMultipleDocuments()
     ) { uris ->
-        moduleUris = moduleUris + uris
+        moduleUris = ArrayList(moduleUris + uris)
     }
 
     // First Use Dialog
@@ -221,7 +194,7 @@ fun ApmBulkInstallScreen(navigator: DestinationsNavigator, initialUris: ArrayLis
     FolkScaffold(
         title = stringResource(R.string.apm_bulk_install_title),
         titleStyle = FolkTitleStyle.Flexible,
-        onBack = { navigator.navigateUp() },
+        onBack = { navigator.popBackStack() },
     ) { innerPadding ->
         Column(
             modifier = Modifier
@@ -271,21 +244,21 @@ fun ApmBulkInstallScreen(navigator: DestinationsNavigator, initialUris: ArrayLis
                             modifier = Modifier.weight(1f),
                             verticalArrangement = Arrangement.spacedBy(FolkDimens.Size8)
                         ) {
-                            items(moduleUris, key = { it }) { uri ->
+                            items(moduleUris) { uri ->
                                 ListItem(
                                     modifier = Modifier
                                         .clip(FolkShape.Corner16)
                                         .background(folkInsetColor()),
                                     headlineContent = { 
                                         Text(
-                                            text = getFileName(context, uri),
+                                            text = runCatching { getFileNameFromUri(context, uri) }.getOrNull() ?: uri.toString(),
                                             style = MaterialTheme.typography.bodyMedium
                                         )
                                     },
                                     trailingContent = {
                                         IconButton(
                                             onClick = {
-                                                moduleUris = moduleUris - uri
+                                                moduleUris = ArrayList(moduleUris - uri)
                                             }
                                         ) {
                                             Icon(
@@ -318,26 +291,26 @@ fun ApmBulkInstallScreen(navigator: DestinationsNavigator, initialUris: ArrayLis
                         val batchInstallFullProcess = prefs.getBoolean("apm_batch_install_full_process", false)
 
                         if (batchInstallFullProcess) {
-                            val uris = ArrayList(moduleUris)
-                            BulkInstallManager.setQueue(uris)
-                            val first = BulkInstallManager.popNext()
+                            val uris = moduleUris.map(Uri::toString)
+                            val first = uris.firstOrNull()
                             if (first != null) {
-                                navigator.navigate(InstallScreenDestination(first, MODULE_TYPE.APM))
+                                navigator.navigate(Route.Install(first, MODULE_TYPE.APM, external = initialUris.isNotEmpty(),
+                                    remaining = uris.drop(1)))
                             }
                         } else {
                             showLogDialog = true
                             isInstalling = true
-                            val logStart = context.getString(R.string.apm_bulk_install_log_start)
+                            val logStart = resources.getString(R.string.apm_bulk_install_log_start)
                             installLog = "$logStart\n"
                             launch(Dispatchers.IO) {
                                 moduleUris.forEachIndexed { index, uri ->
-                                    val fileName = getFileName(context, uri)
-                                    val installingMsg = context.getString(R.string.apm_bulk_install_log_installing, fileName)
+                                    val fileName = runCatching { getFileNameFromUri(context, uri) }.getOrNull() ?: uri.toString()
+                                    val installingMsg = resources.getString(R.string.apm_bulk_install_log_installing, fileName)
                                     withContext(Dispatchers.Main) {
                                         installLog += "\n>>> $installingMsg\n"
                                     }
 
-                                    installModule(
+                                    val installed = installModule(
                                         uri = uri,
                                         type = MODULE_TYPE.APM,
                                         onFinish = { success ->
@@ -349,15 +322,17 @@ fun ApmBulkInstallScreen(navigator: DestinationsNavigator, initialUris: ArrayLis
                                         },
                                         onStderr = { msg ->
                                             // same
-                                        }
+                                        },
+                                        requireDirectRead = initialUris.isNotEmpty(),
                                     )
 
-                                    val installedMsg = context.getString(R.string.apm_bulk_install_log_installed, fileName)
+                                    val installedMsg = if (installed) resources.getString(R.string.apm_bulk_install_log_installed, fileName)
+                                    else resources.getString(R.string.file_picker_permission_desc)
                                     withContext(Dispatchers.Main) {
                                         installLog += "$installedMsg\n"
                                     }
                                 }
-                                val doneMsg = context.getString(R.string.apm_bulk_install_log_done)
+                                val doneMsg = resources.getString(R.string.apm_bulk_install_log_done)
                                 withContext(Dispatchers.Main) {
                                     installLog += "\n$doneMsg"
                                     isInstalling = false

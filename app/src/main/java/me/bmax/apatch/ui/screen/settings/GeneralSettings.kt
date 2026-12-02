@@ -1,5 +1,6 @@
 package me.bmax.apatch.ui.screen.settings
 
+import me.bmax.apatch.ui.navigation.Route
 import androidx.compose.ui.Modifier
 import androidx.compose.material.icons.automirrored.outlined.List
 import me.bmax.apatch.util.ui.showToast
@@ -13,8 +14,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.core.content.edit
 import kotlinx.coroutines.launch
-import com.ramcosta.composedestinations.generated.destinations.LanguagePickerScreenDestination
-import com.ramcosta.composedestinations.navigation.DestinationsNavigator
+import me.bmax.apatch.ui.navigation.Navigator
 import me.bmax.apatch.APApplication
 import me.bmax.apatch.R
 import me.bmax.apatch.util.LauncherIconUtils
@@ -44,7 +44,7 @@ fun GeneralSettingsContent(
     snackBarHost: SnackbarHostState,
     flat: Boolean = false,
     highlightKey: String? = null,
-    navigator: DestinationsNavigator,
+    navigator: Navigator,
 ) {
     val context = LocalContext.current
     val prefs = APApplication.sharedPreferences
@@ -138,7 +138,7 @@ fun GeneralSettingsContent(
                 title = languageTitle,
                 summary = languageValue,
                 modifier = Modifier.navOrigin(color = folkGroupColor()),
-                onClick = { navigator.navigate(LanguagePickerScreenDestination) },
+                onClick = { navigator.navigate(Route.LanguagePicker) },
             )
         }
 

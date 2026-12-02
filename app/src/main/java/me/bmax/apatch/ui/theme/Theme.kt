@@ -1,5 +1,7 @@
 package me.bmax.apatch.ui.theme
 
+import me.bmax.apatch.ui.navigation.Route
+
 import android.os.Build
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
@@ -36,8 +38,6 @@ import androidx.lifecycle.MutableLiveData
 import me.bmax.apatch.APApplication
 import me.bmax.apatch.ui.webui.MonetColorsProvider
 import androidx.compose.ui.zIndex
-import androidx.navigation.NavHostController
-import androidx.navigation.compose.currentBackStackEntryAsState
 import me.bmax.apatch.ui.theme.tokens.FolkShape
 import androidx.compose.material3.MotionScheme
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -101,7 +101,7 @@ private val DarkRippleAlpha = RippleAlpha(
 @Composable
 internal fun APatchTheme(
     allowCustomBackground: Boolean = true,
-    wallpaperRoute: String? = null,
+    wallpaperRoute: Route? = null,
     preview: ThemePreviewSnapshot? = null,
     content: @Composable () -> Unit
 ) {
@@ -322,18 +322,15 @@ internal fun APatchTheme(
 
 @Composable
 internal fun APatchThemeWithBackground(
-    navController: NavHostController? = null,
+    backStack: List<Route>,
     preview: ThemePreviewSnapshot? = null,
     content: @Composable () -> Unit
 ) {
     val context = LocalContext.current
 
-    // Check current route
-    val currentRoute = navController?.currentBackStackEntryAsState()?.value?.destination?.route
     val wallpaperRoute = wallpaperRouteFor(
-        backStack = navController?.currentBackStack?.value.orEmpty()
-            .map { it.destination.route },
-        fallbackRoute = currentRoute,
+        backStack = backStack,
+        fallbackRoute = backStack.lastOrNull(),
     )
 
     // Load background/font config once (synchronously for first frame), then only reload on theme change
