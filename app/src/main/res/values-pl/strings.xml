@@ -642,21 +642,6 @@ Kontynuować mimo to?</string>
     
     
     <!-- APM Bulk Install Strings -->
-    <string name="apm_bulk_install_title">Instalacja zbiorcza modułów systemowych</string>
-    <string name="apm_bulk_install_list_title">Lista modułów</string>
-    <string name="apm_bulk_install_add">Dodaj moduły</string>
-    <string name="apm_bulk_install_empty">Brak dodanych modułów</string>
-    <string name="apm_bulk_install_action">Instalacja zbiorcza</string>
-    <string name="apm_bulk_install_log_title">Log instalacji zbiorczej</string>
-    <string name="apm_bulk_install_log_start">Rozpoczynanie instalacji zbiorczej...</string>
-    <string name="apm_bulk_install_log_installing">Instalowanie %1$s</string>
-    <string name="apm_batch_install_full_process">Kompletny proces instalacji wsadowej</string>
-    <string name="apm_batch_install_full_process_summary">Instalacja wsadowa modułów systemowych jest wykonywana przy użyciu pełnego procesu</string>
-    <string name="next_module">Następny moduł</string>
-    <string name="apm_bulk_install_log_installed">Moduł %s zainstalowany.</string>
-    <string name="apm_bulk_install_log_done">Wszystkie operacje zakończone.</string>
-    <string name="apm_bulk_install_first_use_text">Ta funkcja pozwala na zainstalowanie wielu modułów naraz. Jest to szybka metoda instalacji, odpowiednia dla modułów, które podczas instalacji nie wymagają operacji na klawiszach. Dla modułów wymagających interakcji z klawiszami głośności, proszę włącz tryb pełnej instalacji w ustawieniach.</string>
-    <string name="apm_bulk_install_remove">Usuń</string>
     <string name="apm_first_use_title">Witaj w modułach systemowych</string>
     <string name="apm_first_use_text">Witaj w modułach systemowych, tutaj używane są moduły kompatybilne z ekosystemem Magisk. Kliknij przycisk w prawym dolnym rogu, aby zainstalować moduły. Możesz również użyć instalatora na górze, aby zainstalować moduły hurtowo. Dostępna jest również funkcja tworzenia kopii zapasowej wszystkich modułów jednym kliknięciem, ale pamiętaj, że to rozwiązanie może nie być odpowiednie dla wszystkich modułów, więc warto robić własne kopie zapasowe.</string>
 

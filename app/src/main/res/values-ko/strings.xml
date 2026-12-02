@@ -738,21 +738,6 @@ KernelPatch는 boot 이미지를 패치해야 합니다.
     <string name="apm_copy_list_success">모듈 목록 복사됨</string>
 
     <!-- APM Bulk Install Strings -->
-    <string name="apm_bulk_install_title">시스템 모듈 일괄 설치</string>
-    <string name="apm_bulk_install_list_title">모듈 목록</string>
-    <string name="apm_bulk_install_add">모듈 추가</string>
-    <string name="apm_bulk_install_empty">추가된 모듈 없음</string>
-    <string name="apm_bulk_install_action">일괄 설치</string>
-    <string name="apm_bulk_install_log_title">일괄 설치 로그</string>
-    <string name="apm_bulk_install_log_start">일괄 설치를 시작합니다...</string>
-    <string name="apm_bulk_install_log_installing">%1$s 설치 중</string>
-    <string name="apm_batch_install_full_process">전체 과정 일괄 설치</string>
-    <string name="apm_batch_install_full_process_summary">시스템 모듈 일괄 설치를 전체 과정으로 수행합니다.</string>
-    <string name="next_module">다음 모듈</string>
-    <string name="apm_bulk_install_log_installed">%s 모듈 설치됨</string>
-    <string name="apm_bulk_install_log_done">모든 작업 완료</string>
-    <string name="apm_bulk_install_first_use_text">여러 모듈을 한 번에 설치할 수 있는 기능입니다. 설치 중 버튼 조작이 필요 없는 모듈에 적합한 빠른 설치 방법입니다. 볼륨 버튼 조작이 필요한 모듈은 설정에서 전체 과정 설치 모드를 활성화하세요.</string>
-    <string name="apm_bulk_install_remove">제거</string>
     <string name="apm_first_use_title">시스템 모듈 시작하기</string>
     <string name="apm_first_use_text">시스템 모듈에 오신 것을 환영합니다. 여기서는 Magisk 생태계와 호환되는 모듈을 사용합니다. 모듈을 설치하려면 우측 하단의 버튼을 누르세요. 상단의 설치 프로그램을 사용하여 모듈을 일괄 설치할 수도 있습니다. 한 번의 클릭으로 모든 모듈을 백업하는 기능도 제공되지만, 이 방법이 모든 모듈에 적합하지 않을 수 있으므로 개별적으로 백업하는 것을 권장합니다.</string>
 

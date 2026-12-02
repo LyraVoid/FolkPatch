@@ -699,23 +699,6 @@ Berikut adalah beberapa kemungkinan penyebab kegagalan autentikasi—silakan cek
     <string name="settings_grid_working_card_dual_opacity_desc">Otomatis menyesuaikan transparansi kartu untuk tema terang dan gelap</string>
     <string name="settings_grid_working_card_day_opacity">Transparansi kartu mode siang</string>
     <string name="settings_grid_working_card_night_opacity">Transparansi kartu mode malam</string>
-    
-
-    <string name="apm_bulk_install_title">Instalasi Massal Modul Sistem</string>
-    <string name="apm_bulk_install_list_title">Daftar Modul</string>
-    <string name="apm_bulk_install_add">Tambahkan Modul</string>
-    <string name="apm_bulk_install_empty">Tidak ada modul yang ditambahkan</string>
-    <string name="apm_bulk_install_action">Instalasi Massal</string>
-    <string name="apm_bulk_install_log_title">Log Instalasi Massal</string>
-    <string name="apm_bulk_install_log_start">Memulai instalasi massal...</string>
-    <string name="apm_bulk_install_log_installing">Menginstal %1$s</string>
-    <string name="apm_batch_install_full_process">Proses instalasi batch lengkap</string>
-    <string name="apm_batch_install_full_process_summary">Instalasi batch modul sistem dilakukan menggunakan proses lengkap</string>
-    <string name="next_module">Modul berikutnya</string>
-    <string name="apm_bulk_install_log_installed">Modul %s terinstal.</string>
-    <string name="apm_bulk_install_log_done">Semua operasi selesai.</string>
-    <string name="apm_bulk_install_first_use_text">Fitur ini memungkinkan Anda menginstal beberapa modul sekaligus. Ini adalah metode instalasi cepat, cocok untuk modul yang tidak memerlukan operasi tombol selama instalasi. Untuk modul yang memerlukan interaksi tombol volume, silakan aktifkan mode instalasi proses lengkap di pengaturan.</string>
-    <string name="apm_bulk_install_remove">Hapus</string>
     <string name="apm_first_use_title">Selamat datang di Modul Sistem</string>
     <string name="apm_first_use_text">Selamat datang di Modul Sistem, yang menggunakan modul yang kompatibel dengan ekosistem Magisk. Klik tombol di kanan bawah untuk menginstal modul. Anda juga dapat menggunakan penginstal di bagian atas untuk instalasi modul secara massal. Fungsi pencadangan semua modul dengan sekali klik juga disediakan, tetapi perhatikan bahwa solusi ini mungkin tidak cocok untuk semua modul, jadi buatlah cadangan Anda sendiri.</string>
 

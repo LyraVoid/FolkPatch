@@ -28,8 +28,18 @@ sealed interface Route : NavKey {
     @Serializable
     data class BehaviorSettings(val highlightKey: String? = null) : Route
 
+    /**
+     * [targetUris] carries a multi-module selection into the shared install log screen; the
+     * first entry is installed first and [uri] is kept for the single-module case.
+     */
     @Serializable
-    data class BulkInstall(val initialUris: List<String> = emptyList()) : Route
+    data class Install(
+        val uri: String,
+        val moduleType: MODULE_TYPE,
+        val external: Boolean = false,
+        val targetUris: List<String> = emptyList(),
+        val finishOnBack: Boolean = false,
+    ) : Route
 
     @Serializable
     data object Faq : Route
@@ -47,13 +57,7 @@ sealed interface Route : NavKey {
     data object Home : Route
 
     @Serializable
-    data class Install(
-        val uri: String,
-        val moduleType: MODULE_TYPE,
-        val external: Boolean = false,
-        val remaining: List<String> = emptyList(),
-        val finishOnBack: Boolean = false,
-    ) : Route
+    data class Patches(val mode: PatchesViewModel.PatchMode) : Route
 
     @Serializable
     data object InstallMode : Route
@@ -90,9 +94,6 @@ sealed interface Route : NavKey {
 
     @Serializable
     data object OnlineScript : Route
-
-    @Serializable
-    data class Patches(val mode: PatchesViewModel.PatchMode) : Route
 
     @Serializable
     data object Plugin : Route

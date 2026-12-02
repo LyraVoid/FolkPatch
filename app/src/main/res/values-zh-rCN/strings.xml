@@ -731,21 +731,6 @@ KernelPatch 需要修补 boot 镜像。
     
 
     <!-- APM Bulk Install Strings -->
-    <string name="apm_bulk_install_title">系统模块批量安装</string>
-    <string name="apm_bulk_install_list_title">模块列表</string>
-    <string name="apm_bulk_install_add">添加模块</string>
-    <string name="apm_bulk_install_empty">未添加模块</string>
-    <string name="apm_bulk_install_action">批量刷入</string>
-    <string name="apm_bulk_install_log_title">批量刷入日志</string>
-    <string name="apm_bulk_install_log_start">开始批量刷入...</string>
-    <string name="apm_bulk_install_log_installing">正在安装 %1$s</string>
-    <string name="apm_batch_install_full_process">完整批量安装流程</string>
-    <string name="apm_batch_install_full_process_summary">使用完整流程进行系统模块批量安装</string>
-    <string name="next_module">下一个模块</string>
-    <string name="apm_bulk_install_log_installed">模块 %s 安装完成。</string>
-    <string name="apm_bulk_install_log_done">所有操作已完成。</string>
-    <string name="apm_bulk_install_first_use_text">这个功能允许你一次性刷入多个模块,属于快速刷入,适合刷一些过程中没有涉及按键操作的模块,涉及点按音量键等操作的请去设置启用完整流程刷入模式</string>
-    <string name="apm_bulk_install_remove">移除</string>
     <string name="apm_first_use_title">欢迎使用系统模块</string>
     <string name="apm_first_use_text">欢迎使用系统模块，这里使用的是兼容Magisk生态的模块，点击右下角的按钮可以安装模块，你也可以使用顶部的安装器批量安装模块，还提供了一个功能一键备份全部模块，但是注意这种方案不一定适用全部模块，还是自己多加备份</string>
 

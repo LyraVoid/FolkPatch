@@ -711,21 +711,6 @@ KernelPatch 需要修補 boot 映像檔。
     
 
     <!-- APM Bulk Install Strings -->
-    <string name="apm_bulk_install_title">系統模組批次安裝</string>
-    <string name="apm_bulk_install_list_title">模組列表</string>
-    <string name="apm_bulk_install_add">添加模組</string>
-    <string name="apm_bulk_install_empty">未添加模組</string>
-    <string name="apm_bulk_install_action">批次安裝</string>
-    <string name="apm_bulk_install_log_title">批次安裝日誌</string>
-    <string name="apm_bulk_install_log_start">開始批次安裝...</string>
-    <string name="apm_bulk_install_log_installing">正在安裝 %1$s</string>
-    <string name="apm_batch_install_full_process">完整批次安裝流程</string>
-    <string name="apm_batch_install_full_process_summary">使用完整流程進行系統模組批次安裝</string>
-    <string name="next_module">下一個模組</string>
-    <string name="apm_bulk_install_log_installed">模組 %s 安裝完成。</string>
-    <string name="apm_bulk_install_log_done">所有操作已完成。</string>
-    <string name="apm_bulk_install_first_use_text">此功能允許一次性安裝多個模組，屬於快速安裝，適合安裝過程中未涉及按鍵操作的模組。若模組安裝過程需點按音量鍵，請於設定中啟用「完整批次安裝流程」。</string>
-    <string name="apm_bulk_install_remove">移除</string>
     <string name="apm_first_use_title">歡迎使用系統模組</string>
     <string name="apm_first_use_text">歡迎使用系統模組。本功能支援 Magisk 模組。您可以點擊右下角的按鈕安裝模組，或使用頂部的安裝器進行模組批次安裝。此外，FolkPatch 也提供一鍵備份所有模組的功能，但請注意，此方式不一定適用於所有模組，建議自行備份關鍵模組。</string>
 

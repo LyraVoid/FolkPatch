@@ -32,10 +32,9 @@ class NavigatorTest {
     }
 
     @Test
-    fun closedSerializerPreservesParameterizedEntriesAndBatchOrder() {
+    fun closedSerializerPreservesParameterizedEntriesAndMultiSelectionOrder() {
         val stack = NavBackStack<Route>(
             Route.APM,
-            Route.BulkInstall(listOf("content://example/z", "content://example/a")),
             Route.Install("content://example/z", MODULE_TYPE.APM, true, listOf("content://example/a"), true),
         )
         val serializer = NavBackStackSerializer(Route.serializer())

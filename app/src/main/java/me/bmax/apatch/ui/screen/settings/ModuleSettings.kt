@@ -3,7 +3,6 @@ package me.bmax.apatch.ui.screen.settings
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Archive
 import androidx.compose.material.icons.outlined.Dock
-import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.Folder
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.Update
@@ -34,9 +33,6 @@ fun ModuleSettingsContent(
     val foldSystemModuleTitle = stringResource(id = R.string.settings_fold_system_module)
     val foldSystemModuleSummary = stringResource(id = R.string.settings_fold_system_module_summary)
 
-    val apmBatchInstallFullProcessTitle = stringResource(id = R.string.apm_batch_install_full_process)
-    val apmBatchInstallFullProcessSummary = stringResource(id = R.string.apm_batch_install_full_process_summary)
-
     val simpleListBottomBarTitle = stringResource(id = R.string.settings_simple_list_bottom_bar)
     val simpleListBottomBarSummary = stringResource(id = R.string.settings_simple_list_bottom_bar_summary)
 
@@ -49,7 +45,6 @@ fun ModuleSettingsContent(
     var disableModuleUpdateCheck by remember { mutableStateOf(prefs.getBoolean("disable_module_update_check", false)) }
     var showMoreModuleInfo by remember { mutableStateOf(prefs.getBoolean("show_more_module_info", true)) }
     var foldSystemModule by remember { mutableStateOf(prefs.getBoolean("fold_system_module", true)) }
-    var apmBatchInstallFullProcess by remember { mutableStateOf(prefs.getBoolean("apm_batch_install_full_process", false)) }
     var simpleListBottomBar by remember { mutableStateOf(prefs.getBoolean("simple_list_bottom_bar", false)) }
     var splicedCardGroup by remember { mutableStateOf(prefs.getBoolean("spliced_card_group", true)) }
     var showKpmStatusBadge by remember { mutableStateOf(prefs.getBoolean("show_kpm_status_badge", true)) }
@@ -109,19 +104,6 @@ fun ModuleSettingsContent(
                     onCheckedChange = {
                         disableModuleUpdateCheck = it
                         prefs.edit().putBoolean("disable_module_update_check", it).apply()
-                    },
-                )
-            }
-
-            item(key = "module_batch_install") {
-                SegmentedSwitchItem(
-                    icon = Icons.Outlined.Download,
-                    title = apmBatchInstallFullProcessTitle,
-                    summary = apmBatchInstallFullProcessSummary,
-                    checked = apmBatchInstallFullProcess,
-                    onCheckedChange = {
-                        apmBatchInstallFullProcess = it
-                        prefs.edit().putBoolean("apm_batch_install_full_process", it).apply()
                     },
                 )
             }

@@ -721,21 +721,6 @@ KernelPatch 魔法阵需要 boot 核心来施展。
     
 
     <!-- APM Bulk Install Strings -->
-    <string name="apm_bulk_install_title">星之魔法阵批量契约</string>
-    <string name="apm_bulk_install_list_title">魔法阵列表</string>
-    <string name="apm_bulk_install_add">添加魔法阵</string>
-    <string name="apm_bulk_install_empty">未添加魔法阵</string>
-    <string name="apm_bulk_install_action">批量契约</string>
-    <string name="apm_bulk_install_log_title">批量契约记录</string>
-    <string name="apm_bulk_install_log_start">开始批量契约...</string>
-    <string name="apm_bulk_install_log_installing">正在契约 %1$s</string>
-    <string name="apm_batch_install_full_process">完整批量契约仪式</string>
-    <string name="apm_batch_install_full_process_summary">使用完整仪式进行魔法阵批量契约</string>
-    <string name="next_module">下一个魔法阵</string>
-    <string name="apm_bulk_install_log_installed">魔法阵 %s 契约完成。</string>
-    <string name="apm_bulk_install_log_done">所有魔法仪式已完成。</string>
-    <string name="apm_bulk_install_first_use_text">这个功能允许你一次性施展多个魔法阵，属于快速施法，适合施展一些过程中没有涉及咒语咏唱的魔法阵，涉及咏唱古代咒语的请去设置启用完整仪式模式</string>
-    <string name="apm_bulk_install_remove">移除</string>
     <string name="apm_first_use_title">欢迎使用星之魔法阵</string>
     <string name="apm_first_use_text">欢迎使用星之魔法阵，这里使用的是兼容Magisk生态的魔法阵，点击右下角的按钮可以施展魔法阵，你也可以使用顶部的施法器批量施展魔法阵，还提供了一个功能一键备份全部魔法阵，但是注意这种方案不一定适用全部魔法阵，还是自己多加备份</string>
 

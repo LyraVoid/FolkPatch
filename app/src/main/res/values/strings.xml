@@ -805,21 +805,6 @@ Here are some possible reasons for authentication failure—please check which o
     <string name="apm_copy_list_success">Module list copied</string>
 
     <!-- APM Bulk Install Strings -->
-    <string name="apm_bulk_install_title">System Module Bulk Install</string>
-    <string name="apm_bulk_install_list_title">Modules List</string>
-    <string name="apm_bulk_install_add">Add Modules</string>
-    <string name="apm_bulk_install_empty">No modules added</string>
-    <string name="apm_bulk_install_action">Bulk Install</string>
-    <string name="apm_bulk_install_log_title">Bulk Install Log</string>
-    <string name="apm_bulk_install_log_start">Starting bulk installation...</string>
-    <string name="apm_bulk_install_log_installing">Installing %1$s</string>
-    <string name="apm_batch_install_full_process">Complete batch install process</string>
-    <string name="apm_batch_install_full_process_summary">System module batch installation is performed using the complete process</string>
-    <string name="next_module">Next module</string>
-    <string name="apm_bulk_install_log_installed">Module %s installed.</string>
-    <string name="apm_bulk_install_log_done">All operations completed.</string>
-    <string name="apm_bulk_install_first_use_text">This feature allows you to install multiple modules at once. It is a quick install method suitable for modules that do not involve key operations during installation. For modules requiring volume key interactions, please enable the complete process install mode in settings.</string>
-    <string name="apm_bulk_install_remove">Remove</string>
     <string name="apm_first_use_title">Welcome to System Modules</string>
     <string name="apm_first_use_text">Welcome to System Modules, this uses modules compatible with the Magisk ecosystem. Click the button in the bottom right corner to install modules. You can also use the installer at the top to batch install modules. A feature to backup all modules with one click is also provided, but note that this solution may not be suitable for all modules, so you should make your own backups.</string>
 

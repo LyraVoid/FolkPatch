@@ -678,21 +678,6 @@ KernelPatch は boot イメージをパッチする必要があります。
     <string name="apm_copy_list_title">リストをコピー</string>
     <string name="apm_copy_list_success">モジュールのリストをコピーしました。</string>
     <!-- APM Bulk Install Strings -->
-    <string name="apm_bulk_install_title">システムモジュールを一括インストール</string>
-    <string name="apm_bulk_install_list_title">モジュールのリスト</string>
-    <string name="apm_bulk_install_add">モジュールを追加</string>
-    <string name="apm_bulk_install_empty">モジュールが追加されていません</string>
-    <string name="apm_bulk_install_action">一括インストール</string>
-    <string name="apm_bulk_install_log_title">一括インストールのログ</string>
-    <string name="apm_bulk_install_log_start">一括インストールを開始中...</string>
-    <string name="apm_bulk_install_log_installing">「%1$s」をインストール中</string>
-    <string name="apm_batch_install_full_process">一括インストールをフルプロセスで実行する</string>
-    <string name="apm_batch_install_full_process_summary">システムモジュールの一括インストールでフルプロセスを使用して実行します。</string>
-    <string name="next_module">次のモジュール</string>
-    <string name="apm_bulk_install_log_installed">「%s」をインストールしました。</string>
-    <string name="apm_bulk_install_log_done">すべての操作が完了しました。</string>
-    <string name="apm_bulk_install_first_use_text">この機能を使用すると複数のモジュールを一度にインストールできます。これは、インストール時にボタン操作を必要としないモジュールに適したクイックインストール方法です。音量ボタンの操作が必要なモジュールの場合は、設定でフルプロセスインストールモードを有効化してください。</string>
-    <string name="apm_bulk_install_remove">削除</string>
     <string name="apm_first_use_title">システムモジュールへようこそ</string>
     <string name="apm_first_use_text">システムモジュールへようこそ。Magisk エコシステムとの互換性のあるモジュールを使用しています。右下のボタンをタップしてモジュールをインストールしてください。また、上部のインストーラーを使用してモジュールを一括でインストールすることもできます。ワンタップですべてのモジュールをバックアップする機能も提供されていますが、このソリューションはすべてのモジュールに適しているわけではないため、ご自身でバックアップを作成してください。</string>
 

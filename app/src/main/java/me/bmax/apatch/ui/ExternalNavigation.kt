@@ -99,14 +99,21 @@ internal fun ExternalNavigation(activity: MainActivity, navigator: Navigator) {
                     waiting -> return@LaunchedEffect
                     !ready -> showToast(activity, activity.getString(R.string.apm_not_installed))
                     names.all { it.endsWith(".zip", ignoreCase = true) } -> {
-                        if (input.batch) {
-                            navigator.navigate(Route.BulkInstall(uris.map(Uri::toString)))
+                        if (uris.size > 1) {
+                            if (!prefs.getBoolean("strong_biometric", false) || !prefs.getBoolean("biometric_login", false) || BiometricUtils.authenticate(activity)) {
+                                navigator.navigateToInstall(
+                                    uris = uris,
+                                    type = MODULE_TYPE.APM,
+                                    external = true,
+                                    finishOnBack = activity.coldFileEntry,
+                                )
+                            }
                         } else if (!prefs.getBoolean("strong_biometric", false) || !prefs.getBoolean("biometric_login", false) || BiometricUtils.authenticate(activity)) {
                             val uri = uris.single()
                             if (prefs.getBoolean("apm_install_confirm_enabled", true)) {
+                                confirmationUri = uri
                                 confirmationName = names.single()
                                 finishOnBack = activity.coldFileEntry
-                                confirmationUri = uri
                             } else {
                                 navigator.navigate(Route.Install(uri.toString(), MODULE_TYPE.APM, external = true, finishOnBack = activity.coldFileEntry))
                             }
@@ -137,7 +144,7 @@ private suspend fun hasModuleAction(id: String): Boolean {
 private sealed interface IncomingNavigation {
     data class Shortcut(val id: String, val moduleAction: Boolean) : IncomingNavigation
     data class Debug(val name: String) : IncomingNavigation
-    data class Files(val uris: List<Uri>, val batch: Boolean) : IncomingNavigation
+    data class Files(val uris: List<Uri>) : IncomingNavigation
 }
 
 private fun Intent.navigationInput(): IncomingNavigation? {
@@ -151,7 +158,7 @@ private fun Intent.navigationInput(): IncomingNavigation? {
     }
     if (BuildConfig.DEBUG) getStringExtra("debug_route")?.let { return IncomingNavigation.Debug(it) }
     val uris = sharedUris().filterNotNull()
-    return uris.takeIf { it.isNotEmpty() }?.let { IncomingNavigation.Files(it, action == Intent.ACTION_SEND_MULTIPLE) }
+    return uris.takeIf { it.isNotEmpty() }?.let { IncomingNavigation.Files(it) }
 }
 
 private fun Intent.sharedUris(): List<Uri?> = when (action) {

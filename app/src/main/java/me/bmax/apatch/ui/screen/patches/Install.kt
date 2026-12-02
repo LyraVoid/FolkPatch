@@ -2,6 +2,7 @@ package me.bmax.apatch.ui.screen.patches
 
 import me.bmax.apatch.ui.navigation.Route
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
+import android.net.Uri
 import androidx.activity.ComponentActivity
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.foundation.layout.Column
@@ -10,7 +11,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.outlined.ArrowForward
 import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material.icons.outlined.Save
 import androidx.compose.material3.ExtendedFloatingActionButton
@@ -34,6 +34,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.dropUnlessResumed
 import me.bmax.apatch.ui.navigation.Navigator
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -42,6 +43,7 @@ import me.bmax.apatch.ui.component.KeyEventBlocker
 import me.bmax.apatch.ui.component.folk.FolkScaffold
 import me.bmax.apatch.ui.component.folk.FolkTitleStyle
 import me.bmax.apatch.ui.theme.tokens.FolkMotion
+import me.bmax.apatch.util.getFileNameFromUri
 import me.bmax.apatch.util.getSafeDownloadsDir
 import me.bmax.apatch.util.installModule
 import androidx.core.net.toUri
@@ -59,12 +61,21 @@ enum class MODULE_TYPE {
     KPM, APM
 }
 
+/** Every zip this install run covers: the primary [uri] followed by the rest of the selection. */
+private fun Route.Install.installTargets(): List<Uri> =
+    (listOf(uri) + targetUris).map(String::toUri)
+
+private fun Uri.fileName(): String =
+    lastPathSegment?.substringAfterLast('/')?.takeIf(String::isNotBlank) ?: toString()
+
 @Composable
 fun InstallScreen(navigator: Navigator, route: Route.Install) {
-    val uri = route.uri.toUri()
     val type = route.moduleType
+    val targets = remember(route) { route.installTargets() }
     var text by rememberSaveable { mutableStateOf("") }
-    var started by rememberSaveable { mutableStateOf(false) }
+    // Set once this screen has started its install run so a recomposition or restored entry
+    // never installs the same selection twice.
+    var executed by rememberSaveable { mutableStateOf(false) }
     val displayBuffer = remember { StringBuffer() }
     val fullLogBuffer = remember { StringBuffer() }
     var showFloatAction by rememberSaveable { mutableStateOf(false) }
@@ -105,10 +116,8 @@ fun InstallScreen(navigator: Navigator, route: Route.Install) {
     LaunchedEffect(Unit) {
         lifecycle.withResumed { }
         if (navigator.current != route) return@LaunchedEffect
-        if (started) {
-            return@LaunchedEffect
-        }
-        started = true
+        if (executed) return@LaunchedEffect
+        executed = true
 
         val updaterJob = launch {
             while (true) {
@@ -120,26 +129,45 @@ fun InstallScreen(navigator: Navigator, route: Route.Install) {
             }
         }
 
+        // Install the whole selection back to back in the one log screen, continuing past a
+        // failed zip so a single bad module cannot block the rest (APatch #1712 behaviour).
+        var anySuccess = false
         withContext(Dispatchers.IO) {
-            installModule(uri, type, onFinish = { success ->
-                updaterJob.cancel()
-                val finalText = displayBuffer.toString()
-                if (text.length != finalText.length) {
-                    text = finalText
+            targets.forEachIndexed { position, uri ->
+                val label = getFileNameFromUri(context, uri) ?: uri.fileName()
+                if (targets.size > 1) {
+                    appendDisplay(">>> [${position + 1}/${targets.size}] $label\n")
+                    appendLog("[${position + 1}/${targets.size}] $label")
                 }
-                if (success) {
-                    showFloatAction = true
+                val success = try {
+                    installModule(uri, type, onFinish = {}, onStdout = {
+                        appendDisplay("$it\n")
+                        appendLog(it)
+                    }, onStderr = {
+                        appendDisplay("$it\n")
+                        appendLog(it)
+                    }, requireDirectRead = route.external)
+                } catch (error: CancellationException) {
+                    throw error
+                } catch (error: Exception) {
+                    appendDisplay("${error.localizedMessage ?: error.javaClass.simpleName}\n")
+                    false
                 }
-            }, onStdout = {
-                val tempText = "$it\n"
-                appendDisplay(tempText)
-                appendLog(it)
-            }, onStderr = {
-                val tempText = "$it\n"
-                appendDisplay(tempText)
-                appendLog(it)
-            }, requireDirectRead = route.external)
+                anySuccess = anySuccess || success
+                if (targets.size > 1) {
+                    val verdict = if (success) "installed" else "failed"
+                    appendDisplay("<<< $label: $verdict\n")
+                    appendLog("$label: $verdict")
+                }
+            }
         }
+
+        updaterJob.cancel()
+        val finalText = displayBuffer.toString()
+        if (text.length != finalText.length) {
+            text = finalText
+        }
+        showFloatAction = anySuccess
     }
 
     FolkScaffold(
@@ -173,34 +201,20 @@ fun InstallScreen(navigator: Navigator, route: Route.Install) {
         snackbarHostState = snackBarHost,
         floatingActionButton = {
             if (showFloatAction) {
-                if (route.remaining.isNotEmpty()) {
-                    val nextText = stringResource(id = R.string.next_module)
-                    ExtendedFloatingActionButton(
-                        onClick = {
-                            navigator.popBackStack()
-                            navigator.navigate(route.copy(uri = route.remaining.first(), remaining = route.remaining.drop(1)))
-                        },
-                        icon = { Icon(Icons.AutoMirrored.Outlined.ArrowForward, nextText) },
-                        text = { Text(text = nextText) },
-                        containerColor = MaterialTheme.colorScheme.primary.copy(alpha = 1f),
-                        contentColor = MaterialTheme.colorScheme.onPrimary.copy(alpha = 1f),
-                    )
-                } else {
-                    val reboot = stringResource(id = R.string.reboot)
-                    ExtendedFloatingActionButton(
-                        onClick = {
-                            scope.launch {
-                                withContext(Dispatchers.IO) {
-                                    reboot()
-                                }
+                val reboot = stringResource(id = R.string.reboot)
+                ExtendedFloatingActionButton(
+                    onClick = {
+                        scope.launch {
+                            withContext(Dispatchers.IO) {
+                                reboot()
                             }
-                        },
-                        icon = { Icon(Icons.Outlined.Refresh, reboot) },
-                        text = { Text(text = reboot) },
-                        containerColor = MaterialTheme.colorScheme.primary.copy(alpha = 1f),
-                        contentColor = MaterialTheme.colorScheme.onPrimary.copy(alpha = 1f),
-                    )
-                }
+                        }
+                    },
+                    icon = { Icon(Icons.Outlined.Refresh, reboot) },
+                    text = { Text(text = reboot) },
+                    containerColor = MaterialTheme.colorScheme.primary.copy(alpha = 1f),
+                    contentColor = MaterialTheme.colorScheme.onPrimary.copy(alpha = 1f),
+                )
             }
         },
     ) { innerPadding ->

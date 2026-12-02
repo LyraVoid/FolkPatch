@@ -717,21 +717,6 @@ Bol şans! Ayrıca, aşağıdaki belge butonuna tıklamak kesinlikle doğru!</st
     <string name="apm_copy_list_success">Modül listesi kopyalandı</string>
 
     <!-- APM Bulk Install Strings -->
-    <string name="apm_bulk_install_title">Sistem Modülü Toplu Kurulum</string>
-    <string name="apm_bulk_install_list_title">Modül Listesi</string>
-    <string name="apm_bulk_install_add">Modül Ekle</string>
-    <string name="apm_bulk_install_empty">Eklenmiş modül yok</string>
-    <string name="apm_bulk_install_action">Toplu Kurulum</string>
-    <string name="apm_bulk_install_log_title">Toplu Kurulum Günlüğü</string>
-    <string name="apm_bulk_install_log_start">Toplu kurulum başlatılıyor...</string>
-    <string name="apm_bulk_install_log_installing">%1$s kuruluyor</string>
-    <string name="apm_batch_install_full_process">Tam toplu kurulum süreci</string>
-    <string name="apm_batch_install_full_process_summary">Sistem modüllerinin toplu kurulumu tam süreç kullanılarak yapılır</string>
-    <string name="next_module">Sonraki modül</string>
-    <string name="apm_bulk_install_log_installed">%s modülü kuruldu.</string>
-    <string name="apm_bulk_install_log_done">Tüm işlemler tamamlandı.</string>
-    <string name="apm_bulk_install_first_use_text">Bu özellik, birden fazla modülü aynı anda kurmanıza olanak tanır. Kurulum sırasında tuş etkileşimi gerektirmeyen modüller için uygun, hızlı bir kurulum yöntemidir. Ses tuşu etkileşimi gerektiren modüller için ayarlardan tam süreç kurulum modunu etkinleştirin.</string>
-    <string name="apm_bulk_install_remove">Kaldır</string>
     <string name="apm_first_use_title">Sistem Modüllerine Hoş Geldiniz</string>
     <string name="apm_first_use_text">Sistem Modüllerine hoş geldiniz. Bu bölüm, Magisk ekosistemiyle uyumlu modülleri kullanır. Modül yüklemek için sağ alt köşedeki düğmeye tıklayın. Üst kısımdaki yükleyiciyi kullanarak modülleri toplu olarak da kurabilirsiniz. Tek tıkla tüm modülleri yedekleme özelliği de sunulmaktadır; ancak bu yöntemin tüm modüller için uygun olmayabileceğini unutmayın, bu yüzden kendi yedeklerinizi almanız önerilir.</string>
 

@@ -716,21 +716,6 @@
     <string name="apm_copy_list_success">تم نسخ قائمة الوحدات</string>
 
     <!-- APM Bulk Install Strings -->
-    <string name="apm_bulk_install_title">التثبيت المجمع لوحدات النظام</string>
-    <string name="apm_bulk_install_list_title">قائمة الوحدات</string>
-    <string name="apm_bulk_install_add">إضافة وحدات</string>
-    <string name="apm_bulk_install_empty">لم تتم إضافة أي وحدات</string>
-    <string name="apm_bulk_install_action">تثبيت مجمع</string>
-    <string name="apm_bulk_install_log_title">سجل التثبيت المجمع</string>
-    <string name="apm_bulk_install_log_start">بدء التثبيت المجمع...</string>
-    <string name="apm_bulk_install_log_installing">جارٍ تثبيت %1$s</string>
-    <string name="apm_batch_install_full_process">عملية التثبيت الدفعي الكاملة</string>
-    <string name="apm_batch_install_full_process_summary">يتم إجراء التثبيت الدفعي لمواد النظام باستخدام العملية الكاملة</string>
-    <string name="next_module">الوحدة التالية</string>
-    <string name="apm_bulk_install_log_installed">تم تثبيت الوحدة %s.</string>
-    <string name="apm_bulk_install_log_done">اكتملت جميع العمليات.</string>
-    <string name="apm_bulk_install_first_use_text">تتيح لك هذه الميزة تثبيت وحدات متعددة في وقت واحد. إنها طريقة تثبيت سريعة مناسبة للوحدات التي لا تتضمن عمليات مفتاحية أثناء التثبيت. بالنسبة للوحدات التي تتطلب تفاعلات مفاتيح الصوت، يرجى تفعيل وضع التثبيت الكامل في الإعدادات.</string>
-    <string name="apm_bulk_install_remove">إزالة</string>
     <string name="apm_first_use_title">مرحبًا بك في وحدات النظام</string>
     <string name="apm_first_use_text">مرحبًا بك في وحدات النظام، يستخدم هذا وحدات متوافقة مع نظام Magisk البيئي. انقر فوق الزر في الزاوية اليمنى السفلية لتثبيت الوحدات. يمكنك أيضًا استخدام المثبت في الأعلى لتثبيت الوحدات بشكل مجمع. يتم توفير ميزة لنسخ احتياطي لجميع الوحدات بنقرة واحدة أيضًا، ولكن لاحظ أن هذا الحل قد لا يكون مناسبًا لجميع الوحدات، لذلك يجب عليك عمل نسخ احتياطية خاصة بك.</string>
 

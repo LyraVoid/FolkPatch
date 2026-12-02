@@ -14,7 +14,9 @@ import androidx.navigation3.runtime.NavEntry
 import androidx.navigation3.runtime.rememberDecoratedNavEntries
 import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.runtime.serialization.NavBackStackSerializer
+import android.net.Uri
 import me.bmax.apatch.ui.component.folk.NavOriginState
+import me.bmax.apatch.ui.screen.patches.MODULE_TYPE
 
 val mainTabs: List<Route> = listOf(Route.Home, Route.KPM, Route.SuperUser, Route.APM, Route.Settings)
 
@@ -59,6 +61,28 @@ class Navigator internal constructor(
         val stack = stacks.getValue(tab)
         if (stack.size > 1) stack.removeAt(stack.lastIndex)
         else selectTab(Route.Home)
+    }
+
+    /**
+     * Opens the install log for one or more module zips. A multi-selection is installed
+     * sequentially inside a single log screen instead of a dedicated bulk-install page.
+     */
+    fun navigateToInstall(
+        uris: List<Uri>,
+        type: MODULE_TYPE,
+        external: Boolean = false,
+        finishOnBack: Boolean = false,
+    ) {
+        val first = uris.firstOrNull() ?: return
+        navigate(
+            Route.Install(
+                uri = first.toString(),
+                moduleType = type,
+                external = external,
+                targetUris = uris.drop(1).map(Uri::toString),
+                finishOnBack = finishOnBack,
+            )
+        )
     }
 
     internal fun contains(root: Route, route: Route): Boolean = route in stacks.getValue(root)

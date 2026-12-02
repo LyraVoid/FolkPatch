@@ -795,21 +795,6 @@ KernelPatch 須用 boot 之像以補。
     <string name="apm_copy_list_success">件之列已錄</string>
 
     <!-- APM Bulk Install Strings -->
-    <string name="apm_bulk_install_title">統系件之批量裝</string>
-    <string name="apm_bulk_install_list_title">件之列</string>
-    <string name="apm_bulk_install_add">增件</string>
-    <string name="apm_bulk_install_empty">未增件</string>
-    <string name="apm_bulk_install_action">批量裝之</string>
-    <string name="apm_bulk_install_log_title">批量裝之籍</string>
-    <string name="apm_bulk_install_log_start">方始批量之裝...</string>
-    <string name="apm_bulk_install_log_installing">方裝 %1$s</string>
-    <string name="apm_batch_install_full_process">行批量裝之全事</string>
-    <string name="apm_batch_install_full_process_summary">統系件之批量裝，以全事行之</string>
-    <string name="next_module">次件</string>
-    <string name="apm_bulk_install_log_installed">%s 之件已裝。</string>
-    <string name="apm_bulk_install_log_done">諸事皆畢。</string>
-    <string name="apm_bulk_install_first_use_text">此能許爾一時裝諸件，乃速裝之法，宜於裝時不涉緊要之事者。若件須以聲鍵相應，請於規制中開全事之裝。</string>
-    <string name="apm_bulk_install_remove">除</string>
     <string name="apm_first_use_title">迎於統系諸件</string>
     <string name="apm_first_use_text">迎於統系諸件。此用與 Magisk 生態相合之件。點右下之鈕以裝件；亦可用上之裝器，以批量裝件。復有一鍵盡存其副之能，然此法或不宜於諸件，爾宜自為其副。</string>
 

@@ -712,21 +712,6 @@ KernelPatch 附魔需要 boot 方块作为材料。
     
 
     <!-- 模组批量安装 -->
-    <string name="apm_bulk_install_title">模组批量合成</string>
-    <string name="apm_bulk_install_list_title">模组背包</string>
-    <string name="apm_bulk_install_add">往背包里加模组</string>
-    <string name="apm_bulk_install_empty">背包是空的</string>
-    <string name="apm_bulk_install_action">全部合成！</string>
-    <string name="apm_bulk_install_log_title">批量合成日志</string>
-    <string name="apm_bulk_install_log_start">合成台上叮叮当当…</string>
-    <string name="apm_bulk_install_log_installing">正在合成 %1$s</string>
-    <string name="apm_batch_install_full_process">完整批量合成流程</string>
-    <string name="apm_batch_install_full_process_summary">用完整流程来批量合成安装模组</string>
-    <string name="next_module">下一个模组</string>
-    <string name="apm_bulk_install_log_installed">%s 合成完毕！</string>
-    <string name="apm_bulk_install_log_done">全部合成完毕！大功告成！</string>
-    <string name="apm_bulk_install_first_use_text">这个功能让你一次性把多个模组全部合成安装，适合不需要按键操作的模组。如果有需要按音量键之类的模组，去设置里开启完整流程模式</string>
-    <string name="apm_bulk_install_remove">从背包扔掉</string>
     <string name="apm_first_use_title">欢迎来到模组世界</string>
     <string name="apm_first_use_text">欢迎来到模组世界！这里用的是兼容Magisk生态的模组，右下角按钮可以安装单个模组，顶部有批量安装器。还有一键备份全部模组到末影箱的功能，不过不是所有模组都能用这个方式备份，建议自己多留几份</string>
 

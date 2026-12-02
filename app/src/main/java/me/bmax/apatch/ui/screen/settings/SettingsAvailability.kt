@@ -67,7 +67,7 @@ internal fun isSearchableSetting(
     return when (entry.key) {
         "appearance_nav_layout", "module_kpm_status_badge", "security_clear_superkey",
         "security_no_store_superkey" -> availability.kernelReady
-        "module_disable_update", "module_more_info", "module_fold_system", "module_batch_install",
+        "module_disable_update", "module_more_info", "module_fold_system",
         "module_simple_list", "module_spliced_card" -> availability.androidReady
         "appearance_floating_bar_style", "appearance_navbar_glass", "appearance_floating_auto_hide",
         "appearance_floating_swipe_hide" -> floatingNavigation

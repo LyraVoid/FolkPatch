@@ -30,7 +30,6 @@ private fun Route.wallpaperOwnerRoute(): Route? = when (this) {
 
     Route.OnlineModule,
     is Route.RepoModuleDetail,
-    is Route.BulkInstall,
     is Route.ModuleAction,
     -> Route.APM
 
