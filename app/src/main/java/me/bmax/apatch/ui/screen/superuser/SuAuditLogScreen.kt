@@ -68,6 +68,7 @@ import me.bmax.apatch.ui.component.rememberSearchAppBarScrollBehavior
 import me.bmax.apatch.ui.component.folk.FolkDialogSurface
 import me.bmax.apatch.ui.component.folk.FolkLogEmptyState
 import me.bmax.apatch.ui.component.folk.FolkScaffold
+import me.bmax.apatch.ui.component.folk.folkSegmentedListItemColors
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import androidx.compose.foundation.background
@@ -376,7 +377,7 @@ private fun AuditLogContent(
             itemsIndexed(rows, key = { _, row -> row.key }) { index, row ->
                 SegmentedListItem(
                     shapes = ListItemDefaults.segmentedShapes(index, rows.size),
-                    colors = ListItemDefaults.segmentedColors(),
+                    colors = folkSegmentedListItemColors(),
                     leadingContent = {
                         RowAppIcon(packageName = row.packageName, fallback = row.headline)
                     },

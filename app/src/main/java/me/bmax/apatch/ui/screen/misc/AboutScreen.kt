@@ -19,9 +19,9 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.Language
 import androidx.compose.material3.Icon
-import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -45,6 +45,7 @@ import me.bmax.apatch.ui.component.SegmentedChevron
 import me.bmax.apatch.ui.component.WelcomeGuideDialog
 import me.bmax.apatch.ui.component.folk.FolkScaffold
 import me.bmax.apatch.ui.component.folk.FolkTitleStyle
+import me.bmax.apatch.ui.component.folk.folkSegmentedListItemColors
 import me.bmax.apatch.util.Version
 
 private sealed interface AboutIcon {
@@ -138,7 +139,7 @@ fun AboutScreen(navigator: Navigator) {
                             leadingContent = { link.icon.Icon() },
                             content = { Text(stringResource(link.labelRes)) },
                             trailingContent = { SegmentedChevron() },
-                            colors = ListItemDefaults.segmentedColors(),
+                            colors = folkSegmentedListItemColors(),
                             onClick = { uriHandler.openUri(link.url) },
                         )
                     }
@@ -161,7 +162,7 @@ fun AboutScreen(navigator: Navigator) {
                         },
                         trailingContent = { SegmentedChevron() },
                         shapes = ListItemDefaults.segmentedShapes(0, 1),
-                        colors = ListItemDefaults.segmentedColors(),
+                        colors = folkSegmentedListItemColors(),
                         onClick = { showGuide = true },
                     )
                 }

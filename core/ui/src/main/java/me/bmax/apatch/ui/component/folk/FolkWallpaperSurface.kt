@@ -1,5 +1,7 @@
 package me.bmax.apatch.ui.component.folk
 
+import androidx.compose.material3.ListItemColors
+import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.contentColorFor
 import androidx.compose.runtime.Composable
@@ -15,6 +17,16 @@ import me.bmax.apatch.ui.theme.tokens.WallpaperSurfaceRole
 val LocalWallpaperMaterialRole = staticCompositionLocalOf<WallpaperSurfaceRole?> { null }
 
 val LocalWallpaperSupportingColor = staticCompositionLocalOf<Color?> { null }
+
+@Composable
+fun folkSegmentedListItemColors(): ListItemColors {
+    val tokens = LocalFolkWallpaperTokens.current
+    return if (tokens == null) {
+        ListItemDefaults.segmentedColors()
+    } else {
+        ListItemDefaults.segmentedColors(containerColor = tokens.group.fill)
+    }
+}
 
 @Composable
 fun FolkWallpaperSurface(
