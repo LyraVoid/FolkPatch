@@ -1,7 +1,6 @@
 package me.bmax.apatch.ui.navigation
 
 import android.content.SharedPreferences
-import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.animateFloatAsState
@@ -34,7 +33,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
-import me.bmax.apatch.ui.screen.settings.LocalSettingsAvailability
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -300,16 +298,11 @@ fun BottomBarContent(
 }
 
 @Composable
-fun NavigationRailBar(navigator: Navigator) {
+fun NavigationRailBar(navigator: Navigator, visibleDestinations: List<BottomBarDestination>) {
     val context = LocalContext.current
-    val availability = LocalSettingsAvailability.current
     val preview = LocalThemePreviewSnapshot.current != null
 
     val prefs = APApplication.sharedPreferences
-    var showNavApm by remember { mutableStateOf(prefs.getBoolean("show_nav_apm", true)) }
-    var showNavKpm by remember { mutableStateOf(prefs.getBoolean("show_nav_kpm", true)) }
-    var showNavSuperUser by remember { mutableStateOf(prefs.getBoolean("show_nav_superuser", true)) }
-
     var enableSuperUserBadge by remember { mutableStateOf(prefs.getBoolean("badge_superuser", true)) }
     var enableApmBadge by remember { mutableStateOf(prefs.getBoolean("badge_apm", true)) }
     var enableKernelBadge by remember { mutableStateOf(prefs.getBoolean("badge_kernel", true)) }
@@ -321,9 +314,6 @@ fun NavigationRailBar(navigator: Navigator) {
     DisposableEffect(Unit) {
         val listener = SharedPreferences.OnSharedPreferenceChangeListener { sharedPrefs, key ->
             when (key) {
-                "show_nav_apm" -> showNavApm = sharedPrefs.getBoolean(key, true)
-                "show_nav_kpm" -> showNavKpm = sharedPrefs.getBoolean(key, true)
-                "show_nav_superuser" -> showNavSuperUser = sharedPrefs.getBoolean(key, true)
                 "badge_superuser" -> enableSuperUserBadge = sharedPrefs.getBoolean(key, true)
                 "badge_apm" -> enableApmBadge = sharedPrefs.getBoolean(key, true)
                 "badge_kernel" -> enableKernelBadge = sharedPrefs.getBoolean(key, true)
@@ -335,94 +325,78 @@ fun NavigationRailBar(navigator: Navigator) {
         }
     }
 
-    Crossfade(
-        targetState = availability.kernelReady to availability.androidReady,
-        label = "NavigationRailStateCrossfade"
-    ) { (kPatchReady, aPatchReady) ->
+val selectedIndex = visibleDestinations.indexOfFirst { it.direction == navigator.tab }
 
-        val visibleDestinations = if (preview) BottomBarDestination.entries else BottomBarDestination.entries.filter { destination ->
-            when {
-                destination == BottomBarDestination.AModule && !showNavApm -> false
-                destination == BottomBarDestination.KModule && !showNavKpm -> false
-                destination == BottomBarDestination.SuperUser && !showNavSuperUser -> false
-                (destination.kPatchRequired && !kPatchReady) || (destination.aPatchRequired && !aPatchReady) -> false
-                else -> true
+    val wallpaper = LocalFolkWallpaperTokens.current
+    FolkWallpaperChromeZone(
+        edge = FolkChromeEdge.Start,
+        modifier = Modifier.fillMaxHeight(),
+    ) {
+        NavigationRail(
+            modifier = Modifier.fillMaxHeight(),
+            containerColor = if (wallpaper != null) Color.Transparent
+            else FolkTheme.palette.groupedSurface
+        ) {
+        Spacer(Modifier.weight(1f))
+
+        visibleDestinations.forEachIndexed { index, destination ->
+            key(destination) {
+                val isSelected = index == selectedIndex
+
+                NavigationRailItem(
+                    selected = isSelected,
+                    onClick = {
+                        if (!preview && me.bmax.apatch.ui.theme.SoundEffectConfig.scope == me.bmax.apatch.ui.theme.SoundEffectConfig.SCOPE_BOTTOM_BAR) {
+                            me.bmax.apatch.util.SoundEffectManager.play(context)
+                        }
+                        if (!preview && me.bmax.apatch.ui.theme.VibrationConfig.scope == me.bmax.apatch.ui.theme.VibrationConfig.SCOPE_BOTTOM_BAR) {
+                            me.bmax.apatch.util.VibrationManager.vibrate(context)
+                        }
+                        navigator.selectTab(destination.direction, reset = true)
+                    },
+                    icon = {
+                        val badgeContent = when {
+                            destination == BottomBarDestination.SuperUser && enableSuperUserBadge -> superuserCount
+                            destination == BottomBarDestination.AModule && enableApmBadge -> apmModuleCount
+                            destination == BottomBarDestination.KModule && enableKernelBadge -> kernelModuleCount
+                            else -> 0
+                        }
+
+                        BadgedBox(
+                            badge = {
+                                if (badgeContent > 0) {
+                                    Badge(containerColor = MaterialTheme.colorScheme.secondary) {
+                                        Text(text = badgeContent.toString())
+                                    }
+                                }
+                            }
+                        ) {
+                            if (isSelected) {
+                                NavBarIcon(destination, isSelected = true)
+                            } else {
+                                NavBarIcon(destination, isSelected = false)
+                            }
+                        }
+                    },
+                    colors = if (wallpaper != null) {
+                        NavigationRailItemDefaults.colors(indicatorColor = Color.Transparent)
+                    } else {
+                        NavigationRailItemDefaults.colors()
+                    },
+                    label = {
+                        Text(
+                            text = stringResource(destination.label),
+                            overflow = TextOverflow.Ellipsis,
+                            maxLines = 1,
+                            softWrap = false
+                        )
+                    },
+                    alwaysShowLabel = false
+                )
             }
         }
 
-        val selectedIndex = visibleDestinations.indexOfFirst { it.direction == navigator.tab }
-
-        val wallpaper = LocalFolkWallpaperTokens.current
-        FolkWallpaperChromeZone(
-            edge = FolkChromeEdge.Start,
-            modifier = Modifier.fillMaxHeight(),
-        ) {
-            NavigationRail(
-                modifier = Modifier.fillMaxHeight(),
-                containerColor = if (wallpaper != null) Color.Transparent
-                else FolkTheme.palette.groupedSurface
-            ) {
-            Spacer(Modifier.weight(1f))
-
-            visibleDestinations.forEachIndexed { index, destination ->
-                key(destination) {
-                    val isSelected = index == selectedIndex
-
-                    NavigationRailItem(
-                        selected = isSelected,
-                        onClick = {
-                            if (!preview && me.bmax.apatch.ui.theme.SoundEffectConfig.scope == me.bmax.apatch.ui.theme.SoundEffectConfig.SCOPE_BOTTOM_BAR) {
-                                me.bmax.apatch.util.SoundEffectManager.play(context)
-                            }
-                            if (!preview && me.bmax.apatch.ui.theme.VibrationConfig.scope == me.bmax.apatch.ui.theme.VibrationConfig.SCOPE_BOTTOM_BAR) {
-                                me.bmax.apatch.util.VibrationManager.vibrate(context)
-                            }
-                            navigator.selectTab(destination.direction, reset = true)
-                        },
-                        icon = {
-                            val badgeContent = when {
-                                destination == BottomBarDestination.SuperUser && enableSuperUserBadge -> superuserCount
-                                destination == BottomBarDestination.AModule && enableApmBadge -> apmModuleCount
-                                destination == BottomBarDestination.KModule && enableKernelBadge -> kernelModuleCount
-                                else -> 0
-                            }
-
-                            BadgedBox(
-                                badge = {
-                                    if (badgeContent > 0) {
-                                        Badge(containerColor = MaterialTheme.colorScheme.secondary) {
-                                            Text(text = badgeContent.toString())
-                                        }
-                                    }
-                                }
-                            ) {
-                                if (isSelected) {
-                                    NavBarIcon(destination, isSelected = true)
-                                } else {
-                                    NavBarIcon(destination, isSelected = false)
-                                }
-                            }
-                        },
-                        colors = if (wallpaper != null) {
-                            NavigationRailItemDefaults.colors(indicatorColor = Color.Transparent)
-                        } else {
-                            NavigationRailItemDefaults.colors()
-                        },
-                        label = {
-                            Text(
-                                text = stringResource(destination.label),
-                                overflow = TextOverflow.Ellipsis,
-                                maxLines = 1,
-                                softWrap = false
-                            )
-                        },
-                        alwaysShowLabel = false
-                    )
-                }
-            }
-
-                Spacer(Modifier.weight(1f))
-            }
+        Spacer(Modifier.weight(1f))
         }
     }
 }

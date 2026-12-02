@@ -235,7 +235,7 @@ private fun ThemePreviewContent(snapshot: ThemePreviewSnapshot, onBack: () -> Un
                     rememberNavBarGlassLiquidState()
                 } else null
                 Row(Modifier.fillMaxSize()) {
-                    if (useRail) NavigationRailBar(navigator)
+                    if (useRail) NavigationRailBar(navigator, BottomBarDestination.entries)
                     AppNavDisplay(
                         navigator = navigator,
                         modifier = Modifier.weight(1f)
@@ -255,6 +255,7 @@ private fun ThemePreviewContent(snapshot: ThemePreviewSnapshot, onBack: () -> Un
                     BottomBar(
                         modifier = Modifier.align(Alignment.BottomCenter),
                         navigator = navigator,
+                        visibleDestinations = BottomBarDestination.entries,
                         isFloating = floating,
                         liquidState = liquidState,
                     )

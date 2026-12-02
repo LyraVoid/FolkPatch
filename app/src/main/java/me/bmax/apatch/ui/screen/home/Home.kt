@@ -155,7 +155,7 @@ fun HomeScreen(navigator: Navigator) {
         topBar = {
             HomeTopBar(onInstallClick = dropUnlessResumed {
                 navigator.navigate(Route.InstallMode)
-            }, navigator, kpState)
+            }, kpState)
         },
     ) { innerPadding ->
         ProvideHomeJailbreakState {

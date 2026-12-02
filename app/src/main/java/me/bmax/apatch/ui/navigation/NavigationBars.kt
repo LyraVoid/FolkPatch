@@ -1,7 +1,6 @@
 package me.bmax.apatch.ui.navigation
 
 import android.content.SharedPreferences
-import androidx.compose.animation.Crossfade
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
@@ -23,7 +22,7 @@ import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.getValue
-import me.bmax.apatch.ui.screen.settings.LocalSettingsAvailability
+import me.bmax.apatch.ui.screen.settings.SettingsAvailability
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -44,10 +43,29 @@ import me.bmax.apatch.ui.component.folk.FolkChromeEdge
 import me.bmax.apatch.ui.component.folk.FolkWallpaperChromeZone
 import me.bmax.apatch.ui.theme.tokens.FolkTheme
 import me.bmax.apatch.ui.theme.tokens.LocalFolkWallpaperTokens
-import me.bmax.apatch.ui.theme.LocalThemePreviewSnapshot
 import androidx.compose.ui.unit.Dp
 import me.bmax.apatch.util.ui.FloatingBarConfig
 import me.bmax.apatch.util.ui.navBarGlassEffect
+
+/**
+ * The one list of bottom-bar destinations for the app: the bar, the rail and the
+ * tab pager all read it, so a hidden tab cannot disagree with what is on screen.
+ */
+internal fun visibleBottomDestinations(
+    availability: SettingsAvailability,
+    showApm: Boolean,
+    showKpm: Boolean,
+    showSuperUser: Boolean,
+): List<BottomBarDestination> = BottomBarDestination.entries.filter { destination ->
+    when {
+        destination == BottomBarDestination.AModule && !showApm -> false
+        destination == BottomBarDestination.KModule && !showKpm -> false
+        destination == BottomBarDestination.SuperUser && !showSuperUser -> false
+        (destination.kPatchRequired && !availability.kernelReady) ||
+            (destination.aPatchRequired && !availability.androidReady) -> false
+        else -> true
+    }
+}
 
 internal fun useNavigationRail(mode: String, width: Dp, height: Dp): Boolean = when (mode) {
     "rail" -> true
@@ -59,14 +77,13 @@ internal fun useNavigationRail(mode: String, width: Dp, height: Dp): Boolean = w
 fun BottomBar(
     modifier: Modifier = Modifier,
     navigator: Navigator,
+    visibleDestinations: List<BottomBarDestination>,
     isFloating: Boolean = false,
     lastValidSelection: MutableState<Int> = mutableStateOf(0),
     onUserInteraction: (() -> Unit)? = null,
     liquidState: io.github.fletchmckee.liquid.LiquidState? = null
 ) {
     val context = LocalContext.current
-    val availability = LocalSettingsAvailability.current
-    val preview = LocalThemePreviewSnapshot.current != null
 
     val prefs = APApplication.sharedPreferences
     var isDrawer by remember {
@@ -74,10 +91,6 @@ fun BottomBar(
             prefs.getString("floating_bar_style", FloatingBarConfig.DEFAULT_STYLE) == FloatingBarConfig.STYLE_DRAWER
         )
     }
-    var showNavApm by remember { mutableStateOf(prefs.getBoolean("show_nav_apm", true)) }
-    var showNavKpm by remember { mutableStateOf(prefs.getBoolean("show_nav_kpm", true)) }
-    var showNavSuperUser by remember { mutableStateOf(prefs.getBoolean("show_nav_superuser", true)) }
-
     // Individual badge count settings - default enabled
     var enableSuperUserBadge by remember { mutableStateOf(prefs.getBoolean("badge_superuser", true)) }
     var enableApmBadge by remember { mutableStateOf(prefs.getBoolean("badge_apm", true)) }
@@ -92,9 +105,6 @@ fun BottomBar(
         val listener = SharedPreferences.OnSharedPreferenceChangeListener { sharedPrefs, key ->
             when (key) {
                 "floating_bar_style" -> isDrawer = sharedPrefs.getString(key, FloatingBarConfig.DEFAULT_STYLE) == FloatingBarConfig.STYLE_DRAWER
-                "show_nav_apm" -> showNavApm = sharedPrefs.getBoolean(key, true)
-                "show_nav_kpm" -> showNavKpm = sharedPrefs.getBoolean(key, true)
-                "show_nav_superuser" -> showNavSuperUser = sharedPrefs.getBoolean(key, true)
                 "badge_superuser" -> enableSuperUserBadge = sharedPrefs.getBoolean(key, true)
                 "badge_apm" -> enableApmBadge = sharedPrefs.getBoolean(key, true)
                 "badge_kernel" -> enableKernelBadge = sharedPrefs.getBoolean(key, true)
@@ -106,209 +116,191 @@ fun BottomBar(
         }
     }
 
-    Crossfade(
-        modifier = modifier,
-        targetState = availability.kernelReady to availability.androidReady,
-        label = "BottomBarStateCrossfade"
-    ) { (kPatchReady, aPatchReady) ->
+    val currentRoute = navigator.current
 
-        // Determine visible destinations
-        val visibleDestinations = if (preview) BottomBarDestination.entries else BottomBarDestination.entries.filter { destination ->
-            when {
-                destination == BottomBarDestination.AModule && !showNavApm -> false
-                destination == BottomBarDestination.KModule && !showNavKpm -> false
-                destination == BottomBarDestination.SuperUser && !showNavSuperUser -> false
-                (destination.kPatchRequired && !kPatchReady) || (destination.aPatchRequired && !aPatchReady) -> false
-                else -> true
-            }
-        }
+    // Prefer an exact current-route match; fall back to whichever tab is on the back stack.
+    val selectedIndex = visibleDestinations.indexOfFirst { it.direction == navigator.tab }
 
-        val currentRoute = navigator.current
+    // Persist the selection so the indicator doesn't jump while the navbar is animating out/in.
+    if (selectedIndex != -1) {
+        lastValidSelection.value = selectedIndex
+    }
 
-        // Prefer an exact current-route match; fall back to whichever tab is on the back stack.
-        val selectedIndex = visibleDestinations.indexOfFirst { it.direction == navigator.tab }
+    // Use current selection if on navbar, otherwise use last valid selection
+    val effectiveSelectedIndex = if (selectedIndex != -1) selectedIndex else lastValidSelection.value
+    val isGlassEnabled = isFloating && BackgroundConfig.isNavBarGlassEnabled
 
-        // Persist the selection so the indicator doesn't jump while the navbar is animating out/in.
-        if (selectedIndex != -1) {
-            lastValidSelection.value = selectedIndex
-        }
+    val animatedSelectedIndex = remember { Animatable(effectiveSelectedIndex.toFloat()) }
+    val previousEffectiveSelectedIndex = remember { mutableStateOf(effectiveSelectedIndex) }
+    val moveDirection = remember { mutableStateOf(0f) }
+    val liquidMotion = remember { Animatable(0f) }
 
-        // Use current selection if on navbar, otherwise use last valid selection
-        val effectiveSelectedIndex = if (selectedIndex != -1) selectedIndex else lastValidSelection.value
-        val isGlassEnabled = isFloating && BackgroundConfig.isNavBarGlassEnabled
-
-        val animatedSelectedIndex = remember { Animatable(effectiveSelectedIndex.toFloat()) }
-        val previousEffectiveSelectedIndex = remember { mutableStateOf(effectiveSelectedIndex) }
-        val moveDirection = remember { mutableStateOf(0f) }
-        val liquidMotion = remember { Animatable(0f) }
-
-        LaunchedEffect(effectiveSelectedIndex, isGlassEnabled) {
-            if (isGlassEnabled) {
-                val previous = previousEffectiveSelectedIndex.value
-                moveDirection.value = (effectiveSelectedIndex - previous).toFloat().coerceIn(-1f, 1f)
-                previousEffectiveSelectedIndex.value = effectiveSelectedIndex
-                liquidMotion.snapTo(1f)
-                coroutineScope {
-                    launch {
-                        animatedSelectedIndex.animateTo(
-                            targetValue = effectiveSelectedIndex.toFloat(),
-                            animationSpec = spring(
-                                dampingRatio = Spring.DampingRatioLowBouncy,
-                                stiffness = Spring.StiffnessVeryLow,
-                            )
+    LaunchedEffect(effectiveSelectedIndex, isGlassEnabled) {
+        if (isGlassEnabled) {
+            val previous = previousEffectiveSelectedIndex.value
+            moveDirection.value = (effectiveSelectedIndex - previous).toFloat().coerceIn(-1f, 1f)
+            previousEffectiveSelectedIndex.value = effectiveSelectedIndex
+            liquidMotion.snapTo(1f)
+            coroutineScope {
+                launch {
+                    animatedSelectedIndex.animateTo(
+                        targetValue = effectiveSelectedIndex.toFloat(),
+                        animationSpec = spring(
+                            dampingRatio = Spring.DampingRatioLowBouncy,
+                            stiffness = Spring.StiffnessVeryLow,
                         )
-                    }
-                    launch {
-                        liquidMotion.animateTo(
-                            targetValue = 0f,
-                            animationSpec = tween(durationMillis = 520)
-                        )
-                    }
-                }
-                moveDirection.value = 0f
-            } else {
-                previousEffectiveSelectedIndex.value = effectiveSelectedIndex
-                moveDirection.value = 0f
-                liquidMotion.snapTo(0f)
-                animatedSelectedIndex.animateTo(
-                    targetValue = effectiveSelectedIndex.toFloat(),
-                    animationSpec = spring(
-                        dampingRatio = Spring.DampingRatioMediumBouncy,
-                        stiffness = Spring.StiffnessLow,
                     )
-                )
+                }
+                launch {
+                    liquidMotion.animateTo(
+                        targetValue = 0f,
+                        animationSpec = tween(durationMillis = 520)
+                    )
+                }
             }
+            moveDirection.value = 0f
+        } else {
+            previousEffectiveSelectedIndex.value = effectiveSelectedIndex
+            moveDirection.value = 0f
+            liquidMotion.snapTo(0f)
+            animatedSelectedIndex.animateTo(
+                targetValue = effectiveSelectedIndex.toFloat(),
+                animationSpec = spring(
+                    dampingRatio = Spring.DampingRatioMediumBouncy,
+                    stiffness = Spring.StiffnessLow,
+                )
+            )
         }
+    }
 
-        val wallpaper = LocalFolkWallpaperTokens.current
-        val containerColor = when {
-            wallpaper != null && isFloating -> wallpaper.raised.fill
-            wallpaper != null -> Color.Transparent
-            isFloating -> floatingBarContainerColor()
-            else -> FolkTheme.palette.groupedSurface
-        }
+    val wallpaper = LocalFolkWallpaperTokens.current
+    val containerColor = when {
+        wallpaper != null && isFloating -> wallpaper.raised.fill
+        wallpaper != null -> Color.Transparent
+        isFloating -> floatingBarContainerColor()
+        else -> FolkTheme.palette.groupedSurface
+    }
 
-        if (isFloating) {
-            BoxWithConstraints(
+    if (isFloating) {
+        BoxWithConstraints(
+            modifier = modifier
+                .fillMaxWidth()
+                .padding(
+                    bottom = WindowInsets.navigationBars
+                        .asPaddingValues()
+                        .calculateBottomPadding()
+                )
+        ) {
+            val screenWidth = maxWidth
+            val horizontalScreenPadding = when {
+                screenWidth > 600.dp -> 32.dp
+                screenWidth > 400.dp -> 24.dp
+                else -> 16.dp
+            }
+
+            Box(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(
-                        bottom = WindowInsets.navigationBars
-                            .asPaddingValues()
-                            .calculateBottomPadding()
-                    )
+                    .padding(horizontal = horizontalScreenPadding, vertical = 16.dp),
+                contentAlignment = Alignment.Center
             ) {
-                val screenWidth = maxWidth
-                val horizontalScreenPadding = when {
-                    screenWidth > 600.dp -> 32.dp
-                    screenWidth > 400.dp -> 24.dp
-                    else -> 16.dp
-                }
-
-                Box(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(horizontal = horizontalScreenPadding, vertical = 16.dp),
-                    contentAlignment = Alignment.Center
-                ) {
-                    val isCustomBg = wallpaper != null
-                    if (isGlassEnabled) {
-                        val barShape = if (isDrawer) {
+                val isCustomBg = wallpaper != null
+                if (isGlassEnabled) {
+                    val barShape = if (isDrawer) {
+                        CircleShape
+                    } else if (FloatingBarConfig.isCompactRoundedStyle) {
+                        FloatingBarConfig.getCompactRoundedShape()
+                    } else {
+                        CircleShape
+                    }
+                    Surface(
+                        modifier = Modifier
+                            .wrapContentWidth()
+                            .clip(barShape)
+                            .navBarGlassEffect(
+                                shape = barShape,
+                                liquidState = liquidState,
+                            ),
+                        shape = barShape,
+                        color = Color.Transparent,
+                        tonalElevation = 0.dp,
+                        shadowElevation = 0.dp
+                    ) {
+                        BottomBarContent(
+                            isDrawer = isDrawer,
+                            visibleDestinations = visibleDestinations,
+                            effectiveSelectedIndex = effectiveSelectedIndex,
+                            animatedSelectedIndex = animatedSelectedIndex.value,
+                            moveDirection = moveDirection.value,
+                            liquidMotion = liquidMotion.value,
+                            superuserCount = superuserCount,
+                            apmModuleCount = apmModuleCount,
+                            kernelModuleCount = kernelModuleCount,
+                            enableSuperUserBadge = enableSuperUserBadge,
+                            enableApmBadge = enableApmBadge,
+                            enableKernelBadge = enableKernelBadge,
+                            currentRoute = currentRoute,
+                            navigator = navigator,
+                            context = context,
+                            onUserInteraction = onUserInteraction
+                        )
+                    }
+                } else {
+                    Surface(
+                        modifier = Modifier.wrapContentWidth(),
+                        shape = if (isDrawer) {
                             CircleShape
                         } else if (FloatingBarConfig.isCompactRoundedStyle) {
                             FloatingBarConfig.getCompactRoundedShape()
                         } else {
-                            CircleShape
-                        }
-                        Surface(
-                            modifier = Modifier
-                                .wrapContentWidth()
-                                .clip(barShape)
-                                .navBarGlassEffect(
-                                    shape = barShape,
-                                    liquidState = liquidState,
-                                ),
-                            shape = barShape,
-                            color = Color.Transparent,
-                            tonalElevation = 0.dp,
-                            shadowElevation = 0.dp
-                        ) {
-                            BottomBarContent(
-                                isDrawer = isDrawer,
-                                visibleDestinations = visibleDestinations,
-                                effectiveSelectedIndex = effectiveSelectedIndex,
-                                animatedSelectedIndex = animatedSelectedIndex.value,
-                                moveDirection = moveDirection.value,
-                                liquidMotion = liquidMotion.value,
-                                superuserCount = superuserCount,
-                                apmModuleCount = apmModuleCount,
-                                kernelModuleCount = kernelModuleCount,
-                                enableSuperUserBadge = enableSuperUserBadge,
-                                enableApmBadge = enableApmBadge,
-                                enableKernelBadge = enableKernelBadge,
-                                currentRoute = currentRoute,
-                                navigator = navigator,
-                                context = context,
-                                onUserInteraction = onUserInteraction
-                            )
-                        }
-                    } else {
-                        Surface(
-                            modifier = Modifier.wrapContentWidth(),
-                            shape = if (isDrawer) {
-                                CircleShape
-                            } else if (FloatingBarConfig.isCompactRoundedStyle) {
-                                FloatingBarConfig.getCompactRoundedShape()
-                            } else {
-                                MaterialTheme.shapes.large
-                            },
-                            color = containerColor,
-                            tonalElevation = 0.dp,
-                            shadowElevation = if (isCustomBg) 0.dp else 8.dp,
-                            border = if (isCustomBg) {
-                                null
-                            } else {
-                                BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
-                            },
-                        ) {
-                            BottomBarContent(
-                                isDrawer = isDrawer,
-                                visibleDestinations = visibleDestinations,
-                                effectiveSelectedIndex = effectiveSelectedIndex,
-                                animatedSelectedIndex = animatedSelectedIndex.value,
-                                moveDirection = moveDirection.value,
-                                liquidMotion = liquidMotion.value,
-                                superuserCount = superuserCount,
-                                apmModuleCount = apmModuleCount,
-                                kernelModuleCount = kernelModuleCount,
-                                enableSuperUserBadge = enableSuperUserBadge,
-                                enableApmBadge = enableApmBadge,
-                                enableKernelBadge = enableKernelBadge,
-                                currentRoute = currentRoute,
-                                navigator = navigator,
-                                context = context,
-                                onUserInteraction = onUserInteraction
-                            )
-                        }
+                            MaterialTheme.shapes.large
+                        },
+                        color = containerColor,
+                        tonalElevation = 0.dp,
+                        shadowElevation = if (isCustomBg) 0.dp else 8.dp,
+                        border = if (isCustomBg) {
+                            null
+                        } else {
+                            BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+                        },
+                    ) {
+                        BottomBarContent(
+                            isDrawer = isDrawer,
+                            visibleDestinations = visibleDestinations,
+                            effectiveSelectedIndex = effectiveSelectedIndex,
+                            animatedSelectedIndex = animatedSelectedIndex.value,
+                            moveDirection = moveDirection.value,
+                            liquidMotion = liquidMotion.value,
+                            superuserCount = superuserCount,
+                            apmModuleCount = apmModuleCount,
+                            kernelModuleCount = kernelModuleCount,
+                            enableSuperUserBadge = enableSuperUserBadge,
+                            enableApmBadge = enableApmBadge,
+                            enableKernelBadge = enableKernelBadge,
+                            currentRoute = currentRoute,
+                            navigator = navigator,
+                            context = context,
+                            onUserInteraction = onUserInteraction
+                        )
                     }
                 }
             }
-        } else {
-            FolkWallpaperChromeZone(edge = FolkChromeEdge.Bottom) {
-                PlainBottomNavigationBar(
-                    visibleDestinations = visibleDestinations,
-                    effectiveSelectedIndex = effectiveSelectedIndex,
-                    containerColor = containerColor,
-                    superuserCount = superuserCount,
-                    apmModuleCount = apmModuleCount,
-                    kernelModuleCount = kernelModuleCount,
-                    enableSuperUserBadge = enableSuperUserBadge,
-                    enableApmBadge = enableApmBadge,
-                    enableKernelBadge = enableKernelBadge,
-                    navigator = navigator,
-                    onUserInteraction = onUserInteraction
-                )
-            }
+        }
+    } else {
+        FolkWallpaperChromeZone(edge = FolkChromeEdge.Bottom, modifier = modifier) {
+            PlainBottomNavigationBar(
+                visibleDestinations = visibleDestinations,
+                effectiveSelectedIndex = effectiveSelectedIndex,
+                containerColor = containerColor,
+                superuserCount = superuserCount,
+                apmModuleCount = apmModuleCount,
+                kernelModuleCount = kernelModuleCount,
+                enableSuperUserBadge = enableSuperUserBadge,
+                enableApmBadge = enableApmBadge,
+                enableKernelBadge = enableKernelBadge,
+                navigator = navigator,
+                onUserInteraction = onUserInteraction
+            )
         }
     }
 }

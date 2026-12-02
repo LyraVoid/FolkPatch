@@ -68,6 +68,7 @@ import me.bmax.apatch.ui.screen.settings.rememberSettingsAvailability
 import me.bmax.apatch.ui.navigation.rememberScrollConnection
 import me.bmax.apatch.ui.navigation.AppNavDisplay
 import me.bmax.apatch.ui.navigation.Route
+import me.bmax.apatch.ui.navigation.visibleBottomDestinations
 import me.bmax.apatch.ui.navigation.mainTabs
 import me.bmax.apatch.ui.navigation.rememberNavigator
 import me.bmax.apatch.ui.component.folk.LocalNavOriginState
@@ -306,18 +307,26 @@ CompositionLocalProvider(
         val showApm by rememberBoolPref("show_nav_apm", true)
         val showKpm by rememberBoolPref("show_nav_kpm", true)
         val showSuperUser by rememberBoolPref("show_nav_superuser", true)
-        val pagerTabs = mainTabs.filter { tab ->
-            tab == navigator.tab || when (tab) {
-                Route.APM -> availability.androidReady && showApm
-                Route.KPM -> availability.kernelReady && showKpm
-                Route.SuperUser -> availability.kernelReady && showSuperUser
-                else -> true
+        // One destination list for the bar, the rail and the pager, so a hidden
+        // tab cannot stay reachable by swiping or leave the indicator behind.
+        val visibleDestinations = visibleBottomDestinations(
+            availability = availability,
+            showApm = showApm,
+            showKpm = showKpm,
+            showSuperUser = showSuperUser,
+        )
+        val pagerTabs = visibleDestinations.map { it.direction }
+        val availabilityKnown = availability.kernel != APApplication.State.UNKNOWN_STATE &&
+            availability.android != APApplication.State.UNKNOWN_STATE
+        LaunchedEffect(visibleDestinations, availabilityKnown) {
+            if (availabilityKnown && visibleDestinations.none { it.direction == navigator.tab }) {
+                navigator.selectTab(visibleDestinations.first().direction)
             }
         }
 
         val bottomBarVisibleState = remember { mutableStateOf(showBottomBar) }
         bottomBarVisibleState.value = showBottomBar
-        val shouldExposeContentToLiquid = navigator.tab != Route.Settings
+        val shouldExposeContentToLiquid = true
         val floatingLiquidState = if (
             isFloatingMode &&
             showBottomBar &&
@@ -348,7 +357,7 @@ CompositionLocalProvider(
                 )
 
             Row(modifier = Modifier.fillMaxSize()) {
-                if (useNavigationRail) NavigationRailBar(navigator)
+                if (useNavigationRail) NavigationRailBar(navigator, visibleDestinations)
                 CompositionLocalProvider(
                     LocalSnackbarHost provides snackBarHostState,
                     LocalScrollState provides if (isFloatingMode) ScrollState(
@@ -365,7 +374,7 @@ CompositionLocalProvider(
                         useRail = useNavigationRail,
                         wallpaperActive = wallpaperActive,
                         origins = navOriginState,
-                        backToHome = useNavigationRail || isFloatingMode,
+                        backToHome = true,
                         pagerTabs = pagerTabs,
                         onBack = {
                             if (isFloatingMode && navigator.current in mainTabs) resetBottomBarFully()
@@ -385,6 +394,7 @@ CompositionLocalProvider(
                     ) {
                         BottomBar(
                             navigator = navigator,
+                            visibleDestinations = visibleDestinations,
                             isFloating = true,
                             lastValidSelection = lastValidNavbarSelection,
                             onUserInteraction = { resetBottomBarAutoHide() },
@@ -400,6 +410,7 @@ CompositionLocalProvider(
                     ) {
                         BottomBar(
                             navigator = navigator,
+                            visibleDestinations = visibleDestinations,
                             isFloating = false,
                             lastValidSelection = lastValidNavbarSelection
                         )
