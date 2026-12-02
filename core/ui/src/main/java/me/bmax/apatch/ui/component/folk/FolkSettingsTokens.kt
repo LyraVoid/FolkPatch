@@ -41,6 +41,8 @@ object FolkSettingsDimens {
      */
     val SectionSpacing = 22.dp
 
+    val GroupSpacing = 13.dp
+
     /** Gap between a section title and its group surface. */
     val SectionTitleSpacing = 8.dp
 

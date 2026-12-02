@@ -156,7 +156,7 @@ internal fun BehaviorSettingsContent(
 ) {
     val prefs = APApplication.sharedPreferences
     var badgeExpanded by remember { mutableStateOf(false) }
-    SegmentedSection(title = stringResource(R.string.settings_section_behavior_actions)) {
+    SegmentedSection {
         SegmentedColumn(flat = flat, highlightKey = highlightKey) {
             item(key = "behavior_badge_count", visible = kPatchReady) {
                 val rotationState by animateFloatAsState(

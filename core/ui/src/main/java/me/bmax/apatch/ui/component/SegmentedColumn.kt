@@ -97,7 +97,9 @@ fun SegmentedColumn(
     val lastVisible = visibility.indexOfLast { it }
 
     Column(
-        modifier = modifier.padding(horizontal = horizontalPadding),
+        modifier = modifier
+            .padding(horizontal = horizontalPadding)
+            .padding(bottom = FolkSettingsDimens.GroupSpacing),
     ) {
         if (title != null && firstVisible != -1) {
             Text(

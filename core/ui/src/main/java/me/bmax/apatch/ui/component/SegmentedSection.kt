@@ -19,7 +19,7 @@ fun SegmentedSection(
     title: String? = null,
     description: String? = null,
     modifier: Modifier = Modifier,
-    contentPadding: PaddingValues = PaddingValues(bottom = FolkSettingsDimens.SectionSpacing),
+    contentPadding: PaddingValues = PaddingValues(0.dp),
     content: @Composable () -> Unit,
 ) {
     Column(
