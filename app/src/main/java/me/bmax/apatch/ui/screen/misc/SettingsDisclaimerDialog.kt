@@ -18,12 +18,12 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import me.bmax.apatch.R
-import me.bmax.apatch.ui.component.folk.ExpressiveDialog
+import me.bmax.apatch.ui.component.folk.FolkDialogSurface
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun SettingsDisclaimerDialog(showDialog: MutableState<Boolean>) {
-    ExpressiveDialog(
+    FolkDialogSurface(
         onDismissRequest = { showDialog.value = false },
     ) {
         Column(modifier = Modifier.padding(PaddingValues(all = FolkDimens.Size24))) {

@@ -60,6 +60,8 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.suspendCancellableCoroutine
 import kotlinx.parcelize.Parcelize
 import me.bmax.apatch.ui.component.folk.ExpressiveDialog
+import me.bmax.apatch.ui.component.folk.FolkDialogSurface
+import me.bmax.apatch.ui.component.folk.FolkTextButton
 import me.bmax.apatch.util.ui.APDialogBlurBehindUtils.Companion.setupWindowBlurListener
 import kotlin.coroutines.resume
 import me.bmax.apatch.ui.theme.tokens.FolkShape
@@ -450,49 +452,33 @@ internal fun ConfirmDialog(title: String, message: String, onConfirm: () -> Unit
 @Composable
 private fun ConfirmDialog(visuals: ConfirmDialogVisuals, confirm: () -> Unit, dismiss: () -> Unit) {
     ExpressiveDialog(
-        onDismissRequest = {
-            dismiss()
-        },
-        width = 320.dp,
-        shape = FolkShape.Corner20,
-        dialogProperties = DialogProperties(decorFitsSystemWindows = true, usePlatformDefaultWidth = false, securePolicy = SecureFlagPolicy.SecureOff),
-    ) {
-        Column(modifier = Modifier.padding(PaddingValues(all = 24.dp))) {
-            Box(
-                Modifier
-                    .padding(PaddingValues(bottom = 16.dp))
-                    .align(Alignment.Start)
-            ) {
-                Text(text = visuals.title, style = MaterialTheme.typography.headlineSmall)
-            }
-            Box(
-                Modifier
-                    .weight(weight = 1f, fill = false)
-                    .padding(PaddingValues(bottom = 24.dp))
-                    .align(Alignment.Start)
-            ) {
-
+        onDismissRequest = dismiss,
+        dialogProperties = DialogProperties(
+            decorFitsSystemWindows = true,
+            usePlatformDefaultWidth = false,
+            securePolicy = SecureFlagPolicy.SecureOff,
+        ),
+        title = { Text(text = visuals.title) },
+        text = visuals.content.takeIf { it.isNotEmpty() }?.let { content ->
+            {
                 if (visuals.isMarkdown) {
-                    MarkdownContent(content = visuals.content)
+                    MarkdownContent(content = content)
                 } else {
-                    Text(text = visuals.content, style = MaterialTheme.typography.bodyMedium)
+                    Text(text = content)
                 }
             }
-            Row(
-                modifier = Modifier.fillMaxWidth(),
-                horizontalArrangement = Arrangement.End
-            ) {
-                TextButton(onClick = dismiss) {
-                    Text(text = visuals.dismiss ?: stringResource(id = android.R.string.cancel))
-                }
-
-                TextButton(onClick = confirm) {
-                    Text(text = visuals.confirm ?: stringResource(id = android.R.string.ok))
-                }
+        },
+        confirmButton = {
+            FolkTextButton(onClick = confirm) {
+                Text(text = visuals.confirm ?: stringResource(id = android.R.string.ok))
             }
-        }
-    }
-
+        },
+        dismissButton = {
+            FolkTextButton(onClick = dismiss) {
+                Text(text = visuals.dismiss ?: stringResource(id = android.R.string.cancel))
+            }
+        },
+    )
 }
 
 @Composable

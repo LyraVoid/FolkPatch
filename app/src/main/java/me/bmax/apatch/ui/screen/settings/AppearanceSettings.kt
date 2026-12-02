@@ -71,6 +71,8 @@ import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import me.bmax.apatch.ui.component.folk.folkPressScale
+import me.bmax.apatch.ui.component.folk.ExpressiveDialog
+import me.bmax.apatch.ui.component.folk.FolkTextButton
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -294,7 +296,7 @@ fun AppearanceSettingsContent(
         }
 
         if (showCustomBadgeTextDialog.value) {
-            AlertDialog(
+            ExpressiveDialog(
                 onDismissRequest = { showCustomBadgeTextDialog.value = false },
                 title = { Text(stringResource(id = R.string.settings_custom_badge_text)) },
                 text = {
@@ -334,10 +336,10 @@ fun AppearanceSettingsContent(
                     }
                 },
                 confirmButton = {
-                    TextButton(onClick = { showCustomBadgeTextDialog.value = false }) {
+                    FolkTextButton(onClick = { showCustomBadgeTextDialog.value = false }) {
                         Text(stringResource(android.R.string.cancel))
                     }
-                }
+                },
             )
         }
 

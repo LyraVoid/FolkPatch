@@ -17,7 +17,7 @@ import androidx.core.content.edit
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import me.bmax.apatch.ui.component.folk.ExpressiveDialog
+import me.bmax.apatch.ui.component.folk.FolkDialogSurface
 import me.bmax.apatch.ui.component.SegmentedSelectableItem
 import me.bmax.apatch.APApplication
 import me.bmax.apatch.Natives
@@ -39,7 +39,7 @@ fun ResetSUPathDialog(showDialog: MutableState<Boolean>) {
             runCatching { me.bmax.apatch.Natives.suPath() }.getOrDefault("/system/bin/su")
         }
     }
-    ExpressiveDialog(
+    FolkDialogSurface(
         onDismissRequest = { showDialog.value = false },
     ) {
         Column(modifier = Modifier.padding(PaddingValues(all = FolkDimens.Size24))) {
@@ -115,7 +115,7 @@ fun CleanStorageDialog(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
 
-    ExpressiveDialog(
+    FolkDialogSurface(
         onDismissRequest = { showDialog.value = false },
     ) {
         Column(modifier = Modifier.padding(PaddingValues(all = FolkDimens.Size24))) {

@@ -23,6 +23,7 @@ import me.bmax.apatch.ui.component.SegmentedSection
 import me.bmax.apatch.ui.component.SegmentedSwitchItem
 import me.bmax.apatch.ui.component.rememberConfirmDialog
 import me.bmax.apatch.util.APatchKeyHelper
+import me.bmax.apatch.ui.component.folk.ExpressiveConfirmDialog
 import androidx.compose.material.icons.outlined.*
 
 @Composable
@@ -148,28 +149,17 @@ fun SecuritySettingsContent(
     }
 
     if (showEnableBiometricDialog) {
-        AlertDialog(
-            onDismissRequest = { showEnableBiometricDialog = false },
-            title = { Text(stringResource(id = R.string.settings_biometric_login)) },
-            text = { Text(stringResource(id = R.string.msg_enable_biometric)) },
-            confirmButton = {
-                TextButton(
-                    onClick = {
-                        biometricLogin = true
-                        prefs.edit().putBoolean("biometric_login", true).apply()
-                        showEnableBiometricDialog = false
-                    }
-                ) {
-                    Text(stringResource(id = android.R.string.ok))
-                }
+        ExpressiveConfirmDialog(
+            title = stringResource(id = R.string.settings_biometric_login),
+            message = stringResource(id = R.string.msg_enable_biometric),
+            confirmText = stringResource(id = android.R.string.ok),
+            dismissText = stringResource(id = android.R.string.cancel),
+            onConfirm = {
+                biometricLogin = true
+                prefs.edit().putBoolean("biometric_login", true).apply()
+                showEnableBiometricDialog = false
             },
-            dismissButton = {
-                TextButton(
-                    onClick = { showEnableBiometricDialog = false }
-                ) {
-                    Text(stringResource(id = android.R.string.cancel))
-                }
-            }
+            onDismiss = { showEnableBiometricDialog = false },
         )
     }
 }

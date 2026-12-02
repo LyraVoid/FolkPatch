@@ -65,7 +65,7 @@ import me.bmax.apatch.ui.LocalLayoutVariant
 import me.bmax.apatch.ui.LayoutVariant
 import me.bmax.apatch.ui.component.SearchAppBar
 import me.bmax.apatch.ui.component.rememberSearchAppBarScrollBehavior
-import me.bmax.apatch.ui.component.folk.ExpressiveDialog
+import me.bmax.apatch.ui.component.folk.FolkDialogSurface
 import me.bmax.apatch.ui.component.folk.FolkLogEmptyState
 import me.bmax.apatch.ui.component.folk.FolkScaffold
 import coil.compose.AsyncImage
@@ -462,7 +462,7 @@ private fun AuditDetailDialog(
     entry: AuditRow,
     onDismiss: () -> Unit,
 ) {
-    ExpressiveDialog(onDismissRequest = onDismiss) {
+    FolkDialogSurface(onDismissRequest = onDismiss) {
         Column(modifier = Modifier.padding(FolkDimens.Size24)) {
             Text(
                 text = entry.headline,
@@ -519,7 +519,7 @@ private fun SuAuditClearDialog(
     onDismiss: () -> Unit,
     onConfirm: () -> Unit,
 ) {
-    ExpressiveDialog(
+    FolkDialogSurface(
         onDismissRequest = onDismiss,
         width = FolkDimens.Size320,
         shape = FolkShape.Corner20,

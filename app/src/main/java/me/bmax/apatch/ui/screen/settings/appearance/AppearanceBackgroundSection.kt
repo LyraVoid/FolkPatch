@@ -40,6 +40,8 @@ import me.bmax.apatch.ui.theme.BackgroundManager
 import me.bmax.apatch.ui.theme.refreshTheme
 import me.bmax.apatch.util.PermissionUtils
 import me.bmax.apatch.util.ui.showToast
+import me.bmax.apatch.ui.component.folk.ExpressiveDialog
+import me.bmax.apatch.ui.component.folk.FolkTextButton
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -96,7 +98,7 @@ fun AppearanceBackgroundSection(
 
     // 裁剪选项对话框
     if (showCropOptionDialog && pendingCropUri != null) {
-        AlertDialog(
+        ExpressiveDialog(
             onDismissRequest = {
                 showCropOptionDialog = false
                 pendingCropUri = null
@@ -104,7 +106,7 @@ fun AppearanceBackgroundSection(
             title = { Text(text = stringResource(R.string.settings_crop_dialog_title)) },
             text = { Text(text = stringResource(R.string.settings_crop_dialog_message)) },
             confirmButton = {
-                TextButton(onClick = {
+                FolkTextButton(onClick = {
                     showCropOptionDialog = false
                     val uri = pendingCropUri!!
                     pendingCropUri = null
@@ -138,7 +140,7 @@ fun AppearanceBackgroundSection(
                 }
             },
             dismissButton = {
-                TextButton(onClick = {
+                FolkTextButton(onClick = {
                     showCropOptionDialog = false
                     val uri = pendingCropUri!!
                     pendingCropUri = null

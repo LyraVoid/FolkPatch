@@ -60,6 +60,7 @@ import me.bmax.apatch.ui.component.folk.FolkSettingsScaffold
 import androidx.compose.ui.platform.LocalContext
 import kotlinx.coroutines.FlowPreview
 import me.bmax.apatch.ui.component.folk.FolkStateView
+import me.bmax.apatch.ui.component.folk.ExpressiveConfirmDialog
 
 @OptIn(FlowPreview::class, ExperimentalMaterial3Api::class)
 @Composable
@@ -271,22 +272,13 @@ fun FunctionSettingsScreen(navigator: Navigator, highlightKey: String? = null) {
     }
 
     if (showJailbreakSoftRebootDialog) {
-        AlertDialog(
-            onDismissRequest = serviceActions::onJailbreakSoftRebootDismiss,
-            title = { Text(stringResource(R.string.settings_jailbreak_restart_framework)) },
-            text = { Text(stringResource(R.string.settings_jailbreak_restart_framework_message)) },
-            confirmButton = {
-                TextButton(
-                    onClick = serviceActions::onJailbreakSoftRebootConfirm,
-                ) {
-                    Text(stringResource(R.string.settings_jailbreak_restart_framework))
-                }
-            },
-            dismissButton = {
-                TextButton(onClick = serviceActions::onJailbreakSoftRebootDismiss) {
-                    Text(stringResource(android.R.string.cancel))
-                }
-            },
+        ExpressiveConfirmDialog(
+            title = stringResource(R.string.settings_jailbreak_restart_framework),
+            message = stringResource(R.string.settings_jailbreak_restart_framework_message),
+            confirmText = stringResource(R.string.settings_jailbreak_restart_framework),
+            dismissText = stringResource(android.R.string.cancel),
+            onConfirm = serviceActions::onJailbreakSoftRebootConfirm,
+            onDismiss = serviceActions::onJailbreakSoftRebootDismiss,
         )
     }
 }

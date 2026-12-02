@@ -53,7 +53,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.dp
-import me.bmax.apatch.ui.component.folk.ExpressiveDialog
+import me.bmax.apatch.ui.component.folk.FolkDialogSurface
 import me.bmax.apatch.ui.component.folk.folkInsetColor
 import android.content.pm.ApplicationInfo
 import android.content.pm.PackageInfo
@@ -368,7 +368,7 @@ fun PathHideFilterSystemWarningDialog(
     showDialog: MutableState<Boolean>,
     onConfirm: () -> Unit,
 ) {
-    ExpressiveDialog(
+    FolkDialogSurface(
         onDismissRequest = { showDialog.value = false },
     ) {
         Column(modifier = Modifier.padding(PaddingValues(all = FolkDimens.Size24))) {

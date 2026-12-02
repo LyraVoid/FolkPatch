@@ -68,7 +68,7 @@ import me.bmax.apatch.ui.navigation.Navigator
 import me.bmax.apatch.APApplication
 import me.bmax.apatch.R
 import me.bmax.apatch.ui.component.SegmentedColumn
-import me.bmax.apatch.ui.component.folk.ExpressiveDialog
+import me.bmax.apatch.ui.component.folk.FolkDialogSurface
 import me.bmax.apatch.ui.component.folk.FolkLoadingIndicator
 import me.bmax.apatch.ui.component.OnlineModuleCard
 import me.bmax.apatch.ui.component.SearchAppBar
@@ -436,7 +436,7 @@ private fun RepoSelectDialog(
         return
     }
 
-    ExpressiveDialog(onDismissRequest = onDismiss) {
+    FolkDialogSurface(onDismissRequest = onDismiss) {
         Column(modifier = Modifier.padding(vertical = FolkDimens.Size24)) {
             Text(
                 text = stringResource(R.string.online_module_select_repo),
@@ -541,7 +541,7 @@ private fun RepoUrlDialog(
     val isValid = inputUrl.isNotBlank() &&
         (inputUrl.startsWith("http://") || inputUrl.startsWith("https://"))
 
-    ExpressiveDialog(onDismissRequest = onDismiss) {
+    FolkDialogSurface(onDismissRequest = onDismiss) {
         Column(modifier = Modifier.padding(FolkDimens.Size24)) {
             Text(
                 text = stringResource(R.string.online_module_repo_url_title),

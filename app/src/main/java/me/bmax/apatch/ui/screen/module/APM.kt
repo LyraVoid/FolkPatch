@@ -59,7 +59,7 @@ import me.bmax.apatch.ui.navigation.Navigator
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import me.bmax.apatch.ui.component.folk.ExpressiveDialog
+import me.bmax.apatch.ui.component.folk.FolkDialogSurface
 import me.bmax.apatch.APApplication
 import me.bmax.apatch.R
 import me.bmax.apatch.ui.component.folk.FolkScaffold
@@ -402,7 +402,7 @@ fun APModuleScreen(navigator: Navigator) {
 
     // First Use Dialog
     if (showFirstTimeDialog) {
-        ExpressiveDialog(
+        FolkDialogSurface(
             onDismissRequest = {
                 if (dontShowAgain) {
                     prefs.edit().putBoolean("apm_first_use_shown", true).apply()

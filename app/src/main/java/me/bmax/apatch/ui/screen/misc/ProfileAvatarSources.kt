@@ -34,7 +34,7 @@ import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import me.bmax.apatch.R
-import me.bmax.apatch.ui.component.folk.ExpressiveDialog
+import me.bmax.apatch.ui.component.folk.FolkDialogSurface
 import me.bmax.apatch.ui.component.SegmentedPreferenceItem
 import java.io.File
 import java.io.FileOutputStream
@@ -59,7 +59,7 @@ internal fun AvatarSourceDialog(
     onSelect: (AvatarSource) -> Unit,
 ) {
     if (!showDialog) return
-    ExpressiveDialog(onDismissRequest = onDismiss, width = FolkDimens.Size340) {
+    FolkDialogSurface(onDismissRequest = onDismiss, width = FolkDimens.Size340) {
         Column(modifier = Modifier.padding(vertical = FolkDimens.Size8)) {
             Text(
                 text = stringResource(R.string.profile_avatar_source_title),
@@ -86,7 +86,7 @@ internal fun AvatarIdDialog(
     onConfirm: (String) -> Unit,
 ) {
     var value by remember { mutableStateOf("") }
-    ExpressiveDialog(onDismissRequest = onDismiss) {
+    FolkDialogSurface(onDismissRequest = onDismiss) {
         Column(modifier = Modifier.padding(FolkDimens.Size24)) {
             Text(text = title, style = MaterialTheme.typography.titleMedium)
             Spacer(Modifier.height(FolkDimens.Size16))

@@ -37,7 +37,7 @@ import me.bmax.apatch.APApplication
 import me.bmax.apatch.R
 import me.bmax.apatch.ui.component.SegmentedColumn
 import me.bmax.apatch.ui.component.SegmentedPreferenceItem
-import me.bmax.apatch.ui.component.folk.ExpressiveDialog
+import me.bmax.apatch.ui.component.folk.FolkDialogSurface
 import me.bmax.apatch.ui.component.SegmentedSwitchItem
 import me.bmax.apatch.ui.component.folk.FolkSettingsScaffold
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
@@ -162,7 +162,7 @@ fun MountCleanupScreen(navigator: Navigator) {
     if (showAdd && current != null) {
         val paths = input.lineSequence().map(String::trim).filter(String::isNotEmpty).distinct().toList()
         val additions = paths - current.paths.toSet()
-        ExpressiveDialog(onDismissRequest = { if (!busy) showAdd = false }) {
+        FolkDialogSurface(onDismissRequest = { if (!busy) showAdd = false }) {
             Column(Modifier.padding(FolkDimens.Size24), verticalArrangement = Arrangement.spacedBy(FolkDimens.Size16)) {
                 Text(stringResource(R.string.umount_path_add), style = MaterialTheme.typography.headlineSmall)
                 OutlinedTextField(
@@ -187,7 +187,7 @@ fun MountCleanupScreen(navigator: Navigator) {
         }
     }
     pendingRemoval?.let { path ->
-        if (current != null) ExpressiveDialog(onDismissRequest = { pendingRemoval = null }) {
+        if (current != null) FolkDialogSurface(onDismissRequest = { pendingRemoval = null }) {
             Column(Modifier.padding(FolkDimens.Size24), verticalArrangement = Arrangement.spacedBy(FolkDimens.Size16)) {
                 Text(stringResource(R.string.umount_path_remove_title), style = MaterialTheme.typography.headlineSmall)
                 Text(path)

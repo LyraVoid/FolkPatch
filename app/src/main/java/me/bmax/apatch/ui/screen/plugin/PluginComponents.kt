@@ -25,7 +25,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import me.bmax.apatch.APApplication
 import me.bmax.apatch.R
 import me.bmax.apatch.ui.component.*
-import me.bmax.apatch.ui.component.folk.ExpressiveDialog
+import me.bmax.apatch.ui.component.folk.FolkDialogSurface
 import me.bmax.apatch.ui.component.folk.FolkStateView
 import me.bmax.apatch.ui.theme.DisplaySettings
 import me.bmax.apatch.ui.viewmodel.PluginViewModel
@@ -205,7 +205,7 @@ fun PluginLogSheet(model: PluginViewModel) {
 @Composable
 fun PluginUninstallDialog(model: PluginViewModel) {
     val plugin = model.confirmUninstall ?: return
-    ExpressiveDialog(onDismissRequest = { model.confirmUninstall = null }) {
+    FolkDialogSurface(onDismissRequest = { model.confirmUninstall = null }) {
         Column(Modifier.padding(FolkDimens.Size24), verticalArrangement = Arrangement.spacedBy(FolkDimens.Size16)) {
             Text(stringResource(R.string.plugin_uninstall), style = MaterialTheme.typography.headlineSmall)
             Text(stringResource(R.string.plugin_uninstall_confirm, plugin.name))

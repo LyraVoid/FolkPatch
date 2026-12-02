@@ -15,16 +15,13 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.DialogProperties
-import androidx.compose.ui.window.DialogWindowProvider
-import me.bmax.apatch.ui.component.folk.ExpressiveDialog
+import me.bmax.apatch.ui.component.folk.FolkDialogSurface
 import me.bmax.apatch.ui.component.SegmentedSelectableItem
 import me.bmax.apatch.R
 import me.bmax.apatch.ui.theme.ThemeMetadata
-import me.bmax.apatch.util.ui.APDialogBlurBehindUtils
 import me.bmax.apatch.util.ui.showToast
 import me.bmax.apatch.ui.theme.tokens.ContinuousCornerShape
 import me.bmax.apatch.core.ui.R as CoreR
@@ -42,19 +39,13 @@ fun ThemeExportDialog(
     var author by remember { mutableStateOf("") }
     var description by remember { mutableStateOf("") }
 
-    BasicAlertDialog(
+    FolkDialogSurface(
         onDismissRequest = { showDialog.value = false },
-        properties = DialogProperties(decorFitsSystemWindows = true, usePlatformDefaultWidth = false)
+        width = null,
+        modifier = Modifier
+            .fillMaxWidth(0.92f)
+            .widthIn(max = FolkDimens.Size440),
     ) {
-        Surface(
-            modifier = Modifier
-                .fillMaxWidth(0.92f)
-                .widthIn(max = FolkDimens.Size440)
-                .wrapContentHeight(),
-            shape = FolkShape.Corner28,
-            tonalElevation = AlertDialogDefaults.TonalElevation,
-            color = AlertDialogDefaults.containerColor,
-        ) {
             Column(modifier = Modifier.padding(FolkDimens.Size24)) {
                 Text(
                     text = stringResource(R.string.theme_export_title),
@@ -184,9 +175,6 @@ fun ThemeExportDialog(
                     ) { Text(stringResource(R.string.theme_export_action)) }
                 }
             }
-            val dialogWindowProvider = LocalView.current.parent as DialogWindowProvider
-            APDialogBlurBehindUtils.setupWindowBlurListener(dialogWindowProvider.window)
-        }
     }
 }
 
@@ -197,19 +185,13 @@ fun ThemeImportDialog(
     metadata: ThemeMetadata,
     onConfirm: () -> Unit
 ) {
-    BasicAlertDialog(
+    FolkDialogSurface(
         onDismissRequest = { showDialog.value = false },
-        properties = DialogProperties(decorFitsSystemWindows = true, usePlatformDefaultWidth = false)
+        width = null,
+        modifier = Modifier
+            .fillMaxWidth(0.92f)
+            .widthIn(max = FolkDimens.Size440),
     ) {
-        Surface(
-            modifier = Modifier
-                .fillMaxWidth(0.92f)
-                .widthIn(max = FolkDimens.Size440)
-                .wrapContentHeight(),
-            shape = FolkShape.Corner28,
-            tonalElevation = AlertDialogDefaults.TonalElevation,
-            color = AlertDialogDefaults.containerColor,
-        ) {
             Column(modifier = Modifier.padding(FolkDimens.Size24)) {
                 Text(text = stringResource(R.string.theme_import_title), style = MaterialTheme.typography.headlineSmall)
                 Text(
@@ -262,9 +244,6 @@ fun ThemeImportDialog(
                     Button(onClick = { showDialog.value = false; onConfirm() }, colors = ButtonDefaults.buttonColors()) { Text(stringResource(R.string.theme_import_action)) }
                 }
             }
-            val dialogWindowProvider = LocalView.current.parent as DialogWindowProvider
-            APDialogBlurBehindUtils.setupWindowBlurListener(dialogWindowProvider.window)
-        }
     }
 }
 
@@ -279,7 +258,7 @@ fun BannerApiConfigDialog(
     val context = LocalContext.current
     var sourceText by remember { mutableStateOf(currentSource) }
 
-    ExpressiveDialog(
+    FolkDialogSurface(
         onDismissRequest = { showDialog.value = false },
         width = FolkDimens.Size340,
         shape = FolkShape.Corner28,

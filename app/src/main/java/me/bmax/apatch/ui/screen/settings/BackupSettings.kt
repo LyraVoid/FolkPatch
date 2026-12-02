@@ -38,6 +38,7 @@ import me.bmax.apatch.ui.component.SegmentedSwitchItem
 import me.bmax.apatch.ui.theme.BackupConfig
 import me.bmax.apatch.util.BackupLogManager
 import me.bmax.apatch.util.WebDavUtils
+import me.bmax.apatch.ui.component.folk.FolkDialogSurface
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material3.Icon
@@ -166,21 +167,11 @@ fun WebDavConfigDialog(showDialog: MutableState<Boolean>) {
 
     val scope = rememberCoroutineScope()
 
-    BasicAlertDialog(
+    FolkDialogSurface(
         onDismissRequest = { showDialog.value = false },
-        properties = DialogProperties(
-            decorFitsSystemWindows = true,
-            usePlatformDefaultWidth = false,
-        )
+        width = null,
+        modifier = Modifier.width(FolkDimens.Size400),
     ) {
-        Surface(
-            modifier = Modifier
-                .width(FolkDimens.Size400)
-                .wrapContentHeight(),
-            shape = MaterialTheme.shapes.large,
-            tonalElevation = AlertDialogDefaults.TonalElevation,
-            color = folkOverlayColor()
-        ) {
             Column(modifier = Modifier.padding(FolkDimens.Size24)) {
                 Text(
                     text = stringResource(R.string.webdav_config_title),
@@ -264,7 +255,6 @@ fun WebDavConfigDialog(showDialog: MutableState<Boolean>) {
                     }
                 }
             }
-        }
     }
 
     if (showLogDialog) {
@@ -282,21 +272,13 @@ fun BackupLogDialog(showDialog: MutableState<Boolean>, onDismiss: () -> Unit) {
         logs = BackupLogManager.readLogs()
     }
 
-    BasicAlertDialog(
+    FolkDialogSurface(
         onDismissRequest = onDismiss,
-        properties = DialogProperties(
-            decorFitsSystemWindows = true,
-            usePlatformDefaultWidth = false,
-        )
+        width = null,
+        modifier = Modifier
+            .width(FolkDimens.Size350)
+            .height(FolkDimens.Size500),
     ) {
-        Surface(
-            modifier = Modifier
-                .width(FolkDimens.Size350)
-                .height(FolkDimens.Size500),
-            shape = MaterialTheme.shapes.large,
-            tonalElevation = AlertDialogDefaults.TonalElevation,
-            color = folkOverlayColor()
-        ) {
             Column(modifier = Modifier.padding(FolkDimens.Size24)) {
                 Text(
                     text = stringResource(R.string.webdav_backup_logs_title),
@@ -337,6 +319,5 @@ fun BackupLogDialog(showDialog: MutableState<Boolean>, onDismiss: () -> Unit) {
                     }
                 }
             }
-        }
     }
 }
