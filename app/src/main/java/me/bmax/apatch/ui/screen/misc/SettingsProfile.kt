@@ -3,7 +3,6 @@ package me.bmax.apatch.ui.screen.misc
 import me.bmax.apatch.ui.theme.tokens.FolkColors
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import androidx.compose.foundation.Image
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -20,6 +19,7 @@ import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.outlined.*
 import androidx.compose.material.icons.outlined.AddPhotoAlternate
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -48,12 +48,14 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import me.bmax.apatch.R
-import me.bmax.apatch.ui.component.folk.folkGroupColor
+import me.bmax.apatch.ui.component.folk.FolkWallpaperSurface
+import me.bmax.apatch.ui.theme.tokens.FolkType
+import me.bmax.apatch.ui.theme.tokens.FolkTheme
+import me.bmax.apatch.ui.theme.tokens.WallpaperSurfaceRole
 import kotlin.math.roundToInt
 import androidx.compose.ui.semantics.Role
 import me.bmax.apatch.ui.theme.tokens.FolkShape
@@ -132,10 +134,10 @@ fun ProfileEditSheet(
                     modifier = Modifier.weight(1f),
                 ) {
                     Icon(
-                        painter = painterResource(id = R.drawable.ic_launcher_foreground),
+                        imageVector = Icons.Filled.Person,
                         contentDescription = null,
                         tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(FolkDimens.Size58),
+                        modifier = Modifier.size(FolkDimens.Size32),
                     )
                 }
                 AvatarOptionTile(
@@ -171,13 +173,13 @@ fun ProfileEditSheet(
             ) {
                 Text(
                     text = stringResource(R.string.profile_avatar_opacity),
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = FolkType.Summary,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     modifier = Modifier.weight(1f),
                 )
                 Text(
                     text = "${(avatarOpacity * 100).roundToInt()}%",
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = FolkType.Numeral,
                     color = MaterialTheme.colorScheme.onSurface,
                 )
             }
@@ -298,39 +300,39 @@ fun ProfileHeader(
     Column(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = FolkDimens.Size16)
-            .padding(top = FolkDimens.Size16),
+            .padding(horizontal = FolkDimens.Size16, vertical = FolkDimens.Size16),
     ) {
         Row(verticalAlignment = Alignment.CenterVertically) {
-            Box(
+            // A wallpaper-aware surface, so in wallpaper mode the disc joins the same transparency
+            // layering as the rest of the page instead of punching an opaque hole.
+            FolkWallpaperSurface(
+                role = WallpaperSurfaceRole.Group,
+                shape = CircleShape,
                 modifier = Modifier
-                    .size(FolkDimens.Size68)
-                    // Alpha before clip/background so the whole avatar - circle
-                    // fill included - fades together and the wallpaper shows through.
-                    .alpha(avatarOpacity)
-                    // Plain circle, no shadow and no coloured ring.
+                    .size(FolkDimens.Size64)
+                    // Alpha before the surface so the circle fill fades with the image.
+                    .alpha(avatarOpacity.coerceIn(0f, 1f))
                     .clip(CircleShape)
-                    .background(folkGroupColor().copy(alpha = 1f))
                     .clickable(role = Role.Button, onClick = onAvatarClick),
-                contentAlignment = Alignment.Center,
+                fallbackColor = FolkTheme.palette.groupedSurface,
+                fallbackContentColor = MaterialTheme.colorScheme.onSurface,
             ) {
-                if (avatarBitmap != null) {
-                    Image(
-                        bitmap = avatarBitmap,
-                        contentDescription = null,
-                        contentScale = ContentScale.Crop,
-                        modifier = Modifier.fillMaxSize(),
-                    )
-                } else {
-                    // The launcher vector carries a lot of transparent margin, so
-                    // it is drawn oversized and clipped by the circle: the visible
-                    // mark ends up ~29dp inside the 68dp avatar.
-                    Icon(
-                        painter = painterResource(id = R.drawable.ic_launcher_foreground),
-                        contentDescription = null,
-                        tint = MaterialTheme.colorScheme.primary,
-                        modifier = Modifier.size(FolkDimens.Size86),
-                    )
+                Box(modifier = Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+                    if (avatarBitmap != null) {
+                        Image(
+                            bitmap = avatarBitmap,
+                            contentDescription = null,
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier.fillMaxSize(),
+                        )
+                    } else {
+                        Icon(
+                            imageVector = Icons.Filled.Person,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(FolkDimens.Size32),
+                        )
+                    }
                 }
             }
 
@@ -339,17 +341,17 @@ fun ProfileHeader(
             Column(modifier = Modifier.weight(1f)) {
                 Text(
                     text = nickname,
-                    style = MaterialTheme.typography.titleLarge,
+                    style = FolkType.Title,
                     color = MaterialTheme.colorScheme.onSurface,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
                 )
-                Spacer(Modifier.height(FolkDimens.Size5))
+                Spacer(Modifier.height(FolkDimens.Size4))
                 // A signature overwrites the device model on the same line; the
                 // device stands in for the email other apps put here.
                 Text(
                     text = signature.ifBlank { deviceName },
-                    style = MaterialTheme.typography.bodyMedium,
+                    style = FolkType.Summary,
                     color = MaterialTheme.colorScheme.onSurfaceVariant,
                     maxLines = 1,
                     overflow = TextOverflow.Ellipsis,
