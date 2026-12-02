@@ -8,6 +8,7 @@ import me.bmax.apatch.ui.theme.tokens.FolkType
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.spring
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
@@ -34,7 +35,7 @@ import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import coil.compose.rememberAsyncImagePainter
 import me.bmax.apatch.ui.navigation.Navigator
@@ -42,7 +43,6 @@ import me.bmax.apatch.APApplication
 import me.bmax.apatch.R
 import me.bmax.apatch.ui.theme.BackgroundConfig
 import me.bmax.apatch.ui.theme.gridSurface
-import me.bmax.apatch.ui.theme.LocalWallpaperContentColor
 import me.bmax.apatch.ui.theme.tokens.LocalFolkWallpaperTokens
 import me.bmax.apatch.util.Version
 
@@ -59,6 +59,7 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
 import me.bmax.apatch.ui.component.TonalCard
+import me.bmax.apatch.ui.component.folk.LocalWallpaperSupportingColor
 import me.bmax.apatch.ui.theme.tokens.FolkShape
 
 private val managerVersion = getManagerVersion()
@@ -202,41 +203,23 @@ fun StatusCardBig(
 ) {
     val context = androidx.compose.ui.platform.LocalContext.current
     val isWorking = kpState == APApplication.State.KERNELPATCH_INSTALLED
-    val isUpdate = kpState == APApplication.State.KERNELPATCH_NEED_UPDATE || kpState == APApplication.State.KERNELPATCH_NEED_REBOOT
 
     val jailbreakState = LocalHomeJailbreakState.current
     val isJailbreak = jailbreakState.isActive
     val isPermissive = jailbreakState.isPermissive
-    
+
     // Colors
     val grid = gridSurface()
     val useCustomGridBg = !grid.media.uri.isNullOrEmpty()
 
-    // 壁纸模式下半透明容器让壁纸透出，语义色（onPrimary 等）不再匹配实际背景，
-    // 改用随壁纸明暗取反的中性色；非壁纸模式为 null，回退到语义色。
-    val wallpaperContentColor = LocalWallpaperContentColor.current
+    // Wallpaper mode drops every state to the shared neutral material, so the card keeps the same
+    // contrast as the rest of the page; the semantic accent pair is only used when the card is opaque.
     val wallpaperTokens = LocalFolkWallpaperTokens.current
-    val wallpaperOpacity = wallpaperTokens?.group?.alpha ?: 1f
-
-    val (baseContainerColor, baseContentColor) = if (isJailbreak) {
-         val containerColor = if (wallpaperTokens != null) {
-             MaterialTheme.colorScheme.tertiaryContainer.copy(alpha = wallpaperOpacity)
-         } else {
-             MaterialTheme.colorScheme.tertiaryContainer
-         }
-         containerColor to (wallpaperContentColor ?: MaterialTheme.colorScheme.onTertiaryContainer)
-    } else if (wallpaperTokens != null) {
-         val container = MaterialTheme.colorScheme.primary.copy(alpha = wallpaperOpacity)
-         val content = wallpaperContentColor ?: MaterialTheme.colorScheme.onPrimary
-         container to content
-    } else {
-        // The work card only carries an accent while the patch is working; every other state is
-        // reported as a failure tone, which keeps "running" and "needs attention" apart at a glance.
-        if (isWorking) {
-             MaterialTheme.colorScheme.secondaryContainer to MaterialTheme.colorScheme.onSecondaryContainer
-        } else {
-             MaterialTheme.colorScheme.errorContainer to MaterialTheme.colorScheme.onErrorContainer
-        }
+    val (baseContainerColor, baseContentColor) = when {
+        wallpaperTokens != null -> wallpaperTokens.group.fill to wallpaperTokens.group.contentColor
+        isJailbreak -> MaterialTheme.colorScheme.tertiaryContainer to MaterialTheme.colorScheme.onTertiaryContainer
+        isWorking -> MaterialTheme.colorScheme.secondaryContainer to MaterialTheme.colorScheme.onSecondaryContainer
+        else -> MaterialTheme.colorScheme.errorContainer to MaterialTheme.colorScheme.onErrorContainer
     }
     
     val containerColor = if (useCustomGridBg) FolkColors.Transparent else baseContainerColor
@@ -348,47 +331,45 @@ fun StatusCardBig(
                 )
             }
             
-            Box(modifier = Modifier.fillMaxSize().padding(FolkDimens.Size16)) {
-                Column(modifier = Modifier.align(Alignment.BottomStart)) {
-                    if (!grid.hideText) {
-                        Text(
-                            text = when {
-                                isJailbreak -> stringResource(R.string.settings_jailbreak_mode)
-                                kpState == APApplication.State.KERNELPATCH_INSTALLED -> stringResource(R.string.home_working)
-                                kpState == APApplication.State.KERNELPATCH_NEED_UPDATE -> stringResource(R.string.home_kp_need_update)
-                                kpState == APApplication.State.KERNELPATCH_NEED_REBOOT -> stringResource(R.string.home_ap_cando_reboot)
-                                kpState == APApplication.State.UNKNOWN_STATE -> stringResource(R.string.home_not_installed)
-                                else -> stringResource(R.string.home_not_installed)
-                            },
-                            style = MaterialTheme.typography.titleLargeEmphasized,
-                            color = contentColor
-                        )
-                    }
-                    if (!isJailbreak && isWorking && !grid.hideMode) {
-                        Spacer(Modifier.height(FolkDimens.Size4))
-                        val customText = BackgroundConfig.getCustomBadgeText()
-                        Text(
-                            text = if (customText != null) "<$customText>" else if (apState == APApplication.State.ANDROIDPATCH_INSTALLED) "<Full>" else "<Half>",
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = contentColor.copy(alpha = 0.8f)
-                        )
-                    }
-                    if (isJailbreak && !grid.hideText) {
-                        Spacer(Modifier.height(FolkDimens.Size4))
-                        Text(
-                            text = stringResource(R.string.reboot_soft),
-                            style = MaterialTheme.typography.labelMedium,
-                            color = contentColor.copy(alpha = 0.78f),
-                        )
-                    } else if (kpState == APApplication.State.UNKNOWN_STATE && isPermissive) {
-                        Spacer(Modifier.height(FolkDimens.Size4))
-                        Text(
-                            text = stringResource(R.string.jailbreak),
-                            style = MaterialTheme.typography.labelMedium,
-                            color = contentColor.copy(alpha = 0.78f),
-                        )
-                    }
-                } // End of Column
+            Column(
+                modifier = Modifier
+                    .align(Alignment.BottomStart)
+                    .padding(FolkDimens.Size16),
+                verticalArrangement = Arrangement.spacedBy(FolkDimens.Size8),
+            ) {
+                if (!grid.hideText) {
+                    Text(
+                        text = when {
+                            isJailbreak -> stringResource(R.string.settings_jailbreak_mode)
+                            kpState == APApplication.State.KERNELPATCH_INSTALLED -> stringResource(R.string.home_working)
+                            kpState == APApplication.State.KERNELPATCH_NEED_UPDATE -> stringResource(R.string.home_kp_need_update)
+                            kpState == APApplication.State.KERNELPATCH_NEED_REBOOT -> stringResource(R.string.home_ap_cando_reboot)
+                            kpState == APApplication.State.UNKNOWN_STATE -> stringResource(R.string.home_not_installed)
+                            else -> stringResource(R.string.home_not_installed)
+                        },
+                        style = FolkType.Title,
+                        color = contentColor
+                    )
+                }
+                if (!isJailbreak && isWorking && !grid.hideMode) {
+                    val customText = BackgroundConfig.getCustomBadgeText()
+                    WorkCardTag(
+                        label = if (customText != null) "<$customText>" else if (apState == APApplication.State.ANDROIDPATCH_INSTALLED) "<Full>" else "<Half>",
+                    )
+                }
+                if (isJailbreak && !grid.hideText) {
+                    Text(
+                        text = stringResource(R.string.reboot_soft),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = contentColor.copy(alpha = 0.78f),
+                    )
+                } else if (kpState == APApplication.State.UNKNOWN_STATE && isPermissive) {
+                    Text(
+                        text = stringResource(R.string.jailbreak),
+                        style = MaterialTheme.typography.labelMedium,
+                        color = contentColor.copy(alpha = 0.78f),
+                    )
+                }
             }
             
             // Icon
@@ -443,6 +424,8 @@ fun SmallInfoCard(
     icon: ImageVector,
     onClick: () -> Unit
 ) {
+    val supportingColor = LocalWallpaperSupportingColor.current
+        ?: MaterialTheme.colorScheme.onSurfaceVariant
     TonalCard(
         onClick = onClick,
         modifier = modifier,
@@ -457,22 +440,44 @@ fun SmallInfoCard(
                     imageVector = icon,
                     contentDescription = null,
                     modifier = Modifier.size(FolkDimens.Size20),
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant
+                    tint = supportingColor
                 )
                 Spacer(Modifier.width(FolkDimens.Size16))
                 Text(
                     text = title,
-                    style = FolkType.Summary,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                    style = FolkType.Caption,
+                    color = supportingColor,
+                    maxLines = 1,
+                    overflow = TextOverflow.Ellipsis,
                 )
             }
             Spacer(Modifier.height(FolkDimens.Size4))
             Text(
                 text = value,
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.SemiBold,
-                 color = MaterialTheme.colorScheme.onSurface
+                style = FolkType.Title,
+                color = MaterialTheme.colorScheme.onSurface
             )
         }
+    }
+}
+
+@Composable
+private fun WorkCardTag(label: String) {
+    Box(
+        modifier = Modifier
+            .background(
+                color = MaterialTheme.colorScheme.primary,
+                shape = RoundedCornerShape(FolkDimens.Size4),
+            ),
+    ) {
+        Text(
+            text = label,
+            modifier = Modifier.padding(
+                horizontal = FolkDimens.Size4,
+                vertical = FolkDimens.Size2,
+            ),
+            style = MaterialTheme.typography.labelSmallEmphasized,
+            color = MaterialTheme.colorScheme.onPrimary,
+        )
     }
 }
