@@ -84,8 +84,6 @@
     <string name="settings_global_namespace_mode">وضع مساحة الاسم العام</string>
     <string name="settings_global_namespace_mode_summary">جميع جلسات الروت تستخدم مساحة اسم المجلدات العامة</string>
     <string name="settings_clear_super_key_dialog">هل تريد حقًا المتابعة؟</string>
-    <string name="settings_sucompat">توافق su القديم</string>
-    <string name="settings_sucompat_summary">تفعيل توافق su القديم (لحالات عدم عمل su)</string>
     <string name="settings_selinux_hide">إخفاء تعديل SELinux (اختباري)</string>
     <string name="settings_selinux_hide_summary">إخفاء تعديلات SELinux لمنع اكتشافها من قبل عمليات المستخدم (قد تكون هذه الميزة غير مستقرة). يمكن للوضع الآمن تعطيل هذه الميزة.</string>
     <string name="settings_selinux_hide_warning_title">تحذير</string>

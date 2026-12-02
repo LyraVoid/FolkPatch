@@ -87,8 +87,6 @@
     <string name="settings_global_namespace_mode">全域命名空間模式</string>
     <string name="settings_global_namespace_mode_summary">所有 Root 工作階段將會全域掛載命名空間</string>
     <string name="settings_clear_super_key_dialog">確定要繼續嗎？</string>
-    <string name="settings_sucompat">舊版 su 相容性</string>
-    <string name="settings_sucompat_summary">啟用舊版su兼容(適用於su不生效)</string>
     <string name="settings_selinux_hide">隱藏SELinux修改（測試）</string>
     <string name="settings_selinux_hide_summary">隱藏 SELinux 的修改以防止被使用者程序偵測到（此功能可能不穩定）。安全模式可停用此功能。</string>
     <string name="settings_selinux_hide_warning_title">警告</string>

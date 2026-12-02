@@ -87,8 +87,6 @@
     <string name="settings_global_namespace_mode">Mode Ruang Nama Global</string>
     <string name="settings_global_namespace_mode_summary">Semua sesi root menggunakan ruang mount global</string>
     <string name="settings_clear_super_key_dialog">Apakah Anda yakin ingin melanjutkan?</string>
-    <string name="settings_sucompat">Kompatibilitas su lama</string>
-    <string name="settings_sucompat_summary">Aktifkan kompatibilitas su lama (untuk saat su tidak berfungsi)</string>
     <string name="settings_selinux_hide">Sembunyikan modifikasi SELinux (Uji Coba)</string>
     <string name="settings_selinux_hide_summary">Menyembunyikan perubahan SELinux agar tidak terdeteksi oleh proses pengguna (fitur ini mungkin tidak stabil). Mode aman dapat menonaktifkan fitur ini.</string>
     <string name="settings_selinux_hide_warning_title">Peringatan</string>

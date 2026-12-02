@@ -84,8 +84,6 @@
     <string name="settings_global_namespace_mode">全域魔法领域</string>
     <string name="settings_global_namespace_mode_summary">所有变身仪式共享同一个魔法空间</string>
     <string name="settings_clear_super_key_dialog">确定要继续施展这个魔法吗？</string>
-    <string name="settings_sucompat">旧版魔法使兼容</string>
-    <string name="settings_sucompat_summary">启用 path_probe 探路魔钩，以承旧版魔法使之路</string>
     <string name="settings_selinux_hide">隐藏结界修改（测试）</string>
     <string name="settings_selinux_hide_summary">隐藏魔法结界的修改，防止被凡间进程探测到（此魔法可能不稳定）。安全模式可令其失效。</string>
     <string name="settings_selinux_hide_warning_title">警告</string>

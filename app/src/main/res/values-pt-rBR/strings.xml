@@ -84,8 +84,6 @@
     <string name="settings_global_namespace_mode">Modo Namespace Global</string>
     <string name="settings_global_namespace_mode_summary">Todas as sessões root usam o namespace de montagem global</string>
     <string name="settings_clear_super_key_dialog">Você realmente deseja prosseguir?</string>
-    <string name="settings_sucompat">Compatibilidade su legada</string>
-    <string name="settings_sucompat_summary">Ativar compatibilidade su (para quando su não funciona)</string>
     <string name="settings_selinux_hide">Ocultar modificação do SELinux (Teste)</string>
     <string name="settings_selinux_hide_summary">Oculta as alterações do SELinux para não serem detectadas por processos do usuário (este recurso pode ser instável). O modo de segurança pode desativar este recurso.</string>
     <string name="settings_selinux_hide_warning_title">Aviso</string>

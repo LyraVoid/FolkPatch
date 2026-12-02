@@ -1,6 +1,5 @@
 package me.bmax.apatch.ui.screen.settings
 
-import androidx.compose.material.icons.automirrored.outlined.FeaturedPlayList
 import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.*
@@ -11,7 +10,6 @@ import androidx.compose.ui.res.stringResource
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import me.bmax.apatch.APApplication
-import me.bmax.apatch.Natives
 import me.bmax.apatch.R
 import me.bmax.apatch.ui.component.SegmentedNavigationItem
 import me.bmax.apatch.ui.component.SegmentedColumn
@@ -52,32 +50,6 @@ fun GeneralMountSection(
             )
         }
 
-        item(key = "general_sucompat", visible = true) {
-            var sucompatEnabled by remember { mutableStateOf(prefs.getBoolean("sucompat_enabled", false)) }
-            SegmentedSwitchItem(
-                icon = Icons.AutoMirrored.Outlined.FeaturedPlayList,
-                title = stringResource(id = R.string.settings_sucompat),
-                summary = stringResource(id = R.string.settings_sucompat_summary),
-                checked = sucompatEnabled,
-                onCheckedChange = { enabled ->
-                    scope.launch {
-                        val result = if (enabled) {
-                            // Enable: create marker file and register hooks via supercall
-                            rootShellForResult("touch ${APApplication.SUCOMPAT_FILE}")
-                            Natives.controlFeature("sucompat_extra", true)
-                        } else {
-                            // Disable: remove marker file and unregister hooks via supercall
-                            rootShellForResult("rm -f ${APApplication.SUCOMPAT_FILE}")
-                            Natives.controlFeature("sucompat_extra", false)
-                        }
-                        if (result == 0L) {
-                            sucompatEnabled = enabled
-                            prefs.edit().putBoolean("sucompat_enabled", enabled).apply()
-                        }
-                    }
-                }
-            )
-        }
         item(key = "general_selinux_hide", visible = true) {
             val kernelVersion = remember { getKernelVersionCode() }
             val kernelSupported = (kernelVersion ?: 0) >= 419

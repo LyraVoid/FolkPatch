@@ -83,8 +83,6 @@
     <string name="settings_global_namespace_mode">全域仙域结界</string>
     <string name="settings_global_namespace_mode_summary">凡登仙法会，皆启全域洞天挂载结界</string>
     <string name="settings_clear_super_key_dialog">道友确欲破除此秘钥乎？</string>
-    <string name="settings_sucompat">旧版登仙令符兼容</string>
-    <string name="settings_sucompat_summary">启用 path_probe 探路仙钩，以承旧版登仙之便</string>
     <string name="settings_selinux_hide">隐藏禁守令修改（测试）</string>
     <string name="settings_selinux_hide_summary">隐藏天道禁守令的变更，防被凡尘进程窥破（此法或有不稳）。安全模式可封印此法。</string>
     <string name="settings_selinux_hide_warning_title">天机示警</string>

@@ -84,8 +84,6 @@
     <string name="settings_global_namespace_mode">全域圣境领域</string>
     <string name="settings_global_namespace_mode_summary">所有祝福仪式共享同一个圣域空间</string>
     <string name="settings_clear_super_key_dialog">确定要继续施与这份神力吗？</string>
-    <string name="settings_sucompat">旧版圣光兼容</string>
-    <string name="settings_sucompat_summary">启用 path_probe 圣光探路钩，以承旧版圣者之缘</string>
     <string name="settings_selinux_hide">隐藏圣境结界修改（测试）</string>
     <string name="settings_selinux_hide_summary">隐藏圣境结界的变更，防止被凡间进程察觉（此神术可能不稳）。安全模式可令其失效。</string>
     <string name="settings_selinux_hide_warning_title">神谕警告</string>

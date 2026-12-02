@@ -724,7 +724,7 @@ static inline long sc_netisolate_uid_clear(const char *key)
 }
 
 /**
- * @brief Enable or disable a kernel feature (e.g. "sucompat_extra" / "path_probe")
+ * @brief Enable or disable a kernel feature (e.g. "selinux_hide")
  *
  * @param key : superkey
  * @param name : feature name

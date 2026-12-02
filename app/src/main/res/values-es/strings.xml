@@ -84,8 +84,6 @@
     <string name="settings_global_namespace_mode">Modo de espacio de nombres global</string>
     <string name="settings_global_namespace_mode_summary">Todas las sesiones root usan el espacio de nombres de montaje global</string>
     <string name="settings_clear_super_key_dialog">¿Realmente deseas proceder?</string>
-    <string name="settings_sucompat">Compatibilidad su heredada</string>
-    <string name="settings_sucompat_summary">Activar compatibilidad su heredada (para cuando su no funciona)</string>
     <string name="settings_selinux_hide">Ocultar modificación de SELinux (Prueba)</string>
     <string name="settings_selinux_hide_summary">Oculta los cambios de SELinux para que los procesos de usuario no los detecten (esta función puede ser inestable). El modo seguro puede desactivar esta función.</string>
     <string name="settings_selinux_hide_warning_title">Advertencia</string>

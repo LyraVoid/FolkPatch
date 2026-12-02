@@ -290,7 +290,6 @@ pub fn on_post_data_fs(superkey: Option<String>) -> Result<()> {
     }
 
     init_load_su_path(&superkey);
-    supercall::apply_sucompat(&superkey);
 
     let mut sepol = get_policy_main(&["magiskpolicy".to_string(), "--live".to_string()])?;
     sepol.magisk_rules();
@@ -467,7 +466,6 @@ fn run_stage(stage: &str, superkey: Option<String>, block: bool) {
 pub fn on_services(superkey: Option<String>) -> Result<()> {
     info!("services");
     migrate_legacy_feature_paths();
-    supercall::apply_sucompat(&superkey);
 
     if Path::new(defs::UTS_SPOOF_RETRY_FILE).exists() {
         info!("Retrying deferred UTS spoof apply from services stage");
@@ -507,7 +505,6 @@ fn run_uid_monitor() {
 pub fn on_boot_completed(superkey: Option<String>) -> Result<()> {
     info!("boot-completed");
     migrate_legacy_feature_paths();
-    supercall::apply_sucompat(&superkey);
 
     // Clear UTS spoof boot safety flag — boot completed successfully
     if Path::new(defs::UTS_SPOOF_BOOT_PENDING).exists() {
@@ -557,8 +554,6 @@ pub fn on_manager_boot_completed(superkey: Option<String>) -> Result<()> {
         info!("Manager boot fallback invoked without explicit authentication key");
         Some("su".to_string())
     });
-
-    supercall::apply_sucompat(&superkey);
 
     if Path::new(defs::UTS_SPOOF_BOOT_PENDING).exists() {
         let _ = std::fs::remove_file(defs::UTS_SPOOF_BOOT_PENDING);

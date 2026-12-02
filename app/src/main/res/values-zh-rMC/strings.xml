@@ -84,8 +84,6 @@
     <string name="settings_global_namespace_mode">全局区块加载</string>
     <string name="settings_global_namespace_mode_summary">所有OP会话共享全局区块挂载空间</string>
     <string name="settings_clear_super_key_dialog">你确定吗？这操作比扔末影珍珠还刺激，不可逆的！</string>
-    <string name="settings_sucompat">旧版 OP 兼容</string>
-    <string name="settings_sucompat_summary">启用 path_probe 探路钩，兼容旧版 OP 指令</string>
     <string name="settings_selinux_hide">隐藏游戏规则修改（测试）</string>
     <string name="settings_selinux_hide_summary">把规则改动藏起来，不让玩家进程发现（这功能可能不稳）。安全模式会关掉它。</string>
     <string name="settings_selinux_hide_warning_title">警告</string>

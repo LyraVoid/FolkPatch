@@ -84,8 +84,6 @@
     <string name="settings_global_namespace_mode">全局命名域之式</string>
     <string name="settings_global_namespace_mode_summary">凡 Root 之會話，皆用全局掛載之域</string>
     <string name="settings_clear_super_key_dialog">果欲行之乎？</string>
-    <string name="settings_sucompat">舊 su 相容</string>
-    <string name="settings_sucompat_summary">"開舊 su 相容之制（以待 su 不效之時）"</string>
     <string name="settings_selinux_hide">隱 SELinux 之改（試）</string>
     <string name="settings_selinux_hide_summary">"使 SELinux 之改不為用者諸程所覺（此能或未穩，安全之式則寢之）"</string>
     <string name="settings_selinux_hide_warning_title">警</string>

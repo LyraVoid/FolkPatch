@@ -87,8 +87,6 @@
     <string name="settings_global_namespace_mode">Глобальный режим пространства имён</string>
     <string name="settings_global_namespace_mode_summary">Все root-сессии используют глобальное пространство монтирования</string>
     <string name="settings_clear_super_key_dialog">Вы действительно хотите продолжить?</string>
-    <string name="settings_sucompat">Совместимость со старым su</string>
-    <string name="settings_sucompat_summary">Включить совместимость со старым su (если su не работает)</string>
     <string name="settings_selinux_hide">Скрыть изменение SELinux (Тест)</string>
     <string name="settings_selinux_hide_summary">Скрывает изменения SELinux от обнаружения пользовательскими процессами (эта функция может быть нестабильной). Безопасный режим может отключить эту функцию.</string>
     <string name="settings_selinux_hide_warning_title">Предупреждение</string>

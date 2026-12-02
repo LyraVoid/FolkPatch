@@ -189,22 +189,6 @@ fn sc_control_feature(key: &CStr, name: &CStr, enable: bool) -> c_long {
     }
 }
 
-pub fn apply_sucompat(superkey: &Option<String>) {
-    if !std::path::Path::new(crate::defs::SUCOMPAT_FILE).exists() {
-        return;
-    }
-
-    let Some(key) = convert_superkey(superkey) else {
-        warn!("runtime policy authentication unavailable");
-        return;
-    };
-    let name = c"sucompat_extra";
-    let rc = sc_control_feature(&key, name, true);
-    if rc < 0 {
-        warn!("runtime policy apply failed: {}", rc);
-    }
-}
-
 fn sc_su_uid_nums(key: &CStr) -> c_long {
     if key.to_bytes().is_empty() {
         return (-EINVAL).into();
