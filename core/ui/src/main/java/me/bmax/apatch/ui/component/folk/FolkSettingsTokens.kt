@@ -9,7 +9,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import me.bmax.apatch.ui.theme.tokens.FolkShape
 import me.bmax.apatch.ui.theme.tokens.FolkTheme
-import me.bmax.apatch.ui.theme.tokens.FolkType
 import me.bmax.apatch.ui.theme.tokens.LocalFolkWallpaperTokens
 
 /**
@@ -71,19 +70,10 @@ object FolkSettingsDimens {
     /** Trailing inset of a preference row. Matches the leading inset so the trailing control lines up with the row's edge. */
     val ItemEndPadding = 16.dp
 
-    /**
-     * Vertical padding of a row.
-     *
-     * Constant, not content-dependent: a single-line row is ~56dp
-     * (2x16 + one 20dp line, floored by the row's 56dp minimum) and a two-line
-     * row ~74dp (2x16 + 20 + 18),
-     * i.e. the height difference comes purely from the extra text line. Our
-     * previous 13/17 split made single-line rows too tight and two-line rows
-     * too tall, which is what read as "uneven / oddly large".
-     */
-    val ItemVerticalPadding = 16.dp
+    /** Vertical padding of a row. */
+    val ItemVerticalPadding = 12.dp
 
-    val ItemVerticalPaddingWithSummary = 16.dp
+    val ItemVerticalPaddingWithSummary = 12.dp
 
     /** Minimum touch height shared by every segmented settings row. */
     val ItemMinHeight = 56.dp
@@ -146,17 +136,11 @@ fun folkIconColor(enabled: Boolean = true): Color =
 @Composable
 fun folkSectionTitleStyle(): TextStyle = MaterialTheme.typography.titleSmall
 
-/**
- * Preference title: tighter line height and a slightly heavier weight than the
- * Material body style, which is what gives the row its "app" rather than
- * "system settings" feel. The family still comes from the active Typography so
- * user-selected custom fonts keep working.
- */
 @Composable
-fun folkPreferenceTitleStyle(): TextStyle = FolkType.Title
+fun folkPreferenceTitleStyle(): TextStyle = MaterialTheme.typography.bodyLarge
 
 @Composable
-fun folkPreferenceSummaryStyle(): TextStyle = FolkType.Summary
+fun folkPreferenceSummaryStyle(): TextStyle = MaterialTheme.typography.bodyMedium
 
 @Composable
 fun folkPreferenceValueStyle(): TextStyle = MaterialTheme.typography.bodyMedium.copy(
