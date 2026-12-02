@@ -1391,4 +1391,11 @@ KernelPatch 需要修補 boot 映像檔。
     <string name="sort_desc">降冪</string>
     <string name="guide_about_entry_title">重新檢視新手引導</string>
     <string name="guide_about_entry_summary">重新播放首次啟動介紹</string>
+
+    <string name="mode_select_page_ota_url">從 OTA 連結提取並修補</string>
+    <string name="mode_select_page_ota_url_summary">從 OTA 壓縮檔下載 boot 映像並直接修補</string>
+    <string name="patch_ota_dialog_title">從 OTA 連結提取並修補</string>
+    <string name="patch_ota_url_label">OTA 連結</string>
+    <string name="patch_ota_url_hint">https://.../ota.zip</string>
+    <string name="patch_ota_url_invalid">請輸入有效的 http:// 或 https:// 連結</string>
 </resources>

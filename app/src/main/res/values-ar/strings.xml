@@ -1369,4 +1369,10 @@
     <string name="sort_desc">تنازلي</string>
     <string name="guide_about_entry_title">إظهار دليل الترحيب مرة أخرى</string>
     <string name="guide_about_entry_summary">إعادة تشغيل مقدمة الإطلاق الأولى</string>
+    <string name="mode_select_page_ota_url">استخراج وتصحيح من رابط OTA</string>
+    <string name="mode_select_page_ota_url_summary">نزّل صورة boot من ملف OTA مضغوط وصحّحها مباشرةً</string>
+    <string name="patch_ota_dialog_title">استخراج وتصحيح من رابط OTA</string>
+    <string name="patch_ota_url_label">رابط OTA</string>
+    <string name="patch_ota_url_hint">https://.../ota.zip</string>
+    <string name="patch_ota_url_invalid">أدخل رابطًا صالحًا يبدأ بـ http:// أو https://</string>
 </resources>

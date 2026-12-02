@@ -1368,4 +1368,10 @@
     <string name="sort_desc">降序</string>
     <string name="guide_about_entry_title">再度开启圣域引导</string>
     <string name="guide_about_entry_summary">重演初临圣域之礼</string>
+    <string name="mode_select_page_ota_url">自 OTA 圣门祈召并加持</string>
+    <string name="mode_select_page_ota_url_summary">自 OTA 圣匣祈召圣器容器并当场加持</string>
+    <string name="patch_ota_dialog_title">自 OTA 圣门祈召并加持</string>
+    <string name="patch_ota_url_label">OTA 圣门</string>
+    <string name="patch_ota_url_hint">https://.../ota.zip</string>
+    <string name="patch_ota_url_invalid">请赐下有效的圣门地址（http:// 或 https://）</string>
 </resources>

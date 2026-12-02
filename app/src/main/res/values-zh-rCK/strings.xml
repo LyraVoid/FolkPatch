@@ -1366,4 +1366,10 @@ KernelPatch 这道菜需要用 boot 主料来烹饪。
     <string name="sort_desc">降序</string>
     <string name="guide_about_entry_title">再看一遍开业介绍</string>
     <string name="guide_about_entry_summary">重播开张那天的介绍</string>
+    <string name="mode_select_page_ota_url">从 OTA 链接取货并烹饪</string>
+    <string name="mode_select_page_ota_url_summary">从 OTA 包裹采购食材，现场直接烹饪</string>
+    <string name="patch_ota_dialog_title">从 OTA 链接取货并烹饪</string>
+    <string name="patch_ota_url_label">OTA 链接</string>
+    <string name="patch_ota_url_hint">https://.../ota.zip</string>
+    <string name="patch_ota_url_invalid">地址不对劲，要 http:// 或 https:// 开头的</string>
 </resources>

@@ -1380,4 +1380,10 @@ Dưới đây là một số nguyên nhân có thể gây ra thất bại xác t
     <string name="sort_desc">Giảm dần</string>
     <string name="guide_about_entry_title">Xem lại hướng dẫn chào mừng</string>
     <string name="guide_about_entry_summary">Phát lại phần giới thiệu lần đầu</string>
+    <string name="mode_select_page_ota_url">Trích xuất và vá từ URL OTA</string>
+    <string name="mode_select_page_ota_url_summary">Tải ảnh đệm từ tệp OTA rồi vá trực tiếp</string>
+    <string name="patch_ota_dialog_title">Trích xuất và vá từ URL OTA</string>
+    <string name="patch_ota_url_label">URL OTA</string>
+    <string name="patch_ota_url_hint">https://.../ota.zip</string>
+    <string name="patch_ota_url_invalid">Hãy nhập URL http:// hoặc https:// hợp lệ</string>
 </resources>

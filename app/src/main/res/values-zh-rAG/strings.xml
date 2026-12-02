@@ -1437,4 +1437,10 @@ KernelPatch 需要修补 boot 镜像才能工作喵。
     <string name="sort_desc">降序喵</string>
     <string name="guide_about_entry_title">再看一次欢迎人家喵</string>
     <string name="guide_about_entry_summary">重播第一次开场的介绍喵</string>
+    <string name="mode_select_page_ota_url">从 OTA 链接提取修补喵！</string>
+    <string name="mode_select_page_ota_url_summary">从 OTA 压缩包下载镜像然后直接修补喵！</string>
+    <string name="patch_ota_dialog_title">从 OTA 链接提取修补喵！</string>
+    <string name="patch_ota_url_label">OTA 链接喵</string>
+    <string name="patch_ota_url_hint">https://.../ota.zip</string>
+    <string name="patch_ota_url_invalid">要输入 http:// 或 https:// 开头的有效链接喵！</string>
 </resources>

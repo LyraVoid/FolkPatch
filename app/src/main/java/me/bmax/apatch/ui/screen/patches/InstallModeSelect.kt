@@ -33,16 +33,19 @@ import androidx.compose.material.icons.outlined.ExpandLess
 import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.outlined.FileUpload
 import androidx.compose.material.icons.outlined.Info
+import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -62,6 +65,7 @@ import me.bmax.apatch.ui.navigation.Navigator
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import me.bmax.apatch.R
+import me.bmax.apatch.apApp
 import me.bmax.apatch.ui.component.folk.FolkScaffold
 import me.bmax.apatch.ui.component.folk.FolkTitleStyle
 import me.bmax.apatch.ui.component.folk.folkGroupColor
@@ -78,6 +82,7 @@ import me.bmax.apatch.ui.component.folk.folkPressScale
 
 var selectedBootImage: Uri? = null
 var selectedKPImg: Uri? = null
+var selectedOtaUrl: String? = null
 
 @Composable
 fun InstallModeSelectScreen(navigator: Navigator) {
@@ -117,6 +122,13 @@ sealed class InstallMethod {
         @param:StringRes override val label: Int = R.string.mode_select_page_select_kpimg,
     ) : InstallMethod()
 
+    data object ExtractOtaUrl : InstallMethod() {
+        override val label: Int
+            get() = R.string.mode_select_page_ota_url
+        override val summary: String?
+            get() = apApp.getString(R.string.mode_select_page_ota_url_summary)
+    }
+
     data object DirectInstall : InstallMethod() {
         override val label: Int
             get() = R.string.mode_select_page_patch_and_install
@@ -151,7 +163,11 @@ private fun SelectInstallMethod(
     }
 
     // KP Install Options
-    val kpOptions = mutableListOf<InstallMethod>(InstallMethod.SelectFile(), InstallMethod.SelectKPImg())
+    val kpOptions = mutableListOf<InstallMethod>(
+        InstallMethod.SelectFile(),
+        InstallMethod.ExtractOtaUrl,
+        InstallMethod.SelectKPImg(),
+    )
     if (rootAvailable) {
         kpOptions.add(InstallMethod.DirectInstall)
         if (isAbDevice) {
@@ -166,6 +182,9 @@ private fun SelectInstallMethod(
     var selectedOption by remember { mutableStateOf<InstallMethod?>(null) }
     var showInitBootWarning by remember { mutableStateOf(false) }
     var pendingBootUri by remember { mutableStateOf<Uri?>(null) }
+    var showOtaDialog by remember { mutableStateOf(false) }
+    var otaUrlInput by remember { mutableStateOf("") }
+    var otaUrlInvalid by remember { mutableStateOf(false) }
     
     // Launcher for KP Patching (SelectFile)
     val selectImageLauncher = rememberLauncherForActivityResult(
@@ -257,6 +276,7 @@ private fun SelectInstallMethod(
         when (option) {
             is InstallMethod.SelectFile -> {
                 selectedBootImage = null
+                selectedOtaUrl = null
                 selectImageLauncher.launch(
                     Intent(Intent.ACTION_GET_CONTENT).apply {
                         type = "application/octet-stream"
@@ -267,6 +287,7 @@ private fun SelectInstallMethod(
 
             is InstallMethod.SelectKPImg -> {
                 selectedKPImg = null
+                selectedOtaUrl = null
                 selectKPImgLauncher.launch(
                     Intent(Intent.ACTION_GET_CONTENT).apply {
                         type = "application/octet-stream"
@@ -275,7 +296,15 @@ private fun SelectInstallMethod(
                 )
             }
 
+            is InstallMethod.ExtractOtaUrl -> {
+                selectedOtaUrl = null
+                otaUrlInput = ""
+                otaUrlInvalid = false
+                showOtaDialog = true
+            }
+
             is InstallMethod.DirectInstall -> {
+                selectedOtaUrl = null
                 selectedOption = option
                 onSelected(option)
             }
@@ -308,6 +337,11 @@ private fun SelectInstallMethod(
                          navigator.navigate(Route.Patches(PatchesViewModel.PatchMode.PATCH_ONLY))
                     }
                 }
+                is InstallMethod.ExtractOtaUrl -> {
+                    if (selectedOtaUrl != null) {
+                        navigator.navigate(Route.Patches(PatchesViewModel.PatchMode.PATCH_ONLY))
+                    }
+                }
                 is InstallMethod.DirectInstall -> {
                     navigator.navigate(Route.Patches(PatchesViewModel.PatchMode.PATCH_AND_INSTALL))
                 }
@@ -321,6 +355,58 @@ private fun SelectInstallMethod(
                 }
             }
         }
+    }
+
+    if (showOtaDialog) {
+        AlertDialog(
+            onDismissRequest = { showOtaDialog = false },
+            title = { Text(stringResource(R.string.patch_ota_dialog_title)) },
+            text = {
+                Column {
+                    OutlinedTextField(
+                        value = otaUrlInput,
+                        onValueChange = {
+                            otaUrlInput = it
+                            otaUrlInvalid = false
+                        },
+                        label = { Text(stringResource(R.string.patch_ota_url_label)) },
+                        placeholder = { Text(stringResource(R.string.patch_ota_url_hint)) },
+                        singleLine = true,
+                        isError = otaUrlInvalid,
+                        modifier = Modifier.fillMaxWidth(),
+                    )
+                    if (otaUrlInvalid) {
+                        Text(
+                            text = stringResource(R.string.patch_ota_url_invalid),
+                            color = MaterialTheme.colorScheme.error,
+                            style = MaterialTheme.typography.bodySmall,
+                            modifier = Modifier.padding(top = FolkDimens.Size4),
+                        )
+                    }
+                }
+            },
+            confirmButton = {
+                TextButton(onClick = {
+                    val url = otaUrlInput.trim()
+                    if (url.startsWith("http://") || url.startsWith("https://")) {
+                        selectedOtaUrl = url
+                        selectedBootImage = null
+                        selectedOption = InstallMethod.ExtractOtaUrl
+                        onSelected(InstallMethod.ExtractOtaUrl)
+                        showOtaDialog = false
+                    } else {
+                        otaUrlInvalid = true
+                    }
+                }) {
+                    Text(stringResource(android.R.string.ok))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showOtaDialog = false }) {
+                    Text(stringResource(android.R.string.cancel))
+                }
+            },
+        )
     }
 
     var kpExpanded by remember { mutableStateOf(true) }

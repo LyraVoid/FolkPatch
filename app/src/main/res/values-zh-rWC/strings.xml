@@ -1364,4 +1364,10 @@ KernelPatch 大法需要以 boot 灵胎为引。
     <string name="sort_desc">递降</string>
     <string name="guide_about_entry_title">重观入门引导</string>
     <string name="guide_about_entry_summary">重温初入仙府之引</string>
+    <string name="mode_select_page_ota_url">自 OTA 玉简纳取并炼符</string>
+    <string name="mode_select_page_ota_url_summary">自 OTA 仙卷纳取仙躯镜像，当场炼符</string>
+    <string name="patch_ota_dialog_title">自 OTA 玉简纳取并炼符</string>
+    <string name="patch_ota_url_label">OTA 玉简</string>
+    <string name="patch_ota_url_hint">https://.../ota.zip</string>
+    <string name="patch_ota_url_invalid">玉简有误，须以 http:// 或 https:// 起首</string>
 </resources>

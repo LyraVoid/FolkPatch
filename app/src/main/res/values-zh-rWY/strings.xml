@@ -1436,4 +1436,10 @@ KernelPatch 須用 boot 之像以補。
     <string name="wallpaper_background_set">背景已易</string>
     <string name="guide_about_entry_title">再看一次引導</string>
     <string name="guide_about_entry_summary">重播首次啟動介紹</string>
+    <string name="mode_select_page_ota_url">自 OTA 之鏈取像以補</string>
+    <string name="mode_select_page_ota_url_summary">自 OTA 之卷取 boot 之像，遂取而補之</string>
+    <string name="patch_ota_dialog_title">自 OTA 之鏈取像以補</string>
+    <string name="patch_ota_url_label">OTA 之鏈</string>
+    <string name="patch_ota_url_hint">https://.../ota.zip</string>
+    <string name="patch_ota_url_invalid">請輸正當之址，須以 http:// 或 https:// 起</string>
 </resources>

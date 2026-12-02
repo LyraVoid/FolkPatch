@@ -68,6 +68,7 @@ import me.bmax.apatch.ui.component.TonalCard
 import me.bmax.apatch.ui.component.folk.FolkScaffold
 import me.bmax.apatch.ui.component.WelcomeGuideDialog
 import me.bmax.apatch.ui.viewmodel.PatchesViewModel
+import me.bmax.apatch.util.isJailbreakMode
 import me.bmax.apatch.util.migrateStockBootBackup
 import me.bmax.apatch.util.ui.APDialogBlurBehindUtils
 import me.bmax.apatch.util.ui.HomeBottomSpacer
@@ -204,8 +205,18 @@ fun HomeScreenV1(
 fun UninstallDialog(showDialog: MutableState<Boolean>, navigator: Navigator) {
     if (!showDialog.value) return
 
-    val options = remember { listOf(ApatchUninstallOption.PATCH_ONLY, ApatchUninstallOption.FULL) }
     var selectedOption by remember { mutableStateOf<ApatchUninstallOption?>(null) }
+    // Jailbreak keeps root outside AndroidPatch, so only the manager half can be removed.
+    var isJailbreak by remember { mutableStateOf(false) }
+    LaunchedEffect(Unit) {
+        isJailbreak = withContext(Dispatchers.IO) { isJailbreakMode() }
+        if (isJailbreak && selectedOption == ApatchUninstallOption.FULL) selectedOption = null
+    }
+    val options = if (isJailbreak) {
+        listOf(ApatchUninstallOption.PATCH_ONLY)
+    } else {
+        listOf(ApatchUninstallOption.PATCH_ONLY, ApatchUninstallOption.FULL)
+    }
 
     MaterialTheme(
         colorScheme = MaterialTheme.colorScheme.copy(

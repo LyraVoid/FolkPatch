@@ -1361,4 +1361,10 @@ Berikut adalah beberapa kemungkinan penyebab kegagalan autentikasi—silakan cek
     <string name="sort_desc">Menurun</string>
     <string name="guide_about_entry_title">Tampilkan lagi panduan selamat datang</string>
     <string name="guide_about_entry_summary">Putar ulang perkenalan saat pertama dibuka</string>
+    <string name="mode_select_page_ota_url">Ekstrak dan patch dari URL OTA</string>
+    <string name="mode_select_page_ota_url_summary">Unduh boot image dari zip OTA lalu patch langsung</string>
+    <string name="patch_ota_dialog_title">Ekstrak dan patch dari URL OTA</string>
+    <string name="patch_ota_url_label">URL OTA</string>
+    <string name="patch_ota_url_hint">https://.../ota.zip</string>
+    <string name="patch_ota_url_invalid">Masukkan URL http:// atau https:// yang valid</string>
 </resources>

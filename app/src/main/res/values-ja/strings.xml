@@ -1305,4 +1305,10 @@ KernelPatch は boot イメージをパッチする必要があります。
     <string name="sort_desc">降順</string>
     <string name="guide_about_entry_title">ようこそガイドをもう一度見る</string>
     <string name="guide_about_entry_summary">初回起動時の紹介を再生する</string>
+    <string name="mode_select_page_ota_url">OTA URL から抽出してパッチ</string>
+    <string name="mode_select_page_ota_url_summary">OTA zip から boot イメージを取り出して直接パッチします</string>
+    <string name="patch_ota_dialog_title">OTA URL から抽出してパッチ</string>
+    <string name="patch_ota_url_label">OTA URL</string>
+    <string name="patch_ota_url_hint">https://.../ota.zip</string>
+    <string name="patch_ota_url_invalid">有効な http:// または https:// の URL を入力してください</string>
 </resources>

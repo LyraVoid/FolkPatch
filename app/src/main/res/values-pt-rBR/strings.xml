@@ -1382,4 +1382,10 @@ Aqui estão algumas possíveis razões para a falha de autenticação—verifiqu
     <string name="sort_desc">Decrescente</string>
     <string name="guide_about_entry_title">Mostrar novamente o guia de boas-vindas</string>
     <string name="guide_about_entry_summary">Reproduzir a introdução da primeira inicialização</string>
+    <string name="mode_select_page_ota_url">Extrair e aplicar patch a partir de uma URL OTA</string>
+    <string name="mode_select_page_ota_url_summary">Baixe a imagem de boot de um zip OTA e aplique o patch diretamente</string>
+    <string name="patch_ota_dialog_title">Extrair e aplicar patch da URL OTA</string>
+    <string name="patch_ota_url_label">URL OTA</string>
+    <string name="patch_ota_url_hint">https://.../ota.zip</string>
+    <string name="patch_ota_url_invalid">Insira uma URL http:// ou https:// válida</string>
 </resources>

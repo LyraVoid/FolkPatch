@@ -1381,4 +1381,10 @@ KernelPatch требует образ boot для патча.
     <string name="sort_desc">По убыванию</string>
     <string name="guide_about_entry_title">Показать приветственное руководство снова</string>
     <string name="guide_about_entry_summary">Повторить знакомство при первом запуске</string>
+    <string name="mode_select_page_ota_url">Извлечь и пропатчить из OTA-ссылки</string>
+    <string name="mode_select_page_ota_url_summary">Скачать образ boot из OTA-архива и пропатчить его напрямую</string>
+    <string name="patch_ota_dialog_title">Извлечь и пропатчить из OTA-ссылки</string>
+    <string name="patch_ota_url_label">OTA-ссылка</string>
+    <string name="patch_ota_url_hint">https://.../ota.zip</string>
+    <string name="patch_ota_url_invalid">Введите корректный адрес http:// или https://</string>
 </resources>

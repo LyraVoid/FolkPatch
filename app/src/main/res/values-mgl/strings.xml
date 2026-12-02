@@ -1367,4 +1367,10 @@ KernelPatch 魔法阵需要 boot 核心来施展。
     <string name="sort_desc">降序</string>
     <string name="guide_about_entry_title">再看一次入门引导</string>
     <string name="guide_about_entry_summary">重播第一次开场的介绍</string>
+    <string name="mode_select_page_ota_url">自 OTA 星门附魔</string>
+    <string name="mode_select_page_ota_url_summary">从 OTA 星门召唤魔法容器并当场附魔</string>
+    <string name="patch_ota_dialog_title">自 OTA 星门附魔</string>
+    <string name="patch_ota_url_label">OTA 星门</string>
+    <string name="patch_ota_url_hint">https://.../ota.zip</string>
+    <string name="patch_ota_url_invalid">请输入有效的魔法星门地址（http:// 或 https://）</string>
 </resources>

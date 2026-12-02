@@ -1384,4 +1384,10 @@ Aquí hay algunas posibles razones para el fallo de autenticación—por favor v
     <string name="sort_desc">Descendente</string>
     <string name="guide_about_entry_title">Mostrar de nuevo la guía de bienvenida</string>
     <string name="guide_about_entry_summary">Reproducir la introducción del primer inicio</string>
+    <string name="mode_select_page_ota_url">Extraer y parchear desde una URL OTA</string>
+    <string name="mode_select_page_ota_url_summary">Descarga la imagen boot desde un zip OTA y la parchea directamente</string>
+    <string name="patch_ota_dialog_title">Extraer y parchear desde URL OTA</string>
+    <string name="patch_ota_url_label">URL OTA</string>
+    <string name="patch_ota_url_hint">https://.../ota.zip</string>
+    <string name="patch_ota_url_invalid">Introduce una URL válida http:// o https://</string>
 </resources>

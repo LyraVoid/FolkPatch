@@ -1462,4 +1462,11 @@ Here are some possible reasons for authentication failure—please check which o
     <string name="module_sort_kind_action" translatable="false">Action</string>
     <string name="guide_about_entry_title">Show welcome guide again</string>
     <string name="guide_about_entry_summary">Replay the first-launch introduction</string>
+
+    <string name="mode_select_page_ota_url">Extract and patch from an OTA URL</string>
+    <string name="mode_select_page_ota_url_summary">Download the boot image from an OTA zip and patch it directly</string>
+    <string name="patch_ota_dialog_title">Extract and patch from OTA URL</string>
+    <string name="patch_ota_url_label">OTA URL</string>
+    <string name="patch_ota_url_hint">https://.../ota.zip</string>
+    <string name="patch_ota_url_invalid">Enter a valid http:// or https:// URL</string>
 </resources>

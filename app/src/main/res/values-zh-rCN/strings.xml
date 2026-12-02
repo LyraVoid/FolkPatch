@@ -1402,4 +1402,11 @@ KernelPatch 需要修补 boot 镜像。
     <string name="sort_desc">降序</string>
     <string name="guide_about_entry_title">重新查看新手引导</string>
     <string name="guide_about_entry_summary">重新播放首次启动介绍</string>
+
+    <string name="mode_select_page_ota_url">从 OTA 链接提取并修补</string>
+    <string name="mode_select_page_ota_url_summary">从 OTA 压缩包中下载 boot 镜像并直接修补</string>
+    <string name="patch_ota_dialog_title">从 OTA 链接提取并修补</string>
+    <string name="patch_ota_url_label">OTA 链接</string>
+    <string name="patch_ota_url_hint">https://.../ota.zip</string>
+    <string name="patch_ota_url_invalid">请输入有效的 http:// 或 https:// 链接</string>
 </resources>

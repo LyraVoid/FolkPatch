@@ -1365,4 +1365,10 @@ KernelPatch 附魔需要 boot 方块作为材料。
     <string name="sort_desc">降序</string>
     <string name="guide_about_entry_title">再看一次新手指引</string>
     <string name="guide_about_entry_summary">重放首次进入服务器的介绍</string>
+    <string name="mode_select_page_ota_url">从 OTA 链接搬运并锻造</string>
+    <string name="mode_select_page_ota_url_summary">从 OTA 压缩包里搬运基岩镜像并直接锻造</string>
+    <string name="patch_ota_dialog_title">从 OTA 链接搬运并锻造</string>
+    <string name="patch_ota_url_label">OTA 链接</string>
+    <string name="patch_ota_url_hint">https://.../ota.zip</string>
+    <string name="patch_ota_url_invalid">请输入有效地址（http:// 或 https://）</string>
 </resources>

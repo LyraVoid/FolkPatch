@@ -1379,4 +1379,10 @@ Bol şans! Ayrıca, aşağıdaki belge butonuna tıklamak kesinlikle doğru!</st
     <string name="wallpaper_background_set">Arka plan güncellendi</string>
     <string name="guide_about_entry_title">Karşılama kılavuzunu yeniden göster</string>
     <string name="guide_about_entry_summary">İlk açılış tanıtımını yeniden oynat</string>
+    <string name="mode_select_page_ota_url">OTA bağlantısından çıkar ve yamala</string>
+    <string name="mode_select_page_ota_url_summary">OTA zip dosyasından boot imajını indirip doğrudan yamalar</string>
+    <string name="patch_ota_dialog_title">OTA bağlantısından çıkar ve yamala</string>
+    <string name="patch_ota_url_label">OTA bağlantısı</string>
+    <string name="patch_ota_url_hint">https://.../ota.zip</string>
+    <string name="patch_ota_url_invalid">Geçerli bir http:// veya https:// bağlantısı girin</string>
 </resources>

@@ -36,7 +36,8 @@
             android:exported="true"
             android:icon="@mipmap/ic_launcher_anime"
             android:launchMode="singleTop"
-            android:theme="@style/Theme.Splash" />
+            android:theme="@style/Theme.Splash"
+            android:windowSoftInputMode="adjustResize" />
 
         <activity
             android:name=".ui.ThemePreviewActivity"

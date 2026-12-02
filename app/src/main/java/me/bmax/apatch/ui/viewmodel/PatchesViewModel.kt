@@ -51,6 +51,7 @@ import me.bmax.apatch.util.getFileNameFromUri
 import me.bmax.apatch.util.ModuleBackupUtils
 import me.bmax.apatch.util.SafeUriResolver
 import me.bmax.apatch.ui.screen.patches.selectedKPImg
+import me.bmax.apatch.ui.screen.patches.selectedOtaUrl
 import me.bmax.apatch.ui.screen.patches.selectedBootImage
 
 private const val TAG = "PatchViewModel"
@@ -341,6 +342,9 @@ class PatchesViewModel : ViewModel() {
             if (entryMode != PatchMode.UNPATCH) {
                 parseKpimg()
             }
+            if (entryMode == PatchMode.PATCH_ONLY && selectedOtaUrl != null && kimgInfo.banner.isEmpty()) {
+                extractBootFromOta(selectedOtaUrl!!)
+            }
             if (entryMode == PatchMode.PATCH_AND_INSTALL || entryMode == PatchMode.UNPATCH || entryMode == PatchMode.INSTALL_TO_NEXT_SLOT) {
                 extractAndParseBootimg(entryMode)
             }
@@ -352,6 +356,59 @@ class PatchesViewModel : ViewModel() {
             return false
         } finally {
             running = false
+        }
+    }
+
+    // kptools dump-ota pulls the boot partition straight out of a remote OTA zip.
+    private fun extractBootFromOta(url: String) {
+        patching = true
+        patchLog = ""
+        try {
+            val out = srcBoot.path
+            val cmd = listOf(
+                File(patchDir, "kptools").absolutePath, "dump-ota",
+                "-p", "boot", "-o", out, "-t", "15", "--", url,
+            )
+            // dump-ota redraws its progress line with CR; republishing every line would
+            // recompose the log panel faster than it can scroll, so throttle to 200 ms.
+            val log = StringBuilder("Extracting boot image from OTA URL...\n")
+            var lastFlush = 0L
+            fun publish(line: String) {
+                log.append(line).append('\n')
+                val now = System.currentTimeMillis()
+                if (now - lastFlush >= 200L) {
+                    lastFlush = now
+                    patchLog = log.toString()
+                }
+            }
+            Log.i(TAG, "dump-ota: $url")
+            val process = ProcessBuilder(cmd)
+                .directory(File(patchDir.path))
+                .redirectErrorStream(true)
+                .start()
+            try {
+                BufferedReader(InputStreamReader(process.inputStream)).use { reader ->
+                    var line: String?
+                    while (reader.readLine().also { line = it } != null) {
+                        publish(line!!)
+                    }
+                }
+                val exitCode = process.waitFor()
+                if (exitCode == 0 && srcBoot.exists() && srcBoot.length() > 0) {
+                    selectedOtaUrl = null
+                    parseBootimg(out)
+                } else {
+                    error = "OTA extraction failed (exit code $exitCode)\n"
+                }
+            } finally {
+                if (process.isAlive) process.destroy()
+                patchLog = log.toString()
+            }
+        } catch (e: Exception) {
+            Log.e(TAG, "OTA extraction failed", e)
+            error = "OTA extraction failed: ${e.message}\n"
+        } finally {
+            patching = false
         }
     }
 

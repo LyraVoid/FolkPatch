@@ -1306,4 +1306,10 @@ Kontynuować mimo to?</string>
     <string name="sort_desc">Malejąco</string>
     <string name="guide_about_entry_title">Pokaż ponownie przewodnik powitalny</string>
     <string name="guide_about_entry_summary">Odtwórz ponownie wprowadzenie z pierwszego uruchomienia</string>
+    <string name="mode_select_page_ota_url">Wyodrębnij i załataj z adresu OTA</string>
+    <string name="mode_select_page_ota_url_summary">Pobierz obraz boot z pliku OTA i załataj go bezpośrednio</string>
+    <string name="patch_ota_dialog_title">Wyodrębnij i załataj z adresu OTA</string>
+    <string name="patch_ota_url_label">Adres OTA</string>
+    <string name="patch_ota_url_hint">https://.../ota.zip</string>
+    <string name="patch_ota_url_invalid">Podaj prawidłowy adres http:// lub https://</string>
 </resources>

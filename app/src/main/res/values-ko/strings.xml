@@ -1396,4 +1396,10 @@ KernelPatch는 boot 이미지를 패치해야 합니다.
     <string name="sort_desc">내림차순</string>
     <string name="guide_about_entry_title">시작 가이드 다시 보기</string>
     <string name="guide_about_entry_summary">첫 실행 소개를 다시 재생</string>
+    <string name="mode_select_page_ota_url">OTA URL에서 추출 후 패치</string>
+    <string name="mode_select_page_ota_url_summary">OTA zip에서 Boot 이미지를 받아 바로 패치합니다</string>
+    <string name="patch_ota_dialog_title">OTA URL에서 추출 후 패치</string>
+    <string name="patch_ota_url_label">OTA URL</string>
+    <string name="patch_ota_url_hint">https://.../ota.zip</string>
+    <string name="patch_ota_url_invalid">올바른 http:// 또는 https:// URL을 입력하세요</string>
 </resources>
