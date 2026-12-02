@@ -335,7 +335,7 @@ val selectedIndex = visibleDestinations.indexOfFirst { it.direction == navigator
         NavigationRail(
             modifier = Modifier.fillMaxHeight(),
             containerColor = if (wallpaper != null) Color.Transparent
-            else FolkTheme.palette.groupedSurface
+            else MaterialTheme.colorScheme.surfaceContainer
         ) {
         Spacer(Modifier.weight(1f))
 

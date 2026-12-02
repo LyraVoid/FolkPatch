@@ -5,7 +5,6 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.spring
 import androidx.compose.animation.core.tween
-import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.WindowInsets
@@ -30,7 +29,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.unit.dp
@@ -177,8 +175,9 @@ fun BottomBar(
     val containerColor = when {
         wallpaper != null && isFloating -> wallpaper.raised.fill
         wallpaper != null -> Color.Transparent
-        isFloating -> floatingBarContainerColor()
-        else -> FolkTheme.palette.groupedSurface
+        // MD3 surface roles separate the chrome from the page; no lifted-card tint.
+        isFloating -> MaterialTheme.colorScheme.surfaceContainerHigh
+        else -> MaterialTheme.colorScheme.surfaceContainer
     }
 
     if (isFloating) {
@@ -204,7 +203,6 @@ fun BottomBar(
                     .padding(horizontal = horizontalScreenPadding, vertical = 16.dp),
                 contentAlignment = Alignment.Center
             ) {
-                val isCustomBg = wallpaper != null
                 if (isGlassEnabled) {
                     val barShape = if (isDrawer) {
                         CircleShape
@@ -257,12 +255,8 @@ fun BottomBar(
                         },
                         color = containerColor,
                         tonalElevation = 0.dp,
-                        shadowElevation = if (isCustomBg) 0.dp else 8.dp,
-                        border = if (isCustomBg) {
-                            null
-                        } else {
-                            BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
-                        },
+                        shadowElevation = 0.dp,
+                        border = null,
                     ) {
                         BottomBarContent(
                             isDrawer = isDrawer,
@@ -305,11 +299,3 @@ fun BottomBar(
     }
 }
 
-@Composable
-private fun floatingBarContainerColor(): Color =
-    resolveFloatingBarContainerColor(MaterialTheme.colorScheme.surfaceContainer)
-
-internal fun resolveFloatingBarContainerColor(canvas: Color): Color {
-    val step = if (canvas.luminance() < 0.5f) 0.16f else 0.62f
-    return lerp(canvas, Color.White, step)
-}
