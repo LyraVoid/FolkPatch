@@ -16,7 +16,9 @@ class SettingsSearchTest {
         assertEquals(SettingCategory.BEHAVIOR, categories["appearance_nav_scheme"])
         assertEquals(SettingCategory.BEHAVIOR, categories["appearance_banner"])
         assertEquals(SettingCategory.BEHAVIOR, categories["module_more_info"])
-        assertEquals(SettingCategory.AUTHENTICATION, categories["security_biometric_login"])
+        assertEquals(SettingCategory.AUTHENTICATION, categories["security_default_method"])
+        assertEquals(SettingCategory.AUTHENTICATION, categories["security_pin"])
+        assertEquals(SettingCategory.AUTHENTICATION, categories["security_pattern"])
         assertEquals(SettingCategory.SECURITY, categories["security_clear_superkey"])
         assertEquals(SettingCategory.HUB, categories["general_send_log"])
         assertEquals("theme", SettingsRegistry.appearanceSection("appearance_switch_icon"))
@@ -76,11 +78,10 @@ class SettingsSearchTest {
     fun backupAndAuthenticationSearchRespectParentOptions() {
         val ready = SettingsAvailability(State.KERNELPATCH_INSTALLED, State.ANDROIDPATCH_INSTALLED, true)
         val webDav = SettingEntry("backup_webdav", 0, category = SettingCategory.BACKUP)
-        val strong = SettingEntry("security_strong_biometric", 0, category = SettingCategory.SECURITY)
+        val pin = SettingEntry("security_pin", 0, category = SettingCategory.AUTHENTICATION)
         assertFalse(isSearchableSetting(webDav, ready))
         assertTrue(isSearchableSetting(webDav, ready, cloudBackup = true))
-        assertFalse(isSearchableSetting(strong, ready, canAuthenticate = true))
-        assertTrue(isSearchableSetting(strong, ready, canAuthenticate = true, biometricLogin = true))
+        assertTrue(isSearchableSetting(pin, ready))
     }
 
     @Test

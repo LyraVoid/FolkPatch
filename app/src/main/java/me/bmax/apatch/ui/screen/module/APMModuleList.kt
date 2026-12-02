@@ -98,7 +98,6 @@ fun ModuleList(
     foldSystemModule: Boolean,
     simpleListBottomBar: Boolean,
     splicedCardGroup: Boolean,
-    checkStrongBiometric: suspend () -> Boolean,
     modifier: Modifier = Modifier,
     scrollConnection: NestedScrollConnection? = null,
     state: LazyListState,
@@ -205,7 +204,6 @@ fun ModuleList(
     }
 
     suspend fun onModuleUninstall(module: APModuleViewModel.ModuleInfo) {
-        if (!checkStrongBiometric()) return
         val confirmResult = confirmDialog.awaitConfirm(
             moduleStr,
             content = moduleUninstallConfirm.format(module.name),
@@ -236,7 +234,6 @@ fun ModuleList(
     }
 
     suspend fun onModuleUndoUninstall(module: APModuleViewModel.ModuleInfo) {
-        if (!checkStrongBiometric()) return
 
         val success = loadingDialog.withLoading {
             withContext(Dispatchers.IO) {
@@ -272,7 +269,6 @@ fun ModuleList(
             },
             snackBarHost = snackBarHost,
             context = context,
-            checkStrongBiometric = checkStrongBiometric,
             loadingDialog = loadingDialog,
             failedEnable = failedEnable,
             failedDisable = failedDisable,

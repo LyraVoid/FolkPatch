@@ -100,15 +100,13 @@ internal fun ExternalNavigation(activity: MainActivity, navigator: Navigator) {
                     !ready -> showToast(activity, activity.getString(R.string.apm_not_installed))
                     names.all { it.endsWith(".zip", ignoreCase = true) } -> {
                         if (uris.size > 1) {
-                            if (!prefs.getBoolean("strong_biometric", false) || !prefs.getBoolean("biometric_login", false) || BiometricUtils.authenticate(activity)) {
-                                navigator.navigateToInstall(
-                                    uris = uris,
-                                    type = MODULE_TYPE.APM,
-                                    external = true,
-                                    finishOnBack = activity.coldFileEntry,
-                                )
-                            }
-                        } else if (!prefs.getBoolean("strong_biometric", false) || !prefs.getBoolean("biometric_login", false) || BiometricUtils.authenticate(activity)) {
+                            navigator.navigateToInstall(
+                                uris = uris,
+                                type = MODULE_TYPE.APM,
+                                external = true,
+                                finishOnBack = activity.coldFileEntry,
+                            )
+                        } else {
                             val uri = uris.single()
                             if (prefs.getBoolean("apm_install_confirm_enabled", true)) {
                                 confirmationUri = uri

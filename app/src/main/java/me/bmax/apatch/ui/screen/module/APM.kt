@@ -75,7 +75,6 @@ import me.bmax.apatch.ui.navigation.LocalIsFloatingNavMode
 import me.bmax.apatch.ui.navigation.fabNavBottomClearance
 import androidx.compose.ui.platform.LocalConfiguration
 
-import me.bmax.apatch.util.BiometricUtils
 import me.bmax.apatch.ui.theme.tokens.FolkShape
 import me.bmax.apatch.ui.LocalLayoutVariant
 import me.bmax.apatch.ui.LayoutVariant
@@ -125,19 +124,6 @@ fun APModuleScreen(navigator: Navigator) {
 
     val state by APApplication.apStateLiveData.observeAsState(APApplication.State.UNKNOWN_STATE)
     val scope = rememberCoroutineScope()
-
-    suspend fun checkStrongBiometric(): Boolean {
-        val prefs = APApplication.sharedPreferences
-        if (prefs.getBoolean("strong_biometric", false) && prefs.getBoolean("biometric_login", false)) {
-            val activity = context as? androidx.fragment.app.FragmentActivity
-            return if (activity != null) {
-                BiometricUtils.authenticate(activity)
-            } else {
-                true
-            }
-        }
-        return true
-    }
 
     if (state != APApplication.State.ANDROIDPATCH_INSTALLED && state != APApplication.State.ANDROIDPATCH_NEED_UPDATE) {
         Column(
@@ -228,7 +214,6 @@ fun APModuleScreen(navigator: Navigator) {
                     foldSystemModule = foldSystemModule,
                     simpleListBottomBar = simpleListBottomBar,
                     splicedCardGroup = splicedCardGroup,
-                    checkStrongBiometric = ::checkStrongBiometric,
                     modifier = Modifier
                         .fillMaxSize()
                         .padding(bottom = bottomPadding),
@@ -314,7 +299,7 @@ fun APModuleScreen(navigator: Navigator) {
                 FloatingActionButton(
                     onClick = {
                         scope.launch {
-                            if (checkStrongBiometric()) {
+                            run {
                                 val intent = Intent(Intent.ACTION_GET_CONTENT).apply {
                                     type = "application/zip"
                                     addCategory(Intent.CATEGORY_OPENABLE)
@@ -372,7 +357,6 @@ fun APModuleScreen(navigator: Navigator) {
                     foldSystemModule = foldSystemModule,
                     simpleListBottomBar = simpleListBottomBar,
                     splicedCardGroup = splicedCardGroup,
-                    checkStrongBiometric = ::checkStrongBiometric,
                     modifier = Modifier
                         .padding(innerPadding)
                         .fillMaxSize(),

@@ -307,7 +307,18 @@ fun Patches(mode: PatchesViewModel.PatchMode) {
                     if (mode == PatchesViewModel.PatchMode.UNPATCH) {
                         viewModel.doUnpatch()
                     } else {
-                        viewModel.doPatch(mode, needKey)
+                        scope.launch {
+                            val flashes = mode == PatchesViewModel.PatchMode.PATCH_AND_INSTALL ||
+                                mode == PatchesViewModel.PatchMode.INSTALL_TO_NEXT_SLOT
+                            val allowed = if (flashes) {
+                                me.bmax.apatch.ui.component.security.AppAuthGate.require(
+                                    me.bmax.apatch.data.security.SecurityTarget.MODULE_FLASH
+                                )
+                            } else {
+                                true
+                            }
+                            if (allowed) viewModel.doPatch(mode, needKey)
+                        }
                     }
                 }
             }

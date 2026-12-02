@@ -79,23 +79,17 @@ import me.bmax.apatch.util.ui.navBarLiquefiable
 import me.bmax.apatch.util.ui.rememberNavBarGlassLiquidState
 import me.bmax.apatch.util.ui.isRealTimeBlurAvailable
 import me.bmax.apatch.ui.navigation.useNavigationRail
+import me.bmax.apatch.ui.component.security.AppLockGate
+import me.bmax.apatch.ui.component.security.AuthenticationHost
+import me.bmax.apatch.ui.component.security.LocalAppAuthenticator
+import me.bmax.apatch.ui.component.security.rememberAuthenticationSession
+import me.bmax.apatch.ui.component.security.LocalAppUnlocked
 
 @Composable
 fun MainActivityContent(activity: MainActivity) {
 val navOriginState = rememberNavOriginState()
 val navigator = rememberNavigator(navOriginState)
-val locked by remember { activity.isLocked }
-if (locked) {
-    Box(
-        modifier = Modifier.fillMaxSize().background(FolkTheme.palette.groupedBackground),
-        contentAlignment = Alignment.Center
-    ) {
-        androidx.compose.material3.CircularProgressIndicator(
-            modifier = Modifier.size(48.dp),
-            color = MaterialTheme.colorScheme.primary
-        )
-    }
-} else {
+val authenticationSession = rememberAuthenticationSession(activity, me.bmax.apatch.apApp.securityRepository)
 val prefs = APApplication.sharedPreferences
 var layoutVariant by remember {
     mutableStateOf(LayoutVariant.fromValue(prefs.getString("layout_variant", LayoutVariant.M3E)))
@@ -172,10 +166,31 @@ CompositionLocalProvider(
     LocalLayoutVariant provides layoutVariant,
     LocalNavOriginState provides navOriginState,
     LocalSettingsAvailability provides rememberSettingsAvailability(),
+    LocalAppAuthenticator provides authenticationSession.authenticator,
 ) {
     APatchThemeWithBackground(
         backStack = navigator.backStack,
     ) {
+    val gate: @Composable (@Composable () -> Unit) -> Unit = if (activity.skipStartupAuthenticationForShare) {
+        { content -> content() }
+    } else {
+        { content -> AppLockGate(authenticationSession, onCancel = { activity.finish() }) { content() } }
+    }
+    androidx.compose.runtime.SideEffect {
+        me.bmax.apatch.ui.component.security.AppAuthGate.attach(authenticationSession.authenticator)
+    }
+    androidx.compose.runtime.DisposableEffect(Unit) {
+        onDispose { me.bmax.apatch.ui.component.security.AppAuthGate.attach(null) }
+    }
+    var startupSoundPlayed by remember { mutableStateOf(false) }
+    val appUnlocked = LocalAppUnlocked.current || activity.skipStartupAuthenticationForShare
+    LaunchedEffect(appUnlocked) {
+        if (appUnlocked && !startupSoundPlayed) {
+            startupSoundPlayed = true
+            me.bmax.apatch.util.SoundEffectManager.playStartup(activity)
+        }
+    }
+    gate {
     
     val showUpdateDialog = remember { mutableStateOf(false) }
     val context = LocalContext.current
@@ -429,6 +444,7 @@ CompositionLocalProvider(
         }
     }
     }
+    AuthenticationHost(authenticationSession)
+    }
 }
-        }
 }

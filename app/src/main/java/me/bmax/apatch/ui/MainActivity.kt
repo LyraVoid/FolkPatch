@@ -31,13 +31,9 @@ class MainActivity : AppCompatActivity() {
     private var isLoading = true
     internal val incomingIntents = mutableStateListOf<Intent>()
     private lateinit var permissionHandler: PermissionRequestHandler
-    internal val isLocked = mutableStateOf(true)
-    private var isAuthenticated = false
-    private var skipStartupAuthenticationForShare = false
+    internal var skipStartupAuthenticationForShare = false
     internal var coldFileEntry = false
         private set
-    private var biometricPromptShowing = false
-    private var startupSoundPlayed = false
     override fun dispatchTouchEvent(ev: android.view.MotionEvent?): Boolean {
         if (ev?.action == android.view.MotionEvent.ACTION_UP) {
             if (me.bmax.apatch.ui.theme.SoundEffectConfig.scope == me.bmax.apatch.ui.theme.SoundEffectConfig.SCOPE_GLOBAL) {
@@ -111,71 +107,6 @@ class MainActivity : AppCompatActivity() {
         permissionHandler = PermissionRequestHandler(this)
 
         setupUI()
-    }
-
-    override fun onResume() {
-        super.onResume()
-        showBiometricPromptIfNeeded()
-    }
-
-    private fun showBiometricPromptIfNeeded() {
-        if (isAuthenticated || biometricPromptShowing) return
-
-        val prefs = APApplication.sharedPreferences
-        val biometricLogin = prefs.getBoolean("biometric_login", false)
-        val biometricManager = androidx.biometric.BiometricManager.from(this)
-        val canAuthenticate = biometricManager.canAuthenticate(
-            androidx.biometric.BiometricManager.Authenticators.BIOMETRIC_STRONG or
-                    androidx.biometric.BiometricManager.Authenticators.DEVICE_CREDENTIAL
-        ) == androidx.biometric.BiometricManager.BIOMETRIC_SUCCESS
-
-        val isShareIntent = skipStartupAuthenticationForShare
-        if (biometricLogin && canAuthenticate && !isShareIntent) {
-            isLocked.value = true
-            biometricPromptShowing = true
-            val biometricPrompt = androidx.biometric.BiometricPrompt(
-                this,
-                androidx.core.content.ContextCompat.getMainExecutor(this),
-                object : androidx.biometric.BiometricPrompt.AuthenticationCallback() {
-                    override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
-                        super.onAuthenticationError(errorCode, errString)
-                        biometricPromptShowing = false
-                        if (errorCode == androidx.biometric.BiometricPrompt.ERROR_USER_CANCELED) {
-                            finishAndRemoveTask()
-                        } else {
-                            Handler(Looper.getMainLooper()).postDelayed({
-                                if (!isAuthenticated && !biometricPromptShowing) {
-                                    showBiometricPromptIfNeeded()
-                                }
-                            }, 300)
-                        }
-                    }
-
-                    override fun onAuthenticationSucceeded(result: androidx.biometric.BiometricPrompt.AuthenticationResult) {
-                        super.onAuthenticationSucceeded(result)
-                        isLocked.value = false
-                        isAuthenticated = true
-                        biometricPromptShowing = false
-                        if (!startupSoundPlayed) {
-                            startupSoundPlayed = true
-                            me.bmax.apatch.util.SoundEffectManager.playStartup(this@MainActivity)
-                        }
-                    }
-                })
-            val promptInfo = androidx.biometric.BiometricPrompt.PromptInfo.Builder()
-                .setTitle(getString(R.string.action_biometric))
-                .setSubtitle(getString(R.string.msg_biometric))
-                .setAllowedAuthenticators(androidx.biometric.BiometricManager.Authenticators.BIOMETRIC_STRONG or androidx.biometric.BiometricManager.Authenticators.DEVICE_CREDENTIAL)
-                .build()
-            biometricPrompt.authenticate(promptInfo)
-        } else if (!biometricLogin || !canAuthenticate || isShareIntent) {
-            isAuthenticated = true
-            isLocked.value = false
-            if (!startupSoundPlayed) {
-                startupSoundPlayed = true
-                me.bmax.apatch.util.SoundEffectManager.playStartup(this)
-            }
-        }
     }
 
     private fun setupUI() {

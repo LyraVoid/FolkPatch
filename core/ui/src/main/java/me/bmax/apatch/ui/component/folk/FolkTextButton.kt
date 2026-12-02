@@ -18,10 +18,6 @@ import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
 
-/**
- * A text button with the shared press feedback: scale instead of ripple plus a light haptic.
- * Dialogs and settings rows use it so a tap reads the same everywhere.
- */
 @Composable
 fun FolkTextButton(
     onClick: () -> Unit,

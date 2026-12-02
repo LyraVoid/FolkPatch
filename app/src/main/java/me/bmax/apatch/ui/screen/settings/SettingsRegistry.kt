@@ -130,8 +130,9 @@ object SettingsRegistry {
             add(SettingEntry("behavior_legacy_su_page", R.string.settings_use_legacy_su_page, R.string.settings_use_legacy_su_page_summary, SettingCategory.BEHAVIOR))
             add(SettingEntry("behavior_badge_count", R.string.enable_badge_count, R.string.enable_badge_count_summary, SettingCategory.BEHAVIOR))
 
-            add(SettingEntry("security_biometric_login", R.string.settings_biometric_login, R.string.settings_biometric_login_summary, SettingCategory.AUTHENTICATION))
-            add(SettingEntry("security_strong_biometric", R.string.settings_strong_biometric, R.string.settings_strong_biometric_summary, SettingCategory.AUTHENTICATION))
+            add(SettingEntry("security_default_method", R.string.security_default_method, R.string.security_default_method_summary, SettingCategory.AUTHENTICATION))
+            add(SettingEntry("security_pin", R.string.security_pin_set, R.string.security_pin_subtitle, SettingCategory.AUTHENTICATION))
+            add(SettingEntry("security_pattern", R.string.security_pattern_set, R.string.security_pattern_subtitle, SettingCategory.AUTHENTICATION))
             add(SettingEntry("security_clear_superkey", R.string.clear_super_key, category = SettingCategory.SECURITY))
             add(SettingEntry("security_no_store_superkey", R.string.settings_donot_store_superkey, R.string.settings_donot_store_superkey_summary, SettingCategory.SECURITY))
 

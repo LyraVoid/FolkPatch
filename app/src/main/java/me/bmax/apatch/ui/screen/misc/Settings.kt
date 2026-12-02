@@ -151,7 +151,7 @@ fun SettingScreen(navigator: Navigator) {
     val uriHandler = LocalUriHandler.current
     val scope = rememberCoroutineScope()
     val loadingDialog = rememberLoadingDialog()
-    val canAuthenticate = remember { BiometricUtils.isBiometricAvailable(context) }
+    val canAuthenticate = true
     var searchText by rememberSaveable { mutableStateOf("") }
     val resolvedEntries = remember(context.resources) {
         SettingsRegistry.resolveAll(context.resources)
@@ -272,7 +272,7 @@ fun SettingScreen(navigator: Navigator) {
                 )
             )
         }
-        if (canAuthenticate) {
+        run {
             add(
                 SecondaryEntry(
                     category = SettingCategory.AUTHENTICATION,
@@ -308,7 +308,6 @@ fun SettingScreen(navigator: Navigator) {
         )
     }
     val visibleCategories = secondaryEntries.mapTo(mutableSetOf(SettingCategory.HUB)) { it.category }
-    val biometricLogin by rememberBoolPref("biometric_login")
     val localBackup by rememberBoolPref("auto_backup_module")
     val appTitle by rememberStringPref("app_title", "folkpatch")
     val navMode by rememberStringPref("nav_mode", "floating")
@@ -319,7 +318,6 @@ fun SettingScreen(navigator: Navigator) {
             entry = result.entry,
             availability = availability,
             canAuthenticate = canAuthenticate,
-            biometricLogin = biometricLogin,
             localBackup = localBackup,
             cloudBackup = BackupConfig.isBackupEnabled,
             musicEnabled = MusicConfig.isMusicEnabled,

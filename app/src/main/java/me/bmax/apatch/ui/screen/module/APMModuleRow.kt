@@ -38,7 +38,6 @@ fun ModuleRow(
     onExpandToggle: () -> Unit,
     snackBarHost: SnackbarHostState,
     context: Context,
-    checkStrongBiometric: suspend () -> Boolean,
     loadingDialog: LoadingDialogHandle,
     failedEnable: String,
     failedDisable: String,
@@ -66,14 +65,23 @@ fun ModuleRow(
         expanded = expanded,
         onExpandToggle = onExpandToggle,
         onUninstall = {
-            scope.launch { onModuleUninstall(module) }
+            scope.launch {
+                if (!me.bmax.apatch.ui.component.security.AppAuthGate.require(
+                        me.bmax.apatch.data.security.SecurityTarget.MODULE_UNINSTALL
+                    )
+                ) return@launch
+                onModuleUninstall(module)
+            }
         },
         onUndoUninstall = {
             scope.launch { onModuleUndoUninstall(module) }
         },
         onCheckChanged = { checked ->
             scope.launch {
-                if (!checkStrongBiometric()) return@launch
+                if (isChecked && !me.bmax.apatch.ui.component.security.AppAuthGate.require(
+                        me.bmax.apatch.data.security.SecurityTarget.MODULE_DISABLE
+                    )
+                ) return@launch
                 val success = loadingDialog.withLoading {
                     withContext(Dispatchers.IO) {
                         toggleModule(module.id, !isChecked)

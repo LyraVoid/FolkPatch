@@ -119,6 +119,14 @@ fun InstallScreen(navigator: Navigator, route: Route.Install) {
         if (executed) return@LaunchedEffect
         executed = true
 
+        if (!me.bmax.apatch.ui.component.security.AppAuthGate.require(
+                me.bmax.apatch.data.security.SecurityTarget.MODULE_INSTALL
+            )
+        ) {
+            navigator.popBackStack()
+            return@LaunchedEffect
+        }
+
         val updaterJob = launch {
             while (true) {
                 kotlinx.coroutines.delay(100)

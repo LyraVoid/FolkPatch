@@ -26,6 +26,7 @@ import me.bmax.apatch.util.ui.showToast
 import me.bmax.apatch.ui.theme.tokens.ContinuousCornerShape
 import me.bmax.apatch.core.ui.R as CoreR
 import me.bmax.apatch.ui.theme.tokens.FolkShape
+import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -173,75 +174,6 @@ fun ThemeExportDialog(
                         enabled = name.isNotEmpty(),
                         colors = ButtonDefaults.buttonColors()
                     ) { Text(stringResource(R.string.theme_export_action)) }
-                }
-            }
-    }
-}
-
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-fun ThemeImportDialog(
-    showDialog: MutableState<Boolean>,
-    metadata: ThemeMetadata,
-    onConfirm: () -> Unit
-) {
-    FolkDialogSurface(
-        onDismissRequest = { showDialog.value = false },
-        width = null,
-        modifier = Modifier
-            .fillMaxWidth(0.92f)
-            .widthIn(max = FolkDimens.Size440),
-    ) {
-            Column(modifier = Modifier.padding(FolkDimens.Size24)) {
-                Text(text = stringResource(R.string.theme_import_title), style = MaterialTheme.typography.headlineSmall)
-                Text(
-                    text = stringResource(R.string.theme_import_confirm),
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.onSurfaceVariant,
-                    modifier = Modifier.padding(top = FolkDimens.Size8, bottom = FolkDimens.Size20)
-                )
-                Surface(
-                    shape = FolkShape.Corner16,
-                    color = MaterialTheme.colorScheme.secondaryContainer,
-                    contentColor = MaterialTheme.colorScheme.onSecondaryContainer,
-                    modifier = Modifier.fillMaxWidth()
-                ) {
-                    Column(modifier = Modifier.padding(FolkDimens.Size16)) {
-                        Text(metadata.name, style = MaterialTheme.typography.titleLarge)
-                        Row(
-                            modifier = Modifier.padding(top = FolkDimens.Size8),
-                            horizontalArrangement = Arrangement.spacedBy(FolkDimens.Size8)
-                        ) {
-                            SuggestionChip(
-                                onClick = {},
-                                enabled = false,
-                                label = { Text(if (metadata.type == "tablet") stringResource(R.string.theme_type_tablet) else stringResource(R.string.theme_type_phone)) }
-                            )
-                            if (metadata.version.isNotEmpty()) {
-                                SuggestionChip(onClick = {}, enabled = false, label = { Text(metadata.version) })
-                            }
-                        }
-                        if (metadata.author.isNotEmpty()) {
-                            Text(
-                                text = metadata.author,
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                                modifier = Modifier.padding(top = FolkDimens.Size8)
-                            )
-                        }
-                        if (metadata.description.isNotEmpty()) {
-                            HorizontalDivider(modifier = Modifier.padding(vertical = FolkDimens.Size12))
-                            Text(
-                                text = metadata.description,
-                                style = MaterialTheme.typography.bodyMedium,
-                                color = MaterialTheme.colorScheme.onSurfaceVariant
-                            )
-                        }
-                    }
-                }
-                Row(modifier = Modifier.fillMaxWidth().padding(top = FolkDimens.Size20), horizontalArrangement = Arrangement.End) {
-                    TextButton(onClick = { showDialog.value = false }) { Text(stringResource(android.R.string.cancel)) }
-                    Button(onClick = { showDialog.value = false; onConfirm() }, colors = ButtonDefaults.buttonColors()) { Text(stringResource(R.string.theme_import_action)) }
                 }
             }
     }

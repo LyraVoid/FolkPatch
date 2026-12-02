@@ -84,8 +84,8 @@ internal fun isSearchableSetting(
         "appearance_video_background" -> customBackground
         "appearance_multi_background" -> customBackground && !videoBackground
         "behavior_hide_apatch_card" -> homeLayout != "focus"
-        "security_biometric_login" -> canAuthenticate
-        "security_strong_biometric" -> canAuthenticate && biometricLogin
+        "security_default_method", "security_pin", "security_pattern",
+        "security_pin_clear", "security_pattern_clear" -> true
         "backup_open_dir" -> localBackup
         "backup_webdav" -> cloudBackup
         "multimedia_music_auto_play", "multimedia_music_looping", "multimedia_music_volume" -> musicEnabled

@@ -47,14 +47,19 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
+import kotlinx.coroutines.launch
 import coil.request.ImageRequest
 import me.bmax.apatch.APApplication
 import me.bmax.apatch.R
-import me.bmax.apatch.ui.component.WallpaperAwareDropdownMenu
-import me.bmax.apatch.ui.component.WallpaperAwareDropdownMenuItem
 import me.bmax.apatch.ui.component.rememberConfirmDialog
 import me.bmax.apatch.util.reboot
 import me.bmax.apatch.ui.component.folk.folkDefaultAppBarColors
+import me.bmax.apatch.ui.component.security.AppAuthGate
+import me.bmax.apatch.data.security.SecurityTarget
+import androidx.compose.material3.DropdownMenuItem
+import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
+import androidx.compose.material3.MenuDefaults
+import me.bmax.apatch.ui.component.folk.FolkIconMenu
 
 data class RebootOption(
     @param:StringRes val titleRes: Int,
@@ -72,7 +77,7 @@ fun getRebootOptions(): List<RebootOption> = listOf(
     RebootOption(R.string.reboot_fastbootd, "fastboot", Icons.Filled.RestartAlt),
 )
 
-@OptIn(ExperimentalMaterial3Api::class)
+@OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun HomeTopBar(
     onInstallClick: () -> Unit, kpState: APApplication.State
@@ -80,6 +85,7 @@ fun HomeTopBar(
     val uriHandler = LocalUriHandler.current
     val context = androidx.compose.ui.platform.LocalContext.current
     var showDropdownReboot by remember { mutableStateOf(false) }
+    val guardScope = androidx.compose.runtime.rememberCoroutineScope()
     val prefs = APApplication.sharedPreferences
     
     val currentTitle = prefs.getString("app_title", "folkpatch") ?: "folkpatch"
@@ -173,49 +179,51 @@ fun HomeTopBar(
             val edlConfirmText = stringResource(id = R.string.reboot_edl_confirm)
             var pendingRebootReason by remember { mutableStateOf<String?>(null) }
             val rebootConfirmDialog = rememberConfirmDialog(onConfirm = {
-                pendingRebootReason?.let { reboot(it) }
+                pendingRebootReason?.let { reason ->
+                    pendingRebootReason = null
+                    guardScope.launch {
+                        if (AppAuthGate.require(SecurityTarget.REBOOT)) reboot(reason)
+                    }
+                }
             })
 
-            Box {
-                IconButton(onClick = { showDropdownReboot = true }) {
-                    Icon(
-                        imageVector = Icons.Filled.PowerSettingsNew,
-                        contentDescription = stringResource(id = R.string.reboot)
-                    )
-                }
-                WallpaperAwareDropdownMenu(
-                    expanded = showDropdownReboot,
-                    onDismissRequest = { showDropdownReboot = false }
-                ) {
-                    getRebootOptions().forEach { option ->
-                        WallpaperAwareDropdownMenuItem(
-                            text = { Text(stringResource(option.titleRes)) },
-                            leadingIcon = {
-                                Icon(
-                                    imageVector = option.icon,
-                                    contentDescription = null,
-                                )
-                            },
-                            onClick = {
-                                showDropdownReboot = false
-                                when (option.reason) {
-                                    "download" -> {
-                                        pendingRebootReason = "download"
-                                        rebootConfirmDialog.showConfirm(
-                                            title = downloadTitle, content = downloadConfirmText
-                                        )
-                                    }
-                                    "edl" -> {
-                                        pendingRebootReason = "edl"
-                                        rebootConfirmDialog.showConfirm(
-                                            title = edlTitle, content = edlConfirmText
-                                        )
-                                    }
-                                    else -> reboot(option.reason)
-                                }
-                            }
+            FolkIconMenu(
+                icon = { open ->
+                    IconButton(onClick = open) {
+                        Icon(
+                            imageVector = Icons.Filled.PowerSettingsNew,
+                            contentDescription = stringResource(id = R.string.reboot)
                         )
                     }
+                },
+            ) { dismiss ->
+                getRebootOptions().forEach { option ->
+                    DropdownMenuItem(
+                        text = { Text(stringResource(option.titleRes)) },
+                        leadingIcon = {
+                            Icon(imageVector = option.icon, contentDescription = null)
+                        },
+                        onClick = {
+                            dismiss()
+                            when (option.reason) {
+                                "download" -> {
+                                    pendingRebootReason = "download"
+                                    rebootConfirmDialog.showConfirm(
+                                        title = downloadTitle, content = downloadConfirmText
+                                    )
+                                }
+                                "edl" -> {
+                                    pendingRebootReason = "edl"
+                                    rebootConfirmDialog.showConfirm(
+                                        title = edlTitle, content = edlConfirmText
+                                    )
+                                }
+                                else -> guardScope.launch {
+                                    if (AppAuthGate.require(SecurityTarget.REBOOT)) reboot(option.reason)
+                                }
+                            }
+                        },
+                    )
                 }
             }
         }

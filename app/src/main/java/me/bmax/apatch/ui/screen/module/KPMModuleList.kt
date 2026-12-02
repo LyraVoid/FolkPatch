@@ -83,7 +83,6 @@ fun KPModuleList(
     simpleListBottomBar: Boolean,
     splicedCardGroup: Boolean,
     showKpmStatusBadge: Boolean,
-    checkStrongBiometric: suspend () -> Boolean
 ) {
     val moduleStr = stringResource(id = R.string.kpm)
     val moduleUninstallConfirm = stringResource(id = R.string.kpm_unload_confirm)
@@ -124,7 +123,6 @@ fun KPModuleList(
     }
 
     suspend fun onModuleUninstall(module: KPModel.KPMInfo) {
-        if (!checkStrongBiometric()) return
         val confirmResult = confirmDialog.awaitConfirm(
             moduleStr,
             content = if (module.loadSource == "embedded") {
@@ -233,10 +231,8 @@ fun KPModuleList(
                         },
                         onControl = {
                             scope.launch {
-                                if (checkStrongBiometric()) {
-                                    targetKPMToControl = module
-                                    showKPMControlDialog.value = true
-                                }
+                                targetKPMToControl = module
+                                showKPMControlDialog.value = true
                             }
                         },
                         onToggle = { enabled ->
@@ -353,15 +349,16 @@ fun KPModuleList(
                                 KPModuleItem(
                                     module,
                                     onUninstall = {
-                                        scope.launch { onModuleUninstall(module) }
+                                        scope.launch {
+                                            if (me.bmax.apatch.ui.component.security.AppAuthGate.require(
+                                                    me.bmax.apatch.data.security.SecurityTarget.MODULE_UNINSTALL
+                                                )
+                                            ) onModuleUninstall(module)
+                                        }
                                     },
                                     onControl = {
-                                        scope.launch {
-                                            if (checkStrongBiometric()) {
-                                                targetKPMToControl = module
-                                                showKPMControlDialog.value = true
-                                            }
-                                        }
+                                        targetKPMToControl = module
+                                        showKPMControlDialog.value = true
                                     },
                                     onToggle = { enabled ->
                                         scope.launch {
@@ -396,15 +393,16 @@ fun KPModuleList(
                                 KPModuleItem(
                                     module,
                                     onUninstall = {
-                                        scope.launch { onModuleUninstall(module) }
+                                        scope.launch {
+                                            if (me.bmax.apatch.ui.component.security.AppAuthGate.require(
+                                                    me.bmax.apatch.data.security.SecurityTarget.MODULE_UNINSTALL
+                                                )
+                                            ) onModuleUninstall(module)
+                                        }
                                     },
                                     onControl = {
-                                        scope.launch {
-                                            if (checkStrongBiometric()) {
-                                                targetKPMToControl = module
-                                                showKPMControlDialog.value = true
-                                            }
-                                        }
+                                        targetKPMToControl = module
+                                        showKPMControlDialog.value = true
                                     },
                                     onToggle = { enabled ->
                                         scope.launch {

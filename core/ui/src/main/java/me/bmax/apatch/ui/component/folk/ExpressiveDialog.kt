@@ -1,5 +1,11 @@
 package me.bmax.apatch.ui.component.folk
 
+import androidx.compose.foundation.layout.BoxWithConstraints
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.imePadding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -33,17 +39,6 @@ import me.bmax.apatch.ui.theme.tokens.FolkTheme
 import me.bmax.apatch.ui.theme.tokens.LocalFolkWallpaperTokens
 import me.bmax.apatch.util.ui.APDialogBlurBehindUtils
 
-/**
- * The dialog every screen gets by default, shaped like FinaSU's: the component owns the
- * padding, the title and body typography and the button row, so a caller only supplies the
- * slots and cannot drift from the rest of the app.
- *
- * The layout copies Material's alert dialog metrics (24dp padding, headline-small title,
- * body-medium text, end-aligned buttons) because [BasicAlertDialog] is used instead of
- * [androidx.compose.material3.AlertDialog] - the platform width must be ours so the bar's
- * blur-behind can be applied to the dialog window.
- */
-/** Material's alert-dialog metrics, copied so the layout survives a Material update untouched. */
 private val DialogContentPadding = 24.dp
 private val DialogSlotSpacing = 16.dp
 private val DialogButtonSpacing = 8.dp
@@ -68,57 +63,70 @@ fun ExpressiveDialog(
         usePlatformDefaultWidth = false,
     ),
 ) {
-    // A dialog is chrome, not part of the wallpaper: clearing the tokens keeps the M3 roles
-    // predictable under every background, the same rule FinaSU applies.
     CompositionLocalProvider(LocalFolkWallpaperTokens provides null) {
         BasicAlertDialog(
             onDismissRequest = onDismissRequest,
             properties = dialogProperties,
         ) {
-            Surface(
-                modifier = modifier.width(width).wrapContentHeight(),
-                shape = shape,
-                tonalElevation = tonalElevation,
-                color = containerColor,
+            BoxWithConstraints(
+                modifier = Modifier.fillMaxSize(),
+                contentAlignment = Alignment.Center,
             ) {
-                Column(
-                    modifier = Modifier.padding(DialogContentPadding),
-                    verticalArrangement = Arrangement.spacedBy(DialogSlotSpacing),
+                val maxContentHeight = maxHeight * 0.9f
+                Surface(
+                    modifier = modifier.width(width).heightIn(max = maxContentHeight),
+                    shape = shape,
+                    tonalElevation = tonalElevation,
+                    color = containerColor,
                 ) {
-                    icon?.let {
-                        Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
-                            it()
-                        }
-                    }
-                    title?.let {
-                        ProvideTextStyle(
-                            value = MaterialTheme.typography.headlineSmall,
-                            content = it,
-                        )
-                    }
-                    text?.let {
-                        ProvideTextStyle(
-                            value = MaterialTheme.typography.bodyMedium,
-                            content = it,
-                        )
-                    }
-                    Row(
-                        modifier = Modifier.fillMaxWidth(),
-                        horizontalArrangement = Arrangement.spacedBy(DialogButtonSpacing, Alignment.End),
-                        verticalAlignment = Alignment.CenterVertically,
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .imePadding()
+                            .padding(DialogContentPadding),
+                        verticalArrangement = Arrangement.spacedBy(DialogSlotSpacing),
                     ) {
-                        CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.primary) {
-                            dismissButton?.invoke()
-                            confirmButton()
+                        icon?.let {
+                            Box(modifier = Modifier.fillMaxWidth(), contentAlignment = Alignment.Center) {
+                                it()
+                            }
+                        }
+                        title?.let {
+                            ProvideTextStyle(
+                                value = MaterialTheme.typography.headlineSmall,
+                                content = it,
+                            )
+                        }
+                        text?.let {
+                            Box(
+                                modifier = Modifier
+                                    .weight(1f, fill = false)
+                                    .verticalScroll(rememberScrollState()),
+                            ) {
+                                ProvideTextStyle(
+                                    value = MaterialTheme.typography.bodyMedium,
+                                    content = it,
+                                )
+                            }
+                        }
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(DialogButtonSpacing, Alignment.End),
+                            verticalAlignment = Alignment.CenterVertically,
+                        ) {
+                            CompositionLocalProvider(LocalContentColor provides MaterialTheme.colorScheme.primary) {
+                                dismissButton?.invoke()
+                                confirmButton()
+                            }
                         }
                     }
-                }
 
-                if (blurBehind) {
-                    val view = LocalView.current
-                    SideEffect {
-                        (view.parent as? DialogWindowProvider)?.let { provider ->
-                            APDialogBlurBehindUtils.setupWindowBlurListener(provider.window)
+                    if (blurBehind) {
+                        val view = LocalView.current
+                        SideEffect {
+                            (view.parent as? DialogWindowProvider)?.let { provider ->
+                                APDialogBlurBehindUtils.setupWindowBlurListener(provider.window)
+                            }
                         }
                     }
                 }
@@ -127,7 +135,6 @@ fun ExpressiveDialog(
     }
 }
 
-/** The plain yes/no dialog: title, optional message, confirm and dismiss. */
 @Composable
 fun ExpressiveConfirmDialog(
     title: String,
@@ -151,17 +158,11 @@ fun ExpressiveConfirmDialog(
     )
 }
 
-/**
- * A dialog whose body needs its own layout - a cropper, a picker, a form. It keeps the
- * wallpaper overlay colour, the blur-behind and a caller-chosen width, and it owns no
- * typography, so the screen stays responsible for what it draws.
- */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun FolkDialogSurface(
     onDismissRequest: () -> Unit,
     modifier: Modifier = Modifier,
-    /** null lets [modifier] decide the width, for panels that size themselves. */
     width: Dp? = 310.dp,
     shape: Shape = FolkShape.Dialog,
     blurBehind: Boolean = true,
@@ -179,6 +180,8 @@ fun FolkDialogSurface(
         Surface(
             modifier = modifier
                 .then(if (width != null) Modifier.width(width) else Modifier)
+                .imePadding()
+                .heightIn(max = 720.dp)
                 .wrapContentHeight(),
             shape = shape,
             tonalElevation = AlertDialogDefaults.TonalElevation,

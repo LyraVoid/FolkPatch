@@ -36,76 +36,9 @@ fun SecuritySettingsContent(
 ) {
     val prefs = APApplication.sharedPreferences
     val context = LocalContext.current
-    val activity = context as? FragmentActivity
 
-    var biometricLogin by remember { mutableStateOf(prefs.getBoolean("biometric_login", false)) }
-    var showEnableBiometricDialog by remember { mutableStateOf(false) }
-
-    val biometricManager = androidx.biometric.BiometricManager.from(context)
-    val canAuthenticate = biometricManager.canAuthenticate(
-        androidx.biometric.BiometricManager.Authenticators.BIOMETRIC_STRONG or
-                androidx.biometric.BiometricManager.Authenticators.DEVICE_CREDENTIAL
-    ) == androidx.biometric.BiometricManager.BIOMETRIC_SUCCESS
-
-    if (authentication && canAuthenticate) {
-    SegmentedSection(title = stringResource(R.string.settings_section_security_auth)) {
-        SegmentedColumn(flat = flat, highlightKey = highlightKey) {
-            item(key = "security_biometric_login", visible = canAuthenticate) {
-                SegmentedSwitchItem(
-                    icon = Icons.Outlined.Fingerprint,
-                    title = stringResource(id = R.string.settings_biometric_login),
-                    summary = stringResource(id = R.string.settings_biometric_login_summary),
-                    checked = biometricLogin,
-                    onCheckedChange = { checked ->
-                        if (!checked) {
-                            if (activity != null) {
-                                val executor = ContextCompat.getMainExecutor(context)
-                                val biometricPrompt = BiometricPrompt(activity, executor,
-                                    object : BiometricPrompt.AuthenticationCallback() {
-                                        override fun onAuthenticationSucceeded(result: BiometricPrompt.AuthenticationResult) {
-                                            super.onAuthenticationSucceeded(result)
-                                            biometricLogin = false
-                                            prefs.edit().putBoolean("biometric_login", false).apply()
-                                        }
-
-                                        override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
-                                            super.onAuthenticationError(errorCode, errString)
-                                        }
-                                    })
-
-                                val promptInfo = BiometricPrompt.PromptInfo.Builder()
-                                    .setTitle(context.getString(R.string.action_biometric))
-                                    .setSubtitle(context.getString(R.string.msg_biometric))
-                                    .setAllowedAuthenticators(androidx.biometric.BiometricManager.Authenticators.BIOMETRIC_STRONG or androidx.biometric.BiometricManager.Authenticators.DEVICE_CREDENTIAL)
-                                    .build()
-
-                                biometricPrompt.authenticate(promptInfo)
-                            } else {
-                                biometricLogin = false
-                                prefs.edit().putBoolean("biometric_login", false).apply()
-                            }
-                        } else {
-                            showEnableBiometricDialog = true
-                        }
-                    }
-                )
-            }
-
-            item(key = "security_strong_biometric", visible = biometricLogin && canAuthenticate) {
-                var strongBiometric by remember { mutableStateOf(prefs.getBoolean("strong_biometric", false)) }
-                SegmentedSwitchItem(
-                    icon = Icons.Outlined.Shield,
-                    title = stringResource(id = R.string.settings_strong_biometric),
-                    summary = stringResource(id = R.string.settings_strong_biometric_summary),
-                    checked = strongBiometric,
-                    onCheckedChange = {
-                        strongBiometric = it
-                        prefs.edit().putBoolean("strong_biometric", it).apply()
-                    },
-                )
-            }
-        }
-    }
+    if (authentication) {
+        AuthenticationSettingsContent(flat = flat, highlightKey = highlightKey)
     }
 
     if (!authentication && kPatchReady) {
@@ -146,20 +79,5 @@ fun SecuritySettingsContent(
             }
         }
     }
-    }
-
-    if (showEnableBiometricDialog) {
-        ExpressiveConfirmDialog(
-            title = stringResource(id = R.string.settings_biometric_login),
-            message = stringResource(id = R.string.msg_enable_biometric),
-            confirmText = stringResource(id = android.R.string.ok),
-            dismissText = stringResource(id = android.R.string.cancel),
-            onConfirm = {
-                biometricLogin = true
-                prefs.edit().putBoolean("biometric_login", true).apply()
-                showEnableBiometricDialog = false
-            },
-            onDismiss = { showEnableBiometricDialog = false },
-        )
     }
 }

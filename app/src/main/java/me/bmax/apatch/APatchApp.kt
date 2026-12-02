@@ -21,6 +21,9 @@ import me.bmax.apatch.util.MusicManager
 import me.bmax.apatch.util.Version
 import me.bmax.apatch.util.getRootShell
 import me.bmax.apatch.util.rootShellForResult
+import me.bmax.apatch.data.security.SecurityRepository
+import me.bmax.apatch.data.security.SecurityRepositoryImpl
+import me.bmax.apatch.ui.component.security.BiometricAuthenticator
 import okhttp3.Cache
 import okhttp3.OkHttpClient
 import java.io.File
@@ -44,6 +47,13 @@ const val TAG = "APatch"
 
 class APApplication : Application(), Thread.UncaughtExceptionHandler, ImageLoaderFactory {
     lateinit var okhttpClient: OkHttpClient
+
+    val securityRepository: SecurityRepository by lazy {
+        SecurityRepositoryImpl(
+            getSharedPreferences(SecurityRepositoryImpl.PREFS_NAME, MODE_PRIVATE),
+            biometricSupported = { BiometricAuthenticator.isSupported(this) },
+        )
+    }
 
     init {
         Thread.setDefaultUncaughtExceptionHandler(this)
