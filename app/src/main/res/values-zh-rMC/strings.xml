@@ -900,10 +900,10 @@ KernelPatch 附魔需要 boot 方块作为材料。
     <string name="settings_section_general_basics">语言与更新</string>
     <string name="settings_section_general_interface">界面与动效</string>
     <string name="settings_section_general_root">底层行为</string>
-    <string name="settings_section_general_mount">系统与挂载</string>
     <string name="settings_section_general_identity">应用标识</string>
     <string name="settings_section_general_maintenance">维护</string>
     <string name="settings_section_behavior_display">主界面显示</string>
+    <string name="settings_section_behavior_navigation">導航</string>
     <string name="settings_section_behavior_actions">操作与安装</string>
     <string name="settings_section_function_hide">隐藏与隔离</string>
     <string name="settings_section_function_root">底层功能</string>
@@ -1375,6 +1375,8 @@ KernelPatch 附魔需要 boot 方块作为材料。
     <string name="security_credential_remove_title">验证后移除</string>
     <string name="security_credential_save">保存</string>
     <string name="security_credential_verify_title">验证当前凭证</string>
+    <string name="settings_section_security_credentials">憑證</string>
+    <string name="settings_section_security_targets">受護操作</string>
     <string name="security_default_method">默认验证方式</string>
     <string name="security_default_method_summary">用于下方每个已启用的保护目标。</string>
     <string name="security_method_biometric">指纹</string>

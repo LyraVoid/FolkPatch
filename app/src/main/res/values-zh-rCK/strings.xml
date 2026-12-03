@@ -902,10 +902,10 @@ KernelPatch 这道菜需要用 boot 主料来烹饪。
     <string name="settings_section_general_basics">方言与菜谱</string>
     <string name="settings_section_general_interface">装潢与动效</string>
     <string name="settings_section_general_root">后厨规矩</string>
-    <string name="settings_section_general_mount">备料与摆盘</string>
     <string name="settings_section_general_identity">招牌标识</string>
     <string name="settings_section_general_maintenance">后厨打理</string>
     <string name="settings_section_behavior_display">门面展示</string>
+    <string name="settings_section_behavior_navigation">导航与摆盘</string>
     <string name="settings_section_behavior_actions">操作与上菜</string>
     <string name="settings_section_function_hide">藏料与隔离</string>
     <string name="settings_section_function_root">后厨功能</string>
@@ -1376,6 +1376,8 @@ KernelPatch 这道菜需要用 boot 主料来烹饪。
     <string name="security_credential_remove_title">验一下才能撤</string>
     <string name="security_credential_save">存好</string>
     <string name="security_credential_verify_title">验一下眼下这块牌子</string>
+    <string name="settings_section_security_credentials">通行凭证</string>
+    <string name="settings_section_security_targets">受保操作</string>
     <string name="security_default_method">照旧的验法</string>
     <string name="security_default_method_summary">底下每个开着的看家目标都使这法子。</string>
     <string name="security_method_biometric">指纹</string>

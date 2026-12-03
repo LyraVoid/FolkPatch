@@ -911,10 +911,10 @@ Aqui estão algumas possíveis razões para a falha de autenticação—verifiqu
     <string name="settings_section_general_basics">Idioma e atualizações</string>
     <string name="settings_section_general_interface">Interface e animação</string>
     <string name="settings_section_general_root">Comportamento do Root</string>
-    <string name="settings_section_general_mount">Sistema e montagem</string>
     <string name="settings_section_general_identity">Identidade do app</string>
     <string name="settings_section_general_maintenance">Manutenção</string>
     <string name="settings_section_behavior_display">Tela inicial</string>
+    <string name="settings_section_behavior_navigation">Navegação</string>
     <string name="settings_section_behavior_actions">Ações e instalação</string>
     <string name="settings_section_function_hide">Ocultar e isolar</string>
     <string name="settings_section_function_root">Recursos do Root</string>
@@ -1392,6 +1392,8 @@ Aqui estão algumas possíveis razões para a falha de autenticação—verifiqu
     <string name="security_credential_remove_title">Verifique para remover</string>
     <string name="security_credential_save">Salvar</string>
     <string name="security_credential_verify_title">Verifique a credencial atual</string>
+    <string name="settings_section_security_credentials">Credenciais</string>
+    <string name="settings_section_security_targets">Ações protegidas</string>
     <string name="security_default_method">Método de autenticação padrão</string>
     <string name="security_default_method_summary">Usado para cada alvo de proteção ativado abaixo.</string>
     <string name="security_method_biometric">Impressão digital</string>

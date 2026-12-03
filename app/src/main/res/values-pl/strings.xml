@@ -840,10 +840,10 @@ Kontynuować mimo to?</string>
     <string name="settings_section_general_basics">Język i aktualizacje</string>
     <string name="settings_section_general_interface">Interfejs i animacje</string>
     <string name="settings_section_general_root">Zachowanie Root</string>
-    <string name="settings_section_general_mount">System i montowanie</string>
     <string name="settings_section_general_identity">Tożsamość aplikacji</string>
     <string name="settings_section_general_maintenance">Konserwacja</string>
     <string name="settings_section_behavior_display">Ekran główny</string>
+    <string name="settings_section_behavior_navigation">Nawigacja</string>
     <string name="settings_section_behavior_actions">Akcje i instalacja</string>
     <string name="settings_section_function_hide">Ukrywanie i izolacja</string>
     <string name="settings_section_function_root">Funkcje Root</string>
@@ -1316,6 +1316,8 @@ Kontynuować mimo to?</string>
     <string name="security_credential_remove_title">Zweryfikuj, aby usunąć</string>
     <string name="security_credential_save">Zapisz</string>
     <string name="security_credential_verify_title">Zweryfikuj bieżące poświadczenie</string>
+    <string name="settings_section_security_credentials">Poświadczenia</string>
+    <string name="settings_section_security_targets">Chronione działania</string>
     <string name="security_default_method">Domyślna metoda uwierzytelniania</string>
     <string name="security_default_method_summary">Używana dla każdego włączonego celu ochrony poniżej.</string>
     <string name="security_method_biometric">Odcisk palca</string>

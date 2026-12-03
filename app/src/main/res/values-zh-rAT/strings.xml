@@ -916,10 +916,10 @@
     <string name="settings_section_general_basics">圣言与更新</string>
     <string name="settings_section_general_interface">圣光与动效</string>
     <string name="settings_section_general_root">根源神谕</string>
-    <string name="settings_section_general_mount">圣域与挂载</string>
     <string name="settings_section_general_identity">圣名标识</string>
     <string name="settings_section_general_maintenance">圣所维护</string>
     <string name="settings_section_behavior_display">圣殿首页</string>
+    <string name="settings_section_behavior_navigation">导航</string>
     <string name="settings_section_behavior_actions">圣行与安装</string>
     <string name="settings_section_function_hide">隐匿与隔离</string>
     <string name="settings_section_function_root">根源恩赐</string>
@@ -1378,6 +1378,8 @@
     <string name="security_credential_remove_title">勘验以涤除</string>
     <string name="security_credential_save">封存</string>
     <string name="security_credential_verify_title">勘验当今圣契</string>
+    <string name="settings_section_security_credentials">凭据</string>
+    <string name="settings_section_security_targets">护持之举</string>
     <string name="security_default_method">天意勘验之法</string>
     <string name="security_default_method_summary">下方每一已唤醒之守护标的，皆用此法。</string>
     <string name="security_method_biometric">指纹圣印</string>

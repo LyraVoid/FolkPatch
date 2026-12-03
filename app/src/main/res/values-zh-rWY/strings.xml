@@ -996,10 +996,10 @@ KernelPatch 須用 boot 之像以補。
     <string name="profile_restore_default">復素定</string>
     <string name="settings_section_general_interface">器面與動效</string>
     <string name="settings_section_general_root">Root 之行止</string>
-    <string name="settings_section_general_mount">統系與掛載</string>
     <string name="settings_section_general_identity">應用之身分</string>
     <string name="settings_section_general_maintenance">修葺</string>
     <string name="settings_section_behavior_display">首頁之現</string>
+    <string name="settings_section_behavior_navigation">行路</string>
     <string name="settings_section_behavior_actions">行止與裝</string>
     <string name="settings_section_function_hide">隱與隔</string>
     <string name="settings_section_function_root">Root 之能</string>
@@ -1446,6 +1446,8 @@ KernelPatch 須用 boot 之像以補。
     <string name="security_credential_remove_title">驗而後除</string>
     <string name="security_credential_save">存</string>
     <string name="security_credential_verify_title">驗今之憑</string>
+    <string name="settings_section_security_credentials">憑信</string>
+    <string name="settings_section_security_targets">護持之舉</string>
     <string name="security_default_method">素驗之法</string>
     <string name="security_default_method_summary">下諸防所共遵此法</string>
     <string name="security_method_biometric">指紋</string>

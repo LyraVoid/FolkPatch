@@ -906,10 +906,10 @@ Aquí hay algunas posibles razones para el fallo de autenticación—por favor v
     <string name="settings_section_general_basics">Idioma y actualizaciones</string>
     <string name="settings_section_general_interface">Interfaz y animación</string>
     <string name="settings_section_general_root">Comportamiento de Root</string>
-    <string name="settings_section_general_mount">Sistema y montaje</string>
     <string name="settings_section_general_identity">Identidad de la aplicación</string>
     <string name="settings_section_general_maintenance">Mantenimiento</string>
     <string name="settings_section_behavior_display">Pantalla de inicio</string>
+    <string name="settings_section_behavior_navigation">Navegación</string>
     <string name="settings_section_behavior_actions">Acciones e instalación</string>
     <string name="settings_section_function_hide">Ocultar y aislar</string>
     <string name="settings_section_function_root">Funciones de Root</string>
@@ -1394,6 +1394,8 @@ Aquí hay algunas posibles razones para el fallo de autenticación—por favor v
     <string name="security_credential_remove_title">Verifica para eliminar</string>
     <string name="security_credential_save">Guardar</string>
     <string name="security_credential_verify_title">Verifica la credencial actual</string>
+    <string name="settings_section_security_credentials">Credenciales</string>
+    <string name="settings_section_security_targets">Acciones protegidas</string>
     <string name="security_default_method">Método de autenticación predeterminado</string>
     <string name="security_default_method_summary">Se usa para cada objetivo de protección activado a continuación.</string>
     <string name="security_method_biometric">Huella dactilar</string>

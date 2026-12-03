@@ -68,7 +68,11 @@ fun AuthenticationSettingsContent(
     val pinReady = state.pinStatus == CredentialStatus.READY
     val patternReady = state.patternStatus == CredentialStatus.READY
 
-    SegmentedColumn(flat = flat, highlightKey = highlightKey) {
+    SegmentedColumn(
+        title = stringResource(R.string.settings_section_security_credentials),
+        flat = flat,
+        highlightKey = highlightKey,
+    ) {
         item(key = "security_default_method") {
             SegmentedChoiceMenu(
                 title = stringResource(R.string.security_default_method),
@@ -134,6 +138,13 @@ fun AuthenticationSettingsContent(
                 onClick = { removal = CredentialKind.PATTERN },
             )
         }
+    }
+
+    SegmentedColumn(
+        title = stringResource(R.string.settings_section_security_targets),
+        flat = flat,
+        highlightKey = highlightKey,
+    ) {
         SecurityTarget.entries.forEach { target ->
             item(key = "security_target_${target.key}") {
                 val protected = state.config.methodFor(target) != AuthMethod.NONE

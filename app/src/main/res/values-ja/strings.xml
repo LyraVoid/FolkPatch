@@ -868,10 +868,10 @@ KernelPatch は boot イメージをパッチする必要があります。
     <string name="settings_section_general_basics">言語とアップデート</string>
     <string name="settings_section_general_interface">画面とアニメーション</string>
     <string name="settings_section_general_root">Root の動作</string>
-    <string name="settings_section_general_mount">システムとマウント</string>
     <string name="settings_section_general_identity">アプリ名</string>
     <string name="settings_section_general_maintenance">メンテナンス</string>
     <string name="settings_section_behavior_display">ホーム画面の表示</string>
+    <string name="settings_section_behavior_navigation">ナビゲーション</string>
     <string name="settings_section_behavior_actions">操作とインストール</string>
     <string name="settings_section_function_hide">隠蔽と隔離</string>
     <string name="settings_section_function_root">Root 機能</string>
@@ -1315,6 +1315,8 @@ KernelPatch は boot イメージをパッチする必要があります。
     <string name="security_credential_remove_title">削除するために確認</string>
     <string name="security_credential_save">保存</string>
     <string name="security_credential_verify_title">現在の資格情報を確認</string>
+    <string name="settings_section_security_credentials">資格情報</string>
+    <string name="settings_section_security_targets">保護する操作</string>
     <string name="security_default_method">デフォルトの認証方法</string>
     <string name="security_default_method_summary">以下で有効な各保護対象に使用されます。</string>
     <string name="security_method_biometric">指紋認証</string>

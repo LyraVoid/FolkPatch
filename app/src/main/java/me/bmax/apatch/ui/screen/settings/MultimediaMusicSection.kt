@@ -24,7 +24,6 @@ import me.bmax.apatch.ui.component.rememberLoadingDialog
 import me.bmax.apatch.ui.component.SegmentedNavigationItem
 import me.bmax.apatch.ui.component.folk.FolkSettingsDimens
 import me.bmax.apatch.ui.component.SegmentedColumn
-import me.bmax.apatch.ui.component.SegmentedSection
 import me.bmax.apatch.ui.component.SegmentedSliderItem
 import me.bmax.apatch.ui.component.SegmentedSwitchItem
 import me.bmax.apatch.ui.component.SegmentedValueItem
@@ -103,8 +102,11 @@ fun MultimediaMusicSection(
     )
 
 
-    SegmentedSection(title = stringResource(R.string.settings_section_multimedia_music)) {
-        SegmentedColumn(flat = flat, highlightKey = highlightKey) {
+    SegmentedColumn(
+        title = stringResource(R.string.settings_section_multimedia_music),
+        flat = flat,
+        highlightKey = highlightKey,
+    ) {
 
         // --- Background Music Toggle ---
         item(key = "multimedia_bg_music") {
@@ -253,6 +255,5 @@ fun MultimediaMusicSection(
             )
         }
 
-        }
     }
 }

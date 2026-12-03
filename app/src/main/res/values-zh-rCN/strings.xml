@@ -924,10 +924,10 @@ KernelPatch 需要修补 boot 镜像。
     <string name="profile_restore_default">恢复默认</string>
     <string name="settings_section_general_interface">界面与动效</string>
     <string name="settings_section_general_root">Root 行为</string>
-    <string name="settings_section_general_mount">系统与挂载</string>
     <string name="settings_section_general_identity">应用标识</string>
     <string name="settings_section_general_maintenance">维护</string>
     <string name="settings_section_behavior_display">首页显示</string>
+    <string name="settings_section_behavior_navigation">导航</string>
     <string name="settings_section_behavior_actions">操作与安装</string>
     <string name="settings_section_function_hide">隐藏与隔离</string>
     <string name="settings_section_function_root">Root 功能</string>
@@ -1413,6 +1413,8 @@ KernelPatch 需要修补 boot 镜像。
     <string name="security_credential_remove_title">验证后清除</string>
     <string name="security_credential_save">保存</string>
     <string name="security_credential_verify_title">验证当前凭据</string>
+    <string name="settings_section_security_credentials">凭据</string>
+    <string name="settings_section_security_targets">受保护操作</string>
     <string name="security_default_method">默认验证方式</string>
     <string name="security_default_method_summary">用于下方已开启保护的各项操作。</string>
     <string name="security_method_biometric">指纹</string>

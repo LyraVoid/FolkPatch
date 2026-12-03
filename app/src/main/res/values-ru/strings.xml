@@ -916,10 +916,10 @@ KernelPatch требует образ boot для патча.
     <string name="settings_section_general_basics">Язык и обновления</string>
     <string name="settings_section_general_interface">Интерфейс и анимация</string>
     <string name="settings_section_general_root">Поведение Root</string>
-    <string name="settings_section_general_mount">Система и монтирование</string>
     <string name="settings_section_general_identity">Идентификация приложения</string>
     <string name="settings_section_general_maintenance">Обслуживание</string>
     <string name="settings_section_behavior_display">Отображение на главном экране</string>
+    <string name="settings_section_behavior_navigation">Навигация</string>
     <string name="settings_section_behavior_actions">Действия и установка</string>
     <string name="settings_section_function_hide">Скрытие и изоляция</string>
     <string name="settings_section_function_root">Функции Root</string>
@@ -1391,6 +1391,8 @@ KernelPatch требует образ boot для патча.
     <string name="security_credential_remove_title">Подтвердите удаление</string>
     <string name="security_credential_save">Сохранить</string>
     <string name="security_credential_verify_title">Подтвердите текущий ключ доступа</string>
+    <string name="settings_section_security_credentials">Учётные данные</string>
+    <string name="settings_section_security_targets">Защищённые действия</string>
     <string name="security_default_method">Способ аутентификации по умолчанию</string>
     <string name="security_default_method_summary">Используется для каждой включённой цели защиты ниже.</string>
     <string name="security_method_biometric">Отпечаток пальца</string>

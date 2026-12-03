@@ -24,7 +24,6 @@ import me.bmax.apatch.ui.component.folk.folkGroupColor
 import me.bmax.apatch.ui.component.rememberLoadingDialog
 import me.bmax.apatch.ui.component.SegmentedNavigationItem
 import me.bmax.apatch.ui.component.SegmentedColumn
-import me.bmax.apatch.ui.component.SegmentedSection
 import me.bmax.apatch.ui.component.SegmentedSwitchItem
 import me.bmax.apatch.ui.component.SegmentedValueItem
 import me.bmax.apatch.util.*
@@ -94,9 +93,6 @@ fun GeneralSettingsContent(
     val cleanStorageTitle = stringResource(id = R.string.settings_clear_cache)
     val cleanStorageSummary = stringResource(id = R.string.settings_clean_storage_summary)
 
-    val predictiveBackTitle = stringResource(id = R.string.settings_predictive_back)
-    val predictiveBackSummary = stringResource(id = R.string.settings_predictive_back_summary)
-
     val appListLoadingSchemeTitle = stringResource(id = R.string.settings_app_list_loading_scheme)
     var currentScheme by remember { mutableStateOf(prefs.getString("app_list_loading_scheme", "root_service") ?: "root_service") }
     val currentSchemeLabel = if (currentScheme == "root_service") stringResource(R.string.app_list_loading_scheme_root_service) else stringResource(R.string.app_list_loading_scheme_package_manager)
@@ -115,10 +111,12 @@ fun GeneralSettingsContent(
     var autoUpdateCheck by remember { mutableStateOf(prefs.getBoolean("auto_update_check", true)) }
     var blockUpdateChecked by remember { mutableStateOf(prefs.getBoolean(APApplication.PREF_BLOCK_KERNELPATCH_UPDATE, false)) }
     var blockApUpdateChecked by remember { mutableStateOf(prefs.getBoolean(APApplication.PREF_BLOCK_ANDROIDPATCH_UPDATE, false)) }
-    var predictiveBackEnabled by remember { mutableStateOf(prefs.getBoolean("predictive_back_enabled", true)) }
 
-    SegmentedSection(title = stringResource(R.string.settings_section_general_basics)) {
-     SegmentedColumn(flat = flat, highlightKey = highlightKey) {
+    SegmentedColumn(
+        title = stringResource(R.string.settings_section_general_basics),
+        flat = flat,
+        highlightKey = highlightKey,
+    ) {
 
         item(key = "general_language") {
             SegmentedValueItem(
@@ -187,22 +185,19 @@ fun GeneralSettingsContent(
                 },
             )
         }
-
-     }
     }
 
     GeneralInterfaceSection(
         flat = flat,
         highlightKey = highlightKey,
-        predictiveBackTitle = predictiveBackTitle,
-        predictiveBackSummary = predictiveBackSummary,
-        predictiveBackEnabled = predictiveBackEnabled,
-        onPredictiveBackEnabledChange = { predictiveBackEnabled = it },
     )
 
     if (kPatchReady) {
-    SegmentedSection(title = stringResource(R.string.settings_section_general_root)) {
-     SegmentedColumn(flat = flat, highlightKey = highlightKey) {
+    SegmentedColumn(
+        title = stringResource(R.string.settings_section_general_root),
+        flat = flat,
+        highlightKey = highlightKey,
+    ) {
 
         item(key = "general_app_list_scheme", visible = kPatchReady) {
             SegmentedValueItem(
@@ -227,18 +222,18 @@ fun GeneralSettingsContent(
             )
         }
 
-     }
-    }
-
-    if (kPatchReady && aPatchReady) {
-        GeneralMountSection(
-            flat = flat,
-            highlightKey = highlightKey,
-            magicMountTitle = magicMountTitle,
-            magicMountSummary = magicMountSummary,
-            isMagicMountEnabled = isMagicMountEnabled,
-            onMagicMountChange = onMagicMountChange,
-        )
+        item(key = "general_magic_mount", visible = kPatchReady && aPatchReady) {
+            SegmentedSwitchItem(
+                icon = Icons.Outlined.FolderSpecial,
+                title = magicMountTitle,
+                summary = magicMountSummary,
+                checked = isMagicMountEnabled,
+                onCheckedChange = {
+                    setMagicMountEnabled(it)
+                    onMagicMountChange(it)
+                },
+            )
+        }
 
     }
     }

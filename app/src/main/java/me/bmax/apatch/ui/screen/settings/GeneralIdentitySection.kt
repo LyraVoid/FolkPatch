@@ -1,16 +1,14 @@
 package me.bmax.apatch.ui.screen.settings
 
+import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.PhoneAndroid
 import androidx.compose.material.icons.rounded.TextFields
-import androidx.compose.foundation.layout.*
-import androidx.compose.material.icons.Icons
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.res.stringResource
 import me.bmax.apatch.R
 import me.bmax.apatch.ui.component.SegmentedColumn
-import me.bmax.apatch.ui.component.SegmentedSection
 import me.bmax.apatch.ui.component.SegmentedValueItem
 import me.bmax.apatch.ui.component.SegmentedChoiceMenu
 
@@ -28,9 +26,11 @@ fun GeneralIdentitySection(
     currentDesktopAppName: String,
     onDesktopAppNameSelected: (String) -> Unit,
 ) {
-    SegmentedSection(title = stringResource(R.string.settings_section_general_identity)) {
-     SegmentedColumn(flat = flat, highlightKey = highlightKey) {
-
+    SegmentedColumn(
+        title = stringResource(R.string.settings_section_general_identity),
+        flat = flat,
+        highlightKey = highlightKey,
+    ) {
         item(key = "general_app_title") {
             val titles = listOf(
                 "custom" to stringResource(R.string.app_title_custom),
@@ -75,7 +75,5 @@ fun GeneralIdentitySection(
                 onSelect = onDesktopAppNameSelected,
             )
         }
-
-     }
     }
 }

@@ -33,7 +33,6 @@ import me.bmax.apatch.R
 import me.bmax.apatch.ui.component.TonalCard
 import me.bmax.apatch.ui.component.SegmentedNavigationItem
 import me.bmax.apatch.ui.component.SegmentedColumn
-import me.bmax.apatch.ui.component.SegmentedSection
 import me.bmax.apatch.ui.component.SegmentedSwitchItem
 import me.bmax.apatch.ui.theme.BackupConfig
 import me.bmax.apatch.util.BackupLogManager
@@ -57,95 +56,99 @@ fun BackupSettingsContent(
 
     val showWebDavDialog = remember { mutableStateOf(false) }
 
-    SegmentedSection(title = stringResource(R.string.settings_section_backup_local)) {
-        SegmentedColumn(flat = flat, highlightKey = highlightKey) {
-            item(key = "backup_local") {
-                SegmentedSwitchItem(
-                    icon = Icons.Outlined.Save,
-                    title = stringResource(id = R.string.settings_enable_local_backup),
-                    summary = stringResource(id = R.string.settings_enable_local_backup_summary),
-                    checked = autoBackupModule,
-                    onCheckedChange = {
-                        onAutoBackupModuleChange(it)
-                        prefs.edit().putBoolean("auto_backup_module", it).apply()
-                    },
-                )
-            }
+    SegmentedColumn(
+        title = stringResource(R.string.settings_section_backup_local),
+        flat = flat,
+        highlightKey = highlightKey,
+    ) {
+        item(key = "backup_local") {
+            SegmentedSwitchItem(
+                icon = Icons.Outlined.Save,
+                title = stringResource(id = R.string.settings_enable_local_backup),
+                summary = stringResource(id = R.string.settings_enable_local_backup_summary),
+                checked = autoBackupModule,
+                onCheckedChange = {
+                    onAutoBackupModuleChange(it)
+                    prefs.edit().putBoolean("auto_backup_module", it).apply()
+                },
+            )
+        }
 
-            item(key = "backup_boot") {
-                var autoBackupBoot by remember { mutableStateOf(prefs.getBoolean("auto_backup_boot", false)) }
-                SegmentedSwitchItem(
-                    icon = Icons.Outlined.RestartAlt,
-                    title = stringResource(id = R.string.settings_auto_backup_boot),
-                    summary = stringResource(id = R.string.settings_auto_backup_boot_summary),
-                    checked = autoBackupBoot,
-                    onCheckedChange = {
-                        autoBackupBoot = it
-                        prefs.edit().putBoolean("auto_backup_boot", it).apply()
-                    },
-                )
-            }
+        item(key = "backup_boot") {
+            var autoBackupBoot by remember { mutableStateOf(prefs.getBoolean("auto_backup_boot", false)) }
+            SegmentedSwitchItem(
+                icon = Icons.Outlined.RestartAlt,
+                title = stringResource(id = R.string.settings_auto_backup_boot),
+                summary = stringResource(id = R.string.settings_auto_backup_boot_summary),
+                checked = autoBackupBoot,
+                onCheckedChange = {
+                    autoBackupBoot = it
+                    prefs.edit().putBoolean("auto_backup_boot", it).apply()
+                },
+            )
+        }
 
-            item(key = "backup_open_dir", visible = autoBackupModule) {
-                SegmentedNavigationItem(
-                    icon = Icons.Outlined.FolderOpen,
-                    title = stringResource(id = R.string.settings_open_backup_dir),
-                    onClick = {
-                        val backupDir = java.io.File(me.bmax.apatch.util.getSafeDownloadsDir(context), "FolkPatch/ModuleBackups")
-                        if (!backupDir.exists()) backupDir.mkdirs()
+        item(key = "backup_open_dir", visible = autoBackupModule) {
+            SegmentedNavigationItem(
+                icon = Icons.Outlined.FolderOpen,
+                title = stringResource(id = R.string.settings_open_backup_dir),
+                onClick = {
+                    val backupDir = java.io.File(me.bmax.apatch.util.getSafeDownloadsDir(context), "FolkPatch/ModuleBackups")
+                    if (!backupDir.exists()) backupDir.mkdirs()
 
+                    try {
+                        val intent = Intent(android.app.DownloadManager.ACTION_VIEW_DOWNLOADS)
+                        intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                        context.startActivity(intent)
+                    } catch (e: Exception) {
                         try {
-                            val intent = Intent(android.app.DownloadManager.ACTION_VIEW_DOWNLOADS)
+                            val uri = FileProvider.getUriForFile(context, "${BuildConfig.APPLICATION_ID}.fileprovider", backupDir)
+                            val intent = Intent(Intent.ACTION_VIEW)
+                            intent.setDataAndType(uri, "resource/folder")
+                            intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                             intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                            context.startActivity(intent)
-                        } catch (e: Exception) {
                             try {
-                                val uri = FileProvider.getUriForFile(context, "${BuildConfig.APPLICATION_ID}.fileprovider", backupDir)
-                                val intent = Intent(Intent.ACTION_VIEW)
-                                intent.setDataAndType(uri, "resource/folder")
-                                intent.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                                intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                                try {
-                                    context.startActivity(intent)
-                                } catch (e2: Exception) {
-                                    val intent2 = Intent(Intent.ACTION_VIEW)
-                                    intent2.setDataAndType(uri, "*/*")
-                                    intent2.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-                                    intent2.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-                                    context.startActivity(Intent.createChooser(intent2, context.getString(R.string.settings_open_backup_dir)))
-                                }
-                            } catch (e3: Exception) {
-                                showToast(context, R.string.backup_dir_open_failed)
+                                context.startActivity(intent)
+                            } catch (e2: Exception) {
+                                val intent2 = Intent(Intent.ACTION_VIEW)
+                                intent2.setDataAndType(uri, "*/*")
+                                intent2.addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+                                intent2.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                                context.startActivity(Intent.createChooser(intent2, context.getString(R.string.settings_open_backup_dir)))
                             }
+                        } catch (e3: Exception) {
+                            showToast(context, R.string.backup_dir_open_failed)
                         }
-                    },
-                )
-            }
+                    }
+                },
+            )
         }
     }
 
-    SegmentedSection(title = stringResource(R.string.settings_section_backup_cloud)) {
-        SegmentedColumn(flat = flat, highlightKey = highlightKey) {
-            item(key = "backup_cloud") {
-                SegmentedSwitchItem(
-                    icon = Icons.Outlined.Cloud,
-                    title = stringResource(id = R.string.settings_enable_cloud_backup),
-                    summary = stringResource(id = R.string.settings_enable_cloud_backup_summary),
-                    checked = BackupConfig.isBackupEnabled,
-                    onCheckedChange = {
-                        BackupConfig.isBackupEnabled = it
-                        BackupConfig.save(context)
-                    },
-                )
-            }
+    SegmentedColumn(
+        title = stringResource(R.string.settings_section_backup_cloud),
+        flat = flat,
+        highlightKey = highlightKey,
+    ) {
+        item(key = "backup_cloud") {
+            SegmentedSwitchItem(
+                icon = Icons.Outlined.Cloud,
+                title = stringResource(id = R.string.settings_enable_cloud_backup),
+                summary = stringResource(id = R.string.settings_enable_cloud_backup_summary),
+                checked = BackupConfig.isBackupEnabled,
+                onCheckedChange = {
+                    BackupConfig.isBackupEnabled = it
+                    BackupConfig.save(context)
+                },
+            )
+        }
 
-            item(key = "backup_webdav", visible = BackupConfig.isBackupEnabled) {
-                SegmentedNavigationItem(
-                    icon = Icons.Outlined.Settings,
-                    title = stringResource(id = R.string.settings_configure_webdav),
-                    onClick = { showWebDavDialog.value = true },
-                )
-            }
+        item(key = "backup_webdav", visible = BackupConfig.isBackupEnabled) {
+            SegmentedNavigationItem(
+                icon = Icons.Outlined.Settings,
+                title = stringResource(id = R.string.settings_configure_webdav),
+                onClick = { showWebDavDialog.value = true },
+            )
         }
     }
 

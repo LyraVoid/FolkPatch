@@ -891,10 +891,10 @@ KernelPatch는 boot 이미지를 패치해야 합니다.
     <string name="settings_section_general_basics">언어 및 업데이트</string>
     <string name="settings_section_general_interface">인터페이스 및 모션</string>
     <string name="settings_section_general_root">Root 동작</string>
-    <string name="settings_section_general_mount">시스템 및 마운트</string>
     <string name="settings_section_general_identity">앱 아이덴티티</string>
     <string name="settings_section_general_maintenance">유지 관리</string>
     <string name="settings_section_behavior_display">홈 화면 표시</string>
+    <string name="settings_section_behavior_navigation">내비게이션</string>
     <string name="settings_section_behavior_actions">동작 및 설치</string>
     <string name="settings_section_function_hide">숨기기 및 격리</string>
     <string name="settings_section_function_root">Root 기능</string>
@@ -1406,6 +1406,8 @@ KernelPatch는 boot 이미지를 패치해야 합니다.
     <string name="security_credential_remove_title">삭제하려면 확인</string>
     <string name="security_credential_save">저장</string>
     <string name="security_credential_verify_title">현재 자격 증명 확인</string>
+    <string name="settings_section_security_credentials">자격 증명</string>
+    <string name="settings_section_security_targets">보호된 작업</string>
     <string name="security_default_method">기본 인증 방법</string>
     <string name="security_default_method_summary">아래의 활성화된 각 보호 대상에 사용됩니다.</string>
     <string name="security_method_biometric">지문</string>

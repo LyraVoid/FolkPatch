@@ -915,10 +915,10 @@ Dưới đây là một số nguyên nhân có thể gây ra thất bại xác t
     <string name="settings_section_general_basics">Ngôn ngữ &amp; Cập nhật</string>
     <string name="settings_section_general_interface">Giao diện &amp; Hiệu ứng</string>
     <string name="settings_section_general_root">Hành vi Root</string>
-    <string name="settings_section_general_mount">Hệ thống &amp; Mount</string>
     <string name="settings_section_general_identity">Nhận diện ứng dụng</string>
     <string name="settings_section_general_maintenance">Bảo trì</string>
     <string name="settings_section_behavior_display">Hiển thị trang chủ</string>
+    <string name="settings_section_behavior_navigation">Điều hướng</string>
     <string name="settings_section_behavior_actions">Thao tác &amp; Cài đặt</string>
     <string name="settings_section_function_hide">Ẩn &amp; Cô lập</string>
     <string name="settings_section_function_root">Tính năng Root</string>
@@ -1390,6 +1390,8 @@ Dưới đây là một số nguyên nhân có thể gây ra thất bại xác t
     <string name="security_credential_remove_title">Xác minh để xóa</string>
     <string name="security_credential_save">Lưu</string>
     <string name="security_credential_verify_title">Xác minh thông tin xác thực hiện tại</string>
+    <string name="settings_section_security_credentials">Thông tin xác thực</string>
+    <string name="settings_section_security_targets">Thao tác được bảo vệ</string>
     <string name="security_default_method">Phương thức xác thực mặc định</string>
     <string name="security_default_method_summary">Dùng cho từng mục bảo vệ được bật bên dưới.</string>
     <string name="security_method_biometric">Vân tay</string>

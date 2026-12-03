@@ -12,7 +12,6 @@ import androidx.compose.ui.res.stringResource
 import me.bmax.apatch.APApplication
 import me.bmax.apatch.R
 import me.bmax.apatch.ui.component.SegmentedColumn
-import me.bmax.apatch.ui.component.SegmentedSection
 import me.bmax.apatch.ui.component.SegmentedSwitchItem
 import androidx.compose.material.icons.outlined.*
 
@@ -49,95 +48,93 @@ fun ModuleSettingsContent(
     var splicedCardGroup by remember { mutableStateOf(prefs.getBoolean("spliced_card_group", true)) }
     var showKpmStatusBadge by remember { mutableStateOf(prefs.getBoolean("show_kpm_status_badge", true)) }
 
-    SegmentedSection(title = stringResource(R.string.settings_section_module_display)) {
-        SegmentedColumn(flat = flat, highlightKey = highlightKey) {
-            item(key = "module_more_info", visible = aPatchReady) {
-                SegmentedSwitchItem(
-                    icon = Icons.Outlined.Info,
-                    title = moreInfoTitle,
-                    summary = moreInfoSummary,
-                    checked = showMoreModuleInfo,
-                    onCheckedChange = {
-                        showMoreModuleInfo = it
-                        prefs.edit().putBoolean("show_more_module_info", it).apply()
-                    },
-                )
-            }
+    SegmentedColumn(
+        title = stringResource(R.string.settings_section_module_display),
+        flat = flat,
+        highlightKey = highlightKey,
+    ) {
+        item(key = "module_more_info", visible = aPatchReady) {
+            SegmentedSwitchItem(
+                icon = Icons.Outlined.Info,
+                title = moreInfoTitle,
+                summary = moreInfoSummary,
+                checked = showMoreModuleInfo,
+                onCheckedChange = {
+                    showMoreModuleInfo = it
+                    prefs.edit().putBoolean("show_more_module_info", it).apply()
+                },
+            )
+        }
 
-            item(key = "module_fold_system", visible = aPatchReady) {
-                SegmentedSwitchItem(
-                    icon = Icons.Outlined.Folder,
-                    title = foldSystemModuleTitle,
-                    summary = foldSystemModuleSummary,
-                    checked = foldSystemModule,
-                    onCheckedChange = {
-                        foldSystemModule = it
-                        prefs.edit().putBoolean("fold_system_module", it).apply()
-                    },
-                )
-            }
+        item(key = "module_fold_system", visible = aPatchReady) {
+            SegmentedSwitchItem(
+                icon = Icons.Outlined.Folder,
+                title = foldSystemModuleTitle,
+                summary = foldSystemModuleSummary,
+                checked = foldSystemModule,
+                onCheckedChange = {
+                    foldSystemModule = it
+                    prefs.edit().putBoolean("fold_system_module", it).apply()
+                },
+            )
+        }
 
-            item(key = "module_kpm_status_badge") {
-                SegmentedSwitchItem(
-                    icon = Icons.Outlined.Archive,
-                    title = showKpmStatusBadgeTitle,
-                    summary = showKpmStatusBadgeSummary,
-                    checked = showKpmStatusBadge,
-                    onCheckedChange = {
-                        showKpmStatusBadge = it
-                        prefs.edit().putBoolean("show_kpm_status_badge", it).apply()
-                    },
-                )
-            }
+        item(key = "module_kpm_status_badge") {
+            SegmentedSwitchItem(
+                icon = Icons.Outlined.Archive,
+                title = showKpmStatusBadgeTitle,
+                summary = showKpmStatusBadgeSummary,
+                checked = showKpmStatusBadge,
+                onCheckedChange = {
+                    showKpmStatusBadge = it
+                    prefs.edit().putBoolean("show_kpm_status_badge", it).apply()
+                },
+            )
+        }
+
+        item(key = "module_simple_list", visible = aPatchReady) {
+            SegmentedSwitchItem(
+                icon = Icons.Outlined.Dock,
+                title = simpleListBottomBarTitle,
+                summary = simpleListBottomBarSummary,
+                checked = simpleListBottomBar,
+                onCheckedChange = {
+                    simpleListBottomBar = it
+                    prefs.edit().putBoolean("simple_list_bottom_bar", it).apply()
+                },
+            )
+        }
+
+        item(key = "module_spliced_card", visible = aPatchReady) {
+            SegmentedSwitchItem(
+                icon = Icons.Outlined.ViewAgenda,
+                title = splicedCardGroupTitle,
+                summary = splicedCardGroupSummary,
+                checked = splicedCardGroup,
+                onCheckedChange = {
+                    splicedCardGroup = it
+                    prefs.edit().putBoolean("spliced_card_group", it).apply()
+                },
+            )
         }
     }
 
-    if (aPatchReady) {
-    SegmentedSection(title = stringResource(R.string.settings_section_module_update)) {
-        SegmentedColumn(flat = flat, highlightKey = highlightKey) {
-            item(key = "module_disable_update") {
-                SegmentedSwitchItem(
-                    icon = Icons.Outlined.Update,
-                    title = disableModuleUpdateCheckTitle,
-                    summary = disableModuleUpdateCheckSummary,
-                    checked = disableModuleUpdateCheck,
-                    onCheckedChange = {
-                        disableModuleUpdateCheck = it
-                        prefs.edit().putBoolean("disable_module_update_check", it).apply()
-                    },
-                )
-            }
+    SegmentedColumn(
+        title = stringResource(R.string.settings_section_module_update),
+        flat = flat,
+        highlightKey = highlightKey,
+    ) {
+        item(key = "module_disable_update", visible = aPatchReady) {
+            SegmentedSwitchItem(
+                icon = Icons.Outlined.Update,
+                title = disableModuleUpdateCheckTitle,
+                summary = disableModuleUpdateCheckSummary,
+                checked = disableModuleUpdateCheck,
+                onCheckedChange = {
+                    disableModuleUpdateCheck = it
+                    prefs.edit().putBoolean("disable_module_update_check", it).apply()
+                },
+            )
         }
-    }
-
-    SegmentedSection(title = stringResource(R.string.settings_section_general_interface)) {
-        SegmentedColumn(flat = flat, highlightKey = highlightKey) {
-            item(key = "module_simple_list") {
-                SegmentedSwitchItem(
-                    icon = Icons.Outlined.Dock,
-                    title = simpleListBottomBarTitle,
-                    summary = simpleListBottomBarSummary,
-                    checked = simpleListBottomBar,
-                    onCheckedChange = {
-                        simpleListBottomBar = it
-                        prefs.edit().putBoolean("simple_list_bottom_bar", it).apply()
-                    },
-                )
-            }
-
-            item(key = "module_spliced_card") {
-                SegmentedSwitchItem(
-                    icon = Icons.Outlined.ViewAgenda,
-                    title = splicedCardGroupTitle,
-                    summary = splicedCardGroupSummary,
-                    checked = splicedCardGroup,
-                    onCheckedChange = {
-                        splicedCardGroup = it
-                        prefs.edit().putBoolean("spliced_card_group", it).apply()
-                    },
-                )
-            }
-        }
-    }
     }
 }

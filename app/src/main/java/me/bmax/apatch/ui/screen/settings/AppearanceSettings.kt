@@ -198,7 +198,6 @@ fun AppearanceSettingsContent(
                 themeStoreItems(onNavigateToThemeStore, themeStoreMode, onThemeStoreModeChanged, snackBarHost)
                 launcherIconItem()
             }
-            Spacer(Modifier.height(FolkDimens.Size12))
         }
         if (section == "theme") AppearanceNightModeSection(
             flat = flat,

@@ -919,10 +919,10 @@ KernelPatch 魔法阵需要 boot 核心来施展。
     <string name="settings_section_general_basics">魔法升级</string>
     <string name="settings_section_general_interface">幻境动效</string>
     <string name="settings_section_general_root">根源魔力</string>
-    <string name="settings_section_general_mount">结界挂载</string>
     <string name="settings_section_general_identity">魔法身份</string>
     <string name="settings_section_general_maintenance">魔力净化</string>
     <string name="settings_section_behavior_display">魔法主页</string>
+    <string name="settings_section_behavior_navigation">导航咒文</string>
     <string name="settings_section_behavior_actions">咒式与安装</string>
     <string name="settings_section_function_hide">隐匿结界</string>
     <string name="settings_section_function_root">根源魔法</string>
@@ -1377,6 +1377,8 @@ KernelPatch 魔法阵需要 boot 核心来施展。
     <string name="security_credential_remove_title">检定后抹除</string>
     <string name="security_credential_save">保存</string>
     <string name="security_credential_verify_title">检定当前咒印</string>
+    <string name="settings_section_security_credentials">咒印</string>
+    <string name="settings_section_security_targets">受护之行</string>
     <string name="security_default_method">预设检定方式</string>
     <string name="security_default_method_summary">用于下方每个已点亮的守护目标。</string>
     <string name="security_method_biometric">指纹</string>

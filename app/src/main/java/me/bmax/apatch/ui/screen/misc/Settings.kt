@@ -63,6 +63,7 @@ import me.bmax.apatch.BuildConfig
 import me.bmax.apatch.R
 import me.bmax.apatch.ui.component.SegmentedNavigationItem
 import me.bmax.apatch.ui.component.folk.FolkScaffold
+import me.bmax.apatch.ui.component.folk.FolkSettingsDimens
 import me.bmax.apatch.ui.component.SegmentedColumn
 import me.bmax.apatch.ui.component.folk.folkGroupColor
 import me.bmax.apatch.ui.component.folk.folkPressScale
@@ -398,12 +399,10 @@ fun SettingScreen(navigator: Navigator) {
             }
 
             item(key = "secondary_entries") {
-                Spacer(Modifier.height(FolkDimens.Size20))
                 SettingsIconGrid(entries = secondaryEntries)
             }
 
             item(key = "utility_rows") {
-                Spacer(Modifier.height(FolkDimens.Size16))
                 SegmentedColumn(shape = FolkShape.Corner12) {
                     item(key = "utility_wallpaper") {
                         SegmentedNavigationItem(
@@ -583,7 +582,11 @@ private fun SettingsIconGrid(entries: List<SecondaryEntry>) {
     Surface(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(horizontal = FolkDimens.Size16),
+            .padding(
+                start = FolkDimens.Size16,
+                end = FolkDimens.Size16,
+                bottom = FolkSettingsDimens.GroupSpacing,
+            ),
         shape = FolkShape.Corner12,
         color = folkGroupColor(),
         tonalElevation = FolkDimens.Size0,

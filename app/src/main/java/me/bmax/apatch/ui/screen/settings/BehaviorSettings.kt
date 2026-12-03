@@ -30,7 +30,6 @@ import me.bmax.apatch.ui.component.SegmentedCheckboxItem
 import me.bmax.apatch.ui.component.folk.FolkSettingsDimens
 import me.bmax.apatch.ui.component.SegmentedPreferenceItem
 import me.bmax.apatch.ui.component.SegmentedColumn
-import me.bmax.apatch.ui.component.SegmentedSection
 import me.bmax.apatch.ui.component.SegmentedSwitchItem
 import androidx.compose.material.icons.outlined.*
 
@@ -56,8 +55,11 @@ internal fun HomeDisplaySettingsSection(
     }
 
     if (kPatchReady || currentStyle != "focus") {
-    SegmentedSection(title = stringResource(R.string.settings_section_behavior_display)) {
-        SegmentedColumn(flat = flat, highlightKey = highlightKey) {
+        SegmentedColumn(
+            title = stringResource(R.string.settings_section_behavior_display),
+            flat = flat,
+            highlightKey = highlightKey,
+        ) {
             item(key = "behavior_hide_apatch_card", visible = currentStyle != "focus") {
                 var hideApatchCard by remember { mutableStateOf(prefs.getBoolean("hide_apatch_card", false)) }
                 SegmentedSwitchItem(
@@ -144,7 +146,6 @@ internal fun HomeDisplaySettingsSection(
 
         }
     }
-    }
 }
 
 @Composable
@@ -156,146 +157,148 @@ internal fun BehaviorSettingsContent(
 ) {
     val prefs = APApplication.sharedPreferences
     var badgeExpanded by remember { mutableStateOf(false) }
-    SegmentedSection {
-        SegmentedColumn(flat = flat, highlightKey = highlightKey) {
-            item(key = "behavior_badge_count", visible = kPatchReady) {
-                val rotationState by animateFloatAsState(
-                    targetValue = if (badgeExpanded) 180f else 0f,
-                    label = "ArrowRotation",
-                )
-                SegmentedPreferenceItem(
-                    icon = Icons.Outlined.Badge,
-                    title = stringResource(id = R.string.enable_badge_count),
-                    summary = stringResource(id = R.string.enable_badge_count_summary),
-                    onClick = { badgeExpanded = !badgeExpanded },
-                    trailing = {
-                        Icon(
-                            imageVector = Icons.Outlined.KeyboardArrowDown,
-                            contentDescription = null,
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
-                            modifier = Modifier
-                                .size(FolkSettingsDimens.ChevronSize)
-                                .rotate(rotationState),
-                        )
-                    },
-                )
-            }
-            item(key = "behavior_badge_superuser", visible = { kPatchReady && badgeExpanded }) {
-                var enableSuperUserBadge by remember { mutableStateOf(prefs.getBoolean("badge_superuser", true)) }
-                SegmentedCheckboxItem(
-                    title = stringResource(id = R.string.badge_superuser),
-                    checked = enableSuperUserBadge,
-                    onCheckedChange = {
-                        enableSuperUserBadge = it
-                        prefs.edit().putBoolean("badge_superuser", it).apply()
-                    },
-                )
-            }
-            item(key = "behavior_badge_apm", visible = { kPatchReady && badgeExpanded }) {
-                var enableApmBadge by remember { mutableStateOf(prefs.getBoolean("badge_apm", true)) }
-                SegmentedCheckboxItem(
-                    title = stringResource(id = R.string.badge_apm),
-                    checked = enableApmBadge,
-                    onCheckedChange = {
-                        enableApmBadge = it
-                        prefs.edit().putBoolean("badge_apm", it).apply()
-                    },
-                )
-            }
-            item(key = "behavior_badge_kernel", visible = { kPatchReady && badgeExpanded }) {
-                var enableKernelBadge by remember { mutableStateOf(prefs.getBoolean("badge_kernel", true)) }
-                SegmentedCheckboxItem(
-                    title = stringResource(id = R.string.badge_kernel),
-                    checked = enableKernelBadge,
-                    onCheckedChange = {
-                        enableKernelBadge = it
-                        prefs.edit().putBoolean("badge_kernel", it).apply()
-                    },
-                )
-            }
-            item(key = "behavior_install_confirm", visible = aPatchReady) {
-                var installConfirm by remember { mutableStateOf(prefs.getBoolean("apm_install_confirm_enabled", true)) }
-                SegmentedSwitchItem(
-                    icon = Icons.Outlined.Verified,
-                    title = stringResource(id = R.string.settings_apm_install_confirm),
-                    summary = stringResource(id = R.string.settings_apm_install_confirm_summary),
-                    checked = installConfirm,
-                    onCheckedChange = {
-                        installConfirm = it
-                        prefs.edit().putBoolean("apm_install_confirm_enabled", it).apply()
-                    },
-                )
-            }
+    SegmentedColumn(
+        title = stringResource(R.string.settings_section_behavior_actions),
+        flat = flat,
+        highlightKey = highlightKey,
+    ) {
+        item(key = "behavior_badge_count", visible = kPatchReady) {
+            val rotationState by animateFloatAsState(
+                targetValue = if (badgeExpanded) 180f else 0f,
+                label = "ArrowRotation",
+            )
+            SegmentedPreferenceItem(
+                icon = Icons.Outlined.Badge,
+                title = stringResource(id = R.string.enable_badge_count),
+                summary = stringResource(id = R.string.enable_badge_count_summary),
+                onClick = { badgeExpanded = !badgeExpanded },
+                trailing = {
+                    Icon(
+                        imageVector = Icons.Outlined.KeyboardArrowDown,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                        modifier = Modifier
+                            .size(FolkSettingsDimens.ChevronSize)
+                            .rotate(rotationState),
+                    )
+                },
+            )
+        }
+        item(key = "behavior_badge_superuser", visible = { kPatchReady && badgeExpanded }) {
+            var enableSuperUserBadge by remember { mutableStateOf(prefs.getBoolean("badge_superuser", true)) }
+            SegmentedCheckboxItem(
+                title = stringResource(id = R.string.badge_superuser),
+                checked = enableSuperUserBadge,
+                onCheckedChange = {
+                    enableSuperUserBadge = it
+                    prefs.edit().putBoolean("badge_superuser", it).apply()
+                },
+            )
+        }
+        item(key = "behavior_badge_apm", visible = { kPatchReady && badgeExpanded }) {
+            var enableApmBadge by remember { mutableStateOf(prefs.getBoolean("badge_apm", true)) }
+            SegmentedCheckboxItem(
+                title = stringResource(id = R.string.badge_apm),
+                checked = enableApmBadge,
+                onCheckedChange = {
+                    enableApmBadge = it
+                    prefs.edit().putBoolean("badge_apm", it).apply()
+                },
+            )
+        }
+        item(key = "behavior_badge_kernel", visible = { kPatchReady && badgeExpanded }) {
+            var enableKernelBadge by remember { mutableStateOf(prefs.getBoolean("badge_kernel", true)) }
+            SegmentedCheckboxItem(
+                title = stringResource(id = R.string.badge_kernel),
+                checked = enableKernelBadge,
+                onCheckedChange = {
+                    enableKernelBadge = it
+                    prefs.edit().putBoolean("badge_kernel", it).apply()
+                },
+            )
+        }
+        item(key = "behavior_install_confirm", visible = aPatchReady) {
+            var installConfirm by remember { mutableStateOf(prefs.getBoolean("apm_install_confirm_enabled", true)) }
+            SegmentedSwitchItem(
+                icon = Icons.Outlined.Verified,
+                title = stringResource(id = R.string.settings_apm_install_confirm),
+                summary = stringResource(id = R.string.settings_apm_install_confirm_summary),
+                checked = installConfirm,
+                onCheckedChange = {
+                    installConfirm = it
+                    prefs.edit().putBoolean("apm_install_confirm_enabled", it).apply()
+                },
+            )
+        }
 
-            item(key = "behavior_module_shortcut", visible = aPatchReady) {
-                var enableModuleShortcutAdd by remember { mutableStateOf(prefs.getBoolean("enable_module_shortcut_add", true)) }
-                SegmentedSwitchItem(
-                    icon = Icons.AutoMirrored.Outlined.AddToHomeScreen,
-                    title = stringResource(id = R.string.settings_enable_module_shortcut_add),
-                    summary = stringResource(id = R.string.settings_enable_module_shortcut_add_summary),
-                    checked = enableModuleShortcutAdd,
-                    onCheckedChange = {
-                        enableModuleShortcutAdd = it
-                        prefs.edit().putBoolean("enable_module_shortcut_add", it).apply()
-                    },
-                )
-            }
+        item(key = "behavior_module_shortcut", visible = aPatchReady) {
+            var enableModuleShortcutAdd by remember { mutableStateOf(prefs.getBoolean("enable_module_shortcut_add", true)) }
+            SegmentedSwitchItem(
+                icon = Icons.AutoMirrored.Outlined.AddToHomeScreen,
+                title = stringResource(id = R.string.settings_enable_module_shortcut_add),
+                summary = stringResource(id = R.string.settings_enable_module_shortcut_add_summary),
+                checked = enableModuleShortcutAdd,
+                onCheckedChange = {
+                    enableModuleShortcutAdd = it
+                    prefs.edit().putBoolean("enable_module_shortcut_add", it).apply()
+                },
+            )
+        }
 
-            item(key = "behavior_stay_on_page", visible = aPatchReady) {
-                var stayOnPage by remember { mutableStateOf(prefs.getBoolean("apm_action_stay_on_page", true)) }
-                SegmentedSwitchItem(
-                    icon = Icons.AutoMirrored.Outlined.OpenInNew,
-                    title = stringResource(id = R.string.settings_apm_stay_on_page),
-                    summary = stringResource(id = R.string.settings_apm_stay_on_page_summary),
-                    checked = stayOnPage,
-                    onCheckedChange = {
-                        stayOnPage = it
-                        prefs.edit().putBoolean("apm_action_stay_on_page", it).apply()
-                    },
-                )
-            }
+        item(key = "behavior_stay_on_page", visible = aPatchReady) {
+            var stayOnPage by remember { mutableStateOf(prefs.getBoolean("apm_action_stay_on_page", true)) }
+            SegmentedSwitchItem(
+                icon = Icons.AutoMirrored.Outlined.OpenInNew,
+                title = stringResource(id = R.string.settings_apm_stay_on_page),
+                summary = stringResource(id = R.string.settings_apm_stay_on_page_summary),
+                checked = stayOnPage,
+                onCheckedChange = {
+                    stayOnPage = it
+                    prefs.edit().putBoolean("apm_action_stay_on_page", it).apply()
+                },
+            )
+        }
 
-            item(key = "behavior_web_debugging") {
-                var enableWebDebugging by remember { mutableStateOf(prefs.getBoolean("enable_web_debugging", false)) }
-                SegmentedSwitchItem(
-                    icon = Icons.Outlined.BugReport,
-                    title = stringResource(id = R.string.enable_web_debugging),
-                    summary = stringResource(id = R.string.enable_web_debugging_summary),
-                    checked = enableWebDebugging,
-                    onCheckedChange = {
-                        enableWebDebugging = it
-                        prefs.edit().putBoolean("enable_web_debugging", it).apply()
-                    },
-                )
-            }
+        item(key = "behavior_info_copy") {
+            var infoCopyEnabled by remember { mutableStateOf(prefs.getBoolean("enable_info_copy", true)) }
+            SegmentedSwitchItem(
+                icon = Icons.Outlined.ContentCopy,
+                title = stringResource(id = R.string.settings_info_copy),
+                summary = stringResource(id = R.string.settings_info_copy_summary),
+                checked = infoCopyEnabled,
+                onCheckedChange = {
+                    infoCopyEnabled = it
+                    prefs.edit().putBoolean("enable_info_copy", it).apply()
+                },
+            )
+        }
 
-            item(key = "behavior_info_copy") {
-                var infoCopyEnabled by remember { mutableStateOf(prefs.getBoolean("enable_info_copy", true)) }
-                SegmentedSwitchItem(
-                    icon = Icons.Outlined.ContentCopy,
-                    title = stringResource(id = R.string.settings_info_copy),
-                    summary = stringResource(id = R.string.settings_info_copy_summary),
-                    checked = infoCopyEnabled,
-                    onCheckedChange = {
-                        infoCopyEnabled = it
-                        prefs.edit().putBoolean("enable_info_copy", it).apply()
-                    },
-                )
-            }
+        item(key = "behavior_legacy_su_page", visible = kPatchReady) {
+            var useLegacySuPage by remember { mutableStateOf(prefs.getBoolean("use_legacy_su_page", false)) }
+            SegmentedSwitchItem(
+                icon = Icons.Outlined.History,
+                title = stringResource(id = R.string.settings_use_legacy_su_page),
+                summary = stringResource(id = R.string.settings_use_legacy_su_page_summary),
+                checked = useLegacySuPage,
+                onCheckedChange = {
+                    useLegacySuPage = it
+                    prefs.edit().putBoolean("use_legacy_su_page", it).apply()
+                },
+            )
+        }
 
-            item(key = "behavior_legacy_su_page", visible = kPatchReady) {
-                var useLegacySuPage by remember { mutableStateOf(prefs.getBoolean("use_legacy_su_page", false)) }
-                SegmentedSwitchItem(
-                    icon = Icons.Outlined.History,
-                    title = stringResource(id = R.string.settings_use_legacy_su_page),
-                    summary = stringResource(id = R.string.settings_use_legacy_su_page_summary),
-                    checked = useLegacySuPage,
-                    onCheckedChange = {
-                        useLegacySuPage = it
-                        prefs.edit().putBoolean("use_legacy_su_page", it).apply()
-                    },
-                )
-            }
+        item(key = "behavior_web_debugging") {
+            var enableWebDebugging by remember { mutableStateOf(prefs.getBoolean("enable_web_debugging", false)) }
+            SegmentedSwitchItem(
+                icon = Icons.Outlined.BugReport,
+                title = stringResource(id = R.string.enable_web_debugging),
+                summary = stringResource(id = R.string.enable_web_debugging_summary),
+                checked = enableWebDebugging,
+                onCheckedChange = {
+                    enableWebDebugging = it
+                    prefs.edit().putBoolean("enable_web_debugging", it).apply()
+                },
+            )
         }
     }
 }

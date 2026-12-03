@@ -895,10 +895,10 @@ Berikut adalah beberapa kemungkinan penyebab kegagalan autentikasi—silakan cek
     <string name="settings_section_general_basics">Bahasa &amp; Pembaruan</string>
     <string name="settings_section_general_interface">Antarmuka &amp; Animasi</string>
     <string name="settings_section_general_root">Perilaku Root</string>
-    <string name="settings_section_general_mount">Sistem &amp; Mount</string>
     <string name="settings_section_general_identity">Identitas Aplikasi</string>
     <string name="settings_section_general_maintenance">Pemeliharaan</string>
     <string name="settings_section_behavior_display">Tampilan Beranda</string>
+    <string name="settings_section_behavior_navigation">Navigasi</string>
     <string name="settings_section_behavior_actions">Tindakan &amp; Instalasi</string>
     <string name="settings_section_function_hide">Sembunyikan &amp; Isolasi</string>
     <string name="settings_section_function_root">Fitur Root</string>
@@ -1371,6 +1371,8 @@ Berikut adalah beberapa kemungkinan penyebab kegagalan autentikasi—silakan cek
     <string name="security_credential_remove_title">Verifikasi untuk menghapus</string>
     <string name="security_credential_save">Simpan</string>
     <string name="security_credential_verify_title">Verifikasi kredensial saat ini</string>
+    <string name="settings_section_security_credentials">Kredensial</string>
+    <string name="settings_section_security_targets">Tindakan yang dilindungi</string>
     <string name="security_default_method">Metode autentikasi bawaan</string>
     <string name="security_default_method_summary">Digunakan untuk setiap target perlindungan yang diaktifkan di bawah ini.</string>
     <string name="security_method_biometric">Sidik jari</string>

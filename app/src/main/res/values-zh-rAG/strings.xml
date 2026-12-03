@@ -954,10 +954,10 @@ KernelPatch 需要修补 boot 镜像才能工作喵。
     <string name="settings_section_general_basics">语言与更新喵</string>
     <string name="settings_section_general_interface">界面与动效喵</string>
     <string name="settings_section_general_root">Root 行为喵</string>
-    <string name="settings_section_general_mount">系统与挂载喵</string>
     <string name="settings_section_general_identity">应用标识喵</string>
     <string name="settings_section_general_maintenance">维护喵</string>
     <string name="settings_section_behavior_display">首页显示喵</string>
+    <string name="settings_section_behavior_navigation">导航喵</string>
     <string name="settings_section_behavior_actions">操作与安装喵</string>
     <string name="settings_section_function_hide">隐藏与隔离喵</string>
     <string name="settings_section_function_root">Root 功能喵</string>
@@ -1447,6 +1447,8 @@ KernelPatch 需要修补 boot 镜像才能工作喵。
     <string name="security_credential_remove_title">验证一下才能移除喵</string>
     <string name="security_credential_save">保存喵</string>
     <string name="security_credential_verify_title">验证一下当前的凭证喵</string>
+    <string name="settings_section_security_credentials">凭据喵</string>
+    <string name="settings_section_security_targets">受护操作喵</string>
     <string name="security_default_method">默认验证方式喵</string>
     <string name="security_default_method_summary">下面每个开了的防护目标都用它喵</string>
     <string name="security_method_biometric">指纹喵</string>

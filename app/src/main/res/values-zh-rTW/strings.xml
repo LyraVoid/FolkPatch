@@ -969,10 +969,10 @@ KernelPatch 需要修補 boot 映像檔。
     <string name="settings_section_general_basics">語言與更新</string>
     <string name="settings_section_general_interface">介面與動效</string>
     <string name="settings_section_general_root">Root 行為</string>
-    <string name="settings_section_general_mount">系統與掛載</string>
     <string name="settings_section_general_identity">應用程式識別</string>
     <string name="settings_section_general_maintenance">維護</string>
     <string name="settings_section_behavior_display">首頁顯示</string>
+    <string name="settings_section_behavior_navigation">導覽</string>
     <string name="settings_section_behavior_actions">操作與安裝</string>
     <string name="settings_section_function_hide">隱藏與隔離</string>
     <string name="settings_section_function_root">Root 功能</string>
@@ -1402,6 +1402,8 @@ KernelPatch 需要修補 boot 映像檔。
     <string name="security_credential_remove_title">驗證後清除</string>
     <string name="security_credential_save">儲存</string>
     <string name="security_credential_verify_title">驗證目前憑證</string>
+    <string name="settings_section_security_credentials">認證憑證</string>
+    <string name="settings_section_security_targets">受保護操作</string>
     <string name="security_default_method">預設驗證方式</string>
     <string name="security_default_method_summary">用於下方已開啟保護的各項操作。</string>
     <string name="security_method_biometric">指紋</string>

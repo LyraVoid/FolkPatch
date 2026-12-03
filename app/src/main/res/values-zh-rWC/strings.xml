@@ -916,10 +916,10 @@ KernelPatch 大法需要以 boot 灵胎为引。
     <string name="settings_section_general_basics">道文与更新</string>
     <string name="settings_section_general_interface">仙容与道韵</string>
     <string name="settings_section_general_root">根基道行</string>
-    <string name="settings_section_general_mount">灵阵与挂载</string>
     <string name="settings_section_general_identity">仙号标识</string>
     <string name="settings_section_general_maintenance">洞府打理</string>
     <string name="settings_section_behavior_display">山门首页</string>
+    <string name="settings_section_behavior_navigation">导航</string>
     <string name="settings_section_behavior_actions">法术与安装</string>
     <string name="settings_section_function_hide">隐匿与隔绝</string>
     <string name="settings_section_function_root">根基功法</string>
@@ -1374,6 +1374,8 @@ KernelPatch 大法需要以 boot 灵胎为引。
     <string name="security_credential_remove_title">验明以除去</string>
     <string name="security_credential_save">封存</string>
     <string name="security_credential_verify_title">验明当前之证</string>
+    <string name="settings_section_security_credentials">凭信</string>
+    <string name="settings_section_security_targets">护法之举</string>
     <string name="security_default_method">默认验明之法</string>
     <string name="security_default_method_summary">用于下方各方已启之护持</string>
     <string name="security_method_biometric">仙纹</string>

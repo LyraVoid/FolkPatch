@@ -88,7 +88,11 @@ fun FunctionSettingsContent(
         suiState.message?.let { suiSnackbar.showSnackbar(suiContext.getString(it)) }
     }
 
-    SegmentedColumn(flat = flat, highlightKey = highlightKey) {
+    SegmentedColumn(
+        title = stringResource(R.string.settings_section_function_root),
+        flat = flat,
+        highlightKey = highlightKey,
+    ) {
         item(key = "function_jailbreak", visible = kPatchReady && aPatchReady && jailbreakAvailable) {
             SegmentedSwitchItem(
                 icon = Icons.Outlined.LockOpen,
@@ -135,6 +139,13 @@ fun FunctionSettingsContent(
             onRepair = { suiScope.launch { SuiStore.refresh(SuiAction.Repair) } },
             onOpenPermissions = onOpenSuiPermissions,
         )
+    }
+
+    SegmentedColumn(
+        title = stringResource(R.string.settings_section_function_hide),
+        flat = flat,
+        highlightKey = highlightKey,
+    ) {
         functionSettingsHideItems(
             flat = flat,
             kPatchReady = kPatchReady,

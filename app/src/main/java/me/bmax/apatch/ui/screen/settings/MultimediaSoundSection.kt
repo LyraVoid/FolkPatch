@@ -20,7 +20,6 @@ import me.bmax.apatch.ui.component.rememberConfirmDialog
 import me.bmax.apatch.ui.component.rememberLoadingDialog
 import me.bmax.apatch.ui.component.SegmentedNavigationItem
 import me.bmax.apatch.ui.component.SegmentedColumn
-import me.bmax.apatch.ui.component.SegmentedSection
 import me.bmax.apatch.ui.component.SegmentedSliderItem
 import me.bmax.apatch.ui.component.SegmentedSwitchItem
 import me.bmax.apatch.ui.component.SegmentedValueItem
@@ -131,8 +130,11 @@ fun MultimediaSoundSection(
         }
     )
 
-    SegmentedSection(title = stringResource(R.string.settings_section_multimedia_sound)) {
-        SegmentedColumn(flat = flat, highlightKey = highlightKey) {
+    SegmentedColumn(
+        title = stringResource(R.string.settings_section_multimedia_sound),
+        flat = flat,
+        highlightKey = highlightKey,
+    ) {
 
         // --- Sound Effect Toggle ---
         item(key = "multimedia_sound_effect") {
@@ -352,7 +354,6 @@ fun MultimediaSoundSection(
                 },
                 onValueChangeFinished = { VibrationConfig.save(context) },
             )
-        }
         }
     }
 

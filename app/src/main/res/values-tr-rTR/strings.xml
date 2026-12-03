@@ -916,10 +916,10 @@ Bol şans! Ayrıca, aşağıdaki belge butonuna tıklamak kesinlikle doğru!</st
     <string name="settings_section_general_basics">Dil ve Güncellemeler</string>
     <string name="settings_section_general_interface">Arayüz ve Animasyon</string>
     <string name="settings_section_general_root">Root Davranışı</string>
-    <string name="settings_section_general_mount">Sistem ve Bağlama</string>
     <string name="settings_section_general_identity">Uygulama Kimliği</string>
     <string name="settings_section_general_maintenance">Bakım</string>
     <string name="settings_section_behavior_display">Ana Ekran Görünümü</string>
+    <string name="settings_section_behavior_navigation">Gezinme</string>
     <string name="settings_section_behavior_actions">İşlemler ve Kurulum</string>
     <string name="settings_section_function_hide">Gizle ve Yalıt</string>
     <string name="settings_section_function_root">Root Özellikleri</string>
@@ -1389,6 +1389,8 @@ Bol şans! Ayrıca, aşağıdaki belge butonuna tıklamak kesinlikle doğru!</st
     <string name="security_credential_remove_title">Kaldırmak için doğrulayın</string>
     <string name="security_credential_save">Kaydet</string>
     <string name="security_credential_verify_title">Mevcut kimlik bilgisini doğrulayın</string>
+    <string name="settings_section_security_credentials">Kimlik bilgileri</string>
+    <string name="settings_section_security_targets">Korumalı işlemler</string>
     <string name="security_default_method">Varsayılan kimlik doğrulama yöntemi</string>
     <string name="security_default_method_summary">Aşağıdaki etkin her koruma hedefi için kullanılır.</string>
     <string name="security_method_biometric">Parmak izi</string>

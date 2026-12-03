@@ -914,10 +914,10 @@
     <string name="settings_section_general_basics">اللغة والتحديثات</string>
     <string name="settings_section_general_interface">الواجهة والحركة</string>
     <string name="settings_section_general_root">سلوك Root</string>
-    <string name="settings_section_general_mount">النظام والربط</string>
     <string name="settings_section_general_identity">هوية التطبيق</string>
     <string name="settings_section_general_maintenance">الصيانة</string>
     <string name="settings_section_behavior_display">عرض الشاشة الرئيسية</string>
+    <string name="settings_section_behavior_navigation">التنقل</string>
     <string name="settings_section_behavior_actions">الإجراءات والتثبيت</string>
     <string name="settings_section_function_hide">الإخفاء والعزل</string>
     <string name="settings_section_function_root">ميزات Root</string>
@@ -1380,6 +1380,8 @@
     <string name="security_credential_remove_title">تحقق للإزالة</string>
     <string name="security_credential_save">حفظ</string>
     <string name="security_credential_verify_title">تحقق من بيانات الاعتماد الحالية</string>
+    <string name="settings_section_security_credentials">بيانات الاعتماد</string>
+    <string name="settings_section_security_targets">الإجراءات المحمية</string>
     <string name="security_default_method">طريقة المصادقة الافتراضية</string>
     <string name="security_default_method_summary">تُستخدم لكل هدف محمي مفعّل أدناه.</string>
     <string name="security_method_biometric">البصمة</string>
