@@ -9,22 +9,7 @@
 
 **语言：** [English](./README.md) / [中文](./README_CN.md) / [日本語](./README_JA.md)
 
-FolkPatch 是基于 [KernelPatch](https://github.com/LyraVoid/KernelPatch) 构建的 Root 管理工具，集成了 KernelPatch Root、系统模块、内核模块、Lua 插件以及可配置的现代化界面。
-
-[阅读完整文档](https://fp.mysqil.com/)
-
-<table>
-  <tr>
-    <td><img alt="FolkPatch 首页" src="docs/1.png"></td>
-    <td><img alt="FolkPatch 模块界面" src="docs/2.png"></td>
-    <td><img alt="FolkPatch 设置界面" src="docs/3.png"></td>
-  </tr>
-  <tr>
-    <td><img alt="FolkPatch 功能界面" src="docs/4.png"></td>
-    <td><img alt="FolkPatch 插件界面" src="docs/5.png"></td>
-    <td><img alt="FolkPatch 自定义界面" src="docs/6.png"></td>
-  </tr>
-</table>
+FolkPatch 是基于 [KernelPatch](https://github.com/LyraVoid/KernelPatch) 的 Android Root 方案。管理器提供逐应用 Root 授权、系统模块与内核模块管理、内置扩展，以及备份与恢复功能。
 
 ---
 
@@ -32,41 +17,37 @@ FolkPatch 是基于 [KernelPatch](https://github.com/LyraVoid/KernelPatch) 构�
 
 FolkPatch 提供：
 
-- 基于 KernelPatch 的 Root 实现，无需重新编译内核
-- APM 系统模块，支持批量安装与备份
-- KPM 内核模块，支持自动加载
+- 基于 KernelPatch 的 Root，无需重新编译内核，支持逐应用授权
+- APM 系统模块与 KPM 内核模块
 - 内置 FolkZygisk 引擎，提供管理器控制
 - 内置 Sui 扩展，为支持的应用提供 Shizuku API
 - 轻量级 APD Lua 插件
-- 网络隔离、路径隐藏、内核伪装、挂载隐藏与卸载策略
-- 主题、壁纸、自定义字体与多种首页布局
-- 英语、中文、日语及其他社区翻译
+- 本地与 WebDAV 备份，可在刷写前备份启动镜像
+- 支持导入 `.fpt` 主题，以及壁纸、自定义字体与多种首页布局
 
 ## 前置要求
 
-- ARM64 Android 设备
-- Android 内核版本 3.18 至 6.15
-- 已安装受支持的 KernelPatch
+- 运行 Android 8.0 或更高版本的 ARM64（arm64-v8a）设备
+- 内核须兼容 KernelPatch；首次配置 Root 时需要取得与设备当前固件对应的原厂镜像
 
 完整兼容性与安装步骤请参阅[文档](https://fp.mysqil.com/)。
 
-## 界面
+## 管理器
 
 - 支持 ListUI、GridUI、FocusUI、CircleUI、DashboardUI 和 StatsUI
-- 新安装默认使用 FocusUI
-- 支持系统主题色、自定义配色、壁纸和字体
-- 支持导航模式与仪表盘卡片配置
-- 支持关闭自动更新检查
+- 可配置配色、各页面壁纸、字体和启动器图标
+- 分类设置中心，设有功能、安全与备份等独立页面
+- 可配置导航模式、仪表盘卡片和更新检查
 
 ## 模块与扩展
 
 ### APM
 
-APM 提供类 Magisk 的系统模块能力，支持安装、卸载、启用、禁用、批量操作和完整备份。
+APM 是类 Magisk 的系统模块格式。管理器支持安装、启用、禁用和卸载模块，并提供批量操作与模块备份。
 
 ### KPM
 
-KPM 提供内核模块支持，适用于 `inline-hook` 和 `syscall-table-hook`，并支持自动加载。
+KPM 模块通过 KernelPatch 在内核中运行。管理器可以加载模块，也可以设置开机自动加载。
 
 ### FolkZygisk
 
@@ -78,12 +59,7 @@ Sui 是内置的 Shizuku API 后端，为使用 Shizuku API 的应用提供服�
 
 ### APD Lua 插件
 
-APD 插件在 `apd` 生命周期内运行 Lua 脚本，不修改系统文件，也不注入内核模块。插件支持配置、快捷操作、后台守护任务和持久化日志。
-
-插件文档：
-
-- 英文：https://fp.mysqil.com/en/modules/plugin/
-- 中文：https://fp.mysqil.com/modules/plugin/
+APD 插件在 `apd` 的生命周期事件中运行 Lua 脚本，支持配置、快捷操作、后台任务和持久化日志。详见插件文档：[中文](https://fp.mysqil.com/modules/plugin/) / [英文](https://fp.mysqil.com/en/modules/plugin/)。
 
 ## 安全提示
 
@@ -96,8 +72,18 @@ SuperKey 的权限高于普通 Root 会话。弱密钥或已泄露的密钥可�
 ## 下载与安装
 
 1. 从[发布页面](https://github.com/LyraVoid/FolkPatch/releases/latest)下载最新安装包。
-2. 在 Android 设备上安装该包。
-3. 按应用内引导完成部署，并在安装模块或启用运行时控制前阅读[文档](https://fp.mysqil.com/)。
+2. 在设备上安装管理器 APK。
+3. 查阅[安装文档](https://fp.mysqil.com/)，按应用内引导完成适用于当前设备的配置。
+
+## 从源码构建
+
+准备 JDK 21、项目指定的 Android SDK 和 NDK，以及包含 `aarch64-linux-android` 目标和 `cargo-ndk` 的 Rust 工具链。具体配置参阅 [CI 构建环境](./.github/actions/setup-build-env/action.yml)。
+
+```bash
+./gradlew :app:assembleDebug
+```
+
+APK 输出至 `app/build/outputs/apk/debug/`。
 
 ## 开源致谢
 
@@ -114,9 +100,7 @@ SuperKey 的权限高于普通 Root 会话。弱密钥或已泄露的密钥可�
 
 ## 许可证
 
-FolkPatch 遵循 [GNU General Public License v3](https://www.gnu.org/licenses/gpl-3.0.html)。
-
-若修改 FolkPatch 或将 FolkPatch 集成到其他项目并分发，整个项目必须按 GPLv3 开源。分发二进制文件时，必须提供或承诺提供完整且可读的源代码。本软件按原样提供，不附带任何担保；违反上述条款将终止 GPLv3 授权。
+FolkPatch 以 [GNU General Public License v3](./LICENSE) 授权发布。
 
 ## 社区
 

@@ -9,22 +9,7 @@
 
 **Language:** [English](./README.md) / [中文](./README_CN.md) / [日本語](./README_JA.md)
 
-FolkPatch is a Root management application built on [KernelPatch](https://github.com/LyraVoid/KernelPatch). It combines a KernelPatch-based Root implementation, system and kernel module management, Lua plugins, and a configurable modern interface in one manager.
-
-[Read the full documentation](https://fp.mysqil.com/)
-
-<table>
-  <tr>
-    <td><img alt="FolkPatch home screen" src="docs/1.png"></td>
-    <td><img alt="FolkPatch module interface" src="docs/2.png"></td>
-    <td><img alt="FolkPatch settings interface" src="docs/3.png"></td>
-  </tr>
-  <tr>
-    <td><img alt="FolkPatch feature interface" src="docs/4.png"></td>
-    <td><img alt="FolkPatch plugin interface" src="docs/5.png"></td>
-    <td><img alt="FolkPatch customization interface" src="docs/6.png"></td>
-  </tr>
-</table>
+FolkPatch is an Android root solution built on [KernelPatch](https://github.com/LyraVoid/KernelPatch). Its manager handles per-app root access, system and kernel modules, and extensions, and provides tools for backing up and restoring supported data.
 
 ---
 
@@ -32,41 +17,37 @@ FolkPatch is a Root management application built on [KernelPatch](https://github
 
 FolkPatch provides:
 
-- KernelPatch-based Root without recompiling the kernel
-- APM system modules with batch installation and backup support
-- KPM kernel modules, including automatic loading
+- KernelPatch-based root without recompiling the kernel, with per-app access management
+- APM system modules and KPM kernel modules
 - A built-in FolkZygisk engine with manager controls
 - The built-in Sui extension, which serves the Shizuku API to supported apps
 - Lightweight APD Lua plugins
-- Runtime controls for network isolation, path hiding, kernel spoofing, mount hiding, and unmount policies
-- Importable themes, wallpapers, custom fonts, and multiple home layouts
-- English, Chinese, Japanese, and additional community translations
+- Local and WebDAV backups, with an option to back up the boot image before flashing
+- Importable `.fpt` themes, wallpapers, custom fonts, and multiple home layouts
 
 ## Requirements
 
-- ARM64 Android device
-- Android kernel 3.18 through 6.15
-- A supported KernelPatch installation
+- An ARM64 (arm64-v8a) device running Android 8.0 or later
+- A KernelPatch-compatible kernel and access to the stock image for the device's current firmware when setting up root
 
 The exact compatibility matrix and installation steps are available in the [documentation](https://fp.mysqil.com/).
 
-## Interface
+## Manager
 
 - Multiple home layouts, including ListUI, GridUI, FocusUI, CircleUI, DashboardUI, and StatsUI
-- FocusUI as the default home layout for new installations
-- System theme colors, custom colors, wallpapers, and custom fonts
-- Configurable navigation styles and dashboard cards
-- Optional automatic update checks
+- Configurable colors, per-page wallpapers, fonts, and launcher icons
+- A settings hub grouped by category, with separate pages for features, security, and backups
+- Configurable navigation, dashboard cards, and update checks
 
 ## Modules and Extensions
 
 ### APM
 
-APM provides a Magisk-like system module system with installation, removal, enable and disable controls, batch operations, and full backups.
+APM is the Magisk-style system module format. The manager installs, enables, disables, and removes modules, and supports batch operations and module backups.
 
 ### KPM
 
-KPM provides kernel module support for `inline-hook` and `syscall-table-hook` use cases, including automatic module loading.
+KPM modules run in the kernel through KernelPatch. The manager can load them and configure automatic loading at boot.
 
 ### FolkZygisk
 
@@ -78,12 +59,7 @@ Sui is the built-in Shizuku API backend for apps that use the Shizuku API. It ru
 
 ### APD Lua Plugins
 
-APD plugins run Lua scripts in the `apd` lifecycle without modifying system files or injecting a kernel module. They support configuration, quick actions, background daemons, and persistent logs.
-
-Plugin documentation:
-
-- English: https://fp.mysqil.com/en/modules/plugin/
-- Chinese: https://fp.mysqil.com/modules/plugin/
+APD plugins run Lua scripts at lifecycle events in `apd` and can expose settings, quick actions, background tasks, and persistent logs. See the plugin guide in [English](https://fp.mysqil.com/en/modules/plugin/) or [Chinese](https://fp.mysqil.com/modules/plugin/).
 
 ## Security
 
@@ -96,8 +72,18 @@ English and Chinese are the reference languages. Translation corrections should 
 ## Download and Installation
 
 1. Download the latest package from the [Releases page](https://github.com/LyraVoid/FolkPatch/releases/latest).
-2. Install the package on the Android device.
-3. Follow the in-app setup flow and read the [documentation](https://fp.mysqil.com/) before installing modules or enabling runtime controls.
+2. Install the manager APK on the device.
+3. Follow the [installation documentation](https://fp.mysqil.com/) and the manager's setup flow for your device.
+
+## Building from Source
+
+Use JDK 21, the Android SDK and NDKs specified by the project, and a Rust toolchain with the `aarch64-linux-android` target and `cargo-ndk`. See the [CI build environment](./.github/actions/setup-build-env/action.yml) for the setup.
+
+```bash
+./gradlew :app:assembleDebug
+```
+
+The APK is written to `app/build/outputs/apk/debug/`.
 
 ## Credits
 
@@ -114,9 +100,7 @@ English and Chinese are the reference languages. Translation corrections should 
 
 ## License
 
-FolkPatch is licensed under the [GNU General Public License v3](https://www.gnu.org/licenses/gpl-3.0.html).
-
-If you modify FolkPatch or integrate it into another project and distribute the result, the complete project must be released under GPLv3. Binary distributions must provide or promise complete, readable source code. The software is provided without warranty, and any violation terminates the GPLv3 grant.
+FolkPatch is licensed under the [GNU General Public License v3](./LICENSE).
 
 ## Community
 

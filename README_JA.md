@@ -9,22 +9,7 @@
 
 **言語：** [English](./README.md) / [中文](./README_CN.md) / [日本語](./README_JA.md)
 
-FolkPatch は [KernelPatch](https://github.com/LyraVoid/KernelPatch) を基盤とする Root 管理アプリケーションです。KernelPatch による Root、システムモジュール、カーネルモジュール、Lua プラグイン、カスタマイズ可能な最新 UI をひとつにまとめています。
-
-[ドキュメントを読む](https://fp.mysqil.com/)
-
-<table>
-  <tr>
-    <td><img alt="FolkPatch ホーム画面" src="docs/1.png"></td>
-    <td><img alt="FolkPatch モジュール画面" src="docs/2.png"></td>
-    <td><img alt="FolkPatch 設定画面" src="docs/3.png"></td>
-  </tr>
-  <tr>
-    <td><img alt="FolkPatch 機能画面" src="docs/4.png"></td>
-    <td><img alt="FolkPatch プラグイン画面" src="docs/5.png"></td>
-    <td><img alt="FolkPatch カスタマイズ画面" src="docs/6.png"></td>
-  </tr>
-</table>
+FolkPatch は [KernelPatch](https://github.com/LyraVoid/KernelPatch) を基盤とする Android 向けの root ソリューションです。マネージャーでは、アプリごとの root 権限、システムモジュールとカーネルモジュール、内蔵の拡張機能を管理し、対応するデータをバックアップ・復元できます。
 
 ---
 
@@ -32,41 +17,37 @@ FolkPatch は [KernelPatch](https://github.com/LyraVoid/KernelPatch) を基盤�
 
 FolkPatch は以下を提供します。
 
-- カーネルを再コンパイルせずに利用できる KernelPatch ベースの Root
-- 一括インストールとバックアップに対応する APM システムモジュール
-- 自動読み込みに対応する KPM カーネルモジュール
+- カーネルの再コンパイルが不要な KernelPatch ベースの root と、アプリごとの権限管理
+- APM システムモジュールと KPM カーネルモジュール
 - マネージャーから制御できる内蔵 FolkZygisk エンジン
 - Shizuku API 対応アプリにサービスを提供する内蔵 Sui 拡張
 - 軽量な APD Lua プラグイン
-- ネットワーク分離、パス非表示、カーネル偽装、マウント非表示、アンマウント制御
-- テーマ、壁紙、カスタムフォント、複数のホームレイアウト
-- 英語、中国語、日本語、その他のコミュニティ翻訳
+- ローカルと WebDAV へのバックアップ、書き込み前のブートイメージのバックアップ
+- `.fpt` テーマのインポート、壁紙、カスタムフォント、複数のホームレイアウト
 
 ## 動作要件
 
-- ARM64 Android デバイス
-- Android カーネル 3.18 から 6.15
-- 対応する KernelPatch のインストール
+- Android 8.0 以降を搭載した ARM64（arm64-v8a）デバイス
+- KernelPatch 対応カーネル。root の初期設定には、現在のファームウェアに対応する純正イメージが必要です
 
 互換性とインストール手順の詳細は[ドキュメント](https://fp.mysqil.com/)を参照してください。
 
-## インターフェース
+## マネージャー
 
 - ListUI、GridUI、FocusUI、CircleUI、DashboardUI、StatsUI に対応
-- 新規インストールでは FocusUI を既定のホームレイアウトとして使用
-- システムテーマカラー、カスタムカラー、壁紙、カスタムフォント
-- ナビゲーション方式とダッシュボードカードの設定
-- 自動更新チェックの無効化
+- 配色、ページごとの壁紙、フォント、ランチャーアイコンを変更可能
+- 機能、セキュリティ、バックアップなどを分類した設定画面
+- ナビゲーション、ダッシュボードカード、更新確認を設定可能
 
 ## モジュールと拡張機能
 
 ### APM
 
-APM は Magisk に似たシステムモジュール機能を提供し、インストール、削除、有効化、無効化、一括操作、完全バックアップに対応します。
+APM は Magisk に似た形式のシステムモジュールです。マネージャーからインストール、有効化、無効化、削除ができ、一括操作やモジュールのバックアップにも対応します。
 
 ### KPM
 
-KPM は `inline-hook` と `syscall-table-hook` 向けのカーネルモジュール機能を提供し、自動読み込みに対応します。
+KPM モジュールは KernelPatch を介してカーネル内で動作します。マネージャーからモジュールを読み込み、起動時の自動読み込みを設定できます。
 
 ### FolkZygisk
 
@@ -78,12 +59,7 @@ Sui は Shizuku API を利用するアプリ向けの内蔵 Shizuku API バッ�
 
 ### APD Lua プラグイン
 
-APD プラグインは `apd` のライフサイクル内で Lua スクリプトを実行します。システムファイルの変更やカーネルモジュールの注入は行いません。設定、クイックアクション、バックグラウンドデーモン、永続ログに対応します。
-
-プラグインドキュメント：
-
-- 英語：https://fp.mysqil.com/en/modules/plugin/
-- 中国語：https://fp.mysqil.com/modules/plugin/
+APD プラグインは `apd` のライフサイクルイベントに応じて Lua スクリプトを実行します。設定、クイックアクション、バックグラウンドタスク、ログの保存に対応します。詳しくはプラグインガイド（[英語](https://fp.mysqil.com/en/modules/plugin/) / [中国語](https://fp.mysqil.com/modules/plugin/)）を参照してください。
 
 ## セキュリティ
 
@@ -96,8 +72,18 @@ SuperKey は通常の Root セッションより強い権限を持ちます。�
 ## ダウンロードとインストール
 
 1. [リリースページ](https://github.com/LyraVoid/FolkPatch/releases/latest)から最新パッケージをダウンロードします。
-2. Android デバイスにパッケージをインストールします。
-3. アプリ内の案内に従ってセットアップし、モジュールの導入や実行時制御の有効化前に[ドキュメント](https://fp.mysqil.com/)を確認してください。
+2. デバイスにマネージャーの APK をインストールします。
+3. [インストールガイド](https://fp.mysqil.com/)とアプリ内の案内に従い、使用しているデバイスに合わせて設定します。
+
+## ソースからのビルド
+
+JDK 21、プロジェクトで指定された Android SDK と NDK、および `aarch64-linux-android` ターゲットと `cargo-ndk` を使える Rust ツールチェーンを用意してください。詳しくは [CI のビルド環境](./.github/actions/setup-build-env/action.yml)を参照してください。
+
+```bash
+./gradlew :app:assembleDebug
+```
+
+APK は `app/build/outputs/apk/debug/` に出力されます。
 
 ## 謝辞
 
@@ -114,9 +100,7 @@ SuperKey は通常の Root セッションより強い権限を持ちます。�
 
 ## ライセンス
 
-FolkPatch は [GNU General Public License v3](https://www.gnu.org/licenses/gpl-3.0.html) の下で公開されています。
-
-FolkPatch を改変した場合、または他のプロジェクトへ組み込んで配布する場合、プロジェクト全体を GPLv3 で公開する必要があります。バイナリを配布する場合は、完全で読み取り可能なソースコードを提供するか、提供を約束してください。本ソフトウェアは無保証で提供され、上記に違反した場合、GPLv3 の許諾は終了します。
+FolkPatch は [GNU General Public License v3](./LICENSE) の下で公開されています。
 
 ## コミュニティ
 
