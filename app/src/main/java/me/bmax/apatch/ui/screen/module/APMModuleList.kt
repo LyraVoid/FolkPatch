@@ -447,7 +447,6 @@ fun ModuleList(
                     remember(bottomClearance) {
                         PaddingValues(
                             start = FolkDimens.Size0,
-                            top = FolkDimens.Size16,
                             end = FolkDimens.Size0,
                             bottom = bottomClearance
                         )
