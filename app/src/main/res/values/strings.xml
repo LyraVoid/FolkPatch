@@ -626,16 +626,8 @@ Here are some possible reasons for authentication failure—please check which o
     <!-- App Title Strings -->
     <string name="app_title_custom">Custom</string>
     <string name="app_title_fpatch">FPatch</string>
-    <string name="app_title_apatch_folk">APatch Folk</string>
-    <string name="app_title_apatchx">APatch X</string>
     <string name="app_title_apatch">APatch</string>
     <string name="app_title_folkpatch">FolkPatch</string>
-    <string name="app_title_kernelpatch">KernelPatch</string>
-    <string name="app_title_kernelsu">KernelSU</string>
-    <string name="app_title_supersu">SuperSU</string>
-    <string name="app_title_superuser">Superuser</string>
-    <string name="app_title_superpatch">SuperPatch</string>
-    <string name="app_title_magicpatch">MagicPatch</string>
 
     <string name="settings_app_dpi">App DPI</string>
     <string name="settings_page_scale">Page scale</string>
@@ -1334,7 +1326,6 @@ Here are some possible reasons for authentication failure—please check which o
     <string name="settings_predictive_back">Predictive Back Gesture</string>
     <string name="settings_predictive_back_summary">Enable the Android 14+ predictive back gesture animation</string>
 
-    <string name="app_title_superroot">SuperRoot</string>
     <string name="backup_failed">Backup failed: %s</string>
     <string name="backup_section_targets">Destinations</string>
     <string name="backup_section_webdav">WebDAV</string>

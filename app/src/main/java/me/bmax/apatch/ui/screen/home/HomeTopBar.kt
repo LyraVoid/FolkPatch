@@ -1,5 +1,6 @@
 package me.bmax.apatch.ui.screen.home
 
+import me.bmax.apatch.ui.model.AppTitle
 import me.bmax.apatch.ui.component.folk.FolkIconButton
 
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
@@ -89,23 +90,11 @@ fun HomeTopBar(
     val guardScope = androidx.compose.runtime.rememberCoroutineScope()
     val prefs = APApplication.sharedPreferences
     
-    val currentTitle = prefs.getString("app_title", "folkpatch") ?: "folkpatch"
-    val customAppTitle = prefs.getString("custom_app_title", "FolkPatch") ?: "FolkPatch"
-    val isCustomTitle = currentTitle == "custom"
-    val titleResId = when (currentTitle) {
-        "custom" -> null
-        "fpatch" -> R.string.app_title_fpatch
-        "apatch_folk" -> R.string.app_title_apatch_folk
-        "apatchx" -> R.string.app_title_apatchx
-        "apatch" -> R.string.app_title_apatch
-        "kernelpatch" -> R.string.app_title_kernelpatch
-        "kernelsu" -> R.string.app_title_kernelsu
-        "supersu" -> R.string.app_title_supersu
-        "folksu" -> R.string.app_title_fpatch
-        "superuser" -> R.string.app_title_superuser
-        "superpatch" -> R.string.app_title_superpatch
-        "magicpatch" -> R.string.app_title_magicpatch
-        else -> R.string.app_title_folkpatch
+    val currentTitle = AppTitle.fromKey(prefs.getString("app_title", null))
+    val appTitle = if (currentTitle == AppTitle.CUSTOM) {
+        prefs.getString("custom_app_title", null) ?: stringResource(AppTitle.FOLKPATCH.label)
+    } else {
+        stringResource(currentTitle.label)
     }
 
     val preview = LocalThemePreviewSnapshot.current
@@ -124,7 +113,7 @@ fun HomeTopBar(
                     .data(title.uri)
                     .crossfade(true)
                     .build(),
-                contentDescription = titleResId?.let { stringResource(it) } ?: customAppTitle,
+                contentDescription = appTitle,
                 modifier = Modifier
                     .height(FolkDimens.Size40)
                     .offset(x = titleOffsetX.dp)
@@ -146,7 +135,7 @@ fun HomeTopBar(
                 contentScale = ContentScale.Fit
             )
         } else {
-            Text(if (isCustomTitle) customAppTitle else stringResource(titleResId!!))
+            Text(appTitle)
         }
     }, actions = {
         if (preview?.musicEnabled ?: MusicConfig.isMusicEnabled) {

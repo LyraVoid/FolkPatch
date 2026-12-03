@@ -610,7 +610,6 @@ KernelPatch 大法需要以 boot 灵胎为引。
     <string name="about_docs">典籍</string>
     <string name="about_telegram_channel">Telegram仙音频道</string>
 
-    <string name="app_title_superroot">SuperRoot</string>
 
     <string name="settings_app_dpi">仙器DPI</string>
     <string name="dpi_apply_settings">确认</string>

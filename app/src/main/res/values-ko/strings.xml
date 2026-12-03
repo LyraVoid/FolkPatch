@@ -606,16 +606,8 @@ KernelPatch는 boot 이미지를 패치해야 합니다.
 
     <!-- App Title Strings -->
     <string name="app_title_fpatch">FPatch</string>
-    <string name="app_title_apatch_folk">APatch Folk</string>
-    <string name="app_title_apatchx">APatch X</string>
     <string name="app_title_apatch">APatch</string>
     <string name="app_title_folkpatch">FolkPatch</string>
-    <string name="app_title_kernelpatch">KernelPatch</string>
-    <string name="app_title_kernelsu">KernelSU</string>
-    <string name="app_title_supersu">SuperSU</string>
-    <string name="app_title_superuser">Superuser</string>
-    <string name="app_title_superpatch">SuperPatch</string>
-    <string name="app_title_magicpatch">MagicPatch</string>
 
     <string name="settings_app_dpi">앱 DPI</string>
     <string name="dpi_apply_settings">적용</string>

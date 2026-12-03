@@ -4,23 +4,23 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Edit
 import androidx.compose.material.icons.filled.PhoneAndroid
 import androidx.compose.material.icons.rounded.TextFields
-import androidx.compose.material3.*
-import androidx.compose.runtime.*
+import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import me.bmax.apatch.R
 import me.bmax.apatch.ui.component.SegmentedColumn
 import me.bmax.apatch.ui.component.SegmentedValueItem
 import me.bmax.apatch.ui.component.SegmentedChoiceMenu
+import me.bmax.apatch.ui.model.AppTitle
 
 @Composable
-fun GeneralIdentitySection(
+internal fun GeneralIdentitySection(
     highlightKey: String?,
     appTitleTitle: String,
-    currentAppTitle: String,
-    onAppTitleSelected: (String) -> Unit,
+    currentAppTitle: AppTitle,
+    onAppTitleSelected: (AppTitle) -> Unit,
     customAppTitleTitle: String,
     currentCustomAppTitle: String,
-    showCustomAppTitleDialog: MutableState<Boolean>,
+    onEditCustomAppTitle: () -> Unit,
     desktopAppNameTitle: String,
     currentDesktopAppName: String,
     onDesktopAppNameSelected: (String) -> Unit,
@@ -30,37 +30,22 @@ fun GeneralIdentitySection(
         highlightKey = highlightKey,
     ) {
         item(key = "general_app_title") {
-            val titles = listOf(
-                "custom" to stringResource(R.string.app_title_custom),
-                "fpatch" to stringResource(R.string.app_title_fpatch),
-                "apatch_folk" to stringResource(R.string.app_title_apatch_folk),
-                "apatchx" to stringResource(R.string.app_title_apatchx),
-                "apatch" to stringResource(R.string.app_title_apatch),
-                "folkpatch" to stringResource(R.string.app_title_folkpatch),
-                "kernelpatch" to stringResource(R.string.app_title_kernelpatch),
-                "kernelsu" to stringResource(R.string.app_title_kernelsu),
-                "supersu" to stringResource(R.string.app_title_supersu),
-                "folksu" to stringResource(R.string.app_title_fpatch),
-                "superuser" to stringResource(R.string.app_title_superuser),
-                "superpatch" to stringResource(R.string.app_title_superpatch),
-                "magicpatch" to stringResource(R.string.app_title_magicpatch),
-            )
             SegmentedChoiceMenu(
                 icon = Icons.Rounded.TextFields,
                 title = appTitleTitle,
-                summary = currentCustomAppTitle.takeIf { currentAppTitle == "custom" },
-                choices = titles,
+                summary = currentCustomAppTitle.takeIf { currentAppTitle == AppTitle.CUSTOM },
+                choices = AppTitle.entries.map { it to stringResource(it.label) },
                 selected = currentAppTitle,
                 onSelect = onAppTitleSelected,
             )
         }
 
-        item(key = "general_custom_app_title", visible = currentAppTitle == "custom") {
+        item(key = "general_custom_app_title", visible = currentAppTitle == AppTitle.CUSTOM) {
             SegmentedValueItem(
                 icon = Icons.Filled.Edit,
                 title = customAppTitleTitle,
                 summary = currentCustomAppTitle,
-                onClick = { showCustomAppTitleDialog.value = true },
+                onClick = onEditCustomAppTitle,
             )
         }
 

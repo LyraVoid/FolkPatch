@@ -5,10 +5,8 @@ import androidx.compose.ui.Modifier
 import androidx.compose.material.icons.automirrored.outlined.List
 import me.bmax.apatch.util.ui.showToast
 import androidx.appcompat.app.AppCompatDelegate
-import androidx.compose.foundation.layout.*
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.*
-import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -23,11 +21,13 @@ import me.bmax.apatch.ui.component.folk.navOrigin
 import me.bmax.apatch.ui.component.folk.folkGroupColor
 import me.bmax.apatch.ui.component.rememberLoadingDialog
 import me.bmax.apatch.ui.component.SegmentedNavigationItem
+import me.bmax.apatch.ui.component.SegmentedChoiceMenu
 import me.bmax.apatch.ui.component.SegmentedColumn
 import me.bmax.apatch.ui.component.SegmentedSwitchItem
 import me.bmax.apatch.ui.component.SegmentedValueItem
 import me.bmax.apatch.util.*
 import me.bmax.apatch.ui.screen.settings.general.*
+import me.bmax.apatch.ui.model.AppTitle
 
 @Composable
 fun GeneralSettingsContent(
@@ -36,7 +36,6 @@ fun GeneralSettingsContent(
     isGlobalNamespaceEnabled: Boolean,
     namespaceLoaded: Boolean,
     onGlobalNamespaceChange: (Boolean) -> Unit,
-    snackBarHost: SnackbarHostState,
     highlightKey: String? = null,
     navigator: Navigator,
 ) {
@@ -73,10 +72,8 @@ fun GeneralSettingsContent(
     val globalNamespaceTitle = stringResource(id = R.string.settings_global_namespace_mode)
     val globalNamespaceSummary = stringResource(id = R.string.settings_global_namespace_mode_summary)
 
-    val selinuxModeSummary = stringResource(id = R.string.settings_selinux_mode_summary)
-
     val appTitleTitle = stringResource(id = R.string.settings_app_title)
-    var currentAppTitle by remember { mutableStateOf(prefs.getString("app_title", "folkpatch") ?: "folkpatch") }
+    var currentAppTitle by remember { mutableStateOf(AppTitle.fromKey(prefs.getString("app_title", null))) }
 
     val customAppTitleTitle = stringResource(id = R.string.settings_custom_app_title)
     var currentCustomAppTitle by remember { mutableStateOf(prefs.getString("custom_app_title", "FolkPatch") ?: "FolkPatch") }
@@ -88,8 +85,9 @@ fun GeneralSettingsContent(
     val cleanStorageSummary = stringResource(id = R.string.settings_clean_storage_summary)
 
     val appListLoadingSchemeTitle = stringResource(id = R.string.settings_app_list_loading_scheme)
-    var currentScheme by remember { mutableStateOf(prefs.getString("app_list_loading_scheme", "root_service") ?: "root_service") }
-    val currentSchemeLabel = if (currentScheme == "root_service") stringResource(R.string.app_list_loading_scheme_root_service) else stringResource(R.string.app_list_loading_scheme_package_manager)
+    var currentScheme by remember {
+        mutableStateOf(if (prefs.getString("app_list_loading_scheme", null) == "package_manager") "package_manager" else "root_service")
+    }
 
     val blockUpdateTitle = stringResource(id = R.string.settings_block_kernelpatch_update)
     val blockUpdateSummary = stringResource(id = R.string.settings_block_kernelpatch_update_summary)
@@ -100,7 +98,6 @@ fun GeneralSettingsContent(
     val showUpdateDialog = remember { mutableStateOf(false) }
     val showCleanStorageDialog = remember { mutableStateOf(false) }
     val showCustomAppTitleDialog = remember { mutableStateOf(false) }
-    val showAppListLoadingSchemeDialog = remember { mutableStateOf(false) }
 
     var autoUpdateCheck by remember { mutableStateOf(prefs.getBoolean("auto_update_check", true)) }
     var blockUpdateChecked by remember { mutableStateOf(prefs.getBoolean(APApplication.PREF_BLOCK_KERNELPATCH_UPDATE, false)) }
@@ -187,11 +184,18 @@ fun GeneralSettingsContent(
     ) {
 
         item(key = "general_app_list_scheme", visible = kPatchReady) {
-            SegmentedValueItem(
+            SegmentedChoiceMenu(
                 icon = Icons.AutoMirrored.Outlined.List,
                 title = appListLoadingSchemeTitle,
-                summary = currentSchemeLabel,
-                onClick = { showAppListLoadingSchemeDialog.value = true },
+                choices = listOf(
+                    "root_service" to stringResource(R.string.app_list_loading_scheme_root_service),
+                    "package_manager" to stringResource(R.string.app_list_loading_scheme_package_manager),
+                ),
+                selected = currentScheme,
+                onSelect = { scheme ->
+                    prefs.edit { putString("app_list_loading_scheme", scheme) }
+                    currentScheme = scheme
+                },
             )
         }
 
@@ -215,12 +219,12 @@ fun GeneralSettingsContent(
         appTitleTitle = appTitleTitle,
         currentAppTitle = currentAppTitle,
         onAppTitleSelected = { title ->
-            prefs.edit { putString("app_title", title) }
+            prefs.edit { putString("app_title", title.key) }
             currentAppTitle = title
         },
         customAppTitleTitle = customAppTitleTitle,
         currentCustomAppTitle = currentCustomAppTitle,
-        showCustomAppTitleDialog = showCustomAppTitleDialog,
+        onEditCustomAppTitle = { showCustomAppTitleDialog.value = true },
         desktopAppNameTitle = desktopAppNameTitle,
         currentDesktopAppName = currentDesktopAppName,
         onDesktopAppNameSelected = { name ->
@@ -253,14 +257,8 @@ fun GeneralSettingsContent(
 
 
     if (showCustomAppTitleDialog.value) {
-        CustomAppTitleDialog(showCustomAppTitleDialog, snackBarHost) { newTitle ->
+        CustomAppTitleDialog(showCustomAppTitleDialog) { newTitle ->
             currentCustomAppTitle = newTitle
-        }
-    }
-
-    if (showAppListLoadingSchemeDialog.value) {
-        AppListLoadingSchemeDialog(showAppListLoadingSchemeDialog) { newScheme ->
-            currentScheme = newScheme
         }
     }
 }

@@ -16,17 +16,8 @@
     <string name="app_name" translatable="false">FolkPatch</string>
     <string name="app_name_fpatch">FPatch</string>
     <string name="app_title_apatch">APatch</string>
-    <string name="app_title_apatch_folk">APatch Folk</string>
-    <string name="app_title_apatchx">APatch X</string>
     <string name="app_title_folkpatch">FolkPatch</string>
     <string name="app_title_fpatch">FPatch</string>
-    <string name="app_title_kernelpatch">KernelPatch</string>
-    <string name="app_title_kernelsu">KernelSU</string>
-    <string name="app_title_magicpatch">MagicPatch</string>
-    <string name="app_title_superpatch">SuperPatch</string>
-    <string name="app_title_superroot">SuperRoot</string>
-    <string name="app_title_supersu">SuperSU</string>
-    <string name="app_title_superuser">Superuser</string>
 
     <string name="desktop_app_name">桌面上的名字喵</string>
 

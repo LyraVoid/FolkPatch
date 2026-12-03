@@ -620,16 +620,8 @@ KernelPatch 須用 boot 之像以補。
     <!-- App Title Strings -->
     <string name="app_title_custom">自定</string>
     <string name="app_title_fpatch">FPatch</string>
-    <string name="app_title_apatch_folk">APatch Folk</string>
-    <string name="app_title_apatchx">APatch X</string>
     <string name="app_title_apatch">APatch</string>
     <string name="app_title_folkpatch">FolkPatch</string>
-    <string name="app_title_kernelpatch">KernelPatch</string>
-    <string name="app_title_kernelsu">KernelSU</string>
-    <string name="app_title_supersu">SuperSU</string>
-    <string name="app_title_superuser">Superuser</string>
-    <string name="app_title_superpatch">SuperPatch</string>
-    <string name="app_title_magicpatch">MagicPatch</string>
 
     <string name="settings_app_dpi">應用之 DPI</string>
     <string name="dpi_apply_settings">施之</string>
@@ -1315,7 +1307,6 @@ KernelPatch 須用 boot 之像以補。
     <string name="settings_predictive_back">預知之返勢</string>
     <string name="settings_predictive_back_summary">開 Android 14+ 之預知返勢動效</string>
 
-    <string name="app_title_superroot">SuperRoot</string>
     <string name="backup_failed">存副而敗：%s</string>
     <string name="delete_failed">刪之而敗：%s</string>
     <string name="delete_remote_backup_confirm">果欲刪其雲之副乎？</string>

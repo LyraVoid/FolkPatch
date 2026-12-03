@@ -48,7 +48,6 @@ fun GeneralSettingsScreen(navigator: Navigator, highlightKey: String? = null) {
                 isGlobalNamespaceEnabled = isGlobalNamespaceEnabled,
                 namespaceLoaded = namespaceLoaded,
                 onGlobalNamespaceChange = { isGlobalNamespaceEnabled = it },
-                snackBarHost = snackBarHost,
                 navigator = navigator,
                 highlightKey = highlightKey,
             )

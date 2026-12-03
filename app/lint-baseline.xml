@@ -1378,28 +1378,6 @@
 
     <issue
         id="MissingTranslation"
-        message="&quot;app_title_apatch_folk&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;es&quot; (Spanish)"
-        errorLine1="    &lt;string name=&quot;app_title_apatch_folk&quot;>APatch Folk&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings.xml"
-            line="629"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="MissingTranslation"
-        message="&quot;app_title_apatchx&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;es&quot; (Spanish)"
-        errorLine1="    &lt;string name=&quot;app_title_apatchx&quot;>APatch X&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings.xml"
-            line="630"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="MissingTranslation"
         message="&quot;app_title_apatch&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;es&quot; (Spanish)"
         errorLine1="    &lt;string name=&quot;app_title_apatch&quot;>APatch&lt;/string>"
         errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~">
@@ -1417,72 +1395,6 @@
         <location
             file="src/main/res/values/strings.xml"
             line="632"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="MissingTranslation"
-        message="&quot;app_title_kernelpatch&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;es&quot; (Spanish)"
-        errorLine1="    &lt;string name=&quot;app_title_kernelpatch&quot;>KernelPatch&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings.xml"
-            line="633"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="MissingTranslation"
-        message="&quot;app_title_kernelsu&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;es&quot; (Spanish)"
-        errorLine1="    &lt;string name=&quot;app_title_kernelsu&quot;>KernelSU&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings.xml"
-            line="634"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="MissingTranslation"
-        message="&quot;app_title_supersu&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;es&quot; (Spanish)"
-        errorLine1="    &lt;string name=&quot;app_title_supersu&quot;>SuperSU&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings.xml"
-            line="635"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="MissingTranslation"
-        message="&quot;app_title_superuser&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;es&quot; (Spanish)"
-        errorLine1="    &lt;string name=&quot;app_title_superuser&quot;>Superuser&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings.xml"
-            line="636"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="MissingTranslation"
-        message="&quot;app_title_superpatch&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;es&quot; (Spanish)"
-        errorLine1="    &lt;string name=&quot;app_title_superpatch&quot;>SuperPatch&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings.xml"
-            line="637"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="MissingTranslation"
-        message="&quot;app_title_magicpatch&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;es&quot; (Spanish)"
-        errorLine1="    &lt;string name=&quot;app_title_magicpatch&quot;>MagicPatch&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings.xml"
-            line="638"
             column="13"/>
     </issue>
 
@@ -1824,17 +1736,6 @@
         <location
             file="src/main/res/values/strings.xml"
             line="1218"
-            column="13"/>
-    </issue>
-
-    <issue
-        id="MissingTranslation"
-        message="&quot;app_title_superroot&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;ko&quot; (Korean), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;es&quot; (Spanish), &quot;tr&quot; (Turkish)"
-        errorLine1="    &lt;string name=&quot;app_title_superroot&quot;>SuperRoot&lt;/string>"
-        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
-        <location
-            file="src/main/res/values/strings.xml"
-            line="1337"
             column="13"/>
     </issue>
 
