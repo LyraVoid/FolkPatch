@@ -372,15 +372,14 @@
     <string name="apm_banner_api_examples">API: https://picsum.photos/800/400\nLokalnie: /sdcard/Pictures/Banners</string>
     <!-- Marketplace API -->
     <string name="apm_api_marketplace_title">Marketplace API</string>
-    <string name="apm_api_preview">Podgląd</string>
     <string name="apm_api_apply">Zastosuj</string>
-    <string name="apm_api_preview_title">Podgląd API</string>
     <string name="apm_api_preview_failed">Nie udało się załadować podglądu</string>
     <string name="apm_api_url_label">URL API:</string>
     <string name="apm_api_apply_success">Pomyślnie zastosowano źródło API</string>
     <string name="apm_api_verifying">Weryfikacja…</string>
     <string name="apm_api_retry">Ponów</string>
     <string name="apm_api_empty">Brak dostępnych źródeł API</string>
+    <string name="apm_api_load_failed">Nie udało się wczytać źródeł API</string>
     <string name="settings_banner_custom_opacity">Nieprzezroczystość banera</string>
     <string name="settings_banner_custom_opacity_summary">Użyj niestandardowej nieprzezroczystości dla banerów zamiast trybu tapety</string>
     <string name="settings_banner_opacity">Przezroczystość banera</string>

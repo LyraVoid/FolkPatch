@@ -389,15 +389,14 @@
     <string name="apm_banner_api_examples">API: https://picsum.photos/800/400\n로컬: /sdcard/Pictures/Banners</string>
     <!-- API Marketplace -->
     <string name="apm_api_marketplace_title">API 마켓플레이스</string>
-    <string name="apm_api_preview">미리보기</string>
     <string name="apm_api_apply">적용</string>
-    <string name="apm_api_preview_title">API 미리보기</string>
     <string name="apm_api_preview_failed">미리보기 로드 실패</string>
     <string name="apm_api_url_label">API URL:</string>
     <string name="apm_api_apply_success">API 소스가 적용됨</string>
     <string name="apm_api_verifying">확인 중…</string>
     <string name="apm_api_retry">다시 시도</string>
     <string name="apm_api_empty">사용 가능한 API 소스 없음</string>
+    <string name="apm_api_load_failed">API 소스를 불러오지 못했습니다</string>
     <string name="settings_banner_custom_opacity">배너 투명도</string>
     <string name="settings_banner_custom_opacity_summary">배경화면 모드를 따르지 않고 배너에 사용자 지정 투명도를 사용합니다.</string>
     <string name="settings_banner_opacity">배너 불투명도</string>

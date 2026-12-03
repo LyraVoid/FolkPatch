@@ -49,6 +49,9 @@ class ApiMarketplaceViewModel : ViewModel() {
     var verificationState by mutableStateOf<VerificationState>(VerificationState.Idle)
         private set
 
+    var applyingUrl by mutableStateOf<String?>(null)
+        private set
+
     /**
      * Fetch marketplace items from the API
      */
@@ -100,6 +103,7 @@ class ApiMarketplaceViewModel : ViewModel() {
     fun verifyAndApplyApi(url: String) {
         viewModelScope.launch(Dispatchers.IO) {
             verificationState = VerificationState.Loading
+            applyingUrl = url
             Log.d(TAG, "Verifying API: $url")
 
             try {
@@ -116,31 +120,27 @@ class ApiMarketplaceViewModel : ViewModel() {
                     .header("User-Agent", "FolkPatch-BannerAPI/1.0")
                     .build()
 
-                val response = client.newCall(request).execute()
+                client.newCall(request).execute().use { response ->
+                    when {
+                        !response.isSuccessful -> {
+                            val errorMsg = "HTTP ${response.code}: ${response.message}"
+                            Log.w(TAG, "API verification failed: $errorMsg")
+                            verificationState = VerificationState.Error(errorMsg)
+                        }
 
-                when {
-                    !response.isSuccessful -> {
-                        val errorMsg = "HTTP ${response.code}: ${response.message}"
-                        Log.w(TAG, "API verification failed: $errorMsg")
-                        verificationState = VerificationState.Error(errorMsg)
-                    }
+                        isValidImageResponse(response) -> {
+                            Log.d(TAG, "API verification successful: $url")
+                            BackgroundConfig.setBannerApiSourceValue(url)
+                            BackgroundConfig.setBannerApiModeEnabledState(true)
+                            BackgroundConfig.save(apApp.applicationContext)
+                            verificationState = VerificationState.Success(url)
+                        }
 
-                    isValidImageResponse(response) -> {
-                        Log.d(TAG, "API verification successful: $url")
-                        // Apply to FolkBannerAPI (higher priority than user-configured API)
-                        BackgroundConfig.setBannerApiSourceValue(url)
-                        // Enable API mode if not enabled
-                        BackgroundConfig.setBannerApiModeEnabledState(true)
-                        // Persist the changes to SharedPreferences
-                        BackgroundConfig.save(apApp.applicationContext)
-                        // No need to clear cache - each API source has its own cache namespace
-                        verificationState = VerificationState.Success(url)
-                    }
-
-                    else -> {
-                        val errorMsg = "Invalid response: Not an image format"
-                        Log.w(TAG, errorMsg)
-                        verificationState = VerificationState.Error(errorMsg)
+                        else -> {
+                            val errorMsg = "Invalid response: Not an image format"
+                            Log.w(TAG, errorMsg)
+                            verificationState = VerificationState.Error(errorMsg)
+                        }
                     }
                 }
             } catch (e: SocketTimeoutException) {
@@ -155,6 +155,8 @@ class ApiMarketplaceViewModel : ViewModel() {
                 val errorMsg = "Verification failed: ${e.message}"
                 Log.e(TAG, errorMsg, e)
                 verificationState = VerificationState.Error(errorMsg)
+            } finally {
+                applyingUrl = null
             }
         }
     }

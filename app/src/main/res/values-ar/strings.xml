@@ -399,15 +399,14 @@
     <string name="apm_banner_api_examples">API: https://picsum.photos/800/400\nمحلي: /sdcard/Pictures/Banners</string>
     <!-- سوق واجهة برمجة التطبيقات -->
     <string name="apm_api_marketplace_title">سوق واجهة برمجة التطبيقات</string>
-    <string name="apm_api_preview">معاينة</string>
     <string name="apm_api_apply">تطبيق</string>
-    <string name="apm_api_preview_title">معاينة واجهة برمجة التطبيقات</string>
     <string name="apm_api_preview_failed">فشل تحميل المعاينة</string>
     <string name="apm_api_url_label">عنوان واجهة برمجة التطبيقات:</string>
     <string name="apm_api_apply_success">تم تطبيق مصدر واجهة برمجة التطبيقات بنجاح</string>
     <string name="apm_api_verifying">جاري التحقق…</string>
     <string name="apm_api_retry">إعادة المحاولة</string>
     <string name="apm_api_empty">لا تتوفر مصادر واجهة برمجة التطبيقات</string>
+    <string name="apm_api_load_failed">تعذّر تحميل مصادر واجهة برمجة التطبيقات</string>
     <string name="settings_banner_custom_opacity">عتامة اللافتة</string>
     <string name="settings_banner_custom_opacity_summary">استخدام عتامة مخصصة لللافتات بدلاً من اتباع وضع خلفية الشاشة</string>
     <string name="settings_banner_opacity">شفافية اللافتة</string>

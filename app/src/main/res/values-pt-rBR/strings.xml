@@ -408,15 +408,14 @@
     <string name="apm_banner_api_examples">API: https://picsum.photos/800/400\nLocal: /sdcard/Pictures/Banners</string>
     <!-- Marketplace de API -->
     <string name="apm_api_marketplace_title">Marketplace de API</string>
-    <string name="apm_api_preview">Visualizar</string>
     <string name="apm_api_apply">Aplicar</string>
-    <string name="apm_api_preview_title">Visualização de API</string>
     <string name="apm_api_preview_failed">Falha ao carregar visualização</string>
     <string name="apm_api_url_label">URL da API:</string>
     <string name="apm_api_apply_success">Fonte de API aplicada com sucesso</string>
     <string name="apm_api_verifying">Verificando…</string>
     <string name="apm_api_retry">Tentar novamente</string>
     <string name="apm_api_empty">Nenhuma fonte de API disponível</string>
+    <string name="apm_api_load_failed">Falha ao carregar as fontes de API</string>
     <string name="settings_banner_custom_opacity">Opacidade do banner</string>
     <string name="settings_banner_custom_opacity_summary">Usar opacidade personalizada para banners em vez de seguir o modo de papel de parede</string>
     <string name="settings_banner_opacity">Transparência do banner</string>
