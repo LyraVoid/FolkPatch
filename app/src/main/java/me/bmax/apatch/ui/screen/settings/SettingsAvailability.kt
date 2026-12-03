@@ -42,7 +42,6 @@ internal fun isSearchableSetting(
     availability: SettingsAvailability,
     canAuthenticate: Boolean = false,
     biometricLogin: Boolean = false,
-    localBackup: Boolean = false,
     cloudBackup: Boolean = false,
     musicEnabled: Boolean = false,
     customTitle: Boolean = false,
@@ -86,8 +85,7 @@ internal fun isSearchableSetting(
         "behavior_hide_apatch_card" -> homeLayout != "focus"
         "security_default_method", "security_pin", "security_pattern",
         "security_pin_clear", "security_pattern_clear" -> true
-        "backup_open_dir" -> localBackup
-        "backup_webdav" -> cloudBackup
+        "backup_webdav_url" -> cloudBackup
         "multimedia_music_auto_play", "multimedia_music_looping", "multimedia_music_volume" -> musicEnabled
         "general_custom_app_title" -> customTitle
         "general_predictive_back" -> predictiveBackSupported

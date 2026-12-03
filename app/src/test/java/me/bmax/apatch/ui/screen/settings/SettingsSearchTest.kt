@@ -79,7 +79,7 @@ class SettingsSearchTest {
     @Test
     fun backupAndAuthenticationSearchRespectParentOptions() {
         val ready = SettingsAvailability(State.KERNELPATCH_INSTALLED, State.ANDROIDPATCH_INSTALLED, true)
-        val webDav = SettingEntry("backup_webdav", 0, category = SettingCategory.BACKUP)
+        val webDav = SettingEntry("backup_webdav_url", 0, category = SettingCategory.BACKUP)
         val pin = SettingEntry("security_pin", 0, category = SettingCategory.AUTHENTICATION)
         assertFalse(isSearchableSetting(webDav, ready))
         assertTrue(isSearchableSetting(webDav, ready, cloudBackup = true))

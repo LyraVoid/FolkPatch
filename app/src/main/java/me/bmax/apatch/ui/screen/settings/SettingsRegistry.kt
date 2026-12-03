@@ -135,11 +135,12 @@ object SettingsRegistry {
             add(SettingEntry("security_pattern", R.string.security_pattern_set, R.string.security_pattern_subtitle, SettingCategory.AUTHENTICATION))
 
             // === Backup ===
-            add(SettingEntry("backup_local", R.string.settings_enable_local_backup, R.string.settings_enable_local_backup_summary, SettingCategory.BACKUP))
-            add(SettingEntry("backup_boot", R.string.settings_auto_backup_boot, R.string.settings_auto_backup_boot_summary, SettingCategory.BACKUP))
-            add(SettingEntry("backup_open_dir", R.string.settings_open_backup_dir, category = SettingCategory.BACKUP))
-            add(SettingEntry("backup_cloud", R.string.settings_enable_cloud_backup, R.string.settings_enable_cloud_backup_summary, SettingCategory.BACKUP))
-            add(SettingEntry("backup_webdav", R.string.settings_configure_webdav, category = SettingCategory.BACKUP))
+            add(SettingEntry("backup_local", R.string.backup_local_enabled, R.string.backup_local_summary, SettingCategory.BACKUP))
+            add(SettingEntry("backup_webdav", R.string.backup_webdav_enabled, category = SettingCategory.BACKUP))
+            add(SettingEntry("backup_webdav_url", R.string.settings_configure_webdav, category = SettingCategory.BACKUP))
+            add(SettingEntry("backup_before_flash", R.string.backup_before_flash, R.string.backup_before_flash_summary, SettingCategory.BACKUP))
+            add(SettingEntry("backup_open_dir", R.string.backup_open_folder, category = SettingCategory.BACKUP))
+            add(SettingEntry("backup_list", R.string.backup_open_list, category = SettingCategory.BACKUP))
 
             // === Module ===
             add(SettingEntry("module_disable_update", R.string.settings_disable_module_update_check, R.string.settings_disable_module_update_check_summary, SettingCategory.BEHAVIOR))

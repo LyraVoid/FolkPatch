@@ -76,7 +76,6 @@ import me.bmax.apatch.ui.component.rememberSystemCropLauncher
 import me.bmax.apatch.ui.component.SearchAppBar
 import me.bmax.apatch.ui.screen.home.getDeviceInfo
 import me.bmax.apatch.ui.screen.settings.ResolvedEntry
-import me.bmax.apatch.util.rememberBoolPref
 import me.bmax.apatch.util.rememberStringPref
 import me.bmax.apatch.ui.screen.settings.SettingCategory
 import me.bmax.apatch.ui.screen.settings.SettingsRegistry
@@ -311,7 +310,6 @@ fun SettingScreen(navigator: Navigator) {
         )
     }
     val visibleCategories = secondaryEntries.mapTo(mutableSetOf(SettingCategory.HUB)) { it.category }
-    val localBackup by rememberBoolPref("auto_backup_module")
     val appTitle by rememberStringPref("app_title", "folkpatch")
     val navMode by rememberStringPref("nav_mode", "floating")
     val homeLayout by rememberStringPref("home_layout_style", APApplication.HOME_LAYOUT_STYLE_DEFAULT)
@@ -321,7 +319,6 @@ fun SettingScreen(navigator: Navigator) {
             entry = result.entry,
             availability = availability,
             canAuthenticate = canAuthenticate,
-            localBackup = localBackup,
             cloudBackup = BackupConfig.isBackupEnabled,
             musicEnabled = MusicConfig.isMusicEnabled,
             customTitle = appTitle == "custom",
