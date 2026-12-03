@@ -266,6 +266,7 @@ private fun SuperUserScreenModern(navigator: Navigator, useLegacySuPage: Boolean
                     searchText = viewModel.search,
                     onSearchTextChange = { viewModel.updateSearch(it) },
                     onClearClick = { viewModel.updateSearch("") },
+                    isActive = preview || navigator.current == Route.SuperUser,
                     defaultContent = { bottomPadding, _ ->
                         LazyColumn(
                             state = searchListState,

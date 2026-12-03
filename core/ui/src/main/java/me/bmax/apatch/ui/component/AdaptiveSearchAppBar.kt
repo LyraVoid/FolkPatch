@@ -86,6 +86,7 @@ internal fun AdaptiveSearchAppBar(
     collapsibleSearch: Boolean,
     defaultContent: @Composable BoxScope.(bottomPadding: Dp, closeSearch: () -> Unit) -> Unit,
     searchContent: @Composable BoxScope.(bottomPadding: Dp, closeSearch: () -> Unit) -> Unit,
+    isActive: Boolean,
 ) {
     val keyboardController = LocalSoftwareKeyboardController.current
     val focusManager = LocalFocusManager.current
@@ -156,7 +157,7 @@ internal fun AdaptiveSearchAppBar(
     DisposableEffect(Unit) {
         onDispose { keyboardController?.hide() }
     }
-    BackHandler(enabled = isSearchExpanded) { closeSearch() }
+    BackHandler(enabled = isActive && isSearchExpanded) { closeSearch() }
 
     val searchIcon: @Composable () -> Unit = {
         if (topSearch) {
@@ -270,6 +271,7 @@ internal fun AdaptiveSearchAppBar(
         }
     }
 
+    if (!isActive) return
     ExpandedFullScreenContainedSearchBar(
         state = searchBarState,
         inputField = inputField,

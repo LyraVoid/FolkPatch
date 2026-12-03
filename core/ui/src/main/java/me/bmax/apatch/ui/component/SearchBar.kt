@@ -81,6 +81,7 @@ fun SearchAppBar(
     collapsibleSearch: Boolean = false,
     defaultContent: (@Composable BoxScope.(bottomPadding: Dp, closeSearch: () -> Unit) -> Unit)? = null,
     searchContent: (@Composable BoxScope.(bottomPadding: Dp, closeSearch: () -> Unit) -> Unit)? = null,
+    isActive: Boolean = true,
 ) {
     if (defaultContent != null || searchContent != null || largeTitle || topSearch ||
         collapsibleSearch || scrollBehavior != null
@@ -112,6 +113,7 @@ fun SearchAppBar(
             collapsibleSearch = collapsibleSearch,
             defaultContent = defaultContent ?: { _, _ -> },
             searchContent = searchContent ?: { _, _ -> },
+            isActive = isActive,
         )
         return
     }
@@ -135,7 +137,7 @@ fun SearchAppBar(
     }
 
     BackHandler(
-        enabled = onSearch,
+        enabled = isActive && onSearch,
         onBack = {
             keyboardController?.hide()
             onClearClick()
