@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_folk_mount">Folk Mount</string>
+    <string name="settings_folk_mount_summary">Escolha como os módulos são montados na inicialização.</string>
+    <string name="settings_folk_mount_unavailable_summary">Indisponível. É necessário acesso root e o apd deve estar atualizado.</string>
+    <string name="settings_folk_mount_read_failed">Falha ao ler o estado do Folk Mount.</string>
+    <string name="settings_folk_mount_write_failed">Falha ao alterar o modo do Folk Mount.</string>
+    <string name="settings_folk_mount_mode_auto">Automático</string>
+    <string name="settings_folk_mount_mode_builtin">Integrado (Magic Mount)</string>
+    <string name="settings_folk_mount_mode_metamodule">Somente metamodule</string>
+    <string name="settings_folk_mount_mode_off">Montagem desativada</string>
+    <string name="settings_folk_mount_mode_auto_summary">Use o metamodule quando houver um ativado; caso contrário, o motor integrado.</string>
+    <string name="settings_folk_mount_mode_builtin_summary">Sempre use o motor Folk Mount integrado.</string>
+    <string name="settings_folk_mount_mode_metamodule_summary">Sempre deixe o metamodule cuidar da montagem.</string>
+    <string name="settings_folk_mount_mode_off_summary">Não injetar nada. Os módulos instalados permanecem inativos até um backend ser escolhido.</string>
+    <string name="settings_folk_mount_provider_builtin">Integrado (Magic Mount)</string>
+    <string name="settings_folk_mount_provider_metamodule">Metamodule</string>
+    <string name="settings_folk_mount_provider_none">Nada (montagem desativada)</string>
+    <string name="settings_folk_mount_boot_provider">Nesta inicialização: %1$s</string>
+    <string name="settings_folk_mount_boot_provider_unknown">Ainda não montado nesta inicialização</string>
+    <string name="settings_folk_mount_reboot_hint">Aplica-se após reiniciar.</string>
+    <string name="settings_folk_mount_metamodule_compat_hint">Há um metamodule ativado; os scripts dele podem não funcionar com o motor integrado.</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_folk_mount">Folk Mount</string>
+    <string name="settings_folk_mount_summary">Elige cómo se montan los módulos al arrancar.</string>
+    <string name="settings_folk_mount_unavailable_summary">No disponible. Se requiere acceso root y apd debe estar actualizado.</string>
+    <string name="settings_folk_mount_read_failed">No se pudo leer el estado de Folk Mount.</string>
+    <string name="settings_folk_mount_write_failed">No se pudo cambiar el modo de Folk Mount.</string>
+    <string name="settings_folk_mount_mode_auto">Automático</string>
+    <string name="settings_folk_mount_mode_builtin">Integrado (Magic Mount)</string>
+    <string name="settings_folk_mount_mode_metamodule">Solo metamodule</string>
+    <string name="settings_folk_mount_mode_off">Montaje desactivado</string>
+    <string name="settings_folk_mount_mode_auto_summary">Usa el metamodule cuando haya uno activado; si no, el motor integrado.</string>
+    <string name="settings_folk_mount_mode_builtin_summary">Usa siempre el motor Folk Mount integrado.</string>
+    <string name="settings_folk_mount_mode_metamodule_summary">Deja que el metamodule gestione siempre el montaje.</string>
+    <string name="settings_folk_mount_mode_off_summary">No inyectar nada. Los módulos instalados permanecen inactivos hasta elegir un backend.</string>
+    <string name="settings_folk_mount_provider_builtin">Integrado (Magic Mount)</string>
+    <string name="settings_folk_mount_provider_metamodule">Metamodule</string>
+    <string name="settings_folk_mount_provider_none">Nada (montaje desactivado)</string>
+    <string name="settings_folk_mount_boot_provider">Este arranque: %1$s</string>
+    <string name="settings_folk_mount_boot_provider_unknown">Aún no montado en este arranque</string>
+    <string name="settings_folk_mount_reboot_hint">Se aplica tras reiniciar.</string>
+    <string name="settings_folk_mount_metamodule_compat_hint">Hay un metamodule activado; sus scripts pueden no funcionar con el motor integrado.</string>
+</resources>

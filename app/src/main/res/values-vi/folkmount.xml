@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_folk_mount">Folk Mount</string>
+    <string name="settings_folk_mount_summary">Chọn cách gắn kết mô-đun khi khởi động.</string>
+    <string name="settings_folk_mount_unavailable_summary">Không khả dụng. Cần quyền root và apd phải được cập nhật.</string>
+    <string name="settings_folk_mount_read_failed">Không đọc được trạng thái Folk Mount.</string>
+    <string name="settings_folk_mount_write_failed">Không đổi được chế độ Folk Mount.</string>
+    <string name="settings_folk_mount_mode_auto">Tự động</string>
+    <string name="settings_folk_mount_mode_builtin">Tích hợp (Magic Mount)</string>
+    <string name="settings_folk_mount_mode_metamodule">Chỉ metamodule</string>
+    <string name="settings_folk_mount_mode_off">Tắt gắn kết</string>
+    <string name="settings_folk_mount_mode_auto_summary">Dùng metamodule khi có một cái đang bật, nếu không thì dùng công cụ tích hợp.</string>
+    <string name="settings_folk_mount_mode_builtin_summary">Luôn dùng công cụ Folk Mount tích hợp.</string>
+    <string name="settings_folk_mount_mode_metamodule_summary">Luôn để metamodule phụ trách việc gắn kết.</string>
+    <string name="settings_folk_mount_mode_off_summary">Không tiêm gì cả. Các mô-đun đã cài vẫn không hoạt động cho đến khi chọn backend.</string>
+    <string name="settings_folk_mount_provider_builtin">Tích hợp (Magic Mount)</string>
+    <string name="settings_folk_mount_provider_metamodule">Metamodule</string>
+    <string name="settings_folk_mount_provider_none">Không có (đã tắt gắn kết)</string>
+    <string name="settings_folk_mount_boot_provider">Lần khởi động này: %1$s</string>
+    <string name="settings_folk_mount_boot_provider_unknown">Chưa gắn kết trong lần khởi động này</string>
+    <string name="settings_folk_mount_reboot_hint">Có hiệu lực sau khi khởi động lại.</string>
+    <string name="settings_folk_mount_metamodule_compat_hint">Có metamodule đang bật; các script của nó có thể không tương thích với công cụ tích hợp.</string>
+</resources>

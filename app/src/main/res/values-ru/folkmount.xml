@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_folk_mount">Folk Mount</string>
+    <string name="settings_folk_mount_summary">Выберите способ монтирования модулей при загрузке.</string>
+    <string name="settings_folk_mount_unavailable_summary">Недоступно. Требуются права root, а apd должен быть обновлён.</string>
+    <string name="settings_folk_mount_read_failed">Не удалось прочитать состояние Folk Mount.</string>
+    <string name="settings_folk_mount_write_failed">Не удалось изменить режим Folk Mount.</string>
+    <string name="settings_folk_mount_mode_auto">Автоматически</string>
+    <string name="settings_folk_mount_mode_builtin">Встроенный (Magic Mount)</string>
+    <string name="settings_folk_mount_mode_metamodule">Только metamodule</string>
+    <string name="settings_folk_mount_mode_off">Монтирование выключено</string>
+    <string name="settings_folk_mount_mode_auto_summary">Использовать metamodule, если он включён, иначе встроенный движок.</string>
+    <string name="settings_folk_mount_mode_builtin_summary">Всегда использовать встроенный движок Folk Mount.</string>
+    <string name="settings_folk_mount_mode_metamodule_summary">Всегда поручать монтирование metamodule.</string>
+    <string name="settings_folk_mount_mode_off_summary">Ничего не внедрять. Установленные модули остаются неактивными, пока не выбран бэкенд.</string>
+    <string name="settings_folk_mount_provider_builtin">Встроенный (Magic Mount)</string>
+    <string name="settings_folk_mount_provider_metamodule">Metamodule</string>
+    <string name="settings_folk_mount_provider_none">Ничего (монтирование выключено)</string>
+    <string name="settings_folk_mount_boot_provider">Текущая загрузка: %1$s</string>
+    <string name="settings_folk_mount_boot_provider_unknown">В этой загрузке ещё не смонтировано</string>
+    <string name="settings_folk_mount_reboot_hint">Применяется после перезагрузки.</string>
+    <string name="settings_folk_mount_metamodule_compat_hint">Обнаружен включённый metamodule; его скрипты могут не работать со встроенным движком.</string>
+</resources>

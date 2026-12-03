@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_folk_mount">Folk Mount</string>
+    <string name="settings_folk_mount_summary">选择启动时怎么挂载模块喵。</string>
+    <string name="settings_folk_mount_unavailable_summary">不可用喵。需要 Root 权限，而且 apd 要是最新版本喵。</string>
+    <string name="settings_folk_mount_read_failed">读取 Folk Mount 状态失败喵。</string>
+    <string name="settings_folk_mount_write_failed">修改 Folk Mount 模式失败喵。</string>
+    <string name="settings_folk_mount_mode_auto">自动</string>
+    <string name="settings_folk_mount_mode_builtin">Built-in (Magic Mount)</string>
+    <string name="settings_folk_mount_mode_metamodule">仅 metamodule</string>
+    <string name="settings_folk_mount_mode_off">关闭挂载</string>
+    <string name="settings_folk_mount_mode_auto_summary">有启用的 metamodule 就用它，没有就用内建引擎喵。</string>
+    <string name="settings_folk_mount_mode_builtin_summary">一直用内建的 Folk Mount 引擎喵。</string>
+    <string name="settings_folk_mount_mode_metamodule_summary">一直让 metamodule 负责挂载喵。</string>
+    <string name="settings_folk_mount_mode_off_summary">什么都不注入喵；选好后端之前，装好的模块都不会生效喵。</string>
+    <string name="settings_folk_mount_provider_builtin">Built-in (Magic Mount)</string>
+    <string name="settings_folk_mount_provider_metamodule">Metamodule</string>
+    <string name="settings_folk_mount_provider_none">无（已关闭挂载）</string>
+    <string name="settings_folk_mount_boot_provider">本次启动：%1$s</string>
+    <string name="settings_folk_mount_boot_provider_unknown">本次启动还没挂载喵</string>
+    <string name="settings_folk_mount_reboot_hint">重启后生效喵。</string>
+    <string name="settings_folk_mount_metamodule_compat_hint">有启用的 metamodule 喵；它的脚本可能和内建引擎合不来喵。</string>
+</resources>

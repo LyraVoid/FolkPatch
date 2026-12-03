@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_folk_mount">Folk Mount</string>
+    <string name="settings_folk_mount_summary">Modüllerin açılışta nasıl bağlanacağını seçin.</string>
+    <string name="settings_folk_mount_unavailable_summary">Kullanılamıyor. Root erişimi gerekir ve apd güncel olmalıdır.</string>
+    <string name="settings_folk_mount_read_failed">Folk Mount durumu okunamadı.</string>
+    <string name="settings_folk_mount_write_failed">Folk Mount modu değiştirilemedi.</string>
+    <string name="settings_folk_mount_mode_auto">Otomatik</string>
+    <string name="settings_folk_mount_mode_builtin">Yerleşik (Magic Mount)</string>
+    <string name="settings_folk_mount_mode_metamodule">Yalnızca metamodule</string>
+    <string name="settings_folk_mount_mode_off">Bağlama kapalı</string>
+    <string name="settings_folk_mount_mode_auto_summary">Etkin bir metamodule varsa onu, yoksa yerleşik motoru kullan.</string>
+    <string name="settings_folk_mount_mode_builtin_summary">Her zaman yerleşik Folk Mount motorunu kullan.</string>
+    <string name="settings_folk_mount_mode_metamodule_summary">Bağlamayı her zaman metamodule\'ye bırak.</string>
+    <string name="settings_folk_mount_mode_off_summary">Hiçbir şey enjekte etme. Kurulu modüller bir arka uç seçilene kadar etkin olmaz.</string>
+    <string name="settings_folk_mount_provider_builtin">Yerleşik (Magic Mount)</string>
+    <string name="settings_folk_mount_provider_metamodule">Metamodule</string>
+    <string name="settings_folk_mount_provider_none">Hiçbiri (bağlama kapalı)</string>
+    <string name="settings_folk_mount_boot_provider">Bu açılış: %1$s</string>
+    <string name="settings_folk_mount_boot_provider_unknown">Bu açılışta henüz bağlanmadı</string>
+    <string name="settings_folk_mount_reboot_hint">Yeniden başlattıktan sonra geçerli olur.</string>
+    <string name="settings_folk_mount_metamodule_compat_hint">Etkin bir metamodule var; betikleri yerleşik motorla çalışmayabilir.</string>
+</resources>

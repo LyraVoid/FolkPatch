@@ -371,14 +371,25 @@ pub fn on_post_data_fs(superkey: Option<String>) -> Result<()> {
     if module::load_sepolicy_rule().is_err() {
         warn!("load sepolicy.rule failed");
     }
-    let magic_mount_enabled = Path::new(defs::MAGIC_MOUNT_FILE).exists();
-    if magic_mount_enabled {
-        info!("Folk Mount API enabled; deferring mount to post-mount");
-    } else {
-        info!("Magic Mount disabled");
-        if let Err(e) = metamodule::exec_mount_script(module_dir) {
-            warn!("execute metamodule mount failed: {e}");
+    let mount_provider = match crate::folk_mount::resolve_provider() {
+        Ok(provider) => provider,
+        Err(e) => {
+            warn!("Folk Mount mode unreadable, using the built-in engine: {e:#}");
+            crate::folk_mount::Provider::Builtin
         }
+    };
+    let mut metamodule_error = None;
+    match mount_provider {
+        crate::folk_mount::Provider::Metamodule => {
+            if let Err(e) = metamodule::exec_mount_script(module_dir) {
+                warn!("execute metamodule mount failed: {e}");
+                metamodule_error = Some(format!("{e:#}"));
+            }
+        }
+        crate::folk_mount::Provider::Builtin => {
+            info!("Folk Mount: built-in engine deferred to post-mount");
+        }
+        crate::folk_mount::Provider::None => info!("Folk Mount: mounting is off"),
     }
 
     if let Err(error) = crate::boot_hide::apply(superkey.clone()) {
@@ -406,9 +417,31 @@ pub fn on_post_data_fs(superkey: Option<String>) -> Result<()> {
 
     run_stage("post-mount", superkey.clone(), true);
 
-    if magic_mount_enabled && let Err(e) = crate::magic_mount::magic_mount(defs::AP_OVERLAY_SOURCE)
-    {
-        log::error!("Folk Mount failed: {e}");
+    match mount_provider {
+        crate::folk_mount::Provider::Builtin => {
+            match crate::magic_mount::magic_mount(defs::AP_OVERLAY_SOURCE) {
+                Ok(true) => crate::folk_mount::record_provider(mount_provider, "mounted", None),
+                Ok(false) => crate::folk_mount::record_provider(mount_provider, "noop", None),
+                Err(e) => {
+                    log::error!("Folk Mount failed: {e:#}");
+                    crate::folk_mount::record_provider(
+                        mount_provider,
+                        "failed",
+                        Some(format!("{e:#}")),
+                    );
+                }
+            }
+        }
+        crate::folk_mount::Provider::Metamodule => {
+            if let Some(error) = metamodule_error {
+                crate::folk_mount::record_provider(mount_provider, "failed", Some(error));
+            } else {
+                crate::folk_mount::record_provider(mount_provider, "mounted", None);
+            }
+        }
+        crate::folk_mount::Provider::None => {
+            crate::folk_mount::record_provider(mount_provider, "disabled", None);
+        }
     }
 
     // Modules are mounted here, so their libraries are visible to the monitor and daemons it

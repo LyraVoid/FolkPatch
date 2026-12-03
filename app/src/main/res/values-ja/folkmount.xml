@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_folk_mount">Folk Mount</string>
+    <string name="settings_folk_mount_summary">起動時のモジュールのマウント方法を選択します。</string>
+    <string name="settings_folk_mount_unavailable_summary">利用できません。root 権限が必要で、apd が最新である必要があります。</string>
+    <string name="settings_folk_mount_read_failed">Folk Mount の状態を読み取れませんでした。</string>
+    <string name="settings_folk_mount_write_failed">Folk Mount のモードを変更できませんでした。</string>
+    <string name="settings_folk_mount_mode_auto">自動</string>
+    <string name="settings_folk_mount_mode_builtin">内蔵 (Magic Mount)</string>
+    <string name="settings_folk_mount_mode_metamodule">metamodule のみ</string>
+    <string name="settings_folk_mount_mode_off">マウント無効</string>
+    <string name="settings_folk_mount_mode_auto_summary">metamodule が有効ならそれを使い、なければ内蔵エンジンを使います。</string>
+    <string name="settings_folk_mount_mode_builtin_summary">常に内蔵の Folk Mount エンジンを使います。</string>
+    <string name="settings_folk_mount_mode_metamodule_summary">常に metamodule にマウントを任せます。</string>
+    <string name="settings_folk_mount_mode_off_summary">何も注入しません。バックエンドを選ぶまで、インストール済みモジュールは無効のままです。</string>
+    <string name="settings_folk_mount_provider_builtin">内蔵 (Magic Mount)</string>
+    <string name="settings_folk_mount_provider_metamodule">metamodule</string>
+    <string name="settings_folk_mount_provider_none">なし (マウント無効)</string>
+    <string name="settings_folk_mount_boot_provider">今回の起動: %1$s</string>
+    <string name="settings_folk_mount_boot_provider_unknown">今回の起動ではまだマウントされていません</string>
+    <string name="settings_folk_mount_reboot_hint">再起動後に反映されます。</string>
+    <string name="settings_folk_mount_metamodule_compat_hint">有効な metamodule があります。そのスクリプトは内蔵エンジンと互換性がない可能性があります。</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_folk_mount">Folk Mount</string>
+    <string name="settings_folk_mount_summary">Pilih cara modul dipasang saat boot.</string>
+    <string name="settings_folk_mount_unavailable_summary">Tidak tersedia. Akses root diperlukan dan apd harus terbaru.</string>
+    <string name="settings_folk_mount_read_failed">Gagal membaca status Folk Mount.</string>
+    <string name="settings_folk_mount_write_failed">Gagal mengubah mode Folk Mount.</string>
+    <string name="settings_folk_mount_mode_auto">Otomatis</string>
+    <string name="settings_folk_mount_mode_builtin">Bawaan (Magic Mount)</string>
+    <string name="settings_folk_mount_mode_metamodule">Hanya metamodule</string>
+    <string name="settings_folk_mount_mode_off">Pemasangan mati</string>
+    <string name="settings_folk_mount_mode_auto_summary">Gunakan metamodule bila ada yang aktif, jika tidak gunakan mesin bawaan.</string>
+    <string name="settings_folk_mount_mode_builtin_summary">Selalu gunakan mesin Folk Mount bawaan.</string>
+    <string name="settings_folk_mount_mode_metamodule_summary">Selalu biarkan metamodule menangani pemasangan.</string>
+    <string name="settings_folk_mount_mode_off_summary">Jangan suntikkan apa pun. Modul terpasang tetap tidak aktif sampai backend dipilih.</string>
+    <string name="settings_folk_mount_provider_builtin">Bawaan (Magic Mount)</string>
+    <string name="settings_folk_mount_provider_metamodule">Metamodule</string>
+    <string name="settings_folk_mount_provider_none">Tidak ada (pemasangan mati)</string>
+    <string name="settings_folk_mount_boot_provider">Boot ini: %1$s</string>
+    <string name="settings_folk_mount_boot_provider_unknown">Belum dipasang pada boot ini</string>
+    <string name="settings_folk_mount_reboot_hint">Berlaku setelah reboot.</string>
+    <string name="settings_folk_mount_metamodule_compat_hint">Metamodule aktif terdeteksi; skripnya mungkin tidak cocok dengan mesin bawaan.</string>
+</resources>

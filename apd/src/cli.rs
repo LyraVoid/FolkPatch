@@ -65,6 +65,12 @@ enum Commands {
         operation: crate::mount_cleanup::Operation,
     },
 
+    /// Inspect or configure the Folk Mount module mounting mode
+    Mount {
+        #[command(subcommand)]
+        command: Mount,
+    },
+
     /// Start uid listener for synchronizing root list
     UidListener,
 
@@ -282,6 +288,21 @@ enum ModuleConfigCmd {
     },
 }
 
+#[derive(clap::Subcommand, Debug)]
+enum Mount {
+    /// Print the configured mode and this boot's provider
+    Status {
+        /// emit a single JSON object
+        #[arg(long)]
+        json: bool,
+    },
+    /// Persist the mode used by the next boot
+    SetMode {
+        /// auto | builtin | metamodule | off
+        mode: String,
+    },
+}
+
 pub fn run() -> Result<()> {
     #[cfg(target_os = "android")]
     android_logger::init_once(
@@ -337,6 +358,11 @@ pub fn run() -> Result<()> {
             }
             crate::mount_cleanup::run(operation)
         }
+
+        Commands::Mount { command } => match command {
+            Mount::Status { json } => crate::folk_mount::print_status(json),
+            Mount::SetMode { mode } => crate::folk_mount::set_mode(&mode),
+        },
 
         Commands::BootStatus => {
             println!(

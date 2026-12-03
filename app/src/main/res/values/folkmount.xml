@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_folk_mount">Folk Mount</string>
+    <string name="settings_folk_mount_summary">Choose how modules are mounted on boot.</string>
+    <string name="settings_folk_mount_unavailable_summary">Unavailable. Root access is required and apd must be up to date.</string>
+    <string name="settings_folk_mount_read_failed">Failed to read the Folk Mount status.</string>
+    <string name="settings_folk_mount_write_failed">Failed to change the Folk Mount mode.</string>
+    <string name="settings_folk_mount_mode_auto">Automatic</string>
+    <string name="settings_folk_mount_mode_builtin">Built-in (Magic Mount)</string>
+    <string name="settings_folk_mount_mode_metamodule">Metamodule only</string>
+    <string name="settings_folk_mount_mode_off">Mounting off</string>
+    <string name="settings_folk_mount_mode_auto_summary">Use the metamodule when one is enabled, otherwise the built-in engine.</string>
+    <string name="settings_folk_mount_mode_builtin_summary">Always use the built-in Folk Mount engine.</string>
+    <string name="settings_folk_mount_mode_metamodule_summary">Always let the metamodule handle mounting.</string>
+    <string name="settings_folk_mount_mode_off_summary">Inject nothing. Installed modules stay inactive until a backend is selected.</string>
+    <string name="settings_folk_mount_provider_builtin">Built-in (Magic Mount)</string>
+    <string name="settings_folk_mount_provider_metamodule">Metamodule</string>
+    <string name="settings_folk_mount_provider_none">Nothing (mounting off)</string>
+    <string name="settings_folk_mount_boot_provider">This boot: %1$s</string>
+    <string name="settings_folk_mount_boot_provider_unknown">Not mounted yet this boot</string>
+    <string name="settings_folk_mount_reboot_hint">Takes effect after reboot.</string>
+    <string name="settings_folk_mount_metamodule_compat_hint">An enabled metamodule is present; its scripts may not work with the built-in engine.</string>
+</resources>

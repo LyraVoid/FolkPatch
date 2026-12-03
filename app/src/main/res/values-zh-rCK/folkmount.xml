@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_folk_mount">Folk Mount</string>
+    <string name="settings_folk_mount_summary">选择开张时怎么上菜模块。</string>
+    <string name="settings_folk_mount_unavailable_summary">暂不供应。需要 Root 权限，apd 也要最新。</string>
+    <string name="settings_folk_mount_read_failed">读取 Folk Mount 状态翻车了。</string>
+    <string name="settings_folk_mount_write_failed">改 Folk Mount 模式翻车了。</string>
+    <string name="settings_folk_mount_mode_auto">自动</string>
+    <string name="settings_folk_mount_mode_builtin">Built-in (Magic Mount)</string>
+    <string name="settings_folk_mount_mode_metamodule">仅 metamodule</string>
+    <string name="settings_folk_mount_mode_off">打烊</string>
+    <string name="settings_folk_mount_mode_auto_summary">有启用的 metamodule 就用它，不然用后厨内建引擎。</string>
+    <string name="settings_folk_mount_mode_builtin_summary">一律用内置的 Folk Mount 引擎。</string>
+    <string name="settings_folk_mount_mode_metamodule_summary">一律让 metamodule 掌勺挂载。</string>
+    <string name="settings_folk_mount_mode_off_summary">什么都不加；选好后端之前，装好的模块都不上桌。</string>
+    <string name="settings_folk_mount_provider_builtin">Built-in (Magic Mount)</string>
+    <string name="settings_folk_mount_provider_metamodule">Metamodule</string>
+    <string name="settings_folk_mount_provider_none">无（打烊中）</string>
+    <string name="settings_folk_mount_boot_provider">本次开张：%1$s</string>
+    <string name="settings_folk_mount_boot_provider_unknown">本次开张还没上架</string>
+    <string name="settings_folk_mount_reboot_hint">重启后生效。</string>
+    <string name="settings_folk_mount_metamodule_compat_hint">有启用中的 metamodule；它的脚本可能和内建引擎不对味。</string>
+</resources>

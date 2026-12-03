@@ -94,7 +94,7 @@ internal fun isSearchableSetting(
         "general_app_list_scheme", "behavior_hide_su_path", "behavior_hide_kpatch_version",
         "behavior_hide_fingerprint", "behavior_hide_zygisk", "behavior_hide_mount",
         "behavior_badge_count", "behavior_legacy_su_page" -> availability.kernelReady
-        "general_selinux_mode", "general_global_namespace", "general_magic_mount",
+        "general_selinux_mode", "general_global_namespace",
         "general_reset_su_path" -> availability.functionsReady
         "behavior_install_confirm", "behavior_module_shortcut", "behavior_stay_on_page" -> availability.androidReady
         else -> true

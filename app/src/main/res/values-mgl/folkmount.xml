@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_folk_mount">Folk Mount</string>
+    <string name="settings_folk_mount_summary">选择启动时模块挂载的魔导方式。</string>
+    <string name="settings_folk_mount_unavailable_summary">不可用。需要 Root 权限，且 apd 必须为最新魔导版本。</string>
+    <string name="settings_folk_mount_read_failed">读取 Folk Mount 魔导状态失败。</string>
+    <string name="settings_folk_mount_write_failed">更改 Folk Mount 魔导模式失败。</string>
+    <string name="settings_folk_mount_mode_auto">自动</string>
+    <string name="settings_folk_mount_mode_builtin">Built-in (Magic Mount)</string>
+    <string name="settings_folk_mount_mode_metamodule">仅 metamodule</string>
+    <string name="settings_folk_mount_mode_off">关闭挂载</string>
+    <string name="settings_folk_mount_mode_auto_summary">metamodule 已启动时由其施术，否则交由内建魔导引擎。</string>
+    <string name="settings_folk_mount_mode_builtin_summary">始终由内建 Folk Mount 魔导引擎施术。</string>
+    <string name="settings_folk_mount_mode_metamodule_summary">始终让 metamodule 掌管挂载术式。</string>
+    <string name="settings_folk_mount_mode_off_summary">不注入任何事物；在选择后端之前，已安装模块保持封印。</string>
+    <string name="settings_folk_mount_provider_builtin">Built-in (Magic Mount)</string>
+    <string name="settings_folk_mount_provider_metamodule">Metamodule</string>
+    <string name="settings_folk_mount_provider_none">无（已关闭挂载）</string>
+    <string name="settings_folk_mount_boot_provider">本次启动：%1$s</string>
+    <string name="settings_folk_mount_boot_provider_unknown">本次启动尚未挂载</string>
+    <string name="settings_folk_mount_reboot_hint">重启后生效。</string>
+    <string name="settings_folk_mount_metamodule_compat_hint">有已启动的 metamodule；其术式可能与内建引擎相冲。</string>
+</resources>

@@ -467,7 +467,7 @@ fn mount_tmp(mount_source: &str) -> Result<()> {
     Ok(())
 }
 
-pub fn magic_mount(mount_source: &str) -> Result<()> {
+pub fn magic_mount(mount_source: &str) -> Result<bool> {
     if let Some(root) = collect_module_files()? {
         log::debug!("collected: {:#?}", root);
         let tmp_dir = PathBuf::from(get_magic_mount_work_dir());
@@ -483,10 +483,10 @@ pub fn magic_mount(mount_source: &str) -> Result<()> {
             log::error!("failed to unmount tmp {}", e);
         }
         fs::remove_dir(tmp_dir).ok();
-        result
+        result.map(|()| true)
     } else {
         log::info!("no modules to mount, skipping!");
-        Ok(())
+        Ok(false)
     }
 }
 

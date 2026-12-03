@@ -36,8 +36,6 @@ fun GeneralSettingsContent(
     isGlobalNamespaceEnabled: Boolean,
     namespaceLoaded: Boolean,
     onGlobalNamespaceChange: (Boolean) -> Unit,
-    isMagicMountEnabled: Boolean,
-    onMagicMountChange: (Boolean) -> Unit,
     snackBarHost: SnackbarHostState,
     flat: Boolean = false,
     highlightKey: String? = null,
@@ -75,9 +73,6 @@ fun GeneralSettingsContent(
 
     val globalNamespaceTitle = stringResource(id = R.string.settings_global_namespace_mode)
     val globalNamespaceSummary = stringResource(id = R.string.settings_global_namespace_mode_summary)
-
-    val magicMountTitle = stringResource(id = R.string.settings_magic_mount)
-    val magicMountSummary = stringResource(id = R.string.settings_magic_mount_summary)
 
     val selinuxModeSummary = stringResource(id = R.string.settings_selinux_mode_summary)
 
@@ -216,20 +211,6 @@ fun GeneralSettingsContent(
                 },
             )
         }
-
-        item(key = "general_magic_mount", visible = kPatchReady && aPatchReady) {
-            SegmentedSwitchItem(
-                icon = Icons.Outlined.FolderSpecial,
-                title = magicMountTitle,
-                summary = magicMountSummary,
-                checked = isMagicMountEnabled,
-                onCheckedChange = {
-                    setMagicMountEnabled(it)
-                    onMagicMountChange(it)
-                },
-            )
-        }
-
     }
     }
     GeneralIdentitySection(

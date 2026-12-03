@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_folk_mount">Folk Mount</string>
+    <string name="settings_folk_mount_summary">选择启程时模块的挂载方式。</string>
+    <string name="settings_folk_mount_unavailable_summary">不可用。需要 Root 之力，且 apd 必须为最新。</string>
+    <string name="settings_folk_mount_read_failed">读取 Folk Mount 状态失败。</string>
+    <string name="settings_folk_mount_write_failed">更改 Folk Mount 模式失败。</string>
+    <string name="settings_folk_mount_mode_auto">自动</string>
+    <string name="settings_folk_mount_mode_builtin">Built-in (Magic Mount)</string>
+    <string name="settings_folk_mount_mode_metamodule">仅 metamodule</string>
+    <string name="settings_folk_mount_mode_off">关闭挂载</string>
+    <string name="settings_folk_mount_mode_auto_summary">metamodule 已觉醒时由其代行，否则交由内建引擎。</string>
+    <string name="settings_folk_mount_mode_builtin_summary">始终由内建 Folk Mount 引擎代行。</string>
+    <string name="settings_folk_mount_mode_metamodule_summary">始终让 metamodule 掌管挂载。</string>
+    <string name="settings_folk_mount_mode_off_summary">不注入任何事物；在选择后端之前，已安装模块保持沉睡。</string>
+    <string name="settings_folk_mount_provider_builtin">Built-in (Magic Mount)</string>
+    <string name="settings_folk_mount_provider_metamodule">Metamodule</string>
+    <string name="settings_folk_mount_provider_none">无（已关闭挂载）</string>
+    <string name="settings_folk_mount_boot_provider">本次轮回：%1$s</string>
+    <string name="settings_folk_mount_boot_provider_unknown">本次轮回尚未挂载</string>
+    <string name="settings_folk_mount_reboot_hint">重生后生效。</string>
+    <string name="settings_folk_mount_metamodule_compat_hint">有已觉醒的 metamodule；其术式可能与内建引擎冲突。</string>
+</resources>

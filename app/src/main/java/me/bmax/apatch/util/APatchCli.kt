@@ -22,6 +22,7 @@ import me.bmax.apatch.Natives
 import me.bmax.apatch.R
 import me.bmax.apatch.apApp
 import me.bmax.apatch.ui.screen.patches.MODULE_TYPE
+import org.json.JSONObject
 import java.io.File
 import java.io.IOException
 import java.util.concurrent.TimeUnit
@@ -725,19 +726,6 @@ fun setGlobalNamespaceEnabled(value: String) {
         }
 }
 
-fun isMagicMountEnabled(): Boolean {
-    val magicMount = SuFile(APApplication.MAGIC_MOUNT_FILE)
-    magicMount.shell = getRootShell()
-    return magicMount.exists()
-}
-
-fun setMagicMountEnabled(enable: Boolean) {
-    getRootShell().newJob().add("${if (enable) "touch" else "rm -rf"} ${APApplication.MAGIC_MOUNT_FILE}")
-        .submit { result ->
-            Log.i(TAG, "setMagicMountEnabled result: ${result.isSuccess} [${result.out}]")
-        }
-}
-
 private fun migrateFeatureFile(current: String, legacy: String): Boolean {
     val parent = File(current).parent
     val shell = getRootShell()
@@ -1100,12 +1088,19 @@ fun getMetaModuleImplement(): String {
 }
 
 fun getMountImplement(): String {
-    if (isMagicMountEnabled()) {
-        return "Folk Mount API"
+    val result = rootShellForResult("${APApplication.APD_PATH} mount status --json")
+    if (!result.isSuccess) {
+        return "None"
     }
-    val metaModule = getMetaModuleImplement()
-    if (metaModule != "None") {
-        return metaModule
+    val status = runCatching {
+        JSONObject(result.out.joinToString("\n"))
+    }.getOrNull() ?: return "None"
+    val provider = status.optString("boot_provider").ifBlank {
+        status.optString("next_provider")
     }
-    return "None"
+    return when (provider) {
+        "builtin" -> "Folk Mount API"
+        "metamodule" -> getMetaModuleImplement()
+        else -> "None"
+    }
 }

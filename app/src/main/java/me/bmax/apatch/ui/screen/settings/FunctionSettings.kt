@@ -121,6 +121,7 @@ fun FunctionSettingsContent(
                 onClick = onOpenMountCleanup,
             )
         }
+        functionFolkMountItem()
         functionFolkZygiskItems(onOpenPanel = onOpenFolkZygiskPanel)
         functionSuiItems(
             state = suiState,

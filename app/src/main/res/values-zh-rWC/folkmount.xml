@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_folk_mount">Folk Mount</string>
+    <string name="settings_folk_mount_summary">择启道时挂载模块之法。</string>
+    <string name="settings_folk_mount_unavailable_summary">不可用。需 Root 之权，且 apd 须为最新。</string>
+    <string name="settings_folk_mount_read_failed">读取 Folk Mount 状态未果。</string>
+    <string name="settings_folk_mount_write_failed">更易 Folk Mount 模式未果。</string>
+    <string name="settings_folk_mount_mode_auto">自动</string>
+    <string name="settings_folk_mount_mode_builtin">Built-in (Magic Mount)</string>
+    <string name="settings_folk_mount_mode_metamodule">仅 metamodule</string>
+    <string name="settings_folk_mount_mode_off">闭关</string>
+    <string name="settings_folk_mount_mode_auto_summary">metamodule 既启，则从其道；否则以内建法门行之。</string>
+    <string name="settings_folk_mount_mode_builtin_summary">恒以内建 Folk Mount 法门行之。</string>
+    <string name="settings_folk_mount_mode_metamodule_summary">恒由 metamodule 司挂载之事。</string>
+    <string name="settings_folk_mount_mode_off_summary">不注一物；未择后端之前，已装之模不得生效。</string>
+    <string name="settings_folk_mount_provider_builtin">Built-in (Magic Mount)</string>
+    <string name="settings_folk_mount_provider_metamodule">Metamodule</string>
+    <string name="settings_folk_mount_provider_none">无（已闭关）</string>
+    <string name="settings_folk_mount_boot_provider">本次启道：%1$s</string>
+    <string name="settings_folk_mount_boot_provider_unknown">本次启道尚未挂载</string>
+    <string name="settings_folk_mount_reboot_hint">重铸后生效。</string>
+    <string name="settings_folk_mount_metamodule_compat_hint">有已启之 metamodule；其术或与内建法门相冲。</string>
+</resources>

@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_folk_mount">Folk Mount</string>
+    <string name="settings_folk_mount_summary">اختر كيفية تركيب الوحدات عند الإقلاع.</string>
+    <string name="settings_folk_mount_unavailable_summary">غير متاح. يتطلب صلاحيات الجذر ويجب أن يكون apd محدثًا.</string>
+    <string name="settings_folk_mount_read_failed">تعذر قراءة حالة Folk Mount.</string>
+    <string name="settings_folk_mount_write_failed">تعذر تغيير وضع Folk Mount.</string>
+    <string name="settings_folk_mount_mode_auto">تلقائي</string>
+    <string name="settings_folk_mount_mode_builtin">مدمج (Magic Mount)</string>
+    <string name="settings_folk_mount_mode_metamodule">metamodule فقط</string>
+    <string name="settings_folk_mount_mode_off">إيقاف التركيب</string>
+    <string name="settings_folk_mount_mode_auto_summary">استخدم metamodule عند تفعيله، وإلا فاستخدم المحرك المدمج.</string>
+    <string name="settings_folk_mount_mode_builtin_summary">استخدم محرك Folk Mount المدمج دائمًا.</string>
+    <string name="settings_folk_mount_mode_metamodule_summary">دع metamodule يتولى التركيب دائمًا.</string>
+    <string name="settings_folk_mount_mode_off_summary">لا تحقن شيئًا. تبقى الوحدات المثبتة غير نشطة حتى يتم اختيار خلفية.</string>
+    <string name="settings_folk_mount_provider_builtin">مدمج (Magic Mount)</string>
+    <string name="settings_folk_mount_provider_metamodule">Metamodule</string>
+    <string name="settings_folk_mount_provider_none">لا شيء (التركيب متوقف)</string>
+    <string name="settings_folk_mount_boot_provider">هذا الإقلاع: %1$s</string>
+    <string name="settings_folk_mount_boot_provider_unknown">لم يتم التركيب بعد في هذا الإقلاع</string>
+    <string name="settings_folk_mount_reboot_hint">يسري بعد إعادة التشغيل.</string>
+    <string name="settings_folk_mount_metamodule_compat_hint">يوجد metamodule مفعّل؛ قد لا تعمل نصوصه مع المحرك المدمج.</string>
+</resources>

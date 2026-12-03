@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="settings_folk_mount">Folk Mount</string>
+    <string name="settings_folk_mount_summary">Wybierz sposób montowania modułów przy rozruchu.</string>
+    <string name="settings_folk_mount_unavailable_summary">Niedostępne. Wymagany jest dostęp root, a apd musi być aktualny.</string>
+    <string name="settings_folk_mount_read_failed">Nie udało się odczytać stanu Folk Mount.</string>
+    <string name="settings_folk_mount_write_failed">Nie udało się zmienić trybu Folk Mount.</string>
+    <string name="settings_folk_mount_mode_auto">Automatycznie</string>
+    <string name="settings_folk_mount_mode_builtin">Wbudowany (Magic Mount)</string>
+    <string name="settings_folk_mount_mode_metamodule">Tylko metamodule</string>
+    <string name="settings_folk_mount_mode_off">Montowanie wyłączone</string>
+    <string name="settings_folk_mount_mode_auto_summary">Używaj metamodule, gdy jest włączony; w przeciwnym razie wbudowanego silnika.</string>
+    <string name="settings_folk_mount_mode_builtin_summary">Zawsze używaj wbudowanego silnika Folk Mount.</string>
+    <string name="settings_folk_mount_mode_metamodule_summary">Zawsze pozwalaj metamodule obsługiwać montowanie.</string>
+    <string name="settings_folk_mount_mode_off_summary">Nic nie wstrzykuj. Zainstalowane moduły pozostają nieaktywne, dopóki nie wybierzesz backendu.</string>
+    <string name="settings_folk_mount_provider_builtin">Wbudowany (Magic Mount)</string>
+    <string name="settings_folk_mount_provider_metamodule">Metamodule</string>
+    <string name="settings_folk_mount_provider_none">Nic (montowanie wyłączone)</string>
+    <string name="settings_folk_mount_boot_provider">Ten rozruch: %1$s</string>
+    <string name="settings_folk_mount_boot_provider_unknown">Jeszcze nie zamontowano w tym rozruchu</string>
+    <string name="settings_folk_mount_reboot_hint">Działa po ponownym uruchomieniu.</string>
+    <string name="settings_folk_mount_metamodule_compat_hint">Wykryto włączony metamodule; jego skrypty mogą nie działać z wbudowanym silnikiem.</string>
+</resources>
