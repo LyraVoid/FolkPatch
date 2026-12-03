@@ -34,7 +34,6 @@ import me.bmax.apatch.ui.component.security.LocalAppAuthenticator
 /** App authentication settings, kept separate from the kernel security controls. */
 @Composable
 fun AuthenticationSettingsContent(
-    flat: Boolean = false,
     highlightKey: String? = null,
 ) {
     val repository = apApp.securityRepository
@@ -70,7 +69,6 @@ fun AuthenticationSettingsContent(
 
     SegmentedColumn(
         title = stringResource(R.string.settings_section_security_credentials),
-        flat = flat,
         highlightKey = highlightKey,
     ) {
         item(key = "security_default_method") {
@@ -142,7 +140,6 @@ fun AuthenticationSettingsContent(
 
     SegmentedColumn(
         title = stringResource(R.string.settings_section_security_targets),
-        flat = flat,
         highlightKey = highlightKey,
     ) {
         SecurityTarget.entries.forEach { target ->

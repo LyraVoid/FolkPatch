@@ -212,7 +212,7 @@ android {
     buildToolsVersion = androidBuildToolsVersion
 
     lint {
-        abortOnError = false
+        baseline = file("lint-baseline.xml")
         checkReleaseBuilds = false
     }
 

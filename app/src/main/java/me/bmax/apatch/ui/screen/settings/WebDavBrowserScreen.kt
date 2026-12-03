@@ -1,5 +1,7 @@
 package me.bmax.apatch.ui.screen.settings
 
+import me.bmax.apatch.ui.theme.tokens.FolkType
+import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
@@ -25,8 +27,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import java.time.Instant
@@ -236,12 +236,12 @@ private fun WebDavPreviewDialog(
                         .addHeader("Authorization", authorization)
                         .build(),
                     contentDescription = entry.name,
-                    modifier = Modifier.fillMaxWidth().heightIn(max = 320.dp),
+                    modifier = Modifier.fillMaxWidth().heightIn(max = FolkDimens.Size320),
                 )
                 text != null -> Box(
-                    modifier = Modifier.heightIn(max = 320.dp).verticalScroll(rememberScrollState()),
+                    modifier = Modifier.heightIn(max = FolkDimens.Size320).verticalScroll(rememberScrollState()),
                 ) {
-                    Text(text.orEmpty(), fontFamily = FontFamily.Monospace, fontSize = 12.sp)
+                    Text(text.orEmpty(), fontFamily = FontFamily.Monospace, fontSize = FolkType.CodeSize)
                 }
                 else -> Text(describe(entry))
             }

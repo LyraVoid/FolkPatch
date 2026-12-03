@@ -1164,7 +1164,7 @@ KernelPatch 需要修補 boot 映像檔。
     <string name="script_library_path">路徑：%s</string>
     <string name="script_library_confirm_delete">確認刪除腳本？</string>
     <string name="script_library_delete_success">腳本刪除成功</string>
-    <string name="script_library_delete_failed">刪除腳本失敗</string>
+    <string name="script_library_delete_failed">刪除腳本失敗：%1$s</string>
     <string name="script_library_add_success">腳本新增成功</string>
     <string name="script_library_add_failed">新增腳本失敗：%s</string>
     <string name="script_library_load_failed">載入腳本庫失敗</string>
@@ -1474,4 +1474,8 @@ KernelPatch 需要修補 boot 映像檔。
     <string name="backup_partition_boot">開機映像</string>
     <string name="backup_partition_init_boot">init_boot 映像</string>
     <string name="backup_partition_vendor_boot">廠商開機映像</string>
+    <string name="backup_action_restore">還原</string>
+    <string name="backup_restore_image_title">還原啟動映像？</string>
+    <string name="backup_restore_image_message">還原 %1$s 將覆寫對應的啟動分割區。</string>
+    <string name="folk_banner_custom_info_update_failed">無法更新模組資訊</string>
 </resources>

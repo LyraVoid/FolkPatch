@@ -30,7 +30,6 @@ import me.bmax.apatch.ui.theme.VibrationConfig
 @Composable
 fun MultimediaSoundSection(
     snackBarHost: SnackbarHostState,
-    flat: Boolean = false,
     highlightKey: String? = null,
 ) {
 
@@ -132,7 +131,6 @@ fun MultimediaSoundSection(
 
     SegmentedColumn(
         title = stringResource(R.string.settings_section_multimedia_sound),
-        flat = flat,
         highlightKey = highlightKey,
     ) {
 

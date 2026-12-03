@@ -38,6 +38,9 @@ jobs:
       - name: Check screen tokens and surface alpha ownership
         run: python3 scripts/check-screen-tokens.py
 
+      - name: Check icon whitelist
+        run: python3 scripts/check-icons.py
+
   boot-patch-output:
     name: Boot patch output
     runs-on: ubuntu-latest

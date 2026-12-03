@@ -1108,7 +1108,7 @@ Aquí hay algunas posibles razones para el fallo de autenticación—por favor v
     <string name="script_library_path">Ruta: %s</string>
     <string name="script_library_confirm_delete">¿Confirmar eliminación del script?</string>
     <string name="script_library_delete_success">Script eliminado correctamente</string>
-    <string name="script_library_delete_failed">Error al eliminar script</string>
+    <string name="script_library_delete_failed">Error al eliminar script: %1$s</string>
     <string name="script_library_add_success">Script añadido correctamente</string>
     <string name="script_library_add_failed">Error al añadir script: %s</string>
     <string name="script_library_load_failed">Error al cargar biblioteca de scripts</string>
@@ -1465,4 +1465,8 @@ Aquí hay algunas posibles razones para el fallo de autenticación—por favor v
     <string name="backup_partition_boot">Imagen de arranque</string>
     <string name="backup_partition_init_boot">Imagen init_boot</string>
     <string name="backup_partition_vendor_boot">Imagen de arranque del fabricante</string>
+    <string name="backup_action_restore">Restaurar</string>
+    <string name="backup_restore_image_title">¿Restaurar la imagen de arranque?</string>
+    <string name="backup_restore_image_message">Restaurar %1$s sobrescribirá su partición de arranque.</string>
+    <string name="folk_banner_custom_info_update_failed">No se pudo actualizar la información del módulo</string>
 </resources>

@@ -36,7 +36,6 @@ import androidx.compose.material.icons.outlined.*
 @Composable
 internal fun HomeDisplaySettingsSection(
     kPatchReady: Boolean,
-    flat: Boolean = false,
     highlightKey: String? = null,
 ) {
     val prefs = APApplication.sharedPreferences
@@ -57,7 +56,6 @@ internal fun HomeDisplaySettingsSection(
     if (kPatchReady || currentStyle != "focus") {
         SegmentedColumn(
             title = stringResource(R.string.settings_section_behavior_display),
-            flat = flat,
             highlightKey = highlightKey,
         ) {
             item(key = "behavior_hide_apatch_card", visible = currentStyle != "focus") {
@@ -152,14 +150,12 @@ internal fun HomeDisplaySettingsSection(
 internal fun BehaviorSettingsContent(
     kPatchReady: Boolean,
     aPatchReady: Boolean,
-    flat: Boolean = false,
     highlightKey: String? = null,
 ) {
     val prefs = APApplication.sharedPreferences
     var badgeExpanded by remember { mutableStateOf(false) }
     SegmentedColumn(
         title = stringResource(R.string.settings_section_behavior_actions),
-        flat = flat,
         highlightKey = highlightKey,
     ) {
         item(key = "behavior_badge_count", visible = kPatchReady) {

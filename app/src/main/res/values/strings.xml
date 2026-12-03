@@ -388,6 +388,7 @@
     <string name="folk_banner_custom_info_save">Save</string>
     <string name="folk_banner_custom_info_reset">Reset</string>
     <string name="folk_banner_custom_info_saved">Module info saved for %s</string>
+    <string name="folk_banner_custom_info_update_failed">Could not update module info</string>
     <string name="folk_banner_custom_info_reset_done">Module info reset for %s</string>
     <string name="apm_banner_api_mode">API Mode</string>
     <string name="apm_banner_api_mode_summary">Use random image API or local directory for module banners</string>
@@ -1321,7 +1322,7 @@ Here are some possible reasons for authentication failure—please check which o
     <string name="script_library_path">Path: %s</string>
     <string name="script_library_confirm_delete">Confirm to delete script?</string>
     <string name="script_library_delete_success">Script deleted successfully</string>
-    <string name="script_library_delete_failed">Failed to delete script</string>
+    <string name="script_library_delete_failed">Failed to delete script: %1$s</string>
     <string name="script_library_add_success">Script added successfully</string>
     <string name="script_library_add_failed">Failed to add script: %s</string>
     <string name="script_library_load_failed">Failed to load script library</string>
@@ -1379,6 +1380,9 @@ Here are some possible reasons for authentication failure—please check which o
     <string name="backup_restored">Restored %s</string>
     <string name="backup_deleted">Deleted %s</string>
     <string name="backup_delete_title">Delete this backup?</string>
+    <string name="backup_action_restore">Restore</string>
+    <string name="backup_restore_image_title">Restore boot image?</string>
+    <string name="backup_restore_image_message">Restoring %1$s overwrites its boot partition.</string>
     <string name="backup_result">Written %1$d, skipped %2$d, failed %3$d</string>
     <string name="delete_failed">Delete failed: %s</string>
     <string name="delete_remote_backup_confirm">Are you sure you want to delete the cloud backup?</string>

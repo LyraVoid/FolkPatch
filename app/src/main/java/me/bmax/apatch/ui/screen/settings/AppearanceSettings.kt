@@ -1,38 +1,21 @@
 package me.bmax.apatch.ui.screen.settings
 
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
-import android.content.Context
-import android.content.Intent
 import android.net.Uri
 import android.os.Build
 import me.bmax.apatch.ui.theme.ColorStandard
 import me.bmax.apatch.ui.theme.ColorStyle
 import androidx.activity.compose.rememberLauncherForActivityResult
-import androidx.activity.result.contract.ActivityResultContract
 import androidx.activity.result.contract.ActivityResultContracts
-import java.io.File
-import androidx.annotation.StringRes
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.foundation.layout.*
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.rememberScrollState
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.outlined.*
-import androidx.compose.material.icons.automirrored.outlined.ViewQuilt
-import androidx.compose.material.icons.automirrored.outlined.VolumeUp
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.platform.LocalView
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.window.DialogProperties
-import androidx.compose.ui.window.DialogWindowProvider
 import androidx.core.content.edit
 import kotlinx.coroutines.launch
 import me.bmax.apatch.APApplication
@@ -40,7 +23,6 @@ import me.bmax.apatch.R
 
 import me.bmax.apatch.ui.component.ThemeMode
 import me.bmax.apatch.ui.component.rememberLoadingDialog
-import me.bmax.apatch.ui.component.LoadingDialogHandle
 import me.bmax.apatch.ui.theme.BackgroundConfig
 import me.bmax.apatch.ui.theme.FontConfig
 import me.bmax.apatch.ui.theme.refreshTheme
@@ -54,10 +36,6 @@ import me.bmax.apatch.ui.screen.settings.appearance.AppearanceDashboardCardSecti
 import me.bmax.apatch.ui.screen.settings.appearance.AppearanceLayoutSection
 import me.bmax.apatch.ui.screen.settings.appearance.AppearanceNightModeSection
 import me.bmax.apatch.ui.screen.settings.appearance.AppearanceThemeIoDialogs
-import me.bmax.apatch.ui.screen.settings.appearance.ThemeExportDialog
-import me.bmax.apatch.util.ui.APDialogBlurBehindUtils
-import me.bmax.apatch.util.ui.NavigationBarsSpacer
-import androidx.compose.ui.graphics.painter.Painter
 import androidx.compose.material3.RadioButton
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.width
@@ -189,7 +167,7 @@ fun AppearanceSettingsContent(
     Column(modifier = Modifier.fillMaxWidth()) {
 
         if (section == null) {
-            SegmentedColumn(flat = flat, highlightKey = highlightKey) {
+            SegmentedColumn(highlightKey = highlightKey) {
                 appearanceEntryItems(onOpenSection)
                 themeStoreItems(onNavigateToThemeStore, themeStoreMode, onThemeStoreModeChanged, snackBarHost)
                 launcherIconItem()
@@ -261,7 +239,6 @@ fun AppearanceSettingsContent(
         )
 
         if (section == "wallpaper") AppearanceBackgroundSection(
-            flat = flat,
             highlightKey = highlightKey,
             snackBarHost = snackBarHost,
             loadingDialog = loadingDialog,
@@ -273,7 +250,6 @@ fun AppearanceSettingsContent(
         // FocusUI card wallpapers are separate from page-level and multi-background settings.
         if (section == "wallpaper" && isFocusStyle) {
             AppearanceFocusCardSection(
-                flat = flat,
                 highlightKey = highlightKey,
                 snackBarHost = snackBarHost,
                 loadingDialog = loadingDialog,
@@ -282,7 +258,6 @@ fun AppearanceSettingsContent(
 
         if (section == "wallpaper" && isDashboardStyle) {
             AppearanceDashboardCardSection(
-                flat = flat,
                 highlightKey = highlightKey,
                 snackBarHost = snackBarHost,
                 loadingDialog = loadingDialog,
@@ -338,7 +313,6 @@ fun AppearanceSettingsContent(
         }
 
         if (section == "font") AppearanceFontSection(
-            flat = flat,
             highlightKey = highlightKey,
             fontMode = selectedFontMode,
             onFontModeChange = { mode ->
@@ -351,7 +325,6 @@ fun AppearanceSettingsContent(
         )
 
         if (section == "wallpaper") ThemePackageSection(
-            flat = flat,
             highlightKey = highlightKey,
             showExportDialog = showExportDialog,
             showFilePicker = showFilePicker,
@@ -360,7 +333,6 @@ fun AppearanceSettingsContent(
         )
         if (section == null) {
             AppearanceLayoutSection(
-                flat = flat,
                 highlightKey = highlightKey,
                 snackBarHost = snackBarHost,
                 loadingDialog = loadingDialog,
@@ -382,7 +354,7 @@ fun AppearanceSettingsContent(
                 },
             )
 
-            HomeDisplaySettingsSection(kPatchReady, flat, highlightKey)
+            HomeDisplaySettingsSection(kPatchReady, highlightKey)
             DisplayDensitySection(highlightKey)
         }
     }

@@ -42,7 +42,6 @@ import androidx.compose.runtime.*
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AppearanceLayoutSection(
-    flat: Boolean,
     highlightKey: String?,
     snackBarHost: SnackbarHostState,
     loadingDialog: LoadingDialogHandle,
@@ -93,7 +92,7 @@ fun AppearanceLayoutSection(
         }
     }
 
-    SegmentedColumn(title = stringResource(R.string.settings_appearance_layout), flat = flat, highlightKey = highlightKey) {
+    SegmentedColumn(title = stringResource(R.string.settings_appearance_layout), highlightKey = highlightKey) {
         item(key = "appearance_home_layout") {
             val choices = listOf(
                 "default" to stringResource(R.string.settings_home_layout_default),

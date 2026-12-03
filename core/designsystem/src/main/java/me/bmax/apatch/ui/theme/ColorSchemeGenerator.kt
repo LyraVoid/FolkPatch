@@ -11,18 +11,10 @@ import com.materialkolor.PaletteStyle
 import com.materialkolor.dynamicColorScheme
 import com.materialkolor.dynamiccolor.ColorSpec
 
-/**
- * Generates ColorSchemes dynamically from seed colors using MaterialKolor.
- * Uses LRU cache to avoid redundant computation.
- */
 object ColorSchemeGenerator {
 
     private val cache = LruCache<String, ColorScheme>(8)
 
-    /**
-     * Generate a ColorScheme from a seed color, style, and spec version.
-     * Results are cached by combination key.
-     */
     fun generate(
         seedColor: Color,
         isDark: Boolean,
@@ -46,7 +38,6 @@ object ColorSchemeGenerator {
         }
     }
 
-    /** Generate from the same platform primary seed FinaSU feeds to MaterialKolor. */
     fun generateFromContext(
         context: Context,
         isDark: Boolean,

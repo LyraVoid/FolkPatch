@@ -8,9 +8,8 @@ import androidx.compose.runtime.Composable
 @Composable
 fun MultimediaSettingsContent(
     snackBarHost: SnackbarHostState,
-    flat: Boolean = false,
     highlightKey: String? = null,
 ) {
-    MultimediaMusicSection(snackBarHost = snackBarHost, flat = flat, highlightKey = highlightKey)
-    MultimediaSoundSection(snackBarHost = snackBarHost, flat = flat, highlightKey = highlightKey)
+    MultimediaMusicSection(snackBarHost = snackBarHost, highlightKey = highlightKey)
+    MultimediaSoundSection(snackBarHost = snackBarHost, highlightKey = highlightKey)
 }

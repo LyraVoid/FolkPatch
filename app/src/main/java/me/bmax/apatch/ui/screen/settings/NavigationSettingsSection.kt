@@ -36,7 +36,7 @@ internal fun NavigationSettingsSection(kPatchReady: Boolean, flat: Boolean, high
     val navLayoutExpanded = remember { mutableStateOf(false) }
 
     if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.UPSIDE_DOWN_CAKE) {
-        SegmentedColumn(flat = flat, highlightKey = highlightKey) {
+        SegmentedColumn(highlightKey = highlightKey) {
             item(key = "general_predictive_back") {
                 var predictiveBackEnabled by remember {
                     mutableStateOf(prefs.getBoolean("predictive_back_enabled", true))
@@ -58,7 +58,6 @@ internal fun NavigationSettingsSection(kPatchReady: Boolean, flat: Boolean, high
 
     SegmentedColumn(
         title = stringResource(R.string.settings_section_behavior_navigation),
-        flat = flat,
         highlightKey = highlightKey,
     ) {
         appearanceNavItems(

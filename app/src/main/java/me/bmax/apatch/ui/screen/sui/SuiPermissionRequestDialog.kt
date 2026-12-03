@@ -1,5 +1,6 @@
 package me.bmax.apatch.ui.screen.sui
 
+import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import android.graphics.drawable.Drawable
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
@@ -36,7 +37,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import androidx.core.graphics.drawable.toBitmap
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import kotlinx.coroutines.Dispatchers
@@ -66,14 +66,14 @@ fun SuiPermissionRequestDialog(
         Surface(
             shape = MaterialTheme.shapes.extraLarge,
             color = MaterialTheme.colorScheme.surfaceContainerHigh,
-            tonalElevation = 6.dp,
+            tonalElevation = FolkDimens.Size6,
             modifier = Modifier.fillMaxWidth(),
         ) {
             Column(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(20.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp),
+                    .padding(FolkDimens.Size20),
+                verticalArrangement = Arrangement.spacedBy(FolkDimens.Size12),
             ) {
                 Row(
                     modifier = Modifier.fillMaxWidth(),
@@ -85,24 +85,24 @@ fun SuiPermissionRequestDialog(
                         Image(
                             painter = BitmapPainter(bitmap.asImageBitmap()),
                             contentDescription = null,
-                            modifier = Modifier.size(52.dp),
+                            modifier = Modifier.size(FolkDimens.Size52),
                         )
                     } else {
                         Icon(
                             imageVector = Icons.Filled.WaterDrop,
                             contentDescription = null,
-                            modifier = Modifier.size(52.dp),
+                            modifier = Modifier.size(FolkDimens.Size52),
                             tint = MaterialTheme.colorScheme.primary,
                         )
                     }
-                    Spacer(Modifier.width(16.dp))
+                    Spacer(Modifier.width(FolkDimens.Size16))
                     Column(modifier = Modifier.weight(1f)) {
                         Text(
                             text = stringResource(R.string.sui_request_title, app.label),
                             style = MaterialTheme.typography.titleLarge,
                             fontWeight = FontWeight.SemiBold,
                         )
-                        Spacer(Modifier.height(4.dp))
+                        Spacer(Modifier.height(FolkDimens.Size4))
                         Text(
                             text = stringResource(R.string.sui_request_body),
                             style = MaterialTheme.typography.bodyMedium,
@@ -111,7 +111,7 @@ fun SuiPermissionRequestDialog(
                     }
                 }
 
-                Spacer(Modifier.height(4.dp))
+                Spacer(Modifier.height(FolkDimens.Size4))
 
                 PermissionOption(
                     icon = Icons.Filled.Check,
@@ -167,23 +167,23 @@ private fun PermissionOption(
         modifier = Modifier.fillMaxWidth(),
     ) {
         Row(
-            modifier = Modifier.padding(horizontal = 16.dp, vertical = 16.dp),
+            modifier = Modifier.padding(horizontal = FolkDimens.Size16, vertical = FolkDimens.Size16),
             verticalAlignment = Alignment.CenterVertically,
         ) {
             Icon(
                 imageVector = icon,
                 contentDescription = null,
                 tint = content,
-                modifier = Modifier.size(24.dp),
+                modifier = Modifier.size(FolkDimens.Size24),
             )
-            Spacer(Modifier.width(16.dp))
+            Spacer(Modifier.width(FolkDimens.Size16))
             Column {
                 Text(
                     text = title,
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
-                Spacer(Modifier.height(2.dp))
+                Spacer(Modifier.height(FolkDimens.Size2))
                 Text(
                     text = subtitle,
                     style = MaterialTheme.typography.bodySmall,

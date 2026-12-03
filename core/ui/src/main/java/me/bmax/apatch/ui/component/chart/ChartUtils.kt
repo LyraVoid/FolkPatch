@@ -66,12 +66,3 @@ internal fun buildBezierPath(
     )
     return path
 }
-
-internal fun buildFillPath(linePath: Path, size: Size): Path {
-    val fillPath = Path()
-    fillPath.addPath(linePath)
-    fillPath.lineTo(size.width, size.height)
-    fillPath.lineTo(0f, size.height)
-    fillPath.close()
-    return fillPath
-}

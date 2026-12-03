@@ -109,6 +109,9 @@ jobs:
       - name: Run unit tests
         run: ./gradlew testDebugUnitTest --no-daemon
 
+      - name: Run Android lint
+        run: ./gradlew :app:lintDebug :core:ui:lintDebug :core:designsystem:lintDebug --no-daemon
+
       - name: Rename APK
         run: |
           SHORT="${GITHUB_SHA::7}"

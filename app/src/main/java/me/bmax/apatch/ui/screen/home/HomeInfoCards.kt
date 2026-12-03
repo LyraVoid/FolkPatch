@@ -1,5 +1,9 @@
 package me.bmax.apatch.ui.screen.home
 
+import android.content.SharedPreferences
+import androidx.compose.runtime.DisposableEffect
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Dispatchers
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import me.bmax.apatch.ui.theme.tokens.FolkType
 import android.os.Build
@@ -10,10 +14,6 @@ import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
@@ -50,8 +50,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
-import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import me.bmax.apatch.APApplication
 import me.bmax.apatch.Natives
@@ -68,27 +66,9 @@ private val managerVersion = getManagerVersion()
 
 @Composable
 fun InfoCard(kpState: APApplication.State, apState: APApplication.State) {
-    // 隐藏设定状态
-    val hideSuPath = remember { mutableStateOf(APApplication.sharedPreferences.getBoolean("hide_su_path", false)) }
-    val hideKpatchVersion = remember { mutableStateOf(APApplication.sharedPreferences.getBoolean("hide_kpatch_version", false)) }
-    val hideFingerprint = remember { mutableStateOf(APApplication.sharedPreferences.getBoolean("hide_fingerprint", false)) }
-    val hideZygisk = remember { mutableStateOf(APApplication.sharedPreferences.getBoolean("hide_zygisk", false)) }
-    val hideMount = remember { mutableStateOf(APApplication.sharedPreferences.getBoolean("hide_mount", false)) }
-
-    var zygiskImplement by remember { mutableStateOf("None") }
-    var mountImplement by remember { mutableStateOf("None") }
+    val info = rememberHomeInfo()
     val suPath = remember { Natives.suPath() }
-    if (LocalThemePreviewSnapshot.current == null) LaunchedEffect(Unit) {
-        withContext(kotlinx.coroutines.Dispatchers.IO) {
-            try {
-                zygiskImplement = me.bmax.apatch.util.getZygiskImplement()
-                mountImplement = me.bmax.apatch.util.getMountImplement()
-            } catch (e: Exception) {
-                e.printStackTrace()
-            }
-        }
-    }
-    
+
     TonalCard(flat = true) {
         Column(
             modifier = Modifier
@@ -127,15 +107,15 @@ fun InfoCard(kpState: APApplication.State, apState: APApplication.State) {
                 }
             }
 
-            if (kpState != APApplication.State.UNKNOWN_STATE && !hideKpatchVersion.value) {
+            if (kpState != APApplication.State.UNKNOWN_STATE && !info.hideKpatchVersion) {
                 InfoCardItem(
                     stringResource(R.string.home_kpatch_version), Version.installedKPVString(), icon = Icons.Filled.Extension
                 )
 
                 Spacer(Modifier.height(FolkDimens.Size16))
             }
-            
-            if (kpState != APApplication.State.UNKNOWN_STATE && !hideSuPath.value) {
+
+            if (kpState != APApplication.State.UNKNOWN_STATE && !info.hideSuPath) {
                 InfoCardItem(stringResource(R.string.home_su_path), suPath, icon = Icons.Filled.Code)
 
                 Spacer(Modifier.height(FolkDimens.Size16))
@@ -157,20 +137,20 @@ fun InfoCard(kpState: APApplication.State, apState: APApplication.State) {
             InfoCardItem(stringResource(R.string.home_system_version), getSystemVersion(), icon = Icons.Filled.Info)
 
             Spacer(Modifier.height(FolkDimens.Size16))
-            if (!hideFingerprint.value) {
+            if (!info.hideFingerprint) {
                 InfoCardItem(stringResource(R.string.home_fingerprint), Build.FINGERPRINT, icon = Icons.Filled.Fingerprint)
 
                 Spacer(Modifier.height(FolkDimens.Size16))
             }
-            
-            if (kpState != APApplication.State.UNKNOWN_STATE && zygiskImplement != "None" && !hideZygisk.value) {
-                InfoCardItem(stringResource(R.string.home_zygisk_implement), zygiskImplement, icon = Icons.Filled.Vaccines)
+
+            if (kpState != APApplication.State.UNKNOWN_STATE && info.zygiskImplement != "None" && !info.hideZygisk) {
+                InfoCardItem(stringResource(R.string.home_zygisk_implement), info.zygiskImplement, icon = Icons.Filled.Vaccines)
 
                 Spacer(Modifier.height(FolkDimens.Size16))
             }
 
-            if (kpState != APApplication.State.UNKNOWN_STATE && mountImplement != "None" && !hideMount.value) {
-                InfoCardItem(stringResource(R.string.home_mount_implement), mountImplement, icon = Icons.Filled.Layers)
+            if (kpState != APApplication.State.UNKNOWN_STATE && info.mountImplement != "None" && !info.hideMount) {
+                InfoCardItem(stringResource(R.string.home_mount_implement), info.mountImplement, icon = Icons.Filled.Layers)
 
                 Spacer(Modifier.height(FolkDimens.Size16))
             }
@@ -183,25 +163,8 @@ fun InfoCard(kpState: APApplication.State, apState: APApplication.State) {
 
 @Composable
 fun ListInfoCard(kpState: APApplication.State, apState: APApplication.State, showIcons: Boolean = false) {
-    val hideSuPath = remember { mutableStateOf(APApplication.sharedPreferences.getBoolean("hide_su_path", false)) }
-    val hideKpatchVersion = remember { mutableStateOf(APApplication.sharedPreferences.getBoolean("hide_kpatch_version", false)) }
-    val hideFingerprint = remember { mutableStateOf(APApplication.sharedPreferences.getBoolean("hide_fingerprint", false)) }
-    val hideZygisk = remember { mutableStateOf(APApplication.sharedPreferences.getBoolean("hide_zygisk", false)) }
-    val hideMount = remember { mutableStateOf(APApplication.sharedPreferences.getBoolean("hide_mount", false)) }
-
-    var zygiskImplement by remember { mutableStateOf("None") }
-    var mountImplement by remember { mutableStateOf("None") }
+    val info = rememberHomeInfo()
     val suPath = remember { Natives.suPath() }
-    if (LocalThemePreviewSnapshot.current == null) LaunchedEffect(Unit) {
-        withContext(kotlinx.coroutines.Dispatchers.IO) {
-            try {
-                zygiskImplement = me.bmax.apatch.util.getZygiskImplement()
-                mountImplement = me.bmax.apatch.util.getMountImplement()
-            } catch (e: Exception) {
-                e.printStackTrace()
-            }
-        }
-    }
 
     TonalCard(flat = true) {
         Column(
@@ -246,12 +209,12 @@ fun ListInfoCard(kpState: APApplication.State, apState: APApplication.State, sho
                 }
             }
 
-            if (kpState != APApplication.State.UNKNOWN_STATE && !hideKpatchVersion.value) {
+            if (kpState != APApplication.State.UNKNOWN_STATE && !info.hideKpatchVersion) {
                 InfoCardItem(Icons.Outlined.Extension, stringResource(R.string.home_kpatch_version), Version.installedKPVString())
                 Spacer(Modifier.height(FolkDimens.Size16))
             }
 
-            if (kpState != APApplication.State.UNKNOWN_STATE && !hideSuPath.value) {
+            if (kpState != APApplication.State.UNKNOWN_STATE && !info.hideSuPath) {
                 InfoCardItem(Icons.Outlined.Code, stringResource(R.string.home_su_path), suPath)
                 Spacer(Modifier.height(FolkDimens.Size16))
             }
@@ -270,18 +233,18 @@ fun ListInfoCard(kpState: APApplication.State, apState: APApplication.State, sho
             InfoCardItem(Icons.Outlined.Info, stringResource(R.string.home_system_version), getSystemVersion())
             Spacer(Modifier.height(FolkDimens.Size16))
 
-            if (!hideFingerprint.value) {
+            if (!info.hideFingerprint) {
                 InfoCardItem(Icons.Outlined.Fingerprint, stringResource(R.string.home_fingerprint), Build.FINGERPRINT)
                 Spacer(Modifier.height(FolkDimens.Size16))
             }
 
-            if (kpState != APApplication.State.UNKNOWN_STATE && zygiskImplement != "None" && !hideZygisk.value) {
-                InfoCardItem(Icons.Outlined.Layers, stringResource(R.string.home_zygisk_implement), zygiskImplement)
+            if (kpState != APApplication.State.UNKNOWN_STATE && info.zygiskImplement != "None" && !info.hideZygisk) {
+                InfoCardItem(Icons.Outlined.Layers, stringResource(R.string.home_zygisk_implement), info.zygiskImplement)
                 Spacer(Modifier.height(FolkDimens.Size16))
             }
 
-            if (kpState != APApplication.State.UNKNOWN_STATE && mountImplement != "None" && !hideMount.value) {
-                InfoCardItem(Icons.Outlined.SdStorage, stringResource(R.string.home_mount_implement), mountImplement)
+            if (kpState != APApplication.State.UNKNOWN_STATE && info.mountImplement != "None" && !info.hideMount) {
+                InfoCardItem(Icons.Outlined.SdStorage, stringResource(R.string.home_mount_implement), info.mountImplement)
                 Spacer(Modifier.height(FolkDimens.Size16))
             }
 
@@ -289,3 +252,54 @@ fun ListInfoCard(kpState: APApplication.State, apState: APApplication.State, sho
         }
     }
 }
+
+internal data class HomeInfo(
+    val hideSuPath: Boolean,
+    val hideKpatchVersion: Boolean,
+    val hideFingerprint: Boolean,
+    val hideZygisk: Boolean,
+    val hideMount: Boolean,
+    val zygiskImplement: String = "None",
+    val mountImplement: String = "None",
+)
+
+@Composable
+internal fun rememberHomeInfo(): HomeInfo {
+    val prefs = APApplication.sharedPreferences
+    var info by remember(prefs) { mutableStateOf(prefs.homeInfo()) }
+    DisposableEffect(prefs) {
+        val listener = SharedPreferences.OnSharedPreferenceChangeListener { preferences, key ->
+            if (key == null || key in homeInfoKeys) {
+                info = preferences.homeInfo().copy(
+                    zygiskImplement = info.zygiskImplement,
+                    mountImplement = info.mountImplement,
+                )
+            }
+        }
+        prefs.registerOnSharedPreferenceChangeListener(listener)
+        onDispose { prefs.unregisterOnSharedPreferenceChangeListener(listener) }
+    }
+    if (LocalThemePreviewSnapshot.current == null) LaunchedEffect(Unit) {
+        try {
+            val (zygisk, mount) = withContext(Dispatchers.IO) {
+                me.bmax.apatch.util.getZygiskImplement() to me.bmax.apatch.util.getMountImplement()
+            }
+            info = info.copy(zygiskImplement = zygisk, mountImplement = mount)
+        } catch (cancelled: CancellationException) {
+            throw cancelled
+        } catch (failure: Exception) {
+            android.util.Log.w("HomeInfo", "Could not read device capabilities", failure)
+        }
+    }
+    return info
+}
+
+private val homeInfoKeys = setOf("hide_su_path", "hide_kpatch_version", "hide_fingerprint", "hide_zygisk", "hide_mount")
+
+private fun SharedPreferences.homeInfo() = HomeInfo(
+    hideSuPath = getBoolean("hide_su_path", false),
+    hideKpatchVersion = getBoolean("hide_kpatch_version", false),
+    hideFingerprint = getBoolean("hide_fingerprint", false),
+    hideZygisk = getBoolean("hide_zygisk", false),
+    hideMount = getBoolean("hide_mount", false),
+)

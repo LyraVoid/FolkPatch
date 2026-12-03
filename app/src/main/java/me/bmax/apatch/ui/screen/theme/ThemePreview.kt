@@ -1,13 +1,12 @@
 package me.bmax.apatch.ui.screen.theme
 
+import me.bmax.apatch.ui.component.folk.FolkStateView
+import me.bmax.apatch.ui.theme.tokens.FolkColors
+import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.BrokenImage
@@ -20,11 +19,9 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
 import coil.compose.SubcomposeAsyncImage
 import coil.request.CachePolicy
 import coil.request.ImageRequest
@@ -43,7 +40,7 @@ fun ThemePreviewCard(
     TonalCard(
         modifier = Modifier.fillMaxWidth(),
         shape = FolkShape.Corner16,
-        navOriginRadius = 16.dp,
+        navOriginRadius = FolkDimens.Size16,
         onClick = onClick,
         onLongClick = onLongClick,
     ) {
@@ -67,15 +64,15 @@ fun ThemePreviewCard(
                     .fillMaxWidth()
                     .background(
                         Brush.verticalGradient(
-                            listOf(Color.Transparent, Color.Black.copy(alpha = 0.65f)),
+                            listOf(FolkColors.Transparent, FolkColors.MediaScrim.copy(alpha = 0.65f)),
                         ),
                     )
-                    .padding(horizontal = 10.dp, vertical = 8.dp),
+                    .padding(horizontal = FolkDimens.Size10, vertical = FolkDimens.Size8),
             ) {
                 Text(
                     text = name,
                     style = FolkType.Caption,
-                    color = Color.White,
+                    color = FolkColors.MediaContent,
                     maxLines = 2,
                     overflow = TextOverflow.Ellipsis,
                 )
@@ -105,23 +102,6 @@ private fun PreviewPlaceholder(failed: Boolean = false) {
 fun EmptyThemes(
     message: String,
     modifier: Modifier = Modifier,
-    action: @Composable (() -> Unit)? = null,
 ) {
-    Column(
-        modifier = modifier.padding(24.dp),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Icon(
-            Icons.Outlined.Palette,
-            contentDescription = null,
-            tint = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        Spacer(Modifier.height(12.dp))
-        Text(message, style = FolkType.Summary, color = MaterialTheme.colorScheme.onSurfaceVariant)
-        if (action != null) {
-            Spacer(Modifier.height(16.dp))
-            action()
-        }
-    }
+    FolkStateView(title = message, modifier = modifier, icon = Icons.Outlined.Palette)
 }

@@ -7,4 +7,3 @@
 #
 # Format: <rule> <path>
 hardcoded-color app/src/main/java/me/bmax/apatch/ui/component/ThemeColorPicker.kt
-hardcoded-color core/ui/src/main/java/me/bmax/apatch/ui/component/chart/ModulePieChart.kt

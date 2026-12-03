@@ -1113,7 +1113,7 @@ Dưới đây là một số nguyên nhân có thể gây ra thất bại xác t
     <string name="script_library_path">Đường dẫn: %s</string>
     <string name="script_library_confirm_delete">Xác nhận xóa script?</string>
     <string name="script_library_delete_success">Xóa script thành công</string>
-    <string name="script_library_delete_failed">Xóa script thất bại</string>
+    <string name="script_library_delete_failed">Xóa script thất bại: %1$s</string>
     <string name="script_library_add_success">Thêm script thành công</string>
     <string name="script_library_add_failed">Thêm script thất bại: %s</string>
     <string name="script_library_load_failed">Tải thư viện script thất bại</string>
@@ -1461,4 +1461,8 @@ Dưới đây là một số nguyên nhân có thể gây ra thất bại xác t
     <string name="backup_partition_boot">Ảnh khởi động</string>
     <string name="backup_partition_init_boot">Ảnh init_boot</string>
     <string name="backup_partition_vendor_boot">Ảnh khởi động của nhà sản xuất</string>
+    <string name="backup_action_restore">Khôi phục</string>
+    <string name="backup_restore_image_title">Khôi phục ảnh khởi động?</string>
+    <string name="backup_restore_image_message">Khôi phục %1$s sẽ ghi đè phân vùng khởi động tương ứng.</string>
+    <string name="folk_banner_custom_info_update_failed">Không thể cập nhật thông tin mô-đun</string>
 </resources>

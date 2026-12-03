@@ -29,7 +29,6 @@ import me.bmax.apatch.ui.theme.ThemeManager
 
 @Composable
 fun ThemePackageSection(
-    flat: Boolean,
     highlightKey: String?,
     showExportDialog: MutableState<Boolean>,
     showFilePicker: MutableState<Boolean>,
@@ -41,7 +40,6 @@ fun ThemePackageSection(
     SegmentedColumn(
         modifier = Modifier.padding(top = FolkDimens.Size12),
         title = stringResource(R.string.settings_theme_package),
-        flat = flat,
         highlightKey = highlightKey,
     ) {
         item(key = "appearance_save_theme") {

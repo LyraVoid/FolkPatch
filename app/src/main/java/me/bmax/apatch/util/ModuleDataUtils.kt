@@ -140,17 +140,20 @@ class CustomModuleInfoStorage(private val context: Context, private val dirName:
     }
 
     fun write(moduleId: String, info: CustomModuleInfo) {
-        runCatching {
-            val file = getCustomModuleInfoFile(context, dirName, moduleId)
-            file.writeText(info.toJson())
+        val file = android.util.AtomicFile(getCustomModuleInfoFile(context, dirName, moduleId))
+        val stream = file.startWrite()
+        try {
+            stream.write(info.toJson().toByteArray())
+            file.finishWrite(stream)
+        } catch (failure: Throwable) {
+            file.failWrite(stream)
+            throw failure
         }
     }
 
     fun clear(moduleId: String) {
-        runCatching {
-            val file = getCustomModuleInfoFile(context, dirName, moduleId)
-            if (file.exists()) file.delete()
-        }
+        val file = getCustomModuleInfoFile(context, dirName, moduleId)
+        if (file.exists() && !file.delete()) throw java.io.IOException("Could not delete ${file.name}")
     }
 
     fun prune(validModuleIds: Set<String>) {

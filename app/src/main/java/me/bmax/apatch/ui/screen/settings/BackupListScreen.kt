@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.Restore
-import androidx.compose.material.icons.outlined.Storage
 import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
@@ -28,7 +27,6 @@ import me.bmax.apatch.ui.component.folk.ExpressiveConfirmDialog
 import me.bmax.apatch.ui.component.folk.FolkIconButton
 import me.bmax.apatch.ui.component.folk.FolkSettingsScaffold
 import me.bmax.apatch.ui.navigation.Navigator
-import me.bmax.apatch.ui.theme.BackgroundConfig
 import me.bmax.apatch.ui.viewmodel.BackupListItem
 import me.bmax.apatch.ui.viewmodel.BackupListViewModel
 import me.bmax.apatch.ui.viewmodel.BackupNotice
@@ -42,19 +40,21 @@ fun BackupListScreen(navigator: Navigator) {
     val state by viewModel.state.collectAsStateWithLifecycle()
     val context = LocalContext.current
     val snackBarHost = LocalSnackbarHost.current
-    val flat = BackgroundConfig.isCustomBackgroundEnabled || BackgroundConfig.settingsBackgroundUri != null
     var pendingDelete by remember { mutableStateOf<BackupListItem?>(null) }
+    var pendingRestore by remember { mutableStateOf<BackupListItem?>(null) }
 
     LaunchedEffect(state.notice) {
         val notice = state.notice ?: return@LaunchedEffect
         when (notice) {
             is BackupNotice.Restored -> showToast(
                 context,
-                context.getString(R.string.backup_restored, notice.name),
+                R.string.backup_restored,
+                notice.name,
             )
             is BackupNotice.Deleted -> showToast(
                 context,
-                context.getString(R.string.backup_deleted, notice.name),
+                R.string.backup_deleted,
+                notice.name,
             )
             is BackupNotice.Failed -> showToast(context, notice.message)
         }
@@ -68,7 +68,7 @@ fun BackupListScreen(navigator: Navigator) {
     ) {
         if (state.loading) {
             item(key = "backup_list_loading") {
-                SegmentedColumn(flat = flat) {
+                SegmentedColumn {
                     item(key = "loading") {
                         SegmentedPreferenceItem(
                             title = stringResource(R.string.backup_list_loading),
@@ -80,7 +80,7 @@ fun BackupListScreen(navigator: Navigator) {
         } else {
             item(key = "backup_list_empty_check") {
                 if (state.items.isEmpty()) {
-                    SegmentedColumn(flat = flat) {
+                    SegmentedColumn {
                         item(key = "empty") {
                             SegmentedPreferenceItem(
                                 title = stringResource(R.string.backup_list_empty),
@@ -97,7 +97,7 @@ fun BackupListScreen(navigator: Navigator) {
             if (entries.isEmpty()) return@forEach
             item(key = "backup_kind_${kind.value}") {
                 Column {
-                    SegmentedColumn(title = stringResource(kindLabel(kind)), flat = flat) {
+                    SegmentedColumn(title = stringResource(kindLabel(kind))) {
                         entries.forEach { item ->
                             item(key = "${item.target}_${item.entry.relativePath}") {
                                 SegmentedPreferenceItem(
@@ -109,11 +109,17 @@ fun BackupListScreen(navigator: Navigator) {
                                     ).joinToString(" · "),
                                     trailing = {
                                         Row {
-                                            FolkIconButton(onClick = { viewModel.restore(item) }) {
-                                                Icon(Icons.Outlined.Restore, contentDescription = null)
+                                            FolkIconButton(
+                                                onClick = {
+                                                    if (kind == BackupKind.BOOT) pendingRestore = item
+                                                    else viewModel.restore(item)
+                                                },
+                                                enabled = !state.busy,
+                                            ) {
+                                                Icon(Icons.Outlined.Restore, contentDescription = stringResource(R.string.backup_action_restore))
                                             }
-                                            FolkIconButton(onClick = { pendingDelete = item }) {
-                                                Icon(Icons.Outlined.Delete, contentDescription = null)
+                                            FolkIconButton(onClick = { pendingDelete = item }, enabled = !state.busy) {
+                                                Icon(Icons.Outlined.Delete, contentDescription = stringResource(CoreR.string.core_action_delete))
                                             }
                                         }
                                     },
@@ -127,12 +133,27 @@ fun BackupListScreen(navigator: Navigator) {
         }
     }
 
+    pendingRestore?.let { item ->
+        ExpressiveConfirmDialog(
+            title = stringResource(R.string.backup_restore_image_title),
+            message = stringResource(R.string.backup_restore_image_message, item.entry.displayName),
+            confirmText = stringResource(R.string.backup_action_restore),
+            dismissText = stringResource(android.R.string.cancel),
+            confirmEnabled = !state.busy,
+            onConfirm = {
+                viewModel.restore(item)
+                pendingRestore = null
+            },
+            onDismiss = { pendingRestore = null },
+        )
+    }
     pendingDelete?.let { item ->
         ExpressiveConfirmDialog(
             title = stringResource(R.string.backup_delete_title),
             message = item.entry.displayName,
             confirmText = stringResource(CoreR.string.core_action_delete),
             dismissText = stringResource(android.R.string.cancel),
+            confirmEnabled = !state.busy,
             onConfirm = {
                 viewModel.delete(item)
                 pendingDelete = null

@@ -1100,7 +1100,7 @@ KernelPatch 大法需要以 boot 灵胎为引。
     <string name="script_library_path">仙途：%s</string>
     <string name="script_library_confirm_delete">确欲废去此仙符乎？</string>
     <string name="script_library_delete_success">仙符已废</string>
-    <string name="script_library_delete_failed">废符败陨</string>
+    <string name="script_library_delete_failed">废符败陨：%1$s</string>
     <string name="script_library_add_success">仙符已入卷</string>
     <string name="script_library_add_failed">纳符败陨：%s</string>
     <string name="script_library_load_failed">开卷失敗</string>
@@ -1446,4 +1446,8 @@ KernelPatch 大法需要以 boot 灵胎为引。
     <string name="backup_partition_boot">启灵镜像</string>
     <string name="backup_partition_init_boot">init_boot 镜像</string>
     <string name="backup_partition_vendor_boot">宗门启灵镜像</string>
+    <string name="backup_action_restore">復原</string>
+    <string name="backup_restore_image_title">復原啟動映像乎？</string>
+    <string name="backup_restore_image_message">復 %1$s 則覆其啟動分區。</string>
+    <string name="folk_banner_custom_info_update_failed">未能更易模組資訊</string>
 </resources>

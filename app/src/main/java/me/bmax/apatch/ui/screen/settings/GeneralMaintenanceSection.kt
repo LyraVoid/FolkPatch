@@ -11,7 +11,6 @@ import me.bmax.apatch.ui.component.SegmentedValueItem
 
 @Composable
 fun GeneralMaintenanceSection(
-    flat: Boolean,
     highlightKey: String?,
     cleanStorageTitle: String,
     cleanStorageSummary: String,
@@ -19,7 +18,6 @@ fun GeneralMaintenanceSection(
 ) {
     SegmentedColumn(
         title = stringResource(R.string.settings_section_general_maintenance),
-        flat = flat,
         highlightKey = highlightKey,
     ) {
         item(key = "general_clean_storage") {

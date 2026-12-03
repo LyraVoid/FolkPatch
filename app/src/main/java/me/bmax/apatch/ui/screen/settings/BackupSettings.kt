@@ -4,7 +4,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Cloud
 import androidx.compose.material.icons.outlined.FolderOpen
 import androidx.compose.material.icons.outlined.History
-import androidx.compose.material.icons.outlined.ListAlt
 import androidx.compose.material.icons.outlined.PlayArrow
 import androidx.compose.material.icons.outlined.RestartAlt
 import androidx.compose.material.icons.outlined.Save
@@ -39,7 +38,6 @@ import me.bmax.apatch.util.ui.showToast
 fun BackupSettingsContent(
     onOpenList: () -> Unit,
     onBrowse: () -> Unit,
-    flat: Boolean = false,
     highlightKey: String? = null,
 ) {
     val viewModel = viewModel<BackupViewModel>()
@@ -78,7 +76,7 @@ fun BackupSettingsContent(
         }
     }
 
-    SegmentedColumn(title = stringResource(R.string.backup_section_targets), flat = flat, highlightKey = highlightKey) {
+    SegmentedColumn(title = stringResource(R.string.backup_section_targets), highlightKey = highlightKey) {
         item(key = "backup_local") {
             SegmentedSwitchItem(
                 icon = Icons.Outlined.Save,
@@ -114,7 +112,7 @@ fun BackupSettingsContent(
         }
     }
 
-    SegmentedColumn(title = stringResource(R.string.backup_section_content), flat = flat, highlightKey = highlightKey) {
+    SegmentedColumn(title = stringResource(R.string.backup_section_content), highlightKey = highlightKey) {
         item(key = "backup_modules") {
             SegmentedSwitchItem(
                 icon = Icons.Outlined.Widgets,
@@ -135,7 +133,7 @@ fun BackupSettingsContent(
     }
 
     if (state.partitionsLoaded) {
-        SegmentedColumn(title = stringResource(R.string.backup_partitions), flat = flat, highlightKey = highlightKey) {
+        SegmentedColumn(title = stringResource(R.string.backup_partitions), highlightKey = highlightKey) {
             if (state.availablePartitions.isEmpty()) {
                 item(key = "backup_no_partitions") {
                     SegmentedPreferenceItem(
@@ -160,7 +158,7 @@ fun BackupSettingsContent(
         }
     }
 
-    SegmentedColumn(flat = flat, highlightKey = highlightKey) {
+    SegmentedColumn(highlightKey = highlightKey) {
         item(key = "backup_now") {
             SegmentedPreferenceItem(
                 icon = Icons.Outlined.PlayArrow,
@@ -181,7 +179,7 @@ fun BackupSettingsContent(
     }
 
     if (state.webDavEnabled) {
-        WebDavSettingsSection(viewModel = viewModel, state = state, flat = flat, onBrowse = onBrowse)
+        WebDavSettingsSection(viewModel = viewModel, state = state, onBrowse = onBrowse)
     }
 }
 
@@ -189,12 +187,11 @@ fun BackupSettingsContent(
 private fun WebDavSettingsSection(
     viewModel: BackupViewModel,
     state: BackupUiState,
-    flat: Boolean,
     onBrowse: () -> Unit,
 ) {
     var password by remember { mutableStateOf("") }
 
-    SegmentedColumn(title = stringResource(R.string.backup_section_webdav), flat = flat) {
+    SegmentedColumn(title = stringResource(R.string.backup_section_webdav)) {
         item(key = "backup_webdav_url") {
             SegmentedTextFieldItem(
                 value = state.webDavUrl,

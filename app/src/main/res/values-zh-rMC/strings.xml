@@ -1447,4 +1447,8 @@ KernelPatch 附魔需要 boot 方块作为材料。
     <string name="backup_partition_boot">启动镜像</string>
     <string name="backup_partition_init_boot">init_boot 镜像</string>
     <string name="backup_partition_vendor_boot">厂商启动镜像</string>
+    <string name="backup_action_restore">恢复</string>
+    <string name="backup_restore_image_title">恢复启动镜像？</string>
+    <string name="backup_restore_image_message">恢复 %1$s 会覆盖对应的启动分区。</string>
+    <string name="folk_banner_custom_info_update_failed">模块信息没能更新</string>
 </resources>

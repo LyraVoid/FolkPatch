@@ -18,7 +18,6 @@ import androidx.compose.material.icons.outlined.*
 @Composable
 fun ModuleSettingsContent(
     aPatchReady: Boolean,
-    flat: Boolean = false,
     highlightKey: String? = null,
 ) {
     val prefs = APApplication.sharedPreferences
@@ -50,7 +49,6 @@ fun ModuleSettingsContent(
 
     SegmentedColumn(
         title = stringResource(R.string.settings_section_module_display),
-        flat = flat,
         highlightKey = highlightKey,
     ) {
         item(key = "module_more_info", visible = aPatchReady) {
@@ -121,7 +119,6 @@ fun ModuleSettingsContent(
 
     SegmentedColumn(
         title = stringResource(R.string.settings_section_module_update),
-        flat = flat,
         highlightKey = highlightKey,
     ) {
         item(key = "module_disable_update", visible = aPatchReady) {

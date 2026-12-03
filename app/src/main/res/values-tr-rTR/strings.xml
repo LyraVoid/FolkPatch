@@ -1117,7 +1117,7 @@ Bol şans! Ayrıca, aşağıdaki belge butonuna tıklamak kesinlikle doğru!</st
     <string name="script_library_path">Yol: %s</string>
     <string name="script_library_confirm_delete">Betiği silmeyi onaylıyor musunuz?</string>
     <string name="script_library_delete_success">Betik başarıyla silindi</string>
-    <string name="script_library_delete_failed">Betik silinemedi</string>
+    <string name="script_library_delete_failed">Betik silinemedi: %1$s</string>
     <string name="script_library_add_success">Betik başarıyla eklendi</string>
     <string name="script_library_add_failed">Betik eklenemedi: %s</string>
     <string name="script_library_load_failed">Betik kütüphanesi yüklenemedi</string>
@@ -1461,4 +1461,8 @@ Bol şans! Ayrıca, aşağıdaki belge butonuna tıklamak kesinlikle doğru!</st
     <string name="backup_partition_boot">Önyükleme imajı</string>
     <string name="backup_partition_init_boot">init_boot imajı</string>
     <string name="backup_partition_vendor_boot">Satıcı önyükleme imajı</string>
+    <string name="backup_action_restore">Geri yükle</string>
+    <string name="backup_restore_image_title">Önyükleme imajı geri yüklensin mi?</string>
+    <string name="backup_restore_image_message">%1$s geri yüklendiğinde ilgili önyükleme bölümünün üzerine yazılır.</string>
+    <string name="folk_banner_custom_info_update_failed">Modül bilgileri güncellenemedi</string>
 </resources>

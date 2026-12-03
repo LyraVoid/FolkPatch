@@ -18,7 +18,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import me.bmax.apatch.R
 import me.bmax.apatch.ui.component.rememberConfirmDialog
@@ -43,7 +42,6 @@ fun formatTime(millis: Int): String {
 @Composable
 fun MultimediaMusicSection(
     snackBarHost: SnackbarHostState,
-    flat: Boolean = false,
     highlightKey: String? = null,
 ) {
 
@@ -106,7 +104,6 @@ fun MultimediaMusicSection(
 
     SegmentedColumn(
         title = stringResource(R.string.settings_section_multimedia_music),
-        flat = flat,
         highlightKey = highlightKey,
     ) {
 

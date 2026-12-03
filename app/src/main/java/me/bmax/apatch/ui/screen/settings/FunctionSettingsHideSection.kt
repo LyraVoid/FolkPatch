@@ -25,12 +25,9 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import me.bmax.apatch.R
 import me.bmax.apatch.ui.component.TonalCard
 import me.bmax.apatch.ui.component.ExpressiveSwitch
@@ -38,7 +35,6 @@ import me.bmax.apatch.ui.component.SegmentedColumnScope
 import androidx.compose.material.icons.outlined.*
 
 internal fun SegmentedColumnScope.functionSettingsHideItems(
-    flat: Boolean,
     kPatchReady: Boolean,
     aPatchReady: Boolean,
     isKernelSpoofEnabled: Boolean,
@@ -163,7 +159,6 @@ internal fun SegmentedColumnScope.functionSettingsHideItems(
     }
 
     functionPathHideItem(
-        flat = flat,
         kPatchReady = kPatchReady,
         aPatchReady = aPatchReady,
         isPathHideEnabled = isPathHideEnabled,
@@ -179,7 +174,6 @@ internal fun SegmentedColumnScope.functionSettingsHideItems(
         onUidToggle = onUidToggle,
     )
     functionNetIsolateItem(
-        flat = flat,
         kPatchReady = kPatchReady,
         aPatchReady = aPatchReady,
         isNetIsolateEnabled = isNetIsolateEnabled,

@@ -13,7 +13,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.unit.dp
 import me.bmax.apatch.APApplication
 import me.bmax.apatch.R
 import me.bmax.apatch.ui.component.ColorStandardSelector
@@ -56,7 +55,7 @@ fun AppearanceNightModeSection(
 ) {
     val prefs = APApplication.sharedPreferences
 
-    SegmentedColumn(flat = flat, highlightKey = highlightKey) {
+    SegmentedColumn(highlightKey = highlightKey) {
         group(visible = { isNightModeSupported }) {
             item(key = "appearance_theme_mode") {
                 ThemeModeSelector(
@@ -102,7 +101,7 @@ fun AppearanceNightModeSection(
     }
 
     Spacer(Modifier.height(FolkDimens.Size12))
-    SegmentedColumn(title = stringResource(R.string.settings_theme_options), flat = flat, highlightKey = highlightKey) {
+    SegmentedColumn(title = stringResource(R.string.settings_theme_options), highlightKey = highlightKey) {
         group(visible = { isDarkTheme }) {
             item(key = "appearance_amoled_theme") {
                 val isWallpaperEnabled = BackgroundConfig.isCustomBackgroundEnabled

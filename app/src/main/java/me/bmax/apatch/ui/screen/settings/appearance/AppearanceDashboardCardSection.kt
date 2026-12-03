@@ -29,7 +29,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import kotlinx.coroutines.launch
 import me.bmax.apatch.R
 import me.bmax.apatch.ui.component.BackgroundOptionsDialog
@@ -47,7 +46,6 @@ import me.bmax.apatch.util.ui.showToast
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AppearanceDashboardCardSection(
-    flat: Boolean,
     highlightKey: String?,
     snackBarHost: SnackbarHostState,
     loadingDialog: LoadingDialogHandle,
@@ -80,7 +78,6 @@ fun AppearanceDashboardCardSection(
 
     SegmentedColumn(
         title = stringResource(R.string.dashboard_card_background_title),
-        flat = flat,
         highlightKey = highlightKey,
     ) {
         item(key = "appearance_dashboard_card_background_enabled") {

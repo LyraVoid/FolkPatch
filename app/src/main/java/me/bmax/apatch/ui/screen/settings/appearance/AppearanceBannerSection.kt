@@ -20,7 +20,6 @@ import me.bmax.apatch.ui.component.SegmentedValueItem
 
 @Composable
 fun AppearanceBannerSection(
-    flat: Boolean,
     highlightKey: String?,
     onNavigateToApiMarketplace: () -> Unit,
     loadingDialog: LoadingDialogHandle,
@@ -28,7 +27,7 @@ fun AppearanceBannerSection(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
 
-    SegmentedColumn(title = stringResource(R.string.settings_appearance_banner), flat = flat, highlightKey = highlightKey) {
+    SegmentedColumn(title = stringResource(R.string.settings_appearance_banner), highlightKey = highlightKey) {
         item(key = "appearance_banner") {
             SegmentedSwitchItem(
                 icon = Icons.Outlined.Campaign,

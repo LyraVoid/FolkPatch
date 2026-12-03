@@ -36,7 +36,6 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
 import coil.compose.rememberAsyncImagePainter
 import me.bmax.apatch.ui.navigation.Navigator
 import me.bmax.apatch.APApplication
@@ -288,7 +287,7 @@ fun StatusCardBig(
         Box(
             modifier = Modifier
                 // The photo and the text share this box, so the floor has to sit here and not only on the card.
-                .heightIn(min = 160.dp)
+                .heightIn(min = FolkDimens.Size160)
                 .fillMaxSize(),
         ) {
             if (useCustomGridBg) {

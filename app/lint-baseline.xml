@@ -1,0 +1,3161 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<issues format="6" by="lint 9.3.1" type="baseline" client="gradle" dependencies="false" name="AGP (9.3.1)" variant="all" version="9.3.1">
+
+    <issue
+        id="Instantiatable"
+        message="`RootServices` must extend android.app.Service"
+        errorLine1="            android:name=&quot;.services.RootServices&quot;"
+        errorLine2="                          ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/AndroidManifest.xml"
+            line="199"
+            column="27"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Class requires API level 29 (current min is 26): `android.app.ZygotePreload`"
+        errorLine1="public class AppZygotePreload implements ZygotePreload {"
+        errorLine2="                                         ~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/magica/AppZygotePreload.java"
+            line="15"
+            column="42"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 29 (current min is 26): `android.provider.MediaStore.Downloads#getContentUri`"
+        errorLine1="        get() = MediaStore.Downloads.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)"
+        errorLine2="                                     ~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/data/backup/local/LocalBackupStorage.kt"
+            line="24"
+            column="38"/>
+    </issue>
+
+    <issue
+        id="NewApi"
+        message="Call requires API level 29 (current min is 26): `android.provider.MediaStore.Downloads#getContentUri`"
+        errorLine1="            val collection = MediaStore.Downloads.getContentUri(MediaStore.VOLUME_EXTERNAL_PRIMARY)"
+        errorLine2="                                                  ~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/theme/ThemeExportService.kt"
+            line="23"
+            column="51"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                        title = context.getString(R.string.apm_install_confirm_title),"
+        errorLine2="                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/module/APM.kt"
+            line="279"
+            column="33"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                        content = context.getString(R.string.apm_install_confirm_content, fileName),"
+        errorLine2="                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/module/APM.kt"
+            line="280"
+            column="35"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                            context.getString(R.string.su_app_action_launch_success, appInfo.label)"
+        errorLine2="                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/misc/AppProfile.kt"
+            line="122"
+            column="29"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                            context.getString(R.string.su_app_action_failed, appInfo.label)"
+        errorLine2="                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/misc/AppProfile.kt"
+            line="124"
+            column="29"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                snackBarHost.showSnackbar(message = context.getString(R.string.settings_custom_background_saved))"
+        errorLine2="                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/appearance/AppearanceBackgroundSection.kt"
+            line="78"
+            column="53"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                snackBarHost.showSnackbar(message = context.getString(R.string.settings_custom_background_error))"
+        errorLine2="                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/appearance/AppearanceBackgroundSection.kt"
+            line="81"
+            column="53"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                        showToast(context, context.getString(R.string.settings_crop_not_supported))"
+        errorLine2="                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/appearance/AppearanceBackgroundSection.kt"
+            line="114"
+            column="44"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                        showToast(context, context.getString(R.string.settings_custom_background_error))"
+        errorLine2="                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/appearance/AppearanceBackgroundSection.kt"
+            line="133"
+            column="44"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                            snackBarHost.showSnackbar(message = context.getString(R.string.settings_custom_background_saved))"
+        errorLine2="                                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/appearance/AppearanceBackgroundSection.kt"
+            line="157"
+            column="65"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                            snackBarHost.showSnackbar(message = context.getString(R.string.settings_custom_background_error))"
+        errorLine2="                                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/appearance/AppearanceBackgroundSection.kt"
+            line="160"
+            column="65"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                    snackBarHost.showSnackbar(message = context.getString(R.string.settings_video_selected))"
+        errorLine2="                                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/appearance/AppearanceBackgroundSection.kt"
+            line="180"
+            column="57"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                    snackBarHost.showSnackbar(message = context.getString(R.string.settings_custom_background_error))"
+        errorLine2="                                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/appearance/AppearanceBackgroundSection.kt"
+            line="183"
+            column="57"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                    snackBarHost.showSnackbar(message = context.getString(R.string.settings_grid_working_card_background_saved))"
+        errorLine2="                                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/appearance/AppearanceBackgroundSection.kt"
+            line="198"
+            column="57"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                    snackBarHost.showSnackbar(message = context.getString(R.string.settings_grid_working_card_background_error))"
+        errorLine2="                                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/appearance/AppearanceBackgroundSection.kt"
+            line="200"
+            column="57"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                                    snackBarHost.showSnackbar(message = context.getString(R.string.settings_background_image_cleared))"
+        errorLine2="                                                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/appearance/AppearanceBackgroundSection.kt"
+            line="325"
+            column="73"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                        val clearVideoConfirm = context.getString(R.string.settings_clear_video_background_confirm)"
+        errorLine2="                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/appearance/AppearanceBackgroundSection.kt"
+            line="331"
+            column="49"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                                            showToast(context, context.getString(R.string.settings_background_permission_required))"
+        errorLine2="                                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/appearance/AppearanceBackgroundSection.kt"
+            line="393"
+            column="64"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                                    showToast(context, context.getString(R.string.settings_background_permission_required))"
+        errorLine2="                                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/appearance/AppearanceBackgroundSection.kt"
+            line="416"
+            column="56"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                                        snackBarHost.showSnackbar(message = context.getString(R.string.settings_background_image_cleared))"
+        errorLine2="                                                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/appearance/AppearanceBackgroundSection.kt"
+            line="430"
+            column="77"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                            val clearBgConfirm = context.getString(R.string.settings_clear_background_confirm)"
+        errorLine2="                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/appearance/AppearanceBackgroundSection.kt"
+            line="436"
+            column="50"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                                context.getString(R.string.apm_banner_local_dir_configured)"
+        errorLine2="                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/appearance/AppearanceBannerSection.kt"
+            line="77"
+            column="33"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                                context.getString(R.string.apm_banner_api_url_configured)"
+        errorLine2="                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/appearance/AppearanceBannerSection.kt"
+            line="79"
+            column="33"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                            context.getString(R.string.apm_banner_api_source_not_configured)"
+        errorLine2="                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/appearance/AppearanceBannerSection.kt"
+            line="82"
+            column="29"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                                        showToast(context, context.getString(R.string.apm_banner_cache_cleared))"
+        errorLine2="                                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/appearance/AppearanceBannerSection.kt"
+            line="105"
+            column="60"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="            showToast(context, context.getString(R.string.dashboard_card_background_cleared))"
+        errorLine2="                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/appearance/AppearanceDashboardCardSection.kt"
+            line="60"
+            column="32"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                    if (success) context.getString(R.string.dashboard_card_background_saved)"
+        errorLine2="                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/appearance/AppearanceDashboardCardSection.kt"
+            line="73"
+            column="34"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                    else context.getString(R.string.dashboard_card_background_error)"
+        errorLine2="                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/appearance/AppearanceDashboardCardSection.kt"
+            line="74"
+            column="26"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                    showToast(context, context.getString(R.string.focus_card_permission_required))"
+        errorLine2="                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/appearance/AppearanceDashboardCardSection.kt"
+            line="180"
+            column="40"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                    title = context.getString(R.string.dashboard_card_background_clear),"
+        errorLine2="                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/appearance/AppearanceDashboardCardSection.kt"
+            line="185"
+            column="29"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                    content = context.getString(R.string.dashboard_card_background_clear_confirm),"
+        errorLine2="                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/appearance/AppearanceDashboardCardSection.kt"
+            line="186"
+            column="31"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                    message = if (success) context.getString(R.string.focus_card_background_saved)"
+        errorLine2="                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/appearance/AppearanceFocusCardSection.kt"
+            line="73"
+            column="44"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                        else context.getString(R.string.focus_card_background_error)"
+        errorLine2="                             ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/appearance/AppearanceFocusCardSection.kt"
+            line="74"
+            column="30"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                            snackBarHost.showSnackbar(message = context.getString(R.string.focus_card_background_cleared))"
+        errorLine2="                                                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/appearance/AppearanceFocusCardSection.kt"
+            line="152"
+            column="65"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                            showToast(context, context.getString(R.string.focus_card_permission_required))"
+        errorLine2="                                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/appearance/AppearanceFocusCardSection.kt"
+            line="168"
+            column="48"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                                            title = context.getString(R.string.focus_card_background_clear),"
+        errorLine2="                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/appearance/AppearanceFocusCardSection.kt"
+            line="198"
+            column="53"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                                            content = context.getString(R.string.focus_card_background_clear_confirm),"
+        errorLine2="                                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/appearance/AppearanceFocusCardSection.kt"
+            line="199"
+            column="55"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                                snackBarHost.showSnackbar(message = context.getString(R.string.settings_font_cleared))"
+        errorLine2="                                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/appearance/AppearanceFontSection.kt"
+            line="83"
+            column="69"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                    val clearFontConfirm = context.getString(R.string.settings_clear_font_confirm)"
+        errorLine2="                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/appearance/AppearanceFontSection.kt"
+            line="88"
+            column="44"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                    snackBarHost.showSnackbar(message = context.getString(R.string.settings_title_image_saved))"
+        errorLine2="                                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/appearance/AppearanceLayoutSection.kt"
+            line="86"
+            column="57"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                    snackBarHost.showSnackbar(message = context.getString(R.string.settings_title_image_error))"
+        errorLine2="                                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/appearance/AppearanceLayoutSection.kt"
+            line="89"
+            column="57"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                        showToast(context, context.getString(R.string.settings_title_image_permission_required))"
+        errorLine2="                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/appearance/AppearanceLayoutSection.kt"
+            line="207"
+            column="44"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                        snackBarHost.showSnackbar(message = context.getString(R.string.settings_title_image_cleared))"
+        errorLine2="                                                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/appearance/AppearanceLayoutSection.kt"
+            line="264"
+            column="61"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                        title = context.getString(R.string.settings_clear_title_image),"
+        errorLine2="                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/appearance/AppearanceLayoutSection.kt"
+            line="274"
+            column="33"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                        content = context.getString(R.string.settings_clear_title_image_confirm),"
+        errorLine2="                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/appearance/AppearanceLayoutSection.kt"
+            line="275"
+            column="35"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                    onClick = { onConfirm(sourceText); showDialog.value = false; showToast(context, context.getString(R.string.apm_banner_api_source_saved)) },"
+        errorLine2="                                                                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/appearance/AppearanceOptionDialogs.kt"
+            line="232"
+            column="101"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                    snackBarHost.showSnackbar(message = context.getString(R.string.settings_custom_font_saved))"
+        errorLine2="                                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/AppearanceSettings.kt"
+            line="103"
+            column="57"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                    snackBarHost.showSnackbar(message = context.getString(R.string.settings_custom_font_error))"
+        errorLine2="                                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/AppearanceSettings.kt"
+            line="106"
+            column="57"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                        context.getString(R.string.settings_theme_saved) + &quot;: &quot; + uri"
+        errorLine2="                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/appearance/AppearanceThemeIoDialogs.kt"
+            line="47"
+            column="25"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                        context.getString(R.string.settings_theme_save_failed)"
+        errorLine2="                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/appearance/AppearanceThemeIoDialogs.kt"
+            line="49"
+            column="25"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                if (result.isSuccess) context.getString(R.string.settings_theme_imported)"
+        errorLine2="                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/appearance/AppearanceThemeIoDialogs.kt"
+            line="58"
+            column="39"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                else context.getString(R.string.settings_theme_import_failed) + &quot;: &quot; +"
+        errorLine2="                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/appearance/AppearanceThemeIoDialogs.kt"
+            line="59"
+            column="22"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                            message = if (success) context.getString(R.string.settings_theme_reset) else context.getString(R.string.settings_theme_reset_failed),"
+        errorLine2="                                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/appearance/AppearanceThemeSection.kt"
+            line="71"
+            column="52"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                            message = if (success) context.getString(R.string.settings_theme_reset) else context.getString(R.string.settings_theme_reset_failed),"
+        errorLine2="                                                                                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/appearance/AppearanceThemeSection.kt"
+            line="71"
+            column="106"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                scope.launch { snackBarHost.showSnackbar(context.getString(R.string.theme_mode_switched, context.getString(label))) }"
+        errorLine2="                                                         ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/appearance/AppearanceThemeSection.kt"
+            line="119"
+            column="58"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                scope.launch { snackBarHost.showSnackbar(context.getString(R.string.theme_mode_switched, context.getString(label))) }"
+        errorLine2="                                                                                                         ~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/appearance/AppearanceThemeSection.kt"
+            line="119"
+            column="106"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="            context.getString("
+        errorLine2="            ^">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/BackupSettings.kt"
+            line="52"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                showToast(context, context.getString(R.string.backup_webdav_test_success))"
+        errorLine2="                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/BackupSettings.kt"
+            line="69"
+            column="36"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                showToast(context, context.getString(R.string.backup_webdav_test_failed))"
+        errorLine2="                                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/BackupSettings.kt"
+            line="73"
+            column="36"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="        format = { context.getString(R.string.settings_description_line_count, it.roundToInt()) },"
+        errorLine2="                   ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/DisplayDensitySection.kt"
+            line="62"
+            column="20"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="        suiState.message?.let { suiSnackbar.showSnackbar(suiContext.getString(it)) }"
+        errorLine2="                                                         ~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/FunctionSettings.kt"
+            line="87"
+            column="58"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="        state.message?.let { snackbar.showSnackbar(context.getString(it)) }"
+        errorLine2="                                                   ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/FunctionSettingsFolkMount.kt"
+            line="36"
+            column="52"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="        state.message?.let { snackbar.showSnackbar(context.getString(it)) }"
+        errorLine2="                                                   ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/FunctionSettingsZygisk.kt"
+            line="78"
+            column="52"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="            context.getString(R.string.system_default)"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/GeneralSettings.kt"
+            line="52"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                    showToast(context, context.getString(R.string.focus_card_background_cleared))"
+        errorLine2="                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/home/HomeV3MagiskCard.kt"
+            line="101"
+            column="40"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                    showToast(context, context.getString(R.string.focus_card_permission_required))"
+        errorLine2="                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/home/HomeV3MagiskCard.kt"
+            line="246"
+            column="40"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                    title = context.getString(R.string.focus_card_background_clear),"
+        errorLine2="                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/home/HomeV3MagiskCard.kt"
+            line="251"
+            column="29"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                    content = context.getString(R.string.focus_card_background_clear_confirm),"
+        errorLine2="                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/home/HomeV3MagiskCard.kt"
+            line="252"
+            column="31"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="            showToast(context, context.getString(R.string.dashboard_card_background_cleared))"
+        errorLine2="                               ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/home/HomeV4HeroCard.kt"
+            line="109"
+            column="32"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                    showToast(context, context.getString(R.string.focus_card_permission_required))"
+        errorLine2="                                       ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/home/HomeV4HeroCard.kt"
+            line="253"
+            column="40"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                    title = context.getString(R.string.dashboard_card_background_clear),"
+        errorLine2="                            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/home/HomeV4HeroCard.kt"
+            line="258"
+            column="29"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                    content = context.getString(R.string.dashboard_card_background_clear_confirm),"
+        errorLine2="                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/home/HomeV4HeroCard.kt"
+            line="259"
+            column="31"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                    snackBarHost.showSnackbar(message = context.getString(R.string.settings_music_saved))"
+        errorLine2="                                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/MultimediaMusicSection.kt"
+            line="62"
+            column="57"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                    snackBarHost.showSnackbar(message = context.getString(R.string.settings_music_save_error))"
+        errorLine2="                                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/MultimediaMusicSection.kt"
+            line="65"
+            column="57"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                snackBarHost.showSnackbar(message = context.getString(R.string.settings_music_cleared))"
+        errorLine2="                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/MultimediaMusicSection.kt"
+            line="100"
+            column="53"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                        title = context.getString(R.string.settings_clear_music),"
+        errorLine2="                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/MultimediaMusicSection.kt"
+            line="251"
+            column="33"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                        content = context.getString(R.string.settings_clear_music_confirm)"
+        errorLine2="                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/MultimediaMusicSection.kt"
+            line="252"
+            column="35"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                    snackBarHost.showSnackbar(message = context.getString(R.string.settings_sound_effect_selected))"
+        errorLine2="                                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/MultimediaSoundSection.kt"
+            line="49"
+            column="57"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                    snackBarHost.showSnackbar(message = context.getString(R.string.settings_sound_effect_save_failed))"
+        errorLine2="                                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/MultimediaSoundSection.kt"
+            line="51"
+            column="57"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                    snackBarHost.showSnackbar(message = context.getString(R.string.settings_startup_sound_selected))"
+        errorLine2="                                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/MultimediaSoundSection.kt"
+            line="66"
+            column="57"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                    snackBarHost.showSnackbar(message = context.getString(R.string.settings_startup_sound_save_failed))"
+        errorLine2="                                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/MultimediaSoundSection.kt"
+            line="68"
+            column="57"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                snackBarHost.showSnackbar(message = context.getString(R.string.settings_sound_effect_cleared))"
+        errorLine2="                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/MultimediaSoundSection.kt"
+            line="116"
+            column="53"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                snackBarHost.showSnackbar(message = context.getString(R.string.settings_startup_sound_cleared))"
+        errorLine2="                                                    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/MultimediaSoundSection.kt"
+            line="127"
+            column="53"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                        title = context.getString(R.string.settings_clear_sound_effect),"
+        errorLine2="                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/MultimediaSoundSection.kt"
+            line="196"
+            column="33"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                        content = context.getString(R.string.settings_clear_sound_effect_confirm)"
+        errorLine2="                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/MultimediaSoundSection.kt"
+            line="197"
+            column="35"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                        title = context.getString(R.string.settings_clear_startup_sound),"
+        errorLine2="                                ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/MultimediaSoundSection.kt"
+            line="293"
+            column="33"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                        content = context.getString(R.string.settings_clear_startup_sound_confirm)"
+        errorLine2="                                  ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/settings/MultimediaSoundSection.kt"
+            line="294"
+            column="35"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="        model.notice?.let { snackbar.showSnackbar(context.getString(it)); model.clearNotice() }"
+        errorLine2="                                                  ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/plugin/Plugin.kt"
+            line="96"
+            column="51"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="    val deleteSuccessMsg = context.getString(R.string.script_library_delete_success)"
+        errorLine2="                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/script/ScriptLibrary.kt"
+            line="77"
+            column="28"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                                                    snackBarHost.showSnackbar(context.getString(R.string.script_library_delete_failed, error))"
+        errorLine2="                                                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/script/ScriptLibrary.kt"
+            line="180"
+            column="79"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                                                        scope.launch { snackBarHost.showSnackbar(context.getString(R.string.script_library_delete_failed, error)) }"
+        errorLine2="                                                                                                 ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/script/ScriptLibrary.kt"
+            line="224"
+            column="98"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                                                            scope.launch { snackBarHost.showSnackbar(context.getString(R.string.script_library_delete_failed, error)) }"
+        errorLine2="                                                                                                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/script/ScriptLibrary.kt"
+            line="259"
+            column="102"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                            snackBarHost.showSnackbar(context.getString(R.string.script_library_add_success))"
+        errorLine2="                                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/script/ScriptLibrary.kt"
+            line="289"
+            column="55"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                            snackBarHost.showSnackbar(context.getString(R.string.script_library_add_failed, error))"
+        errorLine2="                                                      ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/script/ScriptLibrary.kt"
+            line="294"
+            column="55"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                context.startActivity(Intent.createChooser(shareIntent, context.getString(R.string.send_log)))"
+        errorLine2="                                                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/misc/Settings.kt"
+            line="226"
+            column="73"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                        showToast(context, context.getString(R.string.settings_crop_not_supported))"
+        errorLine2="                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/misc/Settings.kt"
+            line="478"
+            column="44"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                        showToast(context, context.getString(R.string.su_app_action_launch_success, selectedApp!!.label))"
+        errorLine2="                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/superuser/SuperUser.kt"
+            line="129"
+            column="44"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                        showToast(context, context.getString(R.string.su_app_action_failed, selectedApp!!.label))"
+        errorLine2="                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/superuser/SuperUser.kt"
+            line="133"
+            column="44"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                        showToast(context, context.getString(R.string.su_app_action_force_stop_success, selectedApp!!.label))"
+        errorLine2="                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/superuser/SuperUser.kt"
+            line="142"
+            column="44"/>
+    </issue>
+
+    <issue
+        id="LocalContextGetResourceValueCall"
+        message="Querying resource values using LocalContext.current is not configuration-aware and may return stale values if the Configuration changes"
+        errorLine1="                        showToast(context, context.getString(R.string.su_app_action_failed, selectedApp!!.label))"
+        errorLine2="                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/java/me/bmax/apatch/ui/screen/superuser/SuperUser.kt"
+            line="146"
+            column="44"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;reboot_download_confirm&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;ko&quot; (Korean), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;es&quot; (Spanish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;reboot_download_confirm&quot;>Reboot into Download mode? The device will boot into the firmware flashing interface.&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="78"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;reboot_edl_confirm&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;ko&quot; (Korean), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;es&quot; (Spanish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;reboot_edl_confirm&quot;>Reboot into EDL (Emergency Download) mode? The screen will stay black and the device can only be recovered with a deep flash tool.&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="79"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;settings_selinux_hide&quot; is not translated in &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;settings_selinux_hide&quot;>Hide SELinux modification (Test)&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="88"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;settings_selinux_hide_summary&quot; is not translated in &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;settings_selinux_hide_summary&quot;>&quot;Hide SELinux changes from being detected by user processes (this feature may be unstable). Safe mode disables this feature.&quot;&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="89"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;settings_selinux_hide_warning_title&quot; is not translated in &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;settings_selinux_hide_warning_title&quot;>Warning&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="90"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;settings_selinux_hide_warning_below_5_10&quot; is not translated in &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;settings_selinux_hide_warning_below_5_10&quot;>&quot;This feature is only tested on kernel 5.10 and above and may be unstable on lower kernel versions.&quot;&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="91"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;settings_selinux_hide_warning_non_gki&quot; is not translated in &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;settings_selinux_hide_warning_non_gki&quot;>&quot;Non-GKI kernels carry a higher risk and may cause boot failure. Make sure your data is backed up.&quot;&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="92"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;settings_checking_root&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;ko&quot; (Korean), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;es&quot; (Spanish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;settings_checking_root&quot;>Checking Root access…&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="129"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;settings_functions_unavailable&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;ko&quot; (Korean), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;es&quot; (Spanish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;settings_functions_unavailable&quot;>These features require AndroidPatch and working Root access.&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="130"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;home_hero_version&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;ko&quot; (Korean), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;es&quot; (Spanish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;home_hero_version&quot;>Version&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="134"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;home_hero_kernel&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;ko&quot; (Korean), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;es&quot; (Spanish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;home_hero_kernel&quot;>Kernel&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="135"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;home_stats_title&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;ko&quot; (Korean), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;es&quot; (Spanish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;home_stats_title&quot;>Statistics&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="136"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;home_stats_monitor&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;ko&quot; (Korean), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;es&quot; (Spanish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;home_stats_monitor&quot;>System monitor&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="137"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;patch_mode_restore&quot; is not translated in &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;in&quot; (Indonesian)"
+        errorLine1="    &lt;string name=&quot;patch_mode_restore&quot;>Mode: Restore&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="162"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;msg_selinux_permissive_warning&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;ko&quot; (Korean), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;es&quot; (Spanish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;msg_selinux_permissive_warning&quot;>Switching to Permissive mode will disable SELinux enforcement. This reduces security as access violations will only be logged, not denied. Continue?&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="211"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;msg_selinux_enforcing_confirm&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;ko&quot; (Korean), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;es&quot; (Spanish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;msg_selinux_enforcing_confirm&quot;>Switch to Enforcing mode? SELinux will fully enforce all access rules and deny unauthorized access attempts.&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="212"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;kpm_install_toast_succ&quot; is not translated in &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;kpm_install_toast_succ&quot;>Installed successfully; takes effect after reboot&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="229"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;kpm_installed&quot; is not translated in &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;kpm_installed&quot;>Installed&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="242"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;kpm_disabled&quot; is not translated in &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;kpm_disabled&quot;>Disabled (takes effect after reboot)&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="243"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;kpm_embedded_unload_invalid&quot; is not translated in &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;kpm_embedded_unload_invalid&quot;>Embedded KPMs cannot be unloaded; it will remain active after reboot.&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="244"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;ink_wash_theme&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;es&quot; (Spanish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;ink_wash_theme&quot;>Ink Wash&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="531"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;app_title_fpatch&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;es&quot; (Spanish)"
+        errorLine1="    &lt;string name=&quot;app_title_fpatch&quot;>FPatch&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="628"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;app_title_apatch_folk&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;es&quot; (Spanish)"
+        errorLine1="    &lt;string name=&quot;app_title_apatch_folk&quot;>APatch Folk&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="629"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;app_title_apatchx&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;es&quot; (Spanish)"
+        errorLine1="    &lt;string name=&quot;app_title_apatchx&quot;>APatch X&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="630"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;app_title_apatch&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;es&quot; (Spanish)"
+        errorLine1="    &lt;string name=&quot;app_title_apatch&quot;>APatch&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="631"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;app_title_folkpatch&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;es&quot; (Spanish)"
+        errorLine1="    &lt;string name=&quot;app_title_folkpatch&quot;>FolkPatch&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="632"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;app_title_kernelpatch&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;es&quot; (Spanish)"
+        errorLine1="    &lt;string name=&quot;app_title_kernelpatch&quot;>KernelPatch&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="633"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;app_title_kernelsu&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;es&quot; (Spanish)"
+        errorLine1="    &lt;string name=&quot;app_title_kernelsu&quot;>KernelSU&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="634"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;app_title_supersu&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;es&quot; (Spanish)"
+        errorLine1="    &lt;string name=&quot;app_title_supersu&quot;>SuperSU&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="635"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;app_title_superuser&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;es&quot; (Spanish)"
+        errorLine1="    &lt;string name=&quot;app_title_superuser&quot;>Superuser&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="636"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;app_title_superpatch&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;es&quot; (Spanish)"
+        errorLine1="    &lt;string name=&quot;app_title_superpatch&quot;>SuperPatch&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="637"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;app_title_magicpatch&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;es&quot; (Spanish)"
+        errorLine1="    &lt;string name=&quot;app_title_magicpatch&quot;>MagicPatch&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="638"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;settings_page_scale&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;ko&quot; (Korean), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;es&quot; (Spanish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;settings_page_scale&quot;>Page scale&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="641"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;settings_page_scale_summary&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;ko&quot; (Korean), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;es&quot; (Spanish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;settings_page_scale_summary&quot;>Adjust the display scale of the app&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="642"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;settings_module_description_max_lines&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;ko&quot; (Korean), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;es&quot; (Spanish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;settings_module_description_max_lines&quot;>Module description line limit&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="643"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;settings_module_description_max_lines_summary&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;ko&quot; (Korean), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;es&quot; (Spanish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;settings_module_description_max_lines_summary&quot;>Longer descriptions are truncated in the list&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="644"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;settings_description_line_count&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;ko&quot; (Korean), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;es&quot; (Spanish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;settings_description_line_count&quot;>%1$d lines&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="645"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;path_hide_paths_placeholder&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;ko&quot; (Korean), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;es&quot; (Spanish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;path_hide_paths_placeholder&quot;>/storage/emulated/0/file.txt\n/storage/emulated/0/folder&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="663"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;dont_show_again&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;ko&quot; (Korean), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;es&quot; (Spanish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;dont_show_again&quot;>Don\&apos;t show again&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="822"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;got_it&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;ko&quot; (Korean), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;es&quot; (Spanish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;got_it&quot;>Got it&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="823"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;settings_theme_options&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;ko&quot; (Korean), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;es&quot; (Spanish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;settings_theme_options&quot;>Theme options&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="863"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;settings_theme_package&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;ko&quot; (Korean), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;es&quot; (Spanish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;settings_theme_package&quot;>Theme package&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="864"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;settings_save_theme_summary&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;ko&quot; (Korean), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;es&quot; (Spanish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;settings_save_theme_summary&quot;>Export your current theme as a .fpt file&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="865"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;settings_import_theme_summary&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;ko&quot; (Korean), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;es&quot; (Spanish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;settings_import_theme_summary&quot;>Apply a theme from a .fpt file&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="866"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;settings_reset_theme_summary&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;ko&quot; (Korean), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;es&quot; (Spanish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;settings_reset_theme_summary&quot;>Restore default theme settings and clear custom media&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="867"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;focus_card_background_title&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;ko&quot; (Korean), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;es&quot; (Spanish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;focus_card_background_title&quot;>Card Wallpaper&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="909"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;focus_card_background_clear&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;ko&quot; (Korean), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;es&quot; (Spanish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;focus_card_background_clear&quot;>Clear Card Wallpaper&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="913"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;focus_card_background_clear_confirm&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;ko&quot; (Korean), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;es&quot; (Spanish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;focus_card_background_clear_confirm&quot;>Are you sure you want to clear this card\&apos;s wallpaper?&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="914"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;focus_card_background_saved&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;ko&quot; (Korean), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;es&quot; (Spanish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;focus_card_background_saved&quot;>Card wallpaper saved successfully&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="915"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;focus_card_background_error&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;ko&quot; (Korean), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;es&quot; (Spanish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;focus_card_background_error&quot;>Failed to save card wallpaper&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="916"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;focus_card_background_cleared&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;ko&quot; (Korean), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;es&quot; (Spanish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;focus_card_background_cleared&quot;>Card wallpaper cleared&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="917"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;focus_card_permission_required&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;ko&quot; (Korean), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;es&quot; (Spanish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;focus_card_permission_required&quot;>Please grant storage permission to select a wallpaper&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="918"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;theme_source_local&quot; is not translated in &quot;pt&quot; (Portuguese) or &quot;es&quot; (Spanish)"
+        errorLine1="    &lt;string name=&quot;theme_source_local&quot;>Local&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="966"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;settings_theme_store_mode_title&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;ko&quot; (Korean), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;es&quot; (Spanish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;settings_theme_store_mode_title&quot;>Theme Store Mode&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="1036"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;theme_preview_light&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;ko&quot; (Korean), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;es&quot; (Spanish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;theme_preview_light&quot;>Light palette&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="1128"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;theme_preview_dark&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;ko&quot; (Korean), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;es&quot; (Spanish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;theme_preview_dark&quot;>Dark palette&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="1129"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;settings_custom_badge_text_full_half&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;es&quot; (Spanish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;settings_custom_badge_text_full_half&quot;>Full/Half (Default)&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="1203"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;settings_custom_badge_text_lkm&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;es&quot; (Spanish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;settings_custom_badge_text_lkm&quot;>LKM&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="1204"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;settings_custom_badge_text_gki&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;es&quot; (Spanish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;settings_custom_badge_text_gki&quot;>GKI&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="1205"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;settings_custom_badge_text_n_gki&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;es&quot; (Spanish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;settings_custom_badge_text_n_gki&quot;>N-GKI&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="1206"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;settings_custom_badge_text_oki&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;es&quot; (Spanish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;settings_custom_badge_text_oki&quot;>OKI&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="1207"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;settings_custom_badge_text_built_in&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;es&quot; (Spanish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;settings_custom_badge_text_built_in&quot;>Built-in&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="1208"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;restore_success&quot; is not translated in &quot;ar&quot; (Arabic)"
+        errorLine1="    &lt;string name=&quot;restore_success&quot;>Restore successful&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="1218"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;app_title_superroot&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;ko&quot; (Korean), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;es&quot; (Spanish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;app_title_superroot&quot;>SuperRoot&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="1337"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;delete_failed&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ko&quot; (Korean), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;delete_failed&quot;>Delete failed: %s&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="1387"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;delete_remote_backup_confirm&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ko&quot; (Korean), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;delete_remote_backup_confirm&quot;>Are you sure you want to delete the cloud backup?&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="1388"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;delete_success&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ko&quot; (Korean), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;delete_success&quot;>Delete successful&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="1389"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;restore_failed&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ko&quot; (Korean), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;restore_failed&quot;>Restore failed: %s&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="1390"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;settings_auto_backup&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ko&quot; (Korean), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;settings_auto_backup&quot;>Auto Backup&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="1391"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;settings_auto_backup_summary&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ko&quot; (Korean), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;settings_auto_backup_summary&quot;>Automatically backup once a day&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="1392"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;settings_backup_now&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ko&quot; (Korean), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;settings_backup_now&quot;>Backup Now&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="1393"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;settings_backup_password&quot; is not translated in &quot;ar&quot; (Arabic), &quot;ko&quot; (Korean), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;settings_backup_password&quot;>Backup Password&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="1394"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;settings_backup_password_hint&quot; is not translated in &quot;ar&quot; (Arabic), &quot;ko&quot; (Korean), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;settings_backup_password_hint&quot;>Enter backup password&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="1395"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;settings_delete_remote_backup&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ko&quot; (Korean), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;settings_delete_remote_backup&quot;>Delete Cloud Backup&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="1396"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;settings_encrypt_backup&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ko&quot; (Korean), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;settings_encrypt_backup&quot;>Encrypt Backup&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="1397"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;settings_encrypt_backup_summary&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ko&quot; (Korean), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;settings_encrypt_backup_summary&quot;>Encrypt backup file with password&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="1398"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;settings_restore_backup&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ko&quot; (Korean), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;settings_restore_backup&quot;>Restore Backup&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="1400"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;settings_show_disable_all_modules&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;ko&quot; (Korean), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;es&quot; (Spanish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;settings_show_disable_all_modules&quot;>Show \&quot;Disable All Modules\&quot; Button&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="1401"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;settings_show_disable_all_modules_summary&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;vi&quot; (Vietnamese), &quot;ko&quot; (Korean), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;es&quot; (Spanish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;settings_show_disable_all_modules_summary&quot;>Show a button to disable all modules at once on the module page&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="1402"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;settings_test_webdav&quot; is not translated in &quot;mgl&quot;, &quot;ko&quot; (Korean), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;settings_test_webdav&quot;>Test WebDAV Connection&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="1403"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;settings_webdav_password&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ko&quot; (Korean), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;settings_webdav_password&quot;>WebDAV Password&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="1404"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;settings_webdav_url&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ko&quot; (Korean), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;settings_webdav_url&quot;>WebDAV URL&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="1405"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;settings_webdav_username&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ko&quot; (Korean), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;settings_webdav_username&quot;>WebDAV Username&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="1406"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;theme_download&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;ko&quot; (Korean), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;es&quot; (Spanish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;theme_download&quot;>Download&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="1407"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;theme_install&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;ko&quot; (Korean), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;es&quot; (Spanish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;theme_install&quot;>Install&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="1408"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;theme_install_failed&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;ko&quot; (Korean), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;es&quot; (Spanish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;theme_install_failed&quot;>Install failed&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="1409"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="MissingTranslation"
+        message="&quot;theme_install_success&quot; is not translated in &quot;ar&quot; (Arabic), &quot;mgl&quot;, &quot;ru&quot; (Russian), &quot;ko&quot; (Korean), &quot;pt&quot; (Portuguese), &quot;in&quot; (Indonesian), &quot;ja&quot; (Japanese), &quot;pl&quot; (Polish), &quot;es&quot; (Spanish), &quot;tr&quot; (Turkish)"
+        errorLine1="    &lt;string name=&quot;theme_install_success&quot;>Install successful&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values/strings.xml"
+            line="1410"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_license_gate&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_license_gate&quot;>مراجعة الترخيص معلّقة&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-ar/folkzygisk.xml"
+            line="19"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_license_gate&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_license_gate&quot;>revisión de licencia pendiente&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-es/folkzygisk.xml"
+            line="19"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_license_gate&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_license_gate&quot;>peninjauan lisensi tertunda&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-in/folkzygisk.xml"
+            line="19"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_license_gate&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_license_gate&quot;>ライセンス審査が保留中&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-ja/folkzygisk.xml"
+            line="19"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_license_gate&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_license_gate&quot;>라이선스 검토 대기 중&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-ko/folkzygisk.xml"
+            line="19"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_license_gate&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_license_gate&quot;>契约许可审查待完成&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-mgl/folkzygisk.xml"
+            line="19"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_license_gate&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_license_gate&quot;>oczekuje weryfikacji licencji&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-pl/folkzygisk.xml"
+            line="19"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_license_gate&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_license_gate&quot;>revisão de licença pendente&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-pt-rBR/folkzygisk.xml"
+            line="19"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_license_gate&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_license_gate&quot;>ожидается проверка лицензии&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-ru/folkzygisk.xml"
+            line="19"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_license_gate&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_license_gate&quot;>lisans incelemesi bekliyor&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-tr-rTR/folkzygisk.xml"
+            line="19"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_license_gate&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_license_gate&quot;>đang chờ xem xét giấy phép&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-vi/folkzygisk.xml"
+            line="19"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_license_gate&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_license_gate&quot;>许可证审查还没做完喵&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-zh-rAG/folkzygisk.xml"
+            line="19"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_license_gate&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_license_gate&quot;>圣契审查待成&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-zh-rAT/folkzygisk.xml"
+            line="19"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_license_gate&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_license_gate&quot;>许可审查还欠着&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-zh-rCK/folkzygisk.xml"
+            line="19"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_license_gate&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_license_gate&quot;>许可证审查待完成&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-zh-rCN/folkzygisk.xml"
+            line="19"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_license_gate&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_license_gate&quot;>许可证审查待完成&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-zh-rMC/folkzygisk.xml"
+            line="19"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_license_gate&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_license_gate&quot;>授權審查待處理&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-zh-rTW/folkzygisk.xml"
+            line="19"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_license_gate&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_license_gate&quot;>仙门允准待审&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-zh-rWC/folkzygisk.xml"
+            line="19"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_license_gate&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_license_gate&quot;>授權審查待處理&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-zh-rWY/folkzygisk.xml"
+            line="19"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_device_gate&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_device_gate&quot;>قبول الجهاز معلّق&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-ar/folkzygisk.xml"
+            line="20"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_device_gate&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_device_gate&quot;>aceptación del dispositivo pendiente&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-es/folkzygisk.xml"
+            line="20"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_device_gate&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_device_gate&quot;>penerimaan perangkat tertunda&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-in/folkzygisk.xml"
+            line="20"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_device_gate&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_device_gate&quot;>実機検証が保留中&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-ja/folkzygisk.xml"
+            line="20"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_device_gate&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_device_gate&quot;>기기 승인 대기 중&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-ko/folkzygisk.xml"
+            line="20"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_device_gate&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_device_gate&quot;>真机验收待完成&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-mgl/folkzygisk.xml"
+            line="20"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_device_gate&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_device_gate&quot;>oczekuje akceptacji urządzenia&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-pl/folkzygisk.xml"
+            line="20"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_device_gate&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_device_gate&quot;>aceitação do dispositivo pendente&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-pt-rBR/folkzygisk.xml"
+            line="20"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_device_gate&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_device_gate&quot;>ожидается приёмка устройства&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-ru/folkzygisk.xml"
+            line="20"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_device_gate&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_device_gate&quot;>cihaz kabulü bekliyor&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-tr-rTR/folkzygisk.xml"
+            line="20"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_device_gate&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_device_gate&quot;>đang chờ chấp nhận thiết bị&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-vi/folkzygisk.xml"
+            line="20"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_device_gate&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_device_gate&quot;>真机验收还没做完喵&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-zh-rAG/folkzygisk.xml"
+            line="20"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_device_gate&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_device_gate&quot;>圣器验收待成&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-zh-rAT/folkzygisk.xml"
+            line="20"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_device_gate&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_device_gate&quot;>真机验收还欠着&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-zh-rCK/folkzygisk.xml"
+            line="20"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_device_gate&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_device_gate&quot;>真机验收待完成&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-zh-rCN/folkzygisk.xml"
+            line="20"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_device_gate&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_device_gate&quot;>真机验收待完成&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-zh-rMC/folkzygisk.xml"
+            line="20"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_device_gate&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_device_gate&quot;>裝置驗收待處理&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-zh-rTW/folkzygisk.xml"
+            line="20"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_device_gate&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_device_gate&quot;>真机验收待成&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-zh-rWC/folkzygisk.xml"
+            line="20"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_device_gate&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_device_gate&quot;>裝置驗收待處理&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-zh-rWY/folkzygisk.xml"
+            line="20"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_recovery_restart_required&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_recovery_restart_required&quot;>تم حفظ استعادة FolkZygisk. أعد التشغيل أو استخدم إعادة التشغيل الناعمة للمحاولة مجددًا.&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-ar/folkzygisk.xml"
+            line="26"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_recovery_restart_required&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_recovery_restart_required&quot;>Se guardó la recuperación de FolkZygisk. Reinicia o haz un reinicio suave para volver a intentarlo.&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-es/folkzygisk.xml"
+            line="26"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_recovery_restart_required&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_recovery_restart_required&quot;>Pemulihan FolkZygisk telah disimpan. Mulai ulang atau gunakan mulai ulang lunak untuk mencoba lagi.&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-in/folkzygisk.xml"
+            line="26"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_recovery_restart_required&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_recovery_restart_required&quot;>FolkZygisk の復旧を保存しました。再起動またはソフト再起動後にもう一度お試しください。&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-ja/folkzygisk.xml"
+            line="26"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_recovery_restart_required&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_recovery_restart_required&quot;>FolkZygisk 복구가 저장되었습니다. 다시 시작하거나 소프트 재시작한 후 재시도하세요.&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-ko/folkzygisk.xml"
+            line="26"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_recovery_restart_required&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_recovery_restart_required&quot;>FolkZygisk 复归已铭刻。请重新觉醒或行星之软重启后再试。&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-mgl/folkzygisk.xml"
+            line="26"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_recovery_restart_required&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_recovery_restart_required&quot;>Zapisano odzyskiwanie FolkZygisk. Uruchom ponownie lub wykonaj miękki restart, aby spróbować ponownie.&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-pl/folkzygisk.xml"
+            line="26"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_recovery_restart_required&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_recovery_restart_required&quot;>A recuperação do FolkZygisk foi salva. Reinicie ou faça um reinício suave para tentar novamente.&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-pt-rBR/folkzygisk.xml"
+            line="26"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_recovery_restart_required&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_recovery_restart_required&quot;>Восстановление FolkZygisk сохранено. Перезагрузите устройство или выполните мягкий перезапуск, чтобы повторить попытку.&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-ru/folkzygisk.xml"
+            line="26"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_recovery_restart_required&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_recovery_restart_required&quot;>FolkZygisk kurtarması kaydedildi. Tekrar denemek için cihazı yeniden başlatın veya yumuşak yeniden başlatma yapın.&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-tr-rTR/folkzygisk.xml"
+            line="26"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_recovery_restart_required&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_recovery_restart_required&quot;>Đã lưu khôi phục FolkZygisk. Hãy khởi động lại hoặc khởi động lại mềm để thử lại.&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-vi/folkzygisk.xml"
+            line="26"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_recovery_restart_required&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_recovery_restart_required&quot;>FolkZygisk 恢复好啦喵，重启或软重启后再试试喵。&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-zh-rAG/folkzygisk.xml"
+            line="26"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_recovery_restart_required&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_recovery_restart_required&quot;>FolkZygisk 圣复归已铭刻。请以神翼再生或软重启后再试。&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-zh-rAT/folkzygisk.xml"
+            line="26"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_recovery_restart_required&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_recovery_restart_required&quot;>FolkZygisk 恢复好了，重启或软重启后再试一把。&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-zh-rCK/folkzygisk.xml"
+            line="26"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_recovery_restart_required&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_recovery_restart_required&quot;>FolkZygisk 已恢复，请重启或软重启后重试。&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-zh-rCN/folkzygisk.xml"
+            line="26"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_recovery_restart_required&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_recovery_restart_required&quot;>FolkZygisk 恢复已合成。请重生或软重启后再试。&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-zh-rMC/folkzygisk.xml"
+            line="26"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_recovery_restart_required&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_recovery_restart_required&quot;>FolkZygisk 已復原。請重新啟動或軟重啟後再試。&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-zh-rTW/folkzygisk.xml"
+            line="26"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_recovery_restart_required&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_recovery_restart_required&quot;>FolkZygisk 已复元铭录。请重铸或行软重启后再试。&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-zh-rWC/folkzygisk.xml"
+            line="26"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;folkzygisk_recovery_restart_required&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;folkzygisk_recovery_restart_required&quot;>FolkZygisk 已復原。請重新啟動或軟重啟後再試。&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-zh-rWY/folkzygisk.xml"
+            line="26"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;fz_log_error&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;fz_log_error&quot;>تعذر حفظ سجل الإقلاع المطابق.&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-ar/folkzygisk.xml"
+            line="46"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;fz_log_error&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;fz_log_error&quot;>No se pudo guardar el registro de arranque correspondiente.&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-es/folkzygisk.xml"
+            line="46"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;fz_log_error&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;fz_log_error&quot;>Log boot yang cocok tidak dapat disimpan.&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-in/folkzygisk.xml"
+            line="46"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;fz_log_error&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;fz_log_error&quot;>該当する起動ログを保存できませんでした。&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-ja/folkzygisk.xml"
+            line="46"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;fz_log_error&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;fz_log_error&quot;>해당 부팅 로그를 저장하지 못했습니다.&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-ko/folkzygisk.xml"
+            line="46"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;fz_log_error&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;fz_log_error&quot;>未能保存匹配的觉醒日志。&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-mgl/folkzygisk.xml"
+            line="46"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;fz_log_error&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;fz_log_error&quot;>Nie udało się zapisać pasującego dziennika.&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-pl/folkzygisk.xml"
+            line="46"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;fz_log_error&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;fz_log_error&quot;>Não foi possível salvar o registro correspondente.&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-pt-rBR/folkzygisk.xml"
+            line="46"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;fz_log_error&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;fz_log_error&quot;>Не удалось сохранить подходящие записи журнала.&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-ru/folkzygisk.xml"
+            line="46"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;fz_log_error&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;fz_log_error&quot;>Eşleşen açılış günlüğü kaydedilemedi.&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-tr-rTR/folkzygisk.xml"
+            line="46"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;fz_log_error&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;fz_log_error&quot;>Không lưu được nhật ký khởi động phù hợp.&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-vi/folkzygisk.xml"
+            line="46"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;fz_log_error&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;fz_log_error&quot;>未能保存匹配的启动日志。&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-zh-rAG/folkzygisk.xml"
+            line="46"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;fz_log_error&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;fz_log_error&quot;>未能保存匹配的苏醒日志。&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-zh-rAT/folkzygisk.xml"
+            line="46"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;fz_log_error&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;fz_log_error&quot;>未能保存匹配的开火日志。&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-zh-rCK/folkzygisk.xml"
+            line="46"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;fz_log_error&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;fz_log_error&quot;>未能保存匹配的启动日志。&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-zh-rCN/folkzygisk.xml"
+            line="46"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;fz_log_error&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;fz_log_error&quot;>未能保存匹配的重生日志。&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-zh-rMC/folkzygisk.xml"
+            line="46"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;fz_log_error&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;fz_log_error&quot;>無法儲存相符的啟動記錄。&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-zh-rTW/folkzygisk.xml"
+            line="46"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;fz_log_error&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;fz_log_error&quot;>未能保存匹配的启道日志。&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-zh-rWC/folkzygisk.xml"
+            line="46"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;fz_log_error&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;fz_log_error&quot;>無法儲存相符的啟動記錄。&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-zh-rWY/folkzygisk.xml"
+            line="46"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;fz_log_hint&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;fz_log_hint&quot;>يحفظ الأسطر المطابقة من سجل الإقلاع المحلي.&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-ar/folkzygisk.xml"
+            line="53"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;fz_log_hint&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;fz_log_hint&quot;>Guarda las líneas coincidentes del registro de arranque local.&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-es/folkzygisk.xml"
+            line="53"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;fz_log_hint&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;fz_log_hint&quot;>Menyimpan baris yang cocok dari log boot lokal.&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-in/folkzygisk.xml"
+            line="53"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;fz_log_hint&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;fz_log_hint&quot;>端末の起動ログから該当行だけを保存します。&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-ja/folkzygisk.xml"
+            line="53"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;fz_log_hint&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;fz_log_hint&quot;>기기의 부팅 로그에서 관련 줄만 저장합니다.&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-ko/folkzygisk.xml"
+            line="53"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;fz_log_hint&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;fz_log_hint&quot;>仅保存本机觉醒日志中匹配的记录。&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-mgl/folkzygisk.xml"
+            line="53"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;fz_log_hint&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;fz_log_hint&quot;>Zapisuje pasujące wpisy lokalnego dziennika rozruchu.&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-pl/folkzygisk.xml"
+            line="53"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;fz_log_hint&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;fz_log_hint&quot;>Salva apenas linhas correspondentes do registro local.&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-pt-rBR/folkzygisk.xml"
+            line="53"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;fz_log_hint&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;fz_log_hint&quot;>Сохраняет подходящие строки локального журнала загрузки.&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-ru/folkzygisk.xml"
+            line="53"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;fz_log_hint&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;fz_log_hint&quot;>Yerel açılış günlüğündeki eşleşen satırları kaydeder.&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-tr-rTR/folkzygisk.xml"
+            line="53"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;fz_log_hint&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;fz_log_hint&quot;>Chỉ lưu các dòng phù hợp từ nhật ký khởi động cục bộ.&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-vi/folkzygisk.xml"
+            line="53"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;fz_log_hint&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;fz_log_hint&quot;>仅保存本机启动日志中匹配的记录。&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-zh-rAG/folkzygisk.xml"
+            line="53"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;fz_log_hint&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;fz_log_hint&quot;>仅保存本机苏醒日志中匹配的记录。&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-zh-rAT/folkzygisk.xml"
+            line="53"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;fz_log_hint&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;fz_log_hint&quot;>仅保存本机开火日志中匹配的记录。&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-zh-rCK/folkzygisk.xml"
+            line="53"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;fz_log_hint&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;fz_log_hint&quot;>仅保存本机启动日志中匹配的记录。&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-zh-rCN/folkzygisk.xml"
+            line="53"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;fz_log_hint&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;fz_log_hint&quot;>仅保存本机重生日志中匹配的记录。&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-zh-rMC/folkzygisk.xml"
+            line="53"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;fz_log_hint&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;fz_log_hint&quot;>僅儲存本機啟動記錄中相符的項目。&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-zh-rTW/folkzygisk.xml"
+            line="53"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;fz_log_hint&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;fz_log_hint&quot;>仅保存本机启道日志中匹配的记录。&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-zh-rWC/folkzygisk.xml"
+            line="53"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;fz_log_hint&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;fz_log_hint&quot;>僅儲存本機啟動記錄中相符的項目。&lt;/string>"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-zh-rWY/folkzygisk.xml"
+            line="53"
+            column="13"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;su_exclude_btn&quot; is translated here but not found in default locale"
+        errorLine1=" &lt;string name=&quot;su_exclude_btn&quot;>Hariç Tut&lt;/string>"
+        errorLine2="         ~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-tr-rTR/strings.xml"
+            line="97"
+            column="10"/>
+    </issue>
+
+    <issue
+        id="ExtraTranslation"
+        message="&quot;settings_donot_store_superkey_summary&quot; is translated here but not found in default locale"
+        errorLine1="    &lt;string name=&quot;settings_donot_store_superkey_summary&quot;>المصادقة على المفتاح الخارق في كل مرة يبدأ فيها المدير"
+        errorLine2="            ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~">
+        <location
+            file="src/main/res/values-ar/strings.xml"
+            line="414"
+            column="13"/>
+    </issue>
+
+</issues>

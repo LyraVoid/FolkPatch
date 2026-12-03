@@ -21,20 +21,17 @@ import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import coil.ImageLoader
 import coil.compose.rememberAsyncImagePainter
 import coil.decode.GifDecoder
 import coil.decode.ImageDecoderDecoder
 import coil.request.ImageRequest
 import kotlinx.coroutines.launch
-import me.bmax.apatch.APApplication
 import me.bmax.apatch.R
 import me.bmax.apatch.ui.component.BackgroundOptionsDialog
 import me.bmax.apatch.ui.component.rememberConfirmDialog
@@ -68,8 +65,6 @@ fun MagiskStyleCard(
     val enabled = focusSurfacesEnabled()
     val cardBgUri = surface.uri
     val hasCardWallpaper = !cardBgUri.isNullOrEmpty()
-    // Match APatchTheme: manual light/dark mode must not be replaced by the
-    // device configuration when the app is not following the system.
     val cardBgDim = surface.dim
     val cardBgOpacity = surface.opacity
 

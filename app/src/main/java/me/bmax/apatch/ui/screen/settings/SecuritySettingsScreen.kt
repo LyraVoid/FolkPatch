@@ -5,7 +5,6 @@ import androidx.compose.ui.res.stringResource
 import me.bmax.apatch.ui.navigation.Navigator
 import me.bmax.apatch.R
 import me.bmax.apatch.ui.component.folk.FolkSettingsScaffold
-import me.bmax.apatch.ui.theme.BackgroundConfig
 import me.bmax.apatch.util.ui.LocalSnackbarHost
 
 @Composable
@@ -17,7 +16,6 @@ fun SecuritySettingsScreen(
     val kPatchReady = LocalSettingsAvailability.current.kernelReady
 
     val snackBarHost = LocalSnackbarHost.current
-    val flat = BackgroundConfig.isCustomBackgroundEnabled || BackgroundConfig.settingsBackgroundUri != null
 
     FolkSettingsScaffold(
         title = stringResource(if (authentication) R.string.settings_section_security_auth else R.string.settings_category_security),
@@ -29,7 +27,6 @@ fun SecuritySettingsScreen(
                 snackBarHost = snackBarHost,
                 kPatchReady = kPatchReady,
                 authentication = authentication,
-                flat = flat,
                 highlightKey = highlightKey,
             )
         }

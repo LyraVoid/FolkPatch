@@ -31,13 +31,12 @@ fun BehaviorSettingsScreen(navigator: Navigator, highlightKey: String? = null) {
             BehaviorSettingsContent(
                 kPatchReady = kPatchReady,
                 aPatchReady = aPatchReady,
-                flat = flat,
                 highlightKey = highlightKey,
             )
             if (kPatchReady) {
-                ModuleSettingsContent(aPatchReady, flat, highlightKey)
+                ModuleSettingsContent(aPatchReady, highlightKey)
             }
-            AppearanceBannerSection(flat, highlightKey, { navigator.navigate(Route.ApiMarketplace) }, loadingDialog)
+            AppearanceBannerSection(highlightKey, { navigator.navigate(Route.ApiMarketplace) }, loadingDialog)
         }
     }
 }

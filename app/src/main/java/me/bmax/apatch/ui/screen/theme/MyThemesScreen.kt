@@ -1,5 +1,6 @@
 package me.bmax.apatch.ui.screen.theme
 
+import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import me.bmax.apatch.ui.component.folk.FolkTextButton
 
 import me.bmax.apatch.ui.component.folk.FolkButton
@@ -37,7 +38,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import me.bmax.apatch.ui.navigation.Navigator
 import java.io.File
@@ -137,7 +137,7 @@ fun MyThemesScreen(navigator: Navigator) {
                 ) {
                     MyThemeResults(
                         themes = viewModel.filteredLocalThemes,
-                        contentPadding = PaddingValues(16.dp),
+                        contentPadding = PaddingValues(FolkDimens.Size16),
                         modifier = Modifier
                             .fillMaxSize()
                             .nestedScroll(scrollBehavior.nestedScrollConnection),
@@ -168,7 +168,7 @@ fun MyThemesScreen(navigator: Navigator) {
                         )
                     }
                     if (detail.description.isNotBlank()) {
-                        Spacer(Modifier.height(8.dp))
+                        Spacer(Modifier.height(FolkDimens.Size8))
                         Text(detail.description, style = FolkType.Summary)
                     }
                 }
@@ -232,12 +232,12 @@ private fun MyThemeResults(
     onDelete: (LocalTheme) -> Unit,
 ) {
     LazyVerticalStaggeredGrid(
-        columns = StaggeredGridCells.Adaptive(128.dp),
+        columns = StaggeredGridCells.Adaptive(FolkDimens.Size128),
         modifier = modifier.fillMaxSize(),
         state = gridState,
         contentPadding = contentPadding,
-        verticalItemSpacing = 12.dp,
-        horizontalArrangement = Arrangement.spacedBy(12.dp),
+        verticalItemSpacing = FolkDimens.Size12,
+        horizontalArrangement = Arrangement.spacedBy(FolkDimens.Size12),
     ) {
         items(themes, key = { it.id }) { theme ->
             ThemePreviewCard(

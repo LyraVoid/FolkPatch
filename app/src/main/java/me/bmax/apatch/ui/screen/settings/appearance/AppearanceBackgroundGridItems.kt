@@ -33,7 +33,6 @@ import me.bmax.apatch.util.ui.showToast
  */
 fun SegmentedColumnScope.appearanceBackgroundGridItems(
     showGridCardSettings: Boolean,
-    flat: Boolean,
     context: Context,
     scope: CoroutineScope,
     snackBarHost: SnackbarHostState,

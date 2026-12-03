@@ -1110,7 +1110,7 @@ KernelPatch 这道菜需要用 boot 主料来烹饪。
     <string name="script_library_path">路径：%s</string>
     <string name="script_library_confirm_delete">确认删除菜谱？</string>
     <string name="script_library_delete_success">菜谱删除成功</string>
-    <string name="script_library_delete_failed">删除菜谱失败</string>
+    <string name="script_library_delete_failed">删除菜谱失败：%1$s</string>
     <string name="script_library_add_success">菜谱添加成功</string>
     <string name="script_library_add_failed">添加菜谱失败：%s</string>
     <string name="script_library_load_failed">加载菜谱库失败</string>
@@ -1448,4 +1448,8 @@ KernelPatch 这道菜需要用 boot 主料来烹饪。
     <string name="backup_partition_boot">启动镜像</string>
     <string name="backup_partition_init_boot">init_boot 镜像</string>
     <string name="backup_partition_vendor_boot">厂商启动镜像</string>
+    <string name="backup_action_restore">恢复</string>
+    <string name="backup_restore_image_title">恢复启动镜像？</string>
+    <string name="backup_restore_image_message">恢复 %1$s 将覆盖对应的启动分区。</string>
+    <string name="folk_banner_custom_info_update_failed">无法更新模块信息</string>
 </resources>

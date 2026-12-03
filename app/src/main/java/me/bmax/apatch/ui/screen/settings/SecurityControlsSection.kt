@@ -31,7 +31,6 @@ import me.bmax.apatch.util.rootShellForResult
 /** SELinux and su-path controls: the kernel-side security switches. */
 @Composable
 fun SecurityControlsSection(
-    flat: Boolean = false,
     highlightKey: String? = null,
 ) {
     val prefs = APApplication.sharedPreferences
@@ -40,7 +39,7 @@ fun SecurityControlsSection(
     val kPatchReady = availability.kernelReady
     val aPatchReady = availability.functionsReady
 
-    SegmentedColumn(flat = flat, highlightKey = highlightKey) {
+    SegmentedColumn(highlightKey = highlightKey) {
         item(key = "general_selinux_hide", visible = kPatchReady) {
             val kernelVersion = remember { getKernelVersionCode() }
             val kernelSupported = (kernelVersion ?: 0) >= 419

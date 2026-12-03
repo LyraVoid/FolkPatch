@@ -61,7 +61,6 @@ fun FunctionSettingsContent(
     onNetIsolateChange: (Boolean) -> Unit,
     niSelectedUids: Set<Int>,
     onNiUidToggle: (Int) -> Unit,
-    flat: Boolean = false,
     highlightKey: String? = null,
 ) {
     val hideServiceTitle = stringResource(id = R.string.settings_hide_service)
@@ -90,7 +89,6 @@ fun FunctionSettingsContent(
 
     SegmentedColumn(
         title = stringResource(R.string.settings_section_function_root),
-        flat = flat,
         highlightKey = highlightKey,
     ) {
         item(key = "function_jailbreak", visible = kPatchReady && aPatchReady && jailbreakAvailable) {
@@ -144,11 +142,9 @@ fun FunctionSettingsContent(
 
     SegmentedColumn(
         title = stringResource(R.string.settings_section_function_hide),
-        flat = flat,
         highlightKey = highlightKey,
     ) {
         functionSettingsHideItems(
-            flat = flat,
             kPatchReady = kPatchReady,
             aPatchReady = aPatchReady,
             isKernelSpoofEnabled = isKernelSpoofEnabled,

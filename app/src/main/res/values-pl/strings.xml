@@ -1012,7 +1012,7 @@ Kontynuować mimo to?</string>
     <string name="script_library_path">Ścieżka: %s</string>
     <string name="script_library_confirm_delete">Potwierdzić usunięcie skryptu?</string>
     <string name="script_library_delete_success">Skrypt usunięty pomyślnie</string>
-    <string name="script_library_delete_failed">Błąd usuwania skryptu</string>
+    <string name="script_library_delete_failed">Błąd usuwania skryptu: %1$s</string>
     <string name="script_library_add_success">Skrypt dodany pomyślnie</string>
     <string name="script_library_add_failed">Błąd dodawania skryptu: %s</string>
     <string name="script_library_load_failed">Błąd ładowania biblioteki skryptów</string>
@@ -1388,4 +1388,8 @@ Kontynuować mimo to?</string>
     <string name="backup_partition_boot">Obraz rozruchowy</string>
     <string name="backup_partition_init_boot">Obraz init_boot</string>
     <string name="backup_partition_vendor_boot">Obraz rozruchowy producenta</string>
+    <string name="backup_action_restore">Przywróć</string>
+    <string name="backup_restore_image_title">Przywrócić obraz rozruchowy?</string>
+    <string name="backup_restore_image_message">Przywrócenie %1$s nadpisze odpowiednią partycję rozruchową.</string>
+    <string name="folk_banner_custom_info_update_failed">Nie udało się zaktualizować informacji o module</string>
 </resources>

@@ -14,6 +14,7 @@ import androidx.compose.ui.unit.sp
  * a line breaks is part of a token, so a long word hyphenates instead of overflowing its box.
  */
 object FolkType {
+    val CodeSize = 12.sp
 
     /** The name of a thing: 17sp over a 22sp line box. */
     val Title: TextStyle

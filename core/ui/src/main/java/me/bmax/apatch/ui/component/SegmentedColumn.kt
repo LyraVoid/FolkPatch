@@ -81,7 +81,6 @@ class SegmentedColumnScope private constructor(
 fun SegmentedColumn(
     modifier: Modifier = Modifier,
     title: String? = null,
-    flat: Boolean = false,
     highlightKey: String? = null,
     shape: Shape? = null,
     horizontalPadding: androidx.compose.ui.unit.Dp = FolkSettingsDimens.ScreenPadding,

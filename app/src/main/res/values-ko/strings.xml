@@ -1189,7 +1189,7 @@ KernelPatch는 boot 이미지를 패치해야 합니다.
     <string name="script_library_path">경로: %s</string>
     <string name="script_library_confirm_delete">스크립트를 삭제할까요?</string>
     <string name="script_library_delete_success">스크립트 삭제됨</string>
-    <string name="script_library_delete_failed">스크립트 삭제 실패</string>
+    <string name="script_library_delete_failed">스크립트 삭제 실패: %1$s</string>
     <string name="script_library_add_success">스크립트 추가됨</string>
     <string name="script_library_add_failed">스크립트 추가 실패: %s</string>
     <string name="script_library_load_failed">스크립트 라이브러리 로드 실패</string>
@@ -1478,4 +1478,8 @@ KernelPatch는 boot 이미지를 패치해야 합니다.
     <string name="backup_partition_boot">부팅 이미지</string>
     <string name="backup_partition_init_boot">init_boot 이미지</string>
     <string name="backup_partition_vendor_boot">벤더 부팅 이미지</string>
+    <string name="backup_action_restore">복원</string>
+    <string name="backup_restore_image_title">부팅 이미지를 복원할까요?</string>
+    <string name="backup_restore_image_message">%1$s을(를) 복원하면 해당 부팅 파티션을 덮어씁니다.</string>
+    <string name="folk_banner_custom_info_update_failed">모듈 정보를 업데이트하지 못했습니다</string>
 </resources>

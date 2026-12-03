@@ -1,5 +1,6 @@
 package me.bmax.apatch.ui.screen.theme
 
+import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import me.bmax.apatch.ui.component.folk.FolkOutlinedButton
 
 import me.bmax.apatch.ui.component.folk.FolkButton
@@ -27,7 +28,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import coil.request.CachePolicy
 import coil.request.ImageRequest
@@ -72,10 +72,10 @@ fun ThemeDownloadDialog(
                         contentDescription = theme.name,
                         contentScale = ContentScale.Crop,
                         modifier = Modifier
-                            .size(64.dp)
-                            .clip(RoundedCornerShape(12.dp)),
+                            .size(FolkDimens.Size64)
+                            .clip(RoundedCornerShape(FolkDimens.Size12)),
                     )
-                    Spacer(Modifier.width(12.dp))
+                    Spacer(Modifier.width(FolkDimens.Size12))
                     Column {
                         Text(theme.name, style = MaterialTheme.typography.titleMedium)
                         Text(
@@ -85,17 +85,17 @@ fun ThemeDownloadDialog(
                         )
                     }
                 }
-                Spacer(Modifier.height(16.dp))
+                Spacer(Modifier.height(FolkDimens.Size16))
                 Text(
                     stringResource(R.string.theme_download_progress, (fraction * 100).toInt()),
                     style = MaterialTheme.typography.bodySmall,
                 )
-                Spacer(Modifier.height(8.dp))
+                Spacer(Modifier.height(FolkDimens.Size8))
                 LinearWavyProgressIndicator(
                     progress = { animatedFraction },
                     modifier = Modifier.fillMaxWidth(),
                 )
-                Spacer(Modifier.height(12.dp))
+                Spacer(Modifier.height(FolkDimens.Size12))
                 Row(
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.SpaceBetween,
@@ -110,7 +110,7 @@ fun ThemeDownloadDialog(
                     )
                 }
                 if (paused) {
-                    Spacer(Modifier.height(8.dp))
+                    Spacer(Modifier.height(FolkDimens.Size8))
                     Text(
                         stringResource(R.string.theme_download_paused),
                         style = MaterialTheme.typography.labelSmall,
@@ -118,7 +118,7 @@ fun ThemeDownloadDialog(
                     )
                 }
                 progress?.errorMessage?.let {
-                    Spacer(Modifier.height(8.dp))
+                    Spacer(Modifier.height(FolkDimens.Size8))
                     Text(
                         it,
                         style = MaterialTheme.typography.labelSmall,

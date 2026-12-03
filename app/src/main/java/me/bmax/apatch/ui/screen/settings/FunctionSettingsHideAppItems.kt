@@ -33,18 +33,15 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.text.KeyboardOptions
 import android.content.pm.ApplicationInfo
 import me.bmax.apatch.R
 import me.bmax.apatch.ui.component.TonalCard
 import me.bmax.apatch.ui.component.ExpressiveSwitch
 import androidx.compose.material.icons.outlined.*
-import android.content.Context
 import me.bmax.apatch.ui.component.SegmentedColumnScope
 
 fun SegmentedColumnScope.functionPathHideItem(
-    flat: Boolean,
     kPatchReady: Boolean,
     aPatchReady: Boolean,
     isPathHideEnabled: Boolean,
@@ -329,7 +326,6 @@ fun SegmentedColumnScope.functionPathHideItem(
 }
 
 fun SegmentedColumnScope.functionNetIsolateItem(
-    flat: Boolean,
     kPatchReady: Boolean,
     aPatchReady: Boolean,
     isNetIsolateEnabled: Boolean,

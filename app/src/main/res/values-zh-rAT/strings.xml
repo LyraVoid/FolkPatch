@@ -1103,7 +1103,7 @@
     <string name="script_library_path">圣域路径：%s</string>
     <string name="script_library_confirm_delete">确认净化此咒语？</string>
     <string name="script_library_delete_success">咒语已净化</string>
-    <string name="script_library_delete_failed">净化咒语失败</string>
+    <string name="script_library_delete_failed">净化咒语失败：%1$s</string>
     <string name="script_library_add_success">咒语添加成功</string>
     <string name="script_library_add_failed">添加咒语失败：%s</string>
     <string name="script_library_load_failed">打开咒语卷轴失败</string>
@@ -1450,4 +1450,8 @@
     <string name="backup_partition_boot">启程圣像</string>
     <string name="backup_partition_init_boot">init_boot 圣像</string>
     <string name="backup_partition_vendor_boot">神殿启程圣像</string>
+    <string name="backup_action_restore">复原</string>
+    <string name="backup_restore_image_title">要复原启动镜像吗？</string>
+    <string name="backup_restore_image_message">复原 %1$s 将覆盖对应的启动分区。</string>
+    <string name="folk_banner_custom_info_update_failed">模块信息更新失败</string>
 </resources>

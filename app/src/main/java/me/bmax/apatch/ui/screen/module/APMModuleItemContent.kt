@@ -36,7 +36,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -44,7 +43,6 @@ import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.unit.dp
 import me.bmax.apatch.R
 import me.bmax.apatch.ui.component.AdaptiveModuleButtonRow
 import me.bmax.apatch.ui.component.ModuleButtonConfig
@@ -186,14 +184,14 @@ fun ModuleItemContent(
                 if (dragHandleModifier != null) {
                     Box(
                         contentAlignment = Alignment.Center,
-                        modifier = Modifier.padding(start = 8.dp).size(40.dp)
+                        modifier = Modifier.padding(start = FolkDimens.Size8).size(FolkDimens.Size40)
                             .clip(CircleShape).then(dragHandleModifier),
                     ) {
                         Icon(
                             imageVector = Icons.Rounded.DragHandle,
                             contentDescription = stringResource(R.string.module_sort_drag_to_reorder),
                             tint = MaterialTheme.colorScheme.onSurfaceVariant,
-                            modifier = Modifier.size(24.dp),
+                            modifier = Modifier.size(FolkDimens.Size24),
                         )
                     }
                 }

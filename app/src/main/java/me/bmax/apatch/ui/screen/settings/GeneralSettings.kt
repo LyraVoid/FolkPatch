@@ -37,7 +37,6 @@ fun GeneralSettingsContent(
     namespaceLoaded: Boolean,
     onGlobalNamespaceChange: (Boolean) -> Unit,
     snackBarHost: SnackbarHostState,
-    flat: Boolean = false,
     highlightKey: String? = null,
     navigator: Navigator,
 ) {
@@ -109,7 +108,6 @@ fun GeneralSettingsContent(
 
     SegmentedColumn(
         title = stringResource(R.string.settings_section_general_basics),
-        flat = flat,
         highlightKey = highlightKey,
     ) {
 
@@ -185,7 +183,6 @@ fun GeneralSettingsContent(
     if (kPatchReady) {
     SegmentedColumn(
         title = stringResource(R.string.settings_section_general_root),
-        flat = flat,
         highlightKey = highlightKey,
     ) {
 
@@ -214,7 +211,6 @@ fun GeneralSettingsContent(
     }
     }
     GeneralIdentitySection(
-        flat = flat,
         highlightKey = highlightKey,
         appTitleTitle = appTitleTitle,
         currentAppTitle = currentAppTitle,
@@ -235,7 +231,6 @@ fun GeneralSettingsContent(
     )
 
     GeneralMaintenanceSection(
-        flat = flat,
         highlightKey = highlightKey,
         cleanStorageTitle = cleanStorageTitle,
         cleanStorageSummary = cleanStorageSummary,

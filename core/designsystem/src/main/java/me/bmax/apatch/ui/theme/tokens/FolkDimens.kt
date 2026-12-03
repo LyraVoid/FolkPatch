@@ -43,6 +43,7 @@ object FolkDimens {
     val Size88 = 88.dp
     val Size96 = 96.dp
     val Size110 = 110.dp
+    val Size120 = 120.dp
     val Size128 = 128.dp
     val Size140 = 140.dp
     val Size150 = 150.dp
@@ -54,6 +55,7 @@ object FolkDimens {
     val Size350 = 350.dp
     val Size360 = 360.dp
     val Size400 = 400.dp
+    val Size420 = 420.dp
     val Size440 = 440.dp
     val Size480 = 480.dp
     val Size500 = 500.dp

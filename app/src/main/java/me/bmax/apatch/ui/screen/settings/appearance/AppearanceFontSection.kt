@@ -24,7 +24,6 @@ import me.bmax.apatch.util.ui.showToast
 
 @Composable
 fun AppearanceFontSection(
-    flat: Boolean,
     highlightKey: String?,
     fontMode: FontMode,
     onFontModeChange: (FontMode) -> Unit,
@@ -34,7 +33,7 @@ fun AppearanceFontSection(
     val context = LocalContext.current
     val scope = rememberCoroutineScope()
 
-    SegmentedColumn(flat = flat, highlightKey = highlightKey) {
+    SegmentedColumn(highlightKey = highlightKey) {
         item(key = "appearance_font_mode_app") {
             FontModePreference(
                 title = stringResource(R.string.settings_font_mode_app),

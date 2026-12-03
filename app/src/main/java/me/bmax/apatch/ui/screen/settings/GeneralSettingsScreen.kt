@@ -13,7 +13,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import me.bmax.apatch.R
 import me.bmax.apatch.ui.component.folk.FolkSettingsScaffold
-import me.bmax.apatch.ui.theme.BackgroundConfig
 import me.bmax.apatch.util.isGlobalNamespaceEnabled as checkGlobalNamespaceEnabled
 import me.bmax.apatch.util.ui.LocalSnackbarHost
 
@@ -36,7 +35,6 @@ fun GeneralSettingsScreen(navigator: Navigator, highlightKey: String? = null) {
     }
 
     val snackBarHost = LocalSnackbarHost.current
-    val flat = BackgroundConfig.isCustomBackgroundEnabled || BackgroundConfig.settingsBackgroundUri != null
 
     FolkSettingsScaffold(
         title = stringResource(R.string.settings_category_general),
@@ -51,7 +49,6 @@ fun GeneralSettingsScreen(navigator: Navigator, highlightKey: String? = null) {
                 namespaceLoaded = namespaceLoaded,
                 onGlobalNamespaceChange = { isGlobalNamespaceEnabled = it },
                 snackBarHost = snackBarHost,
-                flat = flat,
                 navigator = navigator,
                 highlightKey = highlightKey,
             )

@@ -28,11 +28,8 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.input.key.Key
-import androidx.compose.ui.input.key.key
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.dropUnlessResumed
 import me.bmax.apatch.data.backup.BackupKind
 import me.bmax.apatch.data.backup.PreFlashBackup
@@ -43,7 +40,6 @@ import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import me.bmax.apatch.R
-import me.bmax.apatch.ui.component.KeyEventBlocker
 import me.bmax.apatch.ui.component.folk.FolkScaffold
 import me.bmax.apatch.ui.theme.tokens.FolkMotion
 import me.bmax.apatch.util.getFileNameFromUri
@@ -154,7 +150,7 @@ fun InstallScreen(navigator: Navigator, route: Route.Install) {
         }
 
         // Install the whole selection back to back in the one log screen, continuing past a
-        // failed zip so a single bad module cannot block the rest (APatch #1712 behaviour).
+        // failed zip so a single bad module cannot block the rest.
         var anySuccess = false
         withContext(Dispatchers.IO) {
             targets.forEachIndexed { position, uri ->

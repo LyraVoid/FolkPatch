@@ -6,12 +6,10 @@ import android.graphics.BitmapFactory
 import android.media.MediaMetadataRetriever
 import android.net.Uri
 import android.os.Build
-import android.os.Environment
 import android.util.Log
 import androidx.compose.runtime.*
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import me.bmax.apatch.R
 import me.bmax.apatch.util.FsUtils
 import me.bmax.apatch.util.SafeUriResolver
 import java.io.File
@@ -313,61 +311,37 @@ object BackgroundConfig {
 
     private const val TAG = "BackgroundConfig"
     
-    /**
-     * 更新自定义背景URI
-     */
     fun updateCustomBackgroundUri(uri: String?) {
         customBackgroundUri = uri
         isCustomBackgroundEnabled = uri != null
     }
 
-    /**
-     * 更新视频背景URI
-     */
     fun updateVideoBackgroundUri(uri: String?) {
         videoBackgroundUri = uri
         isVideoBackgroundEnabled = uri != null
     }
 
-    /**
-     * 启用/禁用视频背景
-     */
     fun setVideoBackgroundEnabledState(enabled: Boolean) {
         isVideoBackgroundEnabled = enabled
     }
 
-    /**
-     * 设置视频背景音量
-     */
     fun setVideoVolumeValue(volume: Float) {
         videoVolume = volume
     }
 
-    /**
-     * 更新Grid布局工作中卡片背景URI
-     */
     fun updateGridWorkingCardBackgroundUri(uri: String?) {
         gridWorkingCardBackgroundUri = uri
         isGridWorkingCardBackgroundEnabled = uri != null
     }
     
-    /**
-     * 启用/禁用自定义背景
-     */
     fun setCustomBackgroundEnabledState(enabled: Boolean) {
         isCustomBackgroundEnabled = enabled
     }
 
-    /**
-     * 启用/禁用Grid布局工作中卡片背景
-     */
     fun setGridWorkingCardBackgroundEnabledState(enabled: Boolean) {
         isGridWorkingCardBackgroundEnabled = enabled
     }
 
-    /**
-     * 设置Grid布局工作中卡片背景不透明度
-     */
     fun setGridWorkingCardBackgroundOpacityValue(opacity: Float) {
         gridWorkingCardBackgroundOpacity = opacity
     }
@@ -392,37 +366,22 @@ object BackgroundConfig {
         }
     }
 
-    /**
-     * 设置Grid布局工作中卡片背景暗度
-     */
     fun setGridWorkingCardBackgroundDimValue(dim: Float) {
         gridWorkingCardBackgroundDim = dim
     }
 
-    /**
-     * 设置Grid布局工作中卡片Check隐藏状态
-     */
     fun setGridWorkingCardCheckHiddenState(hidden: Boolean) {
         isGridWorkingCardCheckHidden = hidden
     }
 
-    /**
-     * 设置Grid布局工作中卡片文字隐藏状态
-     */
     fun setGridWorkingCardTextHiddenState(hidden: Boolean) {
         isGridWorkingCardTextHidden = hidden
     }
 
-    /**
-     * 设置Grid布局工作中卡片Full/Half隐藏状态
-     */
     fun setGridWorkingCardModeHiddenState(hidden: Boolean) {
         isGridWorkingCardModeHidden = hidden
     }
 
-    /**
-     * 设置List布局工作中卡片Full/Half隐藏状态
-     */
     fun setListWorkingCardModeHiddenState(hidden: Boolean) {
         isListWorkingCardModeHidden = hidden
     }
@@ -442,51 +401,30 @@ object BackgroundConfig {
         }
     }
 
-    /**
-     * 设置自定义背景不透明度
-     */
     fun setCustomBackgroundOpacityValue(opacity: Float) {
         customBackgroundOpacity = opacity
     }
 
-    /**
-     * 启用/禁用横幅
-     */
     fun setBannerEnabledState(enabled: Boolean) {
         isBannerEnabled = enabled
     }
 
-    /**
-     * 启用/禁用FolkBanner
-     */
     fun setFolkBannerEnabledState(enabled: Boolean) {
         isFolkBannerEnabled = enabled
     }
 
-    /**
-     * 启用/禁用横幅自定义透明度
-     */
     fun setBannerCustomOpacityEnabledState(enabled: Boolean) {
         isBannerCustomOpacityEnabled = enabled
     }
 
-    /**
-     * 设置横幅自定义透明度
-     */
     fun setBannerCustomOpacityValue(opacity: Float) {
         bannerCustomOpacity = opacity
     }
 
-    /**
-     * 启用/禁用横幅API模式
-     */
     fun setBannerApiModeEnabledState(enabled: Boolean) {
         isBannerApiModeEnabled = enabled
     }
 
-    /**
-     * 设置横幅API源（URL或本地路径）
-     */
     fun setBannerApiSourceValue(source: String) {
         bannerApiSource = source
     }
@@ -498,16 +436,10 @@ object BackgroundConfig {
         return bannerApiSource
     }
 
-    /**
-     * 设置自定义背景模糊度
-     */
     fun setCustomBackgroundBlurValue(blur: Float) {
         customBackgroundBlur = blur
     }
 
-    /**
-     * 设置自定义背景暗度
-     */
     fun setCustomBackgroundDimValue(dim: Float) {
         customBackgroundDim = dim
     }
@@ -622,9 +554,6 @@ object BackgroundConfig {
         }
     }
 
-    /**
-     * 设置FocusUI卡片壁纸暗度
-     */
     fun setFocusCardBgDimValue(dim: Float) {
         focusCardBgDim = dim
     }

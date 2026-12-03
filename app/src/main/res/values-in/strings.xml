@@ -1092,7 +1092,7 @@ Berikut adalah beberapa kemungkinan penyebab kegagalan autentikasi—silakan cek
     <string name="script_library_path">Path: %s</string>
     <string name="script_library_confirm_delete">Konfirmasi hapus skrip?</string>
     <string name="script_library_delete_success">Skrip dihapus berhasil</string>
-    <string name="script_library_delete_failed">Gagal menghapus skrip</string>
+    <string name="script_library_delete_failed">Gagal menghapus skrip: %1$s</string>
     <string name="script_library_add_success">Skrip ditambahkan berhasil</string>
     <string name="script_library_add_failed">Gagal menambahkan skrip: %s</string>
     <string name="script_library_load_failed">Gagal memuat pustaka skrip</string>
@@ -1442,4 +1442,8 @@ Berikut adalah beberapa kemungkinan penyebab kegagalan autentikasi—silakan cek
     <string name="backup_partition_boot">Citra boot</string>
     <string name="backup_partition_init_boot">Citra init_boot</string>
     <string name="backup_partition_vendor_boot">Citra boot vendor</string>
+    <string name="backup_action_restore">Pulihkan</string>
+    <string name="backup_restore_image_title">Pulihkan citra boot?</string>
+    <string name="backup_restore_image_message">Memulihkan %1$s akan menimpa partisi boot yang sesuai.</string>
+    <string name="folk_banner_custom_info_update_failed">Tidak dapat memperbarui info modul</string>
 </resources>

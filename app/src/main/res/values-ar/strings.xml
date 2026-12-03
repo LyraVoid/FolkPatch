@@ -1092,7 +1092,7 @@
     <string name="script_library_path">المسار: %s</string>
     <string name="script_library_confirm_delete">تأكيد حذف السكربت؟</string>
     <string name="script_library_delete_success">تم حذف السكربت بنجاح</string>
-    <string name="script_library_delete_failed">فشل حذف السكربت</string>
+    <string name="script_library_delete_failed">فشل حذف السكربت: %1$s</string>
     <string name="script_library_add_success">تمت إضافة السكربت بنجاح</string>
     <string name="script_library_add_failed">فشل إضافة السكربت: %s</string>
     <string name="script_library_load_failed">فشل تحميل مكتبة السكربتات</string>
@@ -1452,4 +1452,8 @@
     <string name="backup_partition_boot">صورة الإقلاع</string>
     <string name="backup_partition_init_boot">صورة init_boot</string>
     <string name="backup_partition_vendor_boot">صورة إقلاع المورّد</string>
+    <string name="backup_action_restore">استعادة</string>
+    <string name="backup_restore_image_title">استعادة صورة الإقلاع؟</string>
+    <string name="backup_restore_image_message">ستؤدي استعادة %1$s إلى الكتابة فوق قسم الإقلاع المقابل.</string>
+    <string name="folk_banner_custom_info_update_failed">تعذر تحديث معلومات الوحدة</string>
 </resources>

@@ -14,7 +14,6 @@ import me.bmax.apatch.ui.component.SegmentedChoiceMenu
 
 @Composable
 fun GeneralIdentitySection(
-    flat: Boolean,
     highlightKey: String?,
     appTitleTitle: String,
     currentAppTitle: String,
@@ -28,7 +27,6 @@ fun GeneralIdentitySection(
 ) {
     SegmentedColumn(
         title = stringResource(R.string.settings_section_general_identity),
-        flat = flat,
         highlightKey = highlightKey,
     ) {
         item(key = "general_app_title") {

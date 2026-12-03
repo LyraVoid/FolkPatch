@@ -1114,7 +1114,7 @@ KernelPatch требует образ boot для патча.
     <string name="script_library_path">Путь: %s</string>
     <string name="script_library_confirm_delete">Подтвердить удаление скрипта?</string>
     <string name="script_library_delete_success">Скрипт удален успешно</string>
-    <string name="script_library_delete_failed">Ошибка удаления скрипта</string>
+    <string name="script_library_delete_failed">Ошибка удаления скрипта: %1$s</string>
     <string name="script_library_add_success">Скрипт добавлен успешно</string>
     <string name="script_library_add_failed">Ошибка добавления скрипта: %s</string>
     <string name="script_library_load_failed">Ошибка загрузки библиотеки скриптов</string>
@@ -1462,4 +1462,8 @@ KernelPatch требует образ boot для патча.
     <string name="backup_partition_boot">Загрузочный образ</string>
     <string name="backup_partition_init_boot">Образ init_boot</string>
     <string name="backup_partition_vendor_boot">Образ загрузки производителя</string>
+    <string name="backup_action_restore">Восстановить</string>
+    <string name="backup_restore_image_title">Восстановить загрузочный образ?</string>
+    <string name="backup_restore_image_message">Восстановление %1$s перезапишет соответствующий загрузочный раздел.</string>
+    <string name="folk_banner_custom_info_update_failed">Не удалось обновить сведения о модуле</string>
 </resources>

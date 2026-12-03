@@ -8,7 +8,7 @@ from pathlib import Path
 
 ROOTS = ("app/src/main", "core/ui/src/main", "core/designsystem/src/main")
 ICON = re.compile(r"\bIcons(?:\.[A-Za-z]+)*\.[A-Za-z0-9_]+\b")
-ALLOWED_STYLE = re.compile(r"^Icons\.(?:AutoMirrored\.)?Outlined\.")
+ALLOWED_STYLE = re.compile(r"^Icons\.(?:AutoMirrored\.)?(?:Outlined|Filled|Rounded)\.")
 DEFAULT_WHITELIST = Path(__file__).with_name("icon-whitelist.txt")
 
 
@@ -35,7 +35,9 @@ def self_test() -> None:
     assert ICON.findall("Icons.AutoMirrored.Outlined.Send") == [
         "Icons.AutoMirrored.Outlined.Send"
     ]
-    assert not ALLOWED_STYLE.match("Icons.Filled.Add")
+    assert not ALLOWED_STYLE.match("Icons.Sharp.Add")
+    assert ALLOWED_STYLE.match("Icons.Filled.Add")
+    assert ALLOWED_STYLE.match("Icons.AutoMirrored.Rounded.ArrowBack")
     assert ALLOWED_STYLE.match("Icons.Outlined.Add")
     assert ALLOWED_STYLE.match("Icons.AutoMirrored.Outlined.Send")
 

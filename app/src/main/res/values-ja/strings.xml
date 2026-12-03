@@ -1098,7 +1098,7 @@ KernelPatch は boot イメージをパッチする必要があります。
     <string name="script_library_path">パス: %s</string>
     <string name="script_library_confirm_delete">スクリプトを削除してもよろしいですか？</string>
     <string name="script_library_delete_success">スクリプトの削除に成功しました。</string>
-    <string name="script_library_delete_failed">スクリプトの削除に失敗しました。</string>
+    <string name="script_library_delete_failed">スクリプトの削除に失敗しました。: %1$s</string>
     <string name="script_library_add_success">スクリプトを追加しました。</string>
     <string name="script_library_add_failed">スクリプトの追加に失敗: %s</string>
     <string name="script_library_load_failed">スクリプトライブラリの読み込みに失敗しました。</string>
@@ -1387,4 +1387,8 @@ KernelPatch は boot イメージをパッチする必要があります。
     <string name="backup_partition_boot">起動イメージ</string>
     <string name="backup_partition_init_boot">init_boot イメージ</string>
     <string name="backup_partition_vendor_boot">ベンダー起動イメージ</string>
+    <string name="backup_action_restore">復元</string>
+    <string name="backup_restore_image_title">起動イメージを復元しますか？</string>
+    <string name="backup_restore_image_message">%1$s を復元すると、対応する起動パーティションが上書きされます。</string>
+    <string name="folk_banner_custom_info_update_failed">モジュール情報を更新できませんでした</string>
 </resources>

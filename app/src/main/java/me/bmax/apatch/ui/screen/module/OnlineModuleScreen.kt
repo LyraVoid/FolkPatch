@@ -39,14 +39,11 @@ import androidx.compose.material3.DropdownMenuGroup
 import androidx.compose.material3.DropdownMenuPopup
 import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.SelectableDropdownMenuItem
-import androidx.compose.material3.ButtonDefaults
-import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberTopAppBarState
@@ -65,7 +62,6 @@ import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import me.bmax.apatch.ui.navigation.Navigator
 import me.bmax.apatch.APApplication
@@ -84,7 +80,6 @@ import me.bmax.apatch.util.download
 import me.bmax.apatch.util.ui.showToast
 import me.bmax.apatch.ui.component.folk.FolkStateView
 import me.bmax.apatch.ui.component.folk.FolkStateTone
-import me.bmax.apatch.ui.theme.tokens.FolkShape
 import androidx.compose.material.icons.outlined.Warning
 
 @OptIn(ExperimentalMaterial3Api::class, ExperimentalMaterial3ExpressiveApi::class)
@@ -449,7 +444,7 @@ private fun RepoSelectDialog(
             Spacer(Modifier.height(FolkDimens.Size16))
             when {
                 viewModel.isReposLoading -> Box(
-                    modifier = Modifier.fillMaxWidth().height(120.dp),
+                    modifier = Modifier.fillMaxWidth().height(FolkDimens.Size120),
                     contentAlignment = Alignment.Center,
                 ) {
                     FolkLoadingIndicator()
@@ -464,7 +459,7 @@ private fun RepoSelectDialog(
 
                 else -> Column(
                     modifier = Modifier
-                        .heightIn(max = 420.dp)
+                        .heightIn(max = FolkDimens.Size420)
                         .verticalScroll(rememberScrollState()),
                 ) {
                     SegmentedColumn {

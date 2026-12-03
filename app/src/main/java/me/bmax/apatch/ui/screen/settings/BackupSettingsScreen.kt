@@ -6,7 +6,6 @@ import me.bmax.apatch.R
 import me.bmax.apatch.ui.component.folk.FolkSettingsScaffold
 import me.bmax.apatch.ui.navigation.Navigator
 import me.bmax.apatch.ui.navigation.Route
-import me.bmax.apatch.ui.theme.BackgroundConfig
 import me.bmax.apatch.util.ui.LocalSnackbarHost
 
 @Composable
@@ -16,7 +15,6 @@ fun BackupSettingsScreen(
     highlightKey: String? = null,
 ) {
     val snackBarHost = LocalSnackbarHost.current
-    val flat = BackgroundConfig.isCustomBackgroundEnabled || BackgroundConfig.settingsBackgroundUri != null
 
     FolkSettingsScaffold(
         title = stringResource(R.string.settings_category_backup),
@@ -27,7 +25,6 @@ fun BackupSettingsScreen(
             BackupSettingsContent(
                 onOpenList = onOpenBackupList,
                 onBrowse = { navigator.navigate(Route.WebDavBrowser()) },
-                flat = flat,
                 highlightKey = highlightKey,
             )
         }

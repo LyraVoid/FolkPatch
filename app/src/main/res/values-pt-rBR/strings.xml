@@ -1113,7 +1113,7 @@ Aqui estão algumas possíveis razões para a falha de autenticação—verifiqu
     <string name="script_library_path">Caminho: %s</string>
     <string name="script_library_confirm_delete">Confirmar exclusão do script?</string>
     <string name="script_library_delete_success">Script excluído com sucesso</string>
-    <string name="script_library_delete_failed">Falha ao excluir script</string>
+    <string name="script_library_delete_failed">Falha ao excluir script: %1$s</string>
     <string name="script_library_add_success">Script adicionado com sucesso</string>
     <string name="script_library_add_failed">Falha ao adicionar script: %s</string>
     <string name="script_library_load_failed">Falha ao carregar biblioteca de scripts</string>
@@ -1463,4 +1463,8 @@ Aqui estão algumas possíveis razões para a falha de autenticação—verifiqu
     <string name="backup_partition_boot">Imagem de boot</string>
     <string name="backup_partition_init_boot">Imagem init_boot</string>
     <string name="backup_partition_vendor_boot">Imagem de boot do fabricante</string>
+    <string name="backup_action_restore">Restaurar</string>
+    <string name="backup_restore_image_title">Restaurar a imagem de inicialização?</string>
+    <string name="backup_restore_image_message">Restaurar %1$s substituirá a partição de inicialização correspondente.</string>
+    <string name="folk_banner_custom_info_update_failed">Não foi possível atualizar as informações do módulo</string>
 </resources>

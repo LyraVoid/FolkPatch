@@ -1,5 +1,6 @@
 package me.bmax.apatch.ui.screen.misc
 
+import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import androidx.annotation.DrawableRes
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Arrangement
@@ -36,7 +37,6 @@ import androidx.compose.ui.platform.LocalUriHandler
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.dropUnlessResumed
 import me.bmax.apatch.ui.navigation.Navigator
 import me.bmax.apatch.BuildConfig
@@ -99,18 +99,18 @@ fun AboutScreen(navigator: Navigator) {
                 Column(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(horizontal = 12.dp)
-                        .padding(vertical = 48.dp),
+                        .padding(horizontal = FolkDimens.Size12)
+                        .padding(vertical = FolkDimens.Size48),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Image(
                         painter = painterResource(id = R.drawable.about_icon_anime),
                         contentDescription = null,
                         contentScale = ContentScale.Fit,
-                        modifier = Modifier.size(80.dp)
+                        modifier = Modifier.size(FolkDimens.Size80)
                     )
                     Text(
-                        modifier = Modifier.padding(top = 12.dp),
+                        modifier = Modifier.padding(top = FolkDimens.Size12),
                         text = stringResource(id = R.string.app_name),
                         fontWeight = FontWeight.Medium,
                         fontSize = MaterialTheme.typography.headlineMedium.fontSize
@@ -130,7 +130,7 @@ fun AboutScreen(navigator: Navigator) {
             }
             item {
                 Column(
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                    modifier = Modifier.padding(horizontal = FolkDimens.Size16, vertical = FolkDimens.Size8),
                     verticalArrangement = Arrangement.spacedBy(ListItemDefaults.SegmentedGap),
                 ) {
                     AboutLinks.forEachIndexed { index, link ->
@@ -145,7 +145,7 @@ fun AboutScreen(navigator: Navigator) {
                     }
                 }
                 Column(
-                    modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
+                    modifier = Modifier.padding(horizontal = FolkDimens.Size16, vertical = FolkDimens.Size8),
                 ) {
                     SegmentedListItem(
                         leadingContent = {
