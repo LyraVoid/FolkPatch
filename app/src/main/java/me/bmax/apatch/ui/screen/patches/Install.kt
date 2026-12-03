@@ -34,6 +34,9 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.compose.dropUnlessResumed
+import me.bmax.apatch.data.backup.BackupKind
+import me.bmax.apatch.data.backup.PreFlashBackup
+import me.bmax.apatch.data.backup.source.ModuleInstaller
 import me.bmax.apatch.ui.navigation.Navigator
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
@@ -136,6 +139,19 @@ fun InstallScreen(navigator: Navigator, route: Route.Install) {
                     text = newText
                 }
             }
+        }
+
+        val installers = withContext(Dispatchers.IO) {
+            stageModuleInstallers(context, targets)
+        }
+        try {
+            PreFlashBackup().run(
+                kinds = setOf(BackupKind.MODULE),
+                moduleInstallers = installers,
+                onLog = { appendDisplay("$it\n") },
+            )
+        } finally {
+            installers.forEach { it.file.delete() }
         }
 
         // Install the whole selection back to back in the one log screen, continuing past a
@@ -244,5 +260,34 @@ fun InstallScreen(navigator: Navigator, route: Route.Install) {
                 lineHeight = MaterialTheme.typography.bodySmall.lineHeight,
             )
         }
+    }
+}
+
+/** Copies the selected installers into the cache so a snapshot can read them after install. */
+private fun stageModuleInstallers(
+    context: android.content.Context,
+    uris: List<Uri>,
+): List<ModuleInstaller> {
+    val created = mutableListOf<File>()
+    return try {
+        uris.mapNotNull { uri ->
+            runCatching {
+                val name = getFileNameFromUri(context, uri) ?: uri.fileName()
+                val file = File.createTempFile("module-installer-", ".zip", context.cacheDir)
+                created += file
+                try {
+                    requireNotNull(context.contentResolver.openInputStream(uri)) {
+                        "Cannot read module archive"
+                    }.use { input -> file.outputStream().use { input.copyTo(it) } }
+                    ModuleInstaller(file, originalName = name)
+                } catch (t: Throwable) {
+                    file.delete()
+                    throw t
+                }
+            }.getOrNull()
+        }
+    } catch (t: Throwable) {
+        created.forEach { it.delete() }
+        emptyList()
     }
 }

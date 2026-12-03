@@ -21,7 +21,9 @@ import me.bmax.apatch.ui.screen.script.OnlineScriptScreen
 import me.bmax.apatch.ui.screen.script.ScriptExecutionLogScreen
 import me.bmax.apatch.ui.screen.script.ScriptLibraryScreen
 import me.bmax.apatch.ui.screen.settings.AppearanceSettingsScreen
+import me.bmax.apatch.ui.screen.settings.BackupListScreen
 import me.bmax.apatch.ui.screen.settings.BackupSettingsScreen
+import me.bmax.apatch.ui.screen.settings.WebDavBrowserScreen
 import me.bmax.apatch.ui.screen.settings.BehaviorSettingsScreen
 import me.bmax.apatch.ui.screen.settings.FunctionSettingsScreen
 import me.bmax.apatch.ui.screen.settings.GeneralSettingsScreen
@@ -47,7 +49,9 @@ internal fun RouteContent(route: Route, navigator: Navigator) {
         Route.ApiMarketplace -> ApiMarketplaceScreen(navigator)
         is Route.AppProfile -> AppProfileScreen(navigator, route.packageName, route.uid)
         is Route.Appearance -> AppearanceSettingsScreen(navigator, route.highlightKey, route.section)
-        is Route.BackupSettings -> BackupSettingsScreen(navigator, route.highlightKey)
+        is Route.BackupSettings -> BackupSettingsScreen(navigator, { navigator.navigate(Route.BackupList) }, route.highlightKey)
+        Route.BackupList -> BackupListScreen(navigator)
+        is Route.WebDavBrowser -> WebDavBrowserScreen(navigator, route.path)
         is Route.BehaviorSettings -> BehaviorSettingsScreen(navigator, route.highlightKey)
         Route.Faq -> FaqScreen(navigator)
         Route.FolkZygiskPanel -> FolkZygiskPanelScreen(navigator)

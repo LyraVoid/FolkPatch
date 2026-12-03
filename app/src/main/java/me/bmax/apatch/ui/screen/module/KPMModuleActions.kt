@@ -19,7 +19,6 @@ import me.bmax.apatch.util.inputStream
 import me.bmax.apatch.util.writeTo
 import me.bmax.apatch.util.rootShellForResult
 import java.io.IOException
-import me.bmax.apatch.util.ModuleBackupUtils
 import me.bmax.apatch.util.getFileNameFromUri
 import kotlinx.coroutines.CoroutineScope
 import java.io.StringReader
@@ -40,22 +39,6 @@ suspend fun loadModule(loadingDialog: LoadingDialogHandle, uri: Uri, args: Strin
                 var rc = -1
                 try {
                     uri.inputStream().buffered().writeTo(kpm)
-
-                    // Auto Backup Logic for KPM Load
-                    val fileName = getFileNameFromUri(apApp, uri)
-                    // Launch backup asynchronously
-                    CoroutineScope(Dispatchers.IO).launch {
-                        try {
-                            val result = ModuleBackupUtils.autoBackupModule(apApp, kpm, fileName, "KPM")
-                            if (result != null && !result.startsWith("Duplicate")) {
-                                Log.e(TAG, "KPM Auto backup failed: $result")
-                            } else {
-                                Log.d(TAG, "KPM Auto backup success")
-                            }
-                        } catch (e: Exception) {
-                            Log.e(TAG, "KPM Auto backup error: ${e.message}")
-                        }
-                    }
 
                     rc = Natives.loadKernelPatchModule(kpm.path, args).toInt()
                 } catch (e: IOException) {

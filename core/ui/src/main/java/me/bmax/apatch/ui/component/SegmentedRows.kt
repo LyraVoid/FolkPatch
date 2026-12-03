@@ -1,5 +1,8 @@
 package me.bmax.apatch.ui.component
 
+import androidx.compose.material3.LocalContentColor
+import androidx.compose.runtime.CompositionLocalProvider
+
 import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Box
@@ -18,6 +21,7 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.KeyboardArrowRight
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.Icon
+import androidx.compose.material3.LocalTextStyle
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
@@ -313,7 +317,7 @@ fun SegmentedChevron(enabled: Boolean = true) {
 }
 
 @Composable
-private fun SegmentedRowContent(
+internal fun SegmentedRowContent(
     title: String,
     modifier: Modifier,
     icon: ImageVector? = null,
@@ -324,6 +328,8 @@ private fun SegmentedRowContent(
     selected: Boolean = false,
     titleMaxLines: Int = Int.MAX_VALUE,
     summaryMaxLines: Int = Int.MAX_VALUE,
+    content: (@Composable () -> Unit)? = null,
+    support: (@Composable () -> Unit)? = null,
     trailing: (@Composable () -> Unit)? = null,
 ) {
     val titleColor = when {
@@ -361,25 +367,16 @@ private fun SegmentedRowContent(
             )
             Spacer(Modifier.width(FolkSettingsDimens.IconSpacing))
         }
-        Column(modifier = Modifier.weight(1f)) {
-            Text(
-                text = title,
-                style = folkPreferenceTitleStyle(),
-                color = titleColor,
-                maxLines = titleMaxLines,
-                overflow = if (titleMaxLines == Int.MAX_VALUE) TextOverflow.Clip else TextOverflow.Ellipsis,
-            )
-            if (summary != null) {
-                Spacer(Modifier.height(FolkSettingsDimens.TitleSummarySpacing))
-                Text(
-                    text = summary,
-                    style = folkPreferenceSummaryStyle(),
-                    color = summaryColor,
-                    maxLines = summaryMaxLines,
-                    overflow = if (summaryMaxLines == Int.MAX_VALUE) TextOverflow.Clip else TextOverflow.Ellipsis,
-                )
-            }
-        }
+        SegmentedRowText(
+            title = title,
+            titleColor = titleColor,
+            summaryColor = summaryColor,
+            summary = summary,
+            titleMaxLines = titleMaxLines,
+            summaryMaxLines = summaryMaxLines,
+            content = content,
+            support = support,
+        )
         if (trailing != null) {
             Spacer(Modifier.width(FolkSettingsDimens.TrailingSpacing))
             Box(contentAlignment = Alignment.Center) { trailing() }

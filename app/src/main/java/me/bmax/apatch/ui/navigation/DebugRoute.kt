@@ -5,6 +5,7 @@ internal fun debugRoute(name: String): Route? = when (name) {
     "about_screen" -> Route.About
     "api_marketplace_screen" -> Route.ApiMarketplace
     "appearance_settings_screen" -> Route.Appearance()
+    "backup_list_screen" -> Route.BackupList
     "backup_settings_screen" -> Route.BackupSettings()
     "behavior_settings_screen" -> Route.BehaviorSettings()
     "faq_screen" -> Route.Faq

@@ -32,6 +32,8 @@ import me.bmax.apatch.util.Version
 import me.bmax.apatch.util.getSafeDownloadsDir
 import me.bmax.apatch.util.copyAndClose
 import me.bmax.apatch.util.copyAndCloseOut
+import me.bmax.apatch.data.backup.BackupKind
+import me.bmax.apatch.data.backup.PreFlashBackup
 import me.bmax.apatch.util.createRootShellSafe
 import me.bmax.apatch.util.inputStream
 import me.bmax.apatch.util.shellForResult
@@ -43,12 +45,8 @@ import java.io.FileNotFoundException
 import java.io.IOException
 import java.io.InputStreamReader
 import java.io.StringReader
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 
 import me.bmax.apatch.util.getFileNameFromUri
-import me.bmax.apatch.util.ModuleBackupUtils
 import me.bmax.apatch.util.SafeUriResolver
 import me.bmax.apatch.ui.screen.patches.selectedKPImg
 import me.bmax.apatch.ui.screen.patches.selectedOtaUrl
@@ -443,22 +441,6 @@ class PatchesViewModel : ViewModel() {
                     Log.e(TAG, "Copy kpm error: $e")
                 }
 
-                // Auto Backup Logic
-                val originalFileName = getFileNameFromUri(apApp, uri)
-                launch(Dispatchers.IO) {
-                     val result = ModuleBackupUtils.autoBackupModule(
-                        apApp,
-                        kpmFile,
-                        originalFileName,
-                        "KPM"
-                    )
-                    if (result != null && !result.startsWith("Duplicate")) {
-                        Log.e(TAG, "KPM Auto backup failed: $result")
-                    } else {
-                        Log.d(TAG, "KPM Auto backup success")
-                    }
-                }
-
                 val result = shellForResult(
                     getShell(), "cd $patchDir", "./kptools -l -M ${kpmFile.path}"
                 )
@@ -593,28 +575,13 @@ class PatchesViewModel : ViewModel() {
                     patchLog += "\n"
                 }
             }
-            // Auto Backup Boot
-            val prefs = APApplication.sharedPreferences
-            if (prefs.getBoolean("auto_backup_boot", false)) {
+            if (mode != PatchMode.RESTORE) {
                 logs.add("****************************")
-                logs.add(" Backing up boot image...")
-                try {
-                    val backupDir = File("/storage/emulated/0/Download/FolkPatch/BootBackups/")
-                    if (!backupDir.exists()) {
-                        backupDir.mkdirs()
-                    }
-                    val timestamp = SimpleDateFormat("yyyyMMdd_HHmmss", Locale.getDefault()).format(Date())
-                    val backupFile = File(backupDir, "boot_backup_$timestamp.img")
-                    srcBoot.inputStream().use { input ->
-                        backupFile.outputStream().use { output ->
-                            input.copyTo(output)
-                        }
-                    }
-                    logs.add(" Boot image backed up to ${backupFile.absolutePath}")
-                } catch (e: Exception) {
-                    logs.add(" Backup failed: ${e.message}")
-                    Log.e(TAG, "Backup failed", e)
-                }
+                PreFlashBackup().run(
+                    kinds = setOf(BackupKind.BOOT),
+                    extraPartitions = setOfNotNull(bootDev.substringAfterLast('/').takeIf(String::isNotEmpty)),
+                    onLog = { logs.add(it) },
+                )
             }
 
             if (mode == PatchMode.RESTORE) {

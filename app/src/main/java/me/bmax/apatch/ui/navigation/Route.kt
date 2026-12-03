@@ -26,6 +26,12 @@ sealed interface Route : NavKey {
     data class BackupSettings(val highlightKey: String? = null) : Route
 
     @Serializable
+    data object BackupList : Route
+
+    @Serializable
+    data class WebDavBrowser(val path: String = "") : Route
+
+    @Serializable
     data class BehaviorSettings(val highlightKey: String? = null) : Route
 
     /**
