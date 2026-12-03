@@ -1,5 +1,7 @@
 package me.bmax.apatch.ui.screen.module
 
+import me.bmax.apatch.ui.component.folk.FolkButton
+
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import me.bmax.apatch.util.ui.showToast
 import androidx.compose.foundation.layout.Arrangement
@@ -208,7 +210,7 @@ fun KPModuleList(
                                     icon = Icons.Outlined.Warning,
                                     tone = FolkStateTone.Critical,
                                     action = {
-                                        Button(onClick = { viewModel.fetchModuleList() }) {
+                                        FolkButton(onClick = { viewModel.fetchModuleList() }) {
                                             Text(stringResource(R.string.retry))
                                         }
                                     },
@@ -313,7 +315,7 @@ fun KPModuleList(
                                         modifier = Modifier.padding(horizontal = FolkDimens.Size16)
                                     )
                                     Spacer(Modifier.height(FolkDimens.Size12))
-                                    Button(onClick = { viewModel.fetchModuleList() }) {
+                                    FolkButton(onClick = { viewModel.fetchModuleList() }) {
                                         Text(stringResource(R.string.retry))
                                     }
                                 }

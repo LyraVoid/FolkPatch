@@ -1,5 +1,9 @@
 package me.bmax.apatch.ui.component.security
 
+import me.bmax.apatch.ui.component.folk.FolkTextButton
+
+import me.bmax.apatch.ui.component.folk.FolkButton
+
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -14,12 +18,10 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.getValue
@@ -93,12 +95,11 @@ private fun CredentialPrompt(
             Text(it, color = MaterialTheme.colorScheme.error, textAlign = TextAlign.Center)
         }
         Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-            TextButton(onClick = onCancel) { Text(stringResource(android.R.string.cancel)) }
-            Button(
+            FolkTextButton(onClick = onCancel) { Text(stringResource(android.R.string.cancel)) }
+            FolkButton(
                 onClick = onConfirm,
                 enabled = confirmEnabled,
                 modifier = Modifier.weight(1f).height(48.dp),
-                shapes = ButtonDefaults.shapesFor(ButtonDefaults.MediumContainerHeight),
             ) { Text(confirmLabel) }
         }
     }

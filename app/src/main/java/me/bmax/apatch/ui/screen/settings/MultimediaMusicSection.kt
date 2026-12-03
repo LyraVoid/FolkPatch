@@ -1,5 +1,7 @@
 package me.bmax.apatch.ui.screen.settings
 
+import me.bmax.apatch.ui.component.folk.FolkIconButton
+
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import android.content.ActivityNotFoundException
 import android.net.Uri
@@ -226,7 +228,7 @@ fun MultimediaMusicSection(
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurface
                         )
-                        IconButton(onClick = { MusicManager.toggle() }) {
+                        FolkIconButton(onClick = { MusicManager.toggle() }) {
                             Icon(
                                 imageVector = if (isPlaying) Icons.Outlined.Pause else Icons.Outlined.PlayArrow,
                                 contentDescription = stringResource(R.string.settings_music_playback_control)

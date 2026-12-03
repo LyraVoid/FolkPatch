@@ -1,5 +1,9 @@
 package me.bmax.apatch.ui.screen.sui
 
+import me.bmax.apatch.ui.component.folk.FolkTextButton
+
+import me.bmax.apatch.ui.component.folk.FolkIconButton
+
 import android.Manifest
 import android.os.Build
 import android.widget.Toast
@@ -36,13 +40,11 @@ import androidx.compose.material3.DropdownMenuGroup
 import androidx.compose.material3.DropdownMenuPopup
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.MenuItemShapes
 import androidx.compose.material3.SelectableDropdownMenuItem
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
@@ -232,7 +234,7 @@ private fun SuiPermissionsMaterial(
                     var page by remember { mutableStateOf(SuiMenuPage.MAIN) }
 
                     Box {
-                        IconButton(
+                        FolkIconButton(
                             onClick = {
                                 page = SuiMenuPage.MAIN
                                 showMenu = true
@@ -669,7 +671,7 @@ private fun SuiModeDialog(
             }
         },
         confirmButton = {
-            TextButton(
+            FolkTextButton(
                 onClick = {
                     onConfirm(selected)
                     onDismiss()
@@ -679,7 +681,7 @@ private fun SuiModeDialog(
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            FolkTextButton(onClick = onDismiss) {
                 Text(stringResource(android.R.string.cancel))
             }
         },

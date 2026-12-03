@@ -1,19 +1,15 @@
 package me.bmax.apatch.ui.screen.module
 
 import me.bmax.apatch.ui.navigation.Route
-import androidx.compose.foundation.interaction.MutableInteractionSource
+import me.bmax.apatch.ui.component.folk.FolkIconButton
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.Sort
 import androidx.compose.material.icons.outlined.Cloud
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.LocalRippleConfiguration
-import androidx.compose.material3.RippleConfiguration
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -60,7 +56,7 @@ fun TopBar(
         snackbarHostState = snackBarHost,
         navigationIcon = {
             PreviewBackSlot {
-                IconButton(
+                FolkIconButton(
                     onClick = { navigator.navigate(Route.OnlineModule) },
                     modifier = Modifier.navOrigin(captureBitmap = true),
                 ) {
@@ -70,33 +66,22 @@ fun TopBar(
         },
         dropdownContent = {
             var showSortMenu by remember { mutableStateOf(false) }
-            val haptic = LocalHapticFeedback.current
-            val interactionSource = remember { MutableInteractionSource() }
-            CompositionLocalProvider(LocalRippleConfiguration provides RippleConfiguration(color = Color.Transparent)) {
-                IconButton(
-                    onClick = {
-                        haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                        showSortMenu = true
-                    },
-                    modifier = Modifier.folkPressScale(interactionSource),
-                    interactionSource = interactionSource,
-                ) {
-                    Icon(Icons.AutoMirrored.Filled.Sort, contentDescription = stringResource(R.string.module_sort))
-                    ModuleSortMenu(
-                        expanded = showSortMenu,
-                        groups = viewModel.sortGroups,
-                        enabledFirst = viewModel.sortEnabledFirst,
-                        nameOrder = viewModel.sortNameOrder,
-                        customOrder = viewModel.customOrder,
-                        customOrderEnabled = viewModel.customOrderEnabled,
-                        onDismiss = { showSortMenu = false },
-                        onGroupChange = viewModel::setSortGroup,
-                        onEnabledFirstChange = viewModel::updateSortEnabledFirst,
-                        onNameOrderChange = viewModel::updateSortNameOrder,
-                        onCustomOrderEnabledChange = viewModel::updateCustomOrderEnabled,
-                        onResetCustomOrder = viewModel::resetCustomModuleOrder,
-                    )
-                }
+            FolkIconButton(onClick = { showSortMenu = true }) {
+                Icon(Icons.AutoMirrored.Filled.Sort, contentDescription = stringResource(R.string.module_sort))
+                ModuleSortMenu(
+                    expanded = showSortMenu,
+                    groups = viewModel.sortGroups,
+                    enabledFirst = viewModel.sortEnabledFirst,
+                    nameOrder = viewModel.sortNameOrder,
+                    customOrder = viewModel.customOrder,
+                    customOrderEnabled = viewModel.customOrderEnabled,
+                    onDismiss = { showSortMenu = false },
+                    onGroupChange = viewModel::setSortGroup,
+                    onEnabledFirstChange = viewModel::updateSortEnabledFirst,
+                    onNameOrderChange = viewModel::updateSortNameOrder,
+                    onCustomOrderEnabledChange = viewModel::updateCustomOrderEnabled,
+                    onResetCustomOrder = viewModel::resetCustomModuleOrder,
+                )
             }
         },
         defaultContent = { bottomPadding, closeSearch ->

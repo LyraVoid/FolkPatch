@@ -1,9 +1,10 @@
 package me.bmax.apatch.ui.screen.home
 
+import me.bmax.apatch.ui.component.folk.FolkTextButton
+
 import android.content.Context
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Stable
@@ -125,12 +126,12 @@ internal fun ProvideHomeJailbreakState(content: @Composable () -> Unit) {
                 title = { Text(stringResource(R.string.settings_jailbreak_soft_reboot)) },
                 text = { Text(stringResource(R.string.settings_jailbreak_soft_reboot_message)) },
                 confirmButton = {
-                    TextButton(onClick = state::confirmSoftReboot) {
+                    FolkTextButton(onClick = state::confirmSoftReboot) {
                         Text(stringResource(android.R.string.ok))
                     }
                 },
                 dismissButton = {
-                    TextButton(onClick = state::dismissSoftRebootConfirmation) {
+                    FolkTextButton(onClick = state::dismissSoftRebootConfirmation) {
                         Text(stringResource(android.R.string.cancel))
                     }
                 },

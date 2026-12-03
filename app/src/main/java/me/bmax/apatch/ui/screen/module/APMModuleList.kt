@@ -1,5 +1,7 @@
 package me.bmax.apatch.ui.screen.module
 
+import me.bmax.apatch.ui.component.folk.FolkButton
+
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import android.content.Context
 import android.content.SharedPreferences
@@ -29,7 +31,6 @@ import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
 import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridItemSpan
 import androidx.compose.foundation.lazy.staggeredgrid.items
 import androidx.compose.foundation.lazy.staggeredgrid.rememberLazyStaggeredGridState
-import androidx.compose.material3.Button
 import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -410,7 +411,7 @@ fun ModuleList(
                                         modifier = Modifier.padding(horizontal = FolkDimens.Size16)
                                     )
                                     Spacer(Modifier.height(FolkDimens.Size12))
-                                    Button(onClick = { viewModel.fetchModuleList() }) {
+                                    FolkButton(onClick = { viewModel.fetchModuleList() }) {
                                         Text(stringResource(R.string.retry))
                                     }
                                 }
@@ -505,7 +506,7 @@ fun ModuleList(
                                         modifier = Modifier.padding(horizontal = FolkDimens.Size16)
                                     )
                                     Spacer(Modifier.height(FolkDimens.Size12))
-                                    Button(onClick = { viewModel.fetchModuleList() }) {
+                                    FolkButton(onClick = { viewModel.fetchModuleList() }) {
                                         Text(stringResource(R.string.retry))
                                     }
                                 }

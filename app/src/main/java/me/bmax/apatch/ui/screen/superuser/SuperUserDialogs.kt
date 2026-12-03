@@ -1,5 +1,7 @@
 package me.bmax.apatch.ui.screen.superuser
 
+import me.bmax.apatch.ui.component.folk.FolkTextButton
+
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -12,7 +14,6 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -74,10 +75,10 @@ fun BatchActionConfirmDialog(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.End
             ) {
-                TextButton(onClick = onDismiss) {
+                FolkTextButton(onClick = onDismiss) {
                     Text(text = cancelText)
                 }
-                TextButton(onClick = onConfirm) {
+                FolkTextButton(onClick = onConfirm) {
                     Text(text = confirmText)
                 }
             }
@@ -129,13 +130,13 @@ fun AppActionDialog(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.End
             ) {
-                TextButton(onClick = onDismiss) {
+                FolkTextButton(onClick = onDismiss) {
                     Text(text = cancelText)
                 }
-                TextButton(onClick = onLaunch) {
+                FolkTextButton(onClick = onLaunch) {
                     Text(text = launchText)
                 }
-                TextButton(onClick = onForceStop) {
+                FolkTextButton(onClick = onForceStop) {
                     Text(text = forceStopText)
                 }
             }

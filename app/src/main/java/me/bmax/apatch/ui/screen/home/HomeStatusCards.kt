@@ -1,5 +1,7 @@
 package me.bmax.apatch.ui.screen.home
 
+import me.bmax.apatch.ui.component.folk.FolkButton
+
 import me.bmax.apatch.ui.navigation.Route
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import androidx.compose.foundation.layout.Column
@@ -16,7 +18,6 @@ import androidx.compose.material.icons.outlined.CheckCircle
 import androidx.compose.material.icons.outlined.LockOpen
 import androidx.compose.material.icons.outlined.Cached
 import androidx.compose.material.icons.outlined.SystemUpdate
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CardDefaults
 import me.bmax.apatch.ui.theme.BackgroundConfig
@@ -302,7 +303,7 @@ fun KStatusCard(
                         }
                     }
 
-                    Button(
+                    FolkButton(
                         onClick = {
                             if (kpState == APApplication.State.UNKNOWN_STATE && isPermissive) {
                                 jailbreakState.performPrimaryAction()

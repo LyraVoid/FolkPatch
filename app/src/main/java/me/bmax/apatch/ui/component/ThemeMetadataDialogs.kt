@@ -1,5 +1,7 @@
 package me.bmax.apatch.ui.component
 
+import me.bmax.apatch.ui.component.folk.FolkTextButton
+
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -24,7 +26,6 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -164,7 +165,7 @@ fun ThemeMetadataEditor(
             }
         },
         confirmButton = {
-            TextButton(
+            FolkTextButton(
                 onClick = { onExport(metadata) },
                 enabled = metadata.name.isNotBlank(),
             ) {
@@ -172,7 +173,7 @@ fun ThemeMetadataEditor(
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            FolkTextButton(onClick = onDismiss) {
                 Text(stringResource(android.R.string.cancel))
             }
         },

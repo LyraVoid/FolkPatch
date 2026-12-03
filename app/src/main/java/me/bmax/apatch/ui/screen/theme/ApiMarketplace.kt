@@ -1,5 +1,7 @@
 package me.bmax.apatch.ui.screen.theme
 
+import me.bmax.apatch.ui.component.folk.FolkFilledTonalButton
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -20,7 +22,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Api
 import androidx.compose.material.icons.outlined.CloudOff
 import androidx.compose.material3.CircularProgressIndicator
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
@@ -131,7 +132,7 @@ fun ApiMarketplaceScreen(
                         tone = FolkStateTone.Critical,
                         hint = viewModel.errorMessage,
                         action = {
-                            FilledTonalButton(onClick = { viewModel.retry() }) {
+                            FolkFilledTonalButton(onClick = { viewModel.retry() }) {
                                 Text(stringResource(R.string.apm_api_retry))
                             }
                         },
@@ -233,7 +234,7 @@ private fun ApiMarketplaceItemCard(
                 }
             }
             Spacer(Modifier.width(FolkDimens.Size12))
-            FilledTonalButton(
+            FolkFilledTonalButton(
                 onClick = onApply,
                 enabled = !isApplying,
             ) {
@@ -359,7 +360,7 @@ private fun ApiPreviewDialog(
                     Text(stringResource(android.R.string.cancel))
                 }
                 Spacer(Modifier.width(FolkDimens.Size8))
-                FilledTonalButton(onClick = onApply, enabled = !applying) {
+                FolkFilledTonalButton(onClick = onApply, enabled = !applying) {
                     if (applying) {
                         CircularProgressIndicator(
                             modifier = Modifier.size(FolkDimens.Size16),

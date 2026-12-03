@@ -1,5 +1,9 @@
 package me.bmax.apatch.ui.screen.home
 
+import me.bmax.apatch.ui.component.folk.FolkTextButton
+
+import me.bmax.apatch.ui.component.folk.FolkButton
+
 import me.bmax.apatch.ui.navigation.Route
 import me.bmax.apatch.ui.theme.tokens.FolkColors
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
@@ -29,13 +33,11 @@ import androidx.compose.material.icons.outlined.RadioButtonUnchecked
 import androidx.compose.material.icons.outlined.Delete
 import androidx.compose.material.icons.outlined.DeleteForever
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.MutableState
@@ -301,7 +303,7 @@ fun UninstallDialog(showDialog: MutableState<Boolean>, navigator: Navigator) {
                 }
             },
             confirmButton = {
-                Button(
+                FolkButton(
                     onClick = {
                         when (selectedOption) {
                             ApatchUninstallOption.PATCH_ONLY -> {
@@ -325,7 +327,7 @@ fun UninstallDialog(showDialog: MutableState<Boolean>, navigator: Navigator) {
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showDialog.value = false }) {
+                FolkTextButton(onClick = { showDialog.value = false }) {
                     Text(text = stringResource(android.R.string.cancel))
                 }
             },

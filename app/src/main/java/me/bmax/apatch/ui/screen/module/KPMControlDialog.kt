@@ -1,5 +1,9 @@
 package me.bmax.apatch.ui.screen.module
 
+import me.bmax.apatch.ui.component.folk.FolkTextButton
+
+import me.bmax.apatch.ui.component.folk.FolkButton
+
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -83,11 +87,11 @@ fun KPMControlDialog(showDialog: MutableState<Boolean>, onConfirm: (String) -> U
             Row(
                 modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End
             ) {
-                TextButton(onClick = { showDialog.value = false }) {
+                FolkTextButton(onClick = { showDialog.value = false }) {
                     Text(stringResource(id = android.R.string.cancel))
                 }
 
-                Button(onClick = {
+                FolkButton(onClick = {
                     showDialog.value = false
 
                     // Run the control on the caller's scope: this dialog

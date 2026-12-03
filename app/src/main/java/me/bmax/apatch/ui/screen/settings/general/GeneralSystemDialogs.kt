@@ -1,6 +1,10 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
 package me.bmax.apatch.ui.screen.settings.general
 
+import me.bmax.apatch.ui.component.folk.FolkTextButton
+
+import me.bmax.apatch.ui.component.folk.FolkButton
+
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
 
 import androidx.compose.foundation.layout.*
@@ -66,11 +70,11 @@ fun SELinuxModeDialog(
                     .padding(top = FolkDimens.Size24),
                 horizontalArrangement = Arrangement.End
             ) {
-                TextButton(onClick = { showDialog.value = false }) {
+                FolkTextButton(onClick = { showDialog.value = false }) {
                     Text(stringResource(id = android.R.string.cancel))
                 }
 
-                Button(
+                FolkButton(
                     onClick = {
                         showConfirmationDialog = true
                     },

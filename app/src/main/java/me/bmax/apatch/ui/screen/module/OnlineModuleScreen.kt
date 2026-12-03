@@ -1,5 +1,11 @@
 package me.bmax.apatch.ui.screen.module
 
+import me.bmax.apatch.ui.component.folk.FolkTextButton
+
+import me.bmax.apatch.ui.component.folk.FolkButton
+
+import me.bmax.apatch.ui.component.folk.FolkIconButton
+
 import me.bmax.apatch.ui.navigation.Route
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import me.bmax.apatch.ui.screen.patches.MODULE_TYPE
@@ -33,18 +39,15 @@ import androidx.compose.material3.DropdownMenuGroup
 import androidx.compose.material3.DropdownMenuPopup
 import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.SelectableDropdownMenuItem
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.rememberTopAppBarState
 import androidx.compose.runtime.Composable
@@ -154,7 +157,7 @@ fun OnlineModuleScreen(navigator: Navigator) {
                 },
                 trailingActions = {
                     val haptic = LocalHapticFeedback.current
-                    IconButton(onClick = { showSourceMenu = true }) {
+                    FolkIconButton(onClick = { showSourceMenu = true }) {
                         Icon(Icons.Outlined.SwapHoriz, contentDescription = stringResource(R.string.online_module_source_title))
                     }
                     val sources = listOf(
@@ -322,7 +325,7 @@ private fun OfficialContent(
                 icon = Icons.Outlined.Warning,
                 tone = FolkStateTone.Critical,
                 action = {
-                    Button(onClick = { viewModel.fetchModules() }) {
+                    FolkButton(onClick = { viewModel.fetchModules() }) {
                         Text(stringResource(R.string.retry))
                     }
                 },
@@ -370,7 +373,7 @@ private fun RepoContent(
                 icon = Icons.Outlined.Warning,
                 tone = FolkStateTone.Critical,
                 action = {
-                    Button(onClick = { viewModel.fetchModules(repoUrl) }) {
+                    FolkButton(onClick = { viewModel.fetchModules(repoUrl) }) {
                         Text(stringResource(R.string.retry))
                     }
                 },
@@ -520,10 +523,10 @@ private fun RepoSelectDialog(
                     .padding(horizontal = FolkDimens.Size16),
                 horizontalArrangement = Arrangement.End,
             ) {
-                TextButton(onClick = { showManualInput = true }) {
+                FolkTextButton(onClick = { showManualInput = true }) {
                     Text(stringResource(R.string.online_module_enter_url_manually))
                 }
-                TextButton(onClick = onDismiss) {
+                FolkTextButton(onClick = onDismiss) {
                     Text(stringResource(R.string.cancel))
                 }
             }
@@ -560,10 +563,10 @@ private fun RepoUrlDialog(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.End,
             ) {
-                TextButton(onClick = onDismiss) {
+                FolkTextButton(onClick = onDismiss) {
                     Text(stringResource(R.string.cancel))
                 }
-                TextButton(onClick = { onConfirm(inputUrl) }, enabled = isValid) {
+                FolkTextButton(onClick = { onConfirm(inputUrl) }, enabled = isValid) {
                     Text(stringResource(android.R.string.ok))
                 }
             }

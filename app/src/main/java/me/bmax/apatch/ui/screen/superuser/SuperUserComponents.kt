@@ -1,5 +1,7 @@
 package me.bmax.apatch.ui.screen.superuser
 
+import me.bmax.apatch.ui.component.folk.FolkIconButton
+
 import me.bmax.apatch.ui.theme.tokens.FolkColors
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import androidx.compose.foundation.layout.Column
@@ -14,7 +16,6 @@ import androidx.compose.material.icons.filled.Security
 import androidx.compose.material.icons.filled.Shield
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.IconButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
@@ -56,7 +57,7 @@ fun SelectionTopBar(
             Text(stringResource(R.string.su_multi_select_count, selectedCount))
         },
         navigationIcon = {
-            IconButton(onClick = onClose) {
+            FolkIconButton(onClick = onClose) {
                 Icon(
                     imageVector = Icons.Filled.Close,
                     contentDescription = stringResource(android.R.string.cancel),
@@ -64,7 +65,7 @@ fun SelectionTopBar(
             }
         },
         actions = {
-            IconButton(
+            FolkIconButton(
                 onClick = onGrantRoot,
                 enabled = selectedCount > 0,
                 colors = actionColors,
@@ -74,7 +75,7 @@ fun SelectionTopBar(
                     contentDescription = stringResource(R.string.su_multi_select_grant_root),
                 )
             }
-            IconButton(
+            FolkIconButton(
                 onClick = onRevokeRoot,
                 enabled = selectedCount > 0,
                 colors = actionColors,
@@ -84,7 +85,7 @@ fun SelectionTopBar(
                     contentDescription = stringResource(R.string.su_multi_select_revoke_root),
                 )
             }
-            IconButton(
+            FolkIconButton(
                 onClick = onExclude,
                 enabled = selectedCount > 0,
                 colors = actionColors,

@@ -1,5 +1,9 @@
 package me.bmax.apatch.ui.component.security
 
+import me.bmax.apatch.ui.component.folk.FolkTextButton
+
+import me.bmax.apatch.ui.component.folk.FolkButton
+
 import android.provider.Settings
 import androidx.compose.animation.AnimatedContent
 import androidx.compose.animation.core.Spring
@@ -29,7 +33,6 @@ import androidx.compose.material.icons.filled.Fingerprint
 import androidx.compose.material.icons.outlined.ErrorOutline
 import androidx.compose.material.icons.outlined.Gesture
 import androidx.compose.material.icons.outlined.Lock
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearWavyProgressIndicator
@@ -38,7 +41,6 @@ import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.setValue
@@ -132,14 +134,13 @@ fun AppAuthenticationScreen(
                 horizontalAlignment = Alignment.CenterHorizontally,
                 verticalArrangement = Arrangement.spacedBy(8.dp),
             ) {
-                Button(
+                FolkButton(
                     onClick = onVerify,
                     enabled = enabled && actionEnabled && !busy,
                     modifier = Modifier
                         .widthIn(max = 440.dp)
                         .fillMaxWidth()
                         .height(56.dp),
-                    shapes = ButtonDefaults.shapesFor(ButtonDefaults.MediumContainerHeight),
                 ) {
                     BusySwap(
                         busy = busy,
@@ -154,7 +155,7 @@ fun AppAuthenticationScreen(
                     )
                 }
                 fallbackAction?.invoke()
-                TextButton(onClick = onCancel, enabled = !busy) {
+                FolkTextButton(onClick = onCancel, enabled = !busy) {
                     Text(stringResource(android.R.string.cancel))
                 }
             }

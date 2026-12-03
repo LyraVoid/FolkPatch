@@ -1,5 +1,11 @@
 package me.bmax.apatch.ui.screen.wallpaper
 
+import me.bmax.apatch.ui.component.folk.FolkTextButton
+
+import me.bmax.apatch.ui.component.folk.FolkButton
+
+import me.bmax.apatch.ui.component.folk.FolkIconButton
+
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import android.app.Application
 import androidx.compose.foundation.layout.Arrangement
@@ -18,15 +24,12 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Download
 import androidx.compose.material.icons.outlined.Tune
-import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.collectAsState
@@ -95,7 +98,7 @@ fun WallpaperGalleryScreen(navigator: Navigator) {
         onBack = { navigator.popBackStack() },
         snackbarHostState = snackbarHostState,
         actions = {
-            IconButton(onClick = { showDisplayOptions = true }) {
+            FolkIconButton(onClick = { showDisplayOptions = true }) {
                 Icon(
                     imageVector = Icons.Outlined.Tune,
                     contentDescription = stringResource(R.string.wallpaper_display_options),
@@ -124,7 +127,7 @@ fun WallpaperGalleryScreen(navigator: Navigator) {
                         FolkStateView(
                             title = state.error ?: stringResource(R.string.wallpaper_empty),
                             action = {
-                                Button(onClick = { viewModel.retry() }) {
+                                FolkButton(onClick = { viewModel.retry() }) {
                                     Text(stringResource(R.string.wallpaper_retry))
                                 }
                             },
@@ -195,11 +198,11 @@ private fun WallpaperPreviewDialog(
                     horizontalArrangement = Arrangement.End,
                     verticalAlignment = Alignment.CenterVertically,
                 ) {
-                    TextButton(onClick = onDismiss) {
+                    FolkTextButton(onClick = onDismiss) {
                         Text(stringResource(R.string.wallpaper_cancel))
                     }
                     Spacer(Modifier.width(FolkDimens.Size8))
-                    Button(onClick = onDownload) {
+                    FolkButton(onClick = onDownload) {
                         Icon(Icons.Outlined.Download, contentDescription = null, modifier = Modifier.size(FolkDimens.Size18))
                         Spacer(Modifier.width(FolkDimens.Size6))
                         Text(stringResource(R.string.wallpaper_download))

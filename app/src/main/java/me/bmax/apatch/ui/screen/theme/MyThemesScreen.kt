@@ -1,5 +1,9 @@
 package me.bmax.apatch.ui.screen.theme
 
+import me.bmax.apatch.ui.component.folk.FolkTextButton
+
+import me.bmax.apatch.ui.component.folk.FolkButton
+
 import android.net.Uri
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -16,9 +20,7 @@ import androidx.compose.foundation.lazy.staggeredgrid.StaggeredGridCells
 import androidx.compose.foundation.lazy.staggeredgrid.items
 import androidx.compose.foundation.lazy.staggeredgrid.rememberLazyStaggeredGridState
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
@@ -172,7 +174,7 @@ fun MyThemesScreen(navigator: Navigator) {
                 }
             },
             confirmButton = {
-                Button(onClick = {
+                FolkButton(onClick = {
                     scope.launch {
                         requestImport(Uri.fromFile(File(detail.localPath)))
                     }
@@ -183,10 +185,10 @@ fun MyThemesScreen(navigator: Navigator) {
             },
             dismissButton = {
                 Row {
-                    TextButton(onClick = { selectedTheme = null }) {
+                    FolkTextButton(onClick = { selectedTheme = null }) {
                         Text(stringResource(R.string.theme_store_cancel))
                     }
-                    TextButton(onClick = {
+                    FolkTextButton(onClick = {
                         ThemePreviewActivity.start(context, Uri.fromFile(File(detail.localPath)))
                         selectedTheme = null
                     }) {
@@ -204,7 +206,7 @@ fun MyThemesScreen(navigator: Navigator) {
             title = { Text(stringResource(R.string.my_themes_delete_title)) },
             text = { Text(stringResource(R.string.my_themes_delete_message, toDelete.name)) },
             confirmButton = {
-                Button(onClick = {
+                FolkButton(onClick = {
                     viewModel.deleteTheme(toDelete)
                     deleteTheme = null
                 }) {
@@ -212,7 +214,7 @@ fun MyThemesScreen(navigator: Navigator) {
                 }
             },
             dismissButton = {
-                TextButton(onClick = { deleteTheme = null }) {
+                FolkTextButton(onClick = { deleteTheme = null }) {
                     Text(stringResource(R.string.theme_store_cancel))
                 }
             },

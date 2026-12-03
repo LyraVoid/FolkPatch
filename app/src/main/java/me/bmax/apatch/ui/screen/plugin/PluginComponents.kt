@@ -1,5 +1,9 @@
 package me.bmax.apatch.ui.screen.plugin
 
+import me.bmax.apatch.ui.component.folk.FolkTextButton
+
+import me.bmax.apatch.ui.component.folk.FolkFilledTonalButton
+
 import me.bmax.apatch.ui.theme.tokens.FolkColors
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
 
@@ -154,8 +158,8 @@ fun PluginConfigSheet(model: PluginViewModel) {
                 }
             }
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                TextButton(enabled = plugin.id !in model.pending, onClick = model::dismissConfig) { Text(stringResource(android.R.string.cancel)) }
-                FilledTonalButton(enabled = enabled && (model.configValues != model.savedConfigValues || model.configDeleted.isNotEmpty()), onClick = model::saveConfig) { Text(stringResource(R.string.plugin_save)) }
+                FolkTextButton(enabled = plugin.id !in model.pending, onClick = model::dismissConfig) { Text(stringResource(android.R.string.cancel)) }
+                FolkFilledTonalButton(enabled = enabled && (model.configValues != model.savedConfigValues || model.configDeleted.isNotEmpty()), onClick = model::saveConfig) { Text(stringResource(R.string.plugin_save)) }
             }
         }
     }
@@ -210,8 +214,8 @@ fun PluginUninstallDialog(model: PluginViewModel) {
             Text(stringResource(R.string.plugin_uninstall), style = MaterialTheme.typography.headlineSmall)
             Text(stringResource(R.string.plugin_uninstall_confirm, plugin.name))
             Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                TextButton(onClick = { model.confirmUninstall = null }) { Text(stringResource(android.R.string.cancel)) }
-                TextButton(onClick = model::uninstall, colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)) { Text(stringResource(R.string.plugin_uninstall)) }
+                FolkTextButton(onClick = { model.confirmUninstall = null }) { Text(stringResource(android.R.string.cancel)) }
+                FolkTextButton(onClick = model::uninstall, colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error)) { Text(stringResource(R.string.plugin_uninstall)) }
             }
         }
     }

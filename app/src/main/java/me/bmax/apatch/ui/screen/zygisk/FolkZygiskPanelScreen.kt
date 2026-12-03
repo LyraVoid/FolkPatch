@@ -1,5 +1,7 @@
 package me.bmax.apatch.ui.screen.zygisk
 
+import me.bmax.apatch.ui.component.folk.FolkTextButton
+
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.widget.Toast
@@ -13,7 +15,6 @@ import androidx.compose.material.icons.filled.RestartAlt
 import androidx.compose.material.icons.filled.Tag
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -60,7 +61,7 @@ fun FolkZygiskPanelScreen(navigator: Navigator) {
         onBack = { navigator.popBackStack() },
         snackbarHostState = snackbar,
         actions = {
-            TextButton(onClick = { scope.launch { FolkZygiskStore.refresh() } }, enabled = !state.busy) {
+            FolkTextButton(onClick = { scope.launch { FolkZygiskStore.refresh() } }, enabled = !state.busy) {
                 Text(stringResource(R.string.folkzygisk_refresh))
             }
         },

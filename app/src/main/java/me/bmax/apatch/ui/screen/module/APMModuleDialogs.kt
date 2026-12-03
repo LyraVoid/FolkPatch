@@ -1,5 +1,7 @@
 package me.bmax.apatch.ui.screen.module
 
+import me.bmax.apatch.ui.component.folk.FolkTextButton
+
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import android.content.Context
 import android.graphics.Bitmap
@@ -17,7 +19,6 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -85,10 +86,10 @@ fun ModuleShortcutDialog(
                 }
                 Spacer(Modifier.height(FolkDimens.Size8))
                 Row(horizontalArrangement = Arrangement.spacedBy(FolkDimens.Size12)) {
-                    TextButton(onClick = onPickIcon) {
+                    FolkTextButton(onClick = onPickIcon) {
                         Text(stringResource(R.string.module_shortcut_icon_select))
                     }
-                    TextButton(onClick = { onShortcutIconUriChange(null) }) {
+                    FolkTextButton(onClick = { onShortcutIconUriChange(null) }) {
                         Text(stringResource(R.string.module_shortcut_icon_default))
                     }
                 }
@@ -112,7 +113,7 @@ fun ModuleShortcutDialog(
             }
         },
         confirmButton = {
-            TextButton(onClick = {
+            FolkTextButton(onClick = {
                 if (shortcutType == "webui" && module.hasWebUi) {
                     ModuleShortcut.createModuleWebUiShortcut(
                         context,
@@ -134,7 +135,7 @@ fun ModuleShortcutDialog(
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            FolkTextButton(onClick = onDismiss) {
                 Text(text = stringResource(id = android.R.string.cancel))
             }
         }

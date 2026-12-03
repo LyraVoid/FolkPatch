@@ -1,5 +1,7 @@
 package me.bmax.apatch.ui.screen.module
 
+import me.bmax.apatch.ui.component.folk.FolkButton
+
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import android.content.Context
 import androidx.compose.foundation.layout.Arrangement
@@ -11,7 +13,6 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.material3.Button
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.Text
@@ -76,7 +77,7 @@ private fun OnlineKPMContent(
                 icon = Icons.Outlined.Warning,
                 tone = FolkStateTone.Critical,
                 action = {
-                    Button(onClick = { viewModel.fetchModules() }) {
+                    FolkButton(onClick = { viewModel.fetchModules() }) {
                         Text(stringResource(R.string.retry))
                     }
                 },

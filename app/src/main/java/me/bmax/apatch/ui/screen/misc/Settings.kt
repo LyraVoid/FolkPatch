@@ -1,5 +1,7 @@
 package me.bmax.apatch.ui.screen.misc
 
+import me.bmax.apatch.ui.component.folk.FolkTextButton
+
 import me.bmax.apatch.ui.navigation.Route
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import android.content.Intent
@@ -30,7 +32,6 @@ import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -66,6 +67,7 @@ import me.bmax.apatch.ui.component.folk.FolkScaffold
 import me.bmax.apatch.ui.component.folk.FolkSettingsDimens
 import me.bmax.apatch.ui.component.SegmentedColumn
 import me.bmax.apatch.ui.component.folk.folkGroupColor
+import me.bmax.apatch.ui.component.folk.FolkIconButton
 import me.bmax.apatch.ui.component.folk.folkPressScale
 import me.bmax.apatch.ui.component.folk.navOrigin
 import me.bmax.apatch.ui.component.folk.rememberNavOriginClick
@@ -352,7 +354,7 @@ fun SettingScreen(navigator: Navigator) {
                     ) {
                         Icon(Icons.Filled.Extension, contentDescription = stringResource(R.string.plugin_title))
                     }
-                    IconButton(onClick = { showDevDialog = true }) {
+                    FolkIconButton(onClick = { showDevDialog = true }) {
                         Icon(Icons.Filled.Info, contentDescription = stringResource(R.string.about))
                     }
                 },
@@ -470,7 +472,7 @@ fun SettingScreen(navigator: Navigator) {
             title = { Text(stringResource(R.string.profile_crop_avatar)) },
             text = { Text(stringResource(R.string.settings_crop_dialog_message)) },
             confirmButton = {
-                TextButton(onClick = {
+                FolkTextButton(onClick = {
                     showCropChoice = false
                     pendingAvatarUri = null
                     try {
@@ -484,7 +486,7 @@ fun SettingScreen(navigator: Navigator) {
                 }
             },
             dismissButton = {
-                TextButton(onClick = {
+                FolkTextButton(onClick = {
                     showCropChoice = false
                     pendingAvatarUri = null
                     applyAvatar(pendingCrop)

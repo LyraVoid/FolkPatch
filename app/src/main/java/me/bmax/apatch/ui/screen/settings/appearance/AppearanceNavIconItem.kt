@@ -1,5 +1,7 @@
 package me.bmax.apatch.ui.screen.settings.appearance
 
+import me.bmax.apatch.ui.component.folk.FolkIconButton
+
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import androidx.activity.compose.rememberLauncherForActivityResult
 import androidx.activity.result.contract.ActivityResultContracts
@@ -138,7 +140,7 @@ fun SegmentedColumnScope.appearanceNavCustomIconsItem(
                                 )
                             }
                             if (customUri != null) {
-                                IconButton(
+                                FolkIconButton(
                                     onClick = {
                                         BottomBarIconConfig.clearCustomIcon(context, destName)
                                         scope.launch {

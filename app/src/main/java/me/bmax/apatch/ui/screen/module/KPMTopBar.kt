@@ -1,10 +1,11 @@
 package me.bmax.apatch.ui.screen.module
 
+import me.bmax.apatch.ui.component.folk.FolkIconButton
+
 import me.bmax.apatch.ui.navigation.Route
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Cloud
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
@@ -40,7 +41,7 @@ fun KPMTopBar(
         onClearClick = { onSearchQueryChange("") },
         navigationIcon = {
             PreviewBackSlot {
-                IconButton(
+                FolkIconButton(
                     onClick = dropUnlessResumed { navigator.navigate(Route.OnlineKPM) },
                     modifier = androidx.compose.ui.Modifier.navOrigin(captureBitmap = true),
                 ) {

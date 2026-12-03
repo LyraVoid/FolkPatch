@@ -1,5 +1,9 @@
 package me.bmax.apatch.ui.screen.superuser
 
+import me.bmax.apatch.ui.component.folk.FolkTextButton
+
+import me.bmax.apatch.ui.component.folk.FolkIconButton
+
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -26,14 +30,12 @@ import androidx.compose.material.icons.automirrored.outlined.Article
 import androidx.compose.material.icons.filled.DeleteSweep
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.ListItemDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.PrimaryTabRow
 import androidx.compose.material3.SegmentedListItem
 import androidx.compose.material3.Tab
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -217,7 +219,7 @@ fun SuAuditLogScreen(navigator: Navigator) {
                 onBackClick = { navigator.popBackStack() },
                 actions = {
                     if (kernelEntries.isNotEmpty() || appEntries.isNotEmpty()) {
-                        IconButton(onClick = { showClearDialog = true }) {
+                        FolkIconButton(onClick = { showClearDialog = true }) {
                             Icon(
                                 imageVector = Icons.Filled.DeleteSweep,
                                 contentDescription = stringResource(R.string.su_audit_log_clear),
@@ -483,7 +485,7 @@ private fun AuditDetailDialog(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.End,
             ) {
-                TextButton(onClick = onDismiss) {
+                FolkTextButton(onClick = onDismiss) {
                     Text(stringResource(android.R.string.ok))
                 }
             }
@@ -541,10 +543,10 @@ private fun SuAuditClearDialog(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.End,
             ) {
-                TextButton(onClick = onDismiss) {
+                FolkTextButton(onClick = onDismiss) {
                     Text(text = stringResource(android.R.string.cancel))
                 }
-                TextButton(onClick = onConfirm) {
+                FolkTextButton(onClick = onConfirm) {
                     Text(text = stringResource(R.string.su_audit_log_clear))
                 }
             }

@@ -1,5 +1,11 @@
 package me.bmax.apatch.ui.component
 
+import me.bmax.apatch.ui.component.folk.FolkTextButton
+
+import me.bmax.apatch.ui.component.folk.FolkButton
+
+import me.bmax.apatch.ui.component.folk.FolkIconButton
+
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
@@ -113,7 +119,7 @@ fun FilePickerDialog(
                         style = MaterialTheme.typography.bodyMedium
                     )
                     Spacer(modifier = Modifier.height(24.dp))
-                    Button(onClick = {
+                    FolkButton(onClick = {
                         try {
                             val intent = Intent(Settings.ACTION_MANAGE_APP_ALL_FILES_ACCESS_PERMISSION)
                             intent.data = Uri.parse("package:${context.packageName}")
@@ -127,7 +133,7 @@ fun FilePickerDialog(
                         Text(stringResource(R.string.file_picker_grant_permission))
                     }
                     Spacer(modifier = Modifier.height(8.dp))
-                    TextButton(onClick = onDismissRequest) {
+                    FolkTextButton(onClick = onDismissRequest) {
                         Text(stringResource(R.string.file_picker_cancel))
                     }
                 }
@@ -177,7 +183,7 @@ fun FilePickerDialog(
                         },
                         navigationIcon = {
                             if (!isAtRoot) {
-                                IconButton(onClick = {
+                                FolkIconButton(onClick = {
                                     val parent = currentFile.parentFile
                                     if (parent != null && parent.absolutePath.startsWith(rootPath)) {
                                         currentPath = parent.absolutePath
@@ -190,7 +196,7 @@ fun FilePickerDialog(
                             }
                         },
                         actions = {
-                            IconButton(onClick = onDismissRequest) {
+                            FolkIconButton(onClick = onDismissRequest) {
                                 Icon(
                                     Icons.Outlined.Close,
                                     contentDescription = stringResource(R.string.file_picker_close)

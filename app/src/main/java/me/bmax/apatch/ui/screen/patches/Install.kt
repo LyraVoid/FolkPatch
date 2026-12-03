@@ -1,5 +1,7 @@
 package me.bmax.apatch.ui.screen.patches
 
+import me.bmax.apatch.ui.component.folk.FolkIconButton
+
 import me.bmax.apatch.ui.navigation.Route
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import android.net.Uri
@@ -15,7 +17,6 @@ import androidx.compose.material.icons.outlined.Refresh
 import androidx.compose.material.icons.outlined.Save
 import androidx.compose.material3.ExtendedFloatingActionButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -189,7 +190,7 @@ fun InstallScreen(navigator: Navigator, route: Route.Install) {
             }
         },
         actions = {
-            IconButton(onClick = {
+            FolkIconButton(onClick = {
                 scope.launch {
                     val format = SimpleDateFormat("yyyy-MM-dd-HH-mm-ss", Locale.getDefault())
                     val date = format.format(Date())

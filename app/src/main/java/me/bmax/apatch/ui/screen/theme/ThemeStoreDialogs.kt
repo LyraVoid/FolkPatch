@@ -1,5 +1,9 @@
 package me.bmax.apatch.ui.screen.theme
 
+import me.bmax.apatch.ui.component.folk.FolkOutlinedButton
+
+import me.bmax.apatch.ui.component.folk.FolkButton
+
 import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -11,10 +15,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.LinearWavyProgressIndicator
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.ProgressIndicatorDefaults
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -126,12 +128,12 @@ fun ThemeDownloadDialog(
             }
         },
         confirmButton = {
-            Button(onClick = onCancel) {
+            FolkButton(onClick = onCancel) {
                 Text(stringResource(R.string.theme_download_cancel))
             }
         },
         dismissButton = {
-            OutlinedButton(
+            FolkOutlinedButton(
                 onClick = onPause,
                 enabled = paused || progress?.status == DownloadStatus.DOWNLOADING,
             ) {

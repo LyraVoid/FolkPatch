@@ -1,5 +1,9 @@
 package me.bmax.apatch.ui.screen.script
 
+import me.bmax.apatch.ui.component.folk.FolkTextButton
+
+import me.bmax.apatch.ui.component.folk.FolkFilledTonalButton
+
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import me.bmax.apatch.ui.screen.misc.BannerApiService
 
@@ -295,7 +299,7 @@ fun ScriptItem(
                     exit = shrinkVertically(MaterialTheme.motionScheme.fastSpatialSpec()) + fadeOut(MaterialTheme.motionScheme.fastEffectsSpec())
                 ) {
                     Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(FolkDimens.Size8)) {
-                    FilledTonalButton(
+                    FolkFilledTonalButton(
                         onClick = onRun,
                         contentPadding = if (simpleListBottomBar) PaddingValues(FolkDimens.Size12) else ButtonDefaults.TextButtonContentPadding,
                         modifier = if (simpleListBottomBar) Modifier else Modifier.height(FolkDimens.Size36),
@@ -311,7 +315,7 @@ fun ScriptItem(
                     }
 
                     if (enableShortcut) {
-                        FilledTonalButton(
+                        FolkFilledTonalButton(
                             onClick = {
                                 shortcutName = script.alias
                                 shortcutIconUri = null
@@ -334,7 +338,7 @@ fun ScriptItem(
 
                     Spacer(modifier = Modifier.weight(1f))
 
-                    FilledTonalButton(
+                    FolkFilledTonalButton(
                         onClick = onDelete,
                         contentPadding = if (simpleListBottomBar) PaddingValues(FolkDimens.Size12) else ButtonDefaults.TextButtonContentPadding,
                         modifier = if (simpleListBottomBar) Modifier else Modifier.height(FolkDimens.Size36),
@@ -429,17 +433,17 @@ fun ScriptItem(
                     }
                     Spacer(Modifier.height(FolkDimens.Size8))
                     Row(horizontalArrangement = Arrangement.spacedBy(FolkDimens.Size12)) {
-                        TextButton(onClick = { pickShortcutIconLauncher.launch("image/*") }) {
+                        FolkTextButton(onClick = { pickShortcutIconLauncher.launch("image/*") }) {
                             Text(stringResource(R.string.module_shortcut_icon_select))
                         }
-                        TextButton(onClick = { shortcutIconUri = null }) {
+                        FolkTextButton(onClick = { shortcutIconUri = null }) {
                             Text(stringResource(R.string.module_shortcut_icon_default))
                         }
                     }
                 }
             },
             confirmButton = {
-                TextButton(onClick = {
+                FolkTextButton(onClick = {
                     val name = shortcutName.ifBlank { script.alias }
                     ModuleShortcut.createScriptShortcut(
                         context,
@@ -453,7 +457,7 @@ fun ScriptItem(
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showShortcutDialog = false }) {
+                FolkTextButton(onClick = { showShortcutDialog = false }) {
                     Text(text = stringResource(id = android.R.string.cancel))
                 }
             }

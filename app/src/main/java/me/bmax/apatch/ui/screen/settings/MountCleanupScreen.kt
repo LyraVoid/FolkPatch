@@ -1,5 +1,7 @@
 package me.bmax.apatch.ui.screen.settings
 
+import me.bmax.apatch.ui.component.folk.FolkTextButton
+
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -16,7 +18,6 @@ import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.SnackbarHostState
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -177,8 +178,8 @@ fun MountCleanupScreen(navigator: Navigator) {
                     modifier = Modifier.fillMaxWidth(),
                 )
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                    TextButton(enabled = !busy, onClick = { showAdd = false }) { Text(stringResource(android.R.string.cancel)) }
-                    TextButton(
+                    FolkTextButton(enabled = !busy, onClick = { showAdd = false }) { Text(stringResource(android.R.string.cancel)) }
+                    FolkTextButton(
                         enabled = !busy && additions.isNotEmpty() && additions.all { it.startsWith('/') && it.none(Char::isISOControl) },
                         onClick = { save(current.copy(paths = current.paths + additions), adding = true) },
                     ) { Text(stringResource(R.string.umount_path_add)) }
@@ -192,8 +193,8 @@ fun MountCleanupScreen(navigator: Navigator) {
                 Text(stringResource(R.string.umount_path_remove_title), style = MaterialTheme.typography.headlineSmall)
                 Text(path)
                 Row(Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                    TextButton(onClick = { pendingRemoval = null }) { Text(stringResource(android.R.string.cancel)) }
-                    TextButton(
+                    FolkTextButton(onClick = { pendingRemoval = null }) { Text(stringResource(android.R.string.cancel)) }
+                    FolkTextButton(
                         onClick = { pendingRemoval = null; save(current.copy(paths = current.paths - path)) },
                         colors = ButtonDefaults.textButtonColors(contentColor = MaterialTheme.colorScheme.error),
                     ) { Text(stringResource(R.string.apm_remove)) }

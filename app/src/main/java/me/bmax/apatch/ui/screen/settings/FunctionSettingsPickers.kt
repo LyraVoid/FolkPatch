@@ -1,5 +1,11 @@
 package me.bmax.apatch.ui.screen.settings
 
+import me.bmax.apatch.ui.component.folk.FolkTextButton
+
+import me.bmax.apatch.ui.component.folk.FolkOutlinedButton
+
+import me.bmax.apatch.ui.component.folk.FolkButton
+
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.background
@@ -22,17 +28,14 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Add
 import androidx.compose.material.icons.outlined.Close
 import androidx.compose.material.icons.outlined.Search
-import androidx.compose.material3.Button
 import androidx.compose.material3.Checkbox
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TextFieldDefaults
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
@@ -190,7 +193,7 @@ fun AppPickerButton(
     var showPicker by remember { mutableStateOf(false) }
     val selectText = stringResource(R.string.path_hide_select_apps)
 
-    OutlinedButton(
+    FolkOutlinedButton(
         onClick = { showPicker = true },
         modifier = Modifier.fillMaxWidth(),
     ) {
@@ -267,7 +270,7 @@ fun AppPickerSheet(
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.SemiBold,
                 )
-                TextButton(onClick = onDismiss) {
+                FolkTextButton(onClick = onDismiss) {
                     Text(stringResource(android.R.string.ok))
                 }
             }
@@ -387,11 +390,11 @@ fun PathHideFilterSystemWarningDialog(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.End
             ) {
-                TextButton(onClick = { showDialog.value = false }) {
+                FolkTextButton(onClick = { showDialog.value = false }) {
                     Text(stringResource(android.R.string.cancel))
                 }
                 Spacer(Modifier.width(FolkDimens.Size8))
-                Button(onClick = {
+                FolkButton(onClick = {
                     showDialog.value = false
                     onConfirm()
                 }) {

@@ -1,5 +1,9 @@
 package me.bmax.apatch.ui.component
 
+import me.bmax.apatch.ui.component.folk.FolkTextButton
+
+import me.bmax.apatch.ui.component.folk.FolkButton
+
 import androidx.compose.animation.*
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.*
@@ -167,7 +171,7 @@ fun WelcomeGuideDialog(
             ) {
                 // 左侧：“上一步”（第一页隐藏）
                 if (currentPage > 0) {
-                    TextButton(onClick = { currentPage-- }) {
+                    FolkTextButton(onClick = { currentPage-- }) {
                         Icon(
                             Icons.AutoMirrored.Outlined.KeyboardArrowLeft,
                             contentDescription = null,
@@ -182,7 +186,7 @@ fun WelcomeGuideDialog(
                 }
 
                 // 中间：跳过（所有页都显示）
-                TextButton(onClick = {
+                FolkTextButton(onClick = {
                     onDismiss()
                 }) {
                     Text(
@@ -193,7 +197,7 @@ fun WelcomeGuideDialog(
 
                 // 右侧：“下一步” / “开始使用”
                 if (currentPage < totalPages - 1) {
-                    TextButton(onClick = { currentPage++ }) {
+                    FolkTextButton(onClick = { currentPage++ }) {
                         Text(stringResource(R.string.welcome_next))
                         Spacer(Modifier.width(4.dp))
                         Icon(
@@ -203,7 +207,7 @@ fun WelcomeGuideDialog(
                         )
                     }
                 } else {
-                    Button(onClick = {
+                    FolkButton(onClick = {
                         onDismiss()
                     }) {
                         Text(stringResource(R.string.welcome_got_it))

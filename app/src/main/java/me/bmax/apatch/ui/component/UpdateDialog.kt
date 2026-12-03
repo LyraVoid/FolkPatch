@@ -1,5 +1,7 @@
 package me.bmax.apatch.ui.component
 
+import me.bmax.apatch.ui.component.folk.FolkTextButton
+
 import androidx.compose.foundation.layout.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
@@ -39,10 +41,10 @@ fun UpdateDialog(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.End
             ) {
-                TextButton(onClick = onDismiss) {
+                FolkTextButton(onClick = onDismiss) {
                     Text(text = stringResource(R.string.update_close))
                 }
-                TextButton(onClick = onUpdate) {
+                FolkTextButton(onClick = onUpdate) {
                     Text(text = stringResource(R.string.update_action))
                 }
             }

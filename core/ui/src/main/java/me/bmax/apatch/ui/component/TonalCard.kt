@@ -33,11 +33,11 @@ fun TonalCard(
     modifier: Modifier = Modifier,
     containerColor: Color? = null,
     contentColor: Color? = null,
-    shape: Shape = FolkShape.Corner20,
+    shape: Shape = FolkShape.Corner24,
     onClick: (() -> Unit)? = null,
     onLongClick: (() -> Unit)? = null,
-    flat: Boolean = false,
-    navOriginRadius: Dp = FolkDimens.Size20,
+    flat: Boolean = true,
+    navOriginRadius: Dp = FolkDimens.Size24,
     content: @Composable () -> Unit,
 ) {
     val wallpaper = LocalFolkWallpaperTokens.current

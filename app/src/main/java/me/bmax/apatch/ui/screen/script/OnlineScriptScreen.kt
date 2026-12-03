@@ -1,5 +1,7 @@
 package me.bmax.apatch.ui.screen.script
 
+import me.bmax.apatch.ui.component.folk.FolkButton
+
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import android.content.Context
 import android.net.Uri
@@ -120,7 +122,7 @@ private fun OnlineScriptContent(
                 icon = Icons.Outlined.Warning,
                 tone = FolkStateTone.Critical,
                 action = {
-                    Button(onClick = { viewModel.fetchModules() }) {
+                    FolkButton(onClick = { viewModel.fetchModules() }) {
                         Text(stringResource(R.string.retry))
                     }
                 },

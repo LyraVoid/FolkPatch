@@ -1,5 +1,7 @@
 package me.bmax.apatch.ui.screen.home
 
+import me.bmax.apatch.ui.component.folk.FolkIconButton
+
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import androidx.annotation.StringRes
 import androidx.compose.foundation.layout.Box
@@ -24,7 +26,6 @@ import me.bmax.apatch.util.MusicManager
 import me.bmax.apatch.ui.theme.BackgroundConfig
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import me.bmax.apatch.ui.component.folk.navOrigin
 import me.bmax.apatch.ui.navigation.PreviewBackSlot
 import androidx.compose.material3.Text
@@ -150,7 +151,7 @@ fun HomeTopBar(
     }, actions = {
         if (preview?.musicEnabled ?: MusicConfig.isMusicEnabled) {
             val isPlaying by MusicManager.isPlaying.collectAsStateWithLifecycle()
-            IconButton(onClick = { MusicManager.toggle() }) {
+            FolkIconButton(onClick = { MusicManager.toggle() }) {
                 Icon(
                     imageVector = if (isPlaying) Icons.Filled.Pause else Icons.Filled.PlayArrow,
                     contentDescription = stringResource(
@@ -160,7 +161,7 @@ fun HomeTopBar(
             }
         }
 
-        IconButton(
+        FolkIconButton(
             onClick = onInstallClick,
             modifier = Modifier.navOrigin(captureBitmap = true),
         ) {
@@ -189,7 +190,7 @@ fun HomeTopBar(
 
             FolkIconMenu(
                 icon = { open ->
-                    IconButton(onClick = open) {
+                    FolkIconButton(onClick = open) {
                         Icon(
                             imageVector = Icons.Filled.PowerSettingsNew,
                             contentDescription = stringResource(id = R.string.reboot)

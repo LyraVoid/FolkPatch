@@ -1,5 +1,7 @@
 package me.bmax.apatch.ui.screen.patches
 
+import me.bmax.apatch.ui.component.folk.FolkTextButton
+
 import me.bmax.apatch.ui.navigation.Route
 import me.bmax.apatch.ui.theme.tokens.FolkColors
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
@@ -34,7 +36,6 @@ import androidx.compose.material.icons.outlined.ExpandMore
 import androidx.compose.material.icons.outlined.FileUpload
 import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material3.AlertDialog
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ListItem
@@ -45,7 +46,6 @@ import androidx.compose.material3.RadioButton
 import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -78,6 +78,7 @@ import me.bmax.apatch.util.isJailbreakMode
 import me.bmax.apatch.util.rootAvailable
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import me.bmax.apatch.ui.component.folk.FolkButton
 import me.bmax.apatch.ui.component.folk.folkPressScale
 
 var selectedBootImage: Uri? = null
@@ -248,7 +249,7 @@ private fun SelectInstallMethod(
             title = { Text(stringResource(R.string.mode_select_page_init_boot_warning_title)) },
             text = { Text(stringResource(R.string.mode_select_page_init_boot_warning_message)) },
             confirmButton = {
-                Button(onClick = {
+                FolkButton(onClick = {
                     showInitBootWarning = false
                     pendingBootUri?.let { uri ->
                         val option = InstallMethod.SelectFile(uri)
@@ -386,7 +387,7 @@ private fun SelectInstallMethod(
                 }
             },
             confirmButton = {
-                TextButton(onClick = {
+                FolkTextButton(onClick = {
                     val url = otaUrlInput.trim()
                     if (url.startsWith("http://") || url.startsWith("https://")) {
                         selectedOtaUrl = url
@@ -402,7 +403,7 @@ private fun SelectInstallMethod(
                 }
             },
             dismissButton = {
-                TextButton(onClick = { showOtaDialog = false }) {
+                FolkTextButton(onClick = { showOtaDialog = false }) {
                     Text(stringResource(android.R.string.cancel))
                 }
             },
@@ -544,7 +545,7 @@ private fun SelectInstallMethod(
             }
         }
 
-        Button(
+        FolkButton(
             modifier = Modifier
                 .fillMaxWidth()
                 .widthIn(max = FolkDimens.Size720)

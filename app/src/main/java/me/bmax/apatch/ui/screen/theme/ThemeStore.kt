@@ -1,5 +1,11 @@
 package me.bmax.apatch.ui.screen.theme
 
+import me.bmax.apatch.ui.component.folk.FolkTextButton
+
+import me.bmax.apatch.ui.component.folk.FolkButton
+
+import me.bmax.apatch.ui.component.folk.FolkIconButton
+
 import me.bmax.apatch.ui.navigation.Route
 import android.net.Uri
 import androidx.compose.foundation.layout.Arrangement
@@ -27,12 +33,10 @@ import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.LoadingIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.pulltorefresh.PullToRefreshBox
 import androidx.compose.material3.pulltorefresh.PullToRefreshDefaults
@@ -146,14 +150,14 @@ fun ThemeStoreScreen(navigator: Navigator) {
                         val (anchor, open) = rememberNavOriginClick {
                             navigator.navigate(Route.MyThemes)
                         }
-                        IconButton(onClick = open, modifier = anchor) {
+                        FolkIconButton(onClick = open, modifier = anchor) {
                             Icon(
                                 Icons.Filled.ColorLens,
                                 contentDescription = stringResource(R.string.my_themes_title),
                             )
                         }
                     }
-                    IconButton(onClick = { showFilter = true }) {
+                    FolkIconButton(onClick = { showFilter = true }) {
                         Icon(
                             Icons.Filled.FilterList,
                             contentDescription = stringResource(R.string.theme_store_filter_title),
@@ -193,7 +197,7 @@ fun ThemeStoreScreen(navigator: Navigator) {
                 ) {
                     Text(viewModel.errorMessage.orEmpty(), style = FolkType.Summary)
                     Spacer(Modifier.height(12.dp))
-                    Button(onClick = viewModel::refresh) {
+                    FolkButton(onClick = viewModel::refresh) {
                         Text(stringResource(R.string.theme_store_retry))
                     }
                 }
@@ -290,7 +294,7 @@ fun ThemeStoreScreen(navigator: Navigator) {
                 Text(stringResource(R.string.theme_store_download_complete_message, theme.name))
             },
             confirmButton = {
-                Button(onClick = {
+                FolkButton(onClick = {
                     scope.launch {
                         val local = viewModel.localThemes.firstOrNull { it.id == theme.id }
                         if (local != null) requestImport(Uri.fromFile(File(local.localPath)))
@@ -302,7 +306,7 @@ fun ThemeStoreScreen(navigator: Navigator) {
                 }
             },
             dismissButton = {
-                TextButton(onClick = {
+                FolkTextButton(onClick = {
                     completedTheme = null
                     navigator.navigate(Route.MyThemes)
                 }) {
@@ -365,7 +369,7 @@ private fun ThemeStoreModeOnboardingDialog(
         },
         confirmButton = {},
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            FolkTextButton(onClick = onDismiss) {
                 Text(stringResource(R.string.theme_store_cancel))
             }
         },
@@ -479,11 +483,11 @@ private fun ThemeDetailDialog(
         },
         dismissButton = {
             Row {
-                TextButton(onClick = onDismiss) {
+                FolkTextButton(onClick = onDismiss) {
                     Text(stringResource(R.string.theme_store_cancel))
                 }
                 if (isDownloaded) {
-                    TextButton(onClick = onPreview) {
+                    FolkTextButton(onClick = onPreview) {
                         Text(stringResource(R.string.theme_preview_action))
                     }
                 }
@@ -562,12 +566,12 @@ private fun ThemeFilterDialog(
             }
         },
         confirmButton = {
-            Button(onClick = { onApply(author, source, phone, tablet) }) {
+            FolkButton(onClick = { onApply(author, source, phone, tablet) }) {
                 Text(stringResource(R.string.theme_store_filter_apply))
             }
         },
         dismissButton = {
-            TextButton(onClick = onReset) {
+            FolkTextButton(onClick = onReset) {
                 Text(stringResource(R.string.theme_store_filter_reset))
             }
         },

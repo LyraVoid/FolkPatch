@@ -1,5 +1,7 @@
 package me.bmax.apatch.ui.screen.plugin
 
+import me.bmax.apatch.ui.component.folk.FolkIconButton
+
 import me.bmax.apatch.ui.navigation.Route
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
 
@@ -120,7 +122,7 @@ fun PluginScreen(navigator: Navigator) {
                 onBackClick = { navigator.popBackStack() },
                 snackbarHostState = snackbar,
                 actions = {
-                    IconButton(onClick = { navigator.navigate(Route.OnlinePlugin) }, modifier = Modifier.navOrigin(captureBitmap = true)) {
+                    FolkIconButton(onClick = { navigator.navigate(Route.OnlinePlugin) }, modifier = Modifier.navOrigin(captureBitmap = true)) {
                         Icon(Icons.Outlined.Cloud, stringResource(R.string.online_plugin_title))
                     }
                 },

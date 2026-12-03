@@ -177,16 +177,16 @@ class FolkPaletteTest {
         )
         val dark = FolkPalette.from(
             darkColorScheme(
-                surfaceContainer = Color(0xFF0A0A0A),
-                surfaceBright = Color(0xFF1F1F1F),
-                surfaceContainerHigh = Color(0xFF121212),
+                surfaceContainer = Color(0xFF020202),
+                surfaceBright = Color(0xFF101010),
+                surfaceContainerHigh = Color(0xFF080808),
             ),
         )
         val amoled = FolkPalette.from(
             darkColorScheme(
                 surfaceContainer = Color.Black,
-                surfaceBright = Color(0xFF1F1F1F),
-                surfaceContainerHigh = Color(0xFF121212),
+                surfaceBright = Color(0xFF101010),
+                surfaceContainerHigh = Color(0xFF080808),
             ),
         )
 
@@ -194,6 +194,6 @@ class FolkPaletteTest {
             assertTrue(palette.groupedSurface.luminance() > palette.groupedBackground.luminance())
         }
         assertTrue(amoled.groupedBackground.luminance() < 0.001f)
-        assertTrue(amoled.groupedSurface.luminance() > 0.01f)
+        assertTrue(amoled.groupedSurface.luminance() > 0.004f)
     }
 }

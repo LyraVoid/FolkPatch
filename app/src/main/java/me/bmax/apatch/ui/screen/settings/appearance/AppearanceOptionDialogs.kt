@@ -1,5 +1,13 @@
 package me.bmax.apatch.ui.screen.settings.appearance
 
+import me.bmax.apatch.ui.component.folk.FolkTextButton
+
+import me.bmax.apatch.ui.component.folk.FolkOutlinedButton
+
+import me.bmax.apatch.ui.component.folk.FolkButton
+
+import me.bmax.apatch.ui.component.folk.FolkIconButton
+
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.*
@@ -163,8 +171,8 @@ fun ThemeExportDialog(
                     horizontalArrangement = Arrangement.End,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    TextButton(onClick = { showDialog.value = false }) { Text(stringResource(android.R.string.cancel)) }
-                    Button(
+                    FolkTextButton(onClick = { showDialog.value = false }) { Text(stringResource(android.R.string.cancel)) }
+                    FolkButton(
                         onClick = {
                             if (name.isNotEmpty()) {
                                 showDialog.value = false
@@ -205,7 +213,7 @@ fun BannerApiConfigDialog(
                 modifier = Modifier.fillMaxWidth(), singleLine = true,
                 trailingIcon = {
                     if (sourceText.isNotEmpty()) {
-                        IconButton(onClick = { sourceText = "" }) { Icon(Icons.Outlined.Clear, contentDescription = stringResource(CoreR.string.core_action_clear)) }
+                        FolkIconButton(onClick = { sourceText = "" }) { Icon(Icons.Outlined.Clear, contentDescription = stringResource(CoreR.string.core_action_clear)) }
                     }
                 }
             )
@@ -219,8 +227,8 @@ fun BannerApiConfigDialog(
             }
             Spacer(modifier = Modifier.height(FolkDimens.Size16))
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.spacedBy(FolkDimens.Size8)) {
-                OutlinedButton(onClick = { onClearCache() }, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.apm_banner_clear_cache)) }
-                Button(
+                FolkOutlinedButton(onClick = { onClearCache() }, modifier = Modifier.weight(1f)) { Text(stringResource(R.string.apm_banner_clear_cache)) }
+                FolkButton(
                     onClick = { onConfirm(sourceText); showDialog.value = false; showToast(context, context.getString(R.string.apm_banner_api_source_saved)) },
                     enabled = sourceText.isNotBlank(), modifier = Modifier.weight(1f),
                     colors = ButtonDefaults.buttonColors()
@@ -228,7 +236,7 @@ fun BannerApiConfigDialog(
             }
             Spacer(modifier = Modifier.height(FolkDimens.Size8))
             Row(modifier = Modifier.fillMaxWidth(), horizontalArrangement = Arrangement.End) {
-                TextButton(onClick = { showDialog.value = false }) { Text(stringResource(android.R.string.cancel)) }
+                FolkTextButton(onClick = { showDialog.value = false }) { Text(stringResource(android.R.string.cancel)) }
             }
         }
     }

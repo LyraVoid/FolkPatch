@@ -1,5 +1,7 @@
 package me.bmax.apatch.ui.screen.home
 
+import me.bmax.apatch.ui.component.folk.FolkIconButton
+
 import me.bmax.apatch.ui.navigation.Route
 import me.bmax.apatch.ui.theme.tokens.FolkColors
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
@@ -30,7 +32,6 @@ import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -211,12 +212,12 @@ fun HeroStatusCard(
                         Text(summary, style = me.bmax.apatch.ui.theme.tokens.FolkType.Summary, color = supportingColor, maxLines = 2, overflow = androidx.compose.ui.text.style.TextOverflow.Ellipsis)
                     }
                     if (isJailbreak) {
-                        IconButton(onClick = jailbreakState::performPrimaryAction, enabled = !jailbreakState.isTriggering) {
+                        FolkIconButton(onClick = jailbreakState::performPrimaryAction, enabled = !jailbreakState.isTriggering) {
                             if (jailbreakState.isTriggering) CircularProgressIndicator(Modifier.size(FolkDimens.Size22), strokeWidth = FolkDimens.Size2)
                             else Icon(Icons.Rounded.RestartAlt, stringResource(R.string.reboot_soft), tint = contentColor)
                         }
                     } else if (isWorking) {
-                        IconButton(onClick = { showUninstallDialog.value = true }) {
+                        FolkIconButton(onClick = { showUninstallDialog.value = true }) {
                             Icon(Icons.Filled.Delete, stringResource(R.string.home_ap_cando_uninstall), tint = contentColor)
                         }
                     }

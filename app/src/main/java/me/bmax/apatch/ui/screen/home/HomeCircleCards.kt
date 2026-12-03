@@ -1,5 +1,9 @@
 package me.bmax.apatch.ui.screen.home
 
+import me.bmax.apatch.ui.component.folk.FolkFilledTonalButton
+
+import me.bmax.apatch.ui.component.folk.FolkIconButton
+
 import me.bmax.apatch.ui.navigation.Route
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import android.os.Build
@@ -177,7 +181,7 @@ fun StatusCardCircle(
                 }
             }
             if (isJailbreak || kpState == APApplication.State.UNKNOWN_STATE && isPermissive) {
-                IconButton(
+                FolkIconButton(
                     onClick = jailbreakState::performPrimaryAction,
                     enabled = !jailbreakState.isTriggering,
                 ) {
@@ -485,7 +489,7 @@ fun AStatusCardCircle(apState: APApplication.State) {
                     }
                 }
                 if (apState != APApplication.State.UNKNOWN_STATE) {
-                    FilledTonalButton(onClick = {
+                    FolkFilledTonalButton(onClick = {
                         when (apState) {
                             APApplication.State.ANDROIDPATCH_NOT_INSTALLED -> {
                                 APApplication.installApatch()

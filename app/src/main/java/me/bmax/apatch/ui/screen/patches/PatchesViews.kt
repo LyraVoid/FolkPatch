@@ -1,6 +1,14 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 package me.bmax.apatch.ui.screen.patches
 
+import me.bmax.apatch.ui.component.folk.FolkTextButton
+
+import me.bmax.apatch.ui.component.folk.FolkFilledTonalButton
+
+import me.bmax.apatch.ui.component.folk.FolkButton
+
+import me.bmax.apatch.ui.component.folk.FolkIconButton
+
 import me.bmax.apatch.ui.theme.tokens.FolkColors
 
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
@@ -34,18 +42,14 @@ import androidx.compose.material.icons.outlined.Key
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material.icons.outlined.Visibility
 import androidx.compose.material.icons.outlined.VisibilityOff
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -77,7 +81,7 @@ import me.bmax.apatch.ui.component.folk.folkInsetColor
 
 @Composable
 fun StartButton(text: String, modifier: Modifier = Modifier, onClick: () -> Unit) {
-    Button(
+    FolkButton(
         modifier = modifier,
         onClick = onClick,
         shape = MaterialTheme.shapes.large,
@@ -138,7 +142,7 @@ fun ExtraConfigDialog(kpmInfo: KPModel.KPMInfo, onDismiss: () -> Unit) {
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.End
             ) {
-                TextButton(onClick = onDismiss) {
+                FolkTextButton(onClick = onDismiss) {
                     Text(stringResource(id = android.R.string.ok))
                 }
             }
@@ -331,7 +335,7 @@ fun SetSuperKeyView(viewModel: PatchesViewModel) {
             ),
             colors = superKeyFieldColors(),
             trailingIcon = {
-                IconButton(onClick = { keyVisible = !keyVisible }) {
+                FolkIconButton(onClick = { keyVisible = !keyVisible }) {
                     Icon(
                         imageVector = if (keyVisible) Icons.Outlined.Visibility
                         else Icons.Outlined.VisibilityOff,
@@ -369,7 +373,7 @@ fun SetSuperKeyView(viewModel: PatchesViewModel) {
             ),
             colors = superKeyFieldColors(),
             trailingIcon = {
-                IconButton(onClick = { confirmVisible = !confirmVisible }) {
+                FolkIconButton(onClick = { confirmVisible = !confirmVisible }) {
                     Icon(
                         imageVector = if (confirmVisible) Icons.Outlined.Visibility
                         else Icons.Outlined.VisibilityOff,
@@ -501,7 +505,7 @@ fun SelectFileButton(
         ButtonDefaults.filledTonalButtonColors()
     }
 
-    FilledTonalButton(
+    FolkFilledTonalButton(
         modifier = Modifier.fillMaxWidth(),
         onClick = {
             val intent = Intent(Intent.ACTION_GET_CONTENT)

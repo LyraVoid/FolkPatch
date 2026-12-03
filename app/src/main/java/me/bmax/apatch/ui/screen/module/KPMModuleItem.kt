@@ -1,5 +1,7 @@
 package me.bmax.apatch.ui.screen.module
 
+import me.bmax.apatch.ui.component.folk.FolkFilledTonalButton
+
 import me.bmax.apatch.ui.theme.DisplaySettings
 
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
@@ -300,7 +302,7 @@ fun KPModuleItem(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.spacedBy(if (simpleListBottomBar) FolkDimens.Size12 else FolkDimens.Size8)
                     ) {
-                        FilledTonalButton(
+                        FolkFilledTonalButton(
                             onClick = { onControl(module) },
                             enabled = true,
                             contentPadding = if (simpleListBottomBar) PaddingValues(FolkDimens.Size12) else PaddingValues(horizontal = FolkDimens.Size12),
@@ -327,7 +329,7 @@ fun KPModuleItem(
                             Spacer(modifier = Modifier.width(FolkDimens.Size8))
                         }
 
-                        FilledTonalButton(
+                        FolkFilledTonalButton(
                             onClick = { onUninstall(module) },
                             enabled = true,
                             contentPadding = if (simpleListBottomBar) PaddingValues(FolkDimens.Size12) else PaddingValues(horizontal = FolkDimens.Size12),

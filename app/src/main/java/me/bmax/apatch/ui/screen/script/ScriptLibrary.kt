@@ -1,5 +1,13 @@
 package me.bmax.apatch.ui.screen.script
 
+import me.bmax.apatch.ui.component.folk.FolkTextButton
+
+import me.bmax.apatch.ui.component.folk.FolkOutlinedButton
+
+import me.bmax.apatch.ui.component.folk.FolkButton
+
+import me.bmax.apatch.ui.component.folk.FolkIconButton
+
 import me.bmax.apatch.ui.navigation.Route
 import me.bmax.apatch.ui.component.folk.navOrigin
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
@@ -99,10 +107,10 @@ fun ScriptLibraryScreen(navigator: Navigator) {
         subtitle = stringResource(R.string.script_library_subtitle),
         onBack = { navigator.popBackStack() },
         actions = {
-            IconButton(onClick = { showAddDialog = true }) {
+            FolkIconButton(onClick = { showAddDialog = true }) {
                 Icon(Icons.Outlined.Add, contentDescription = stringResource(R.string.script_library_add))
             }
-            IconButton(
+            FolkIconButton(
                 onClick = { navigator.navigate(Route.OnlineScript) },
                 modifier = Modifier.navOrigin(captureBitmap = true),
             ) {
@@ -327,7 +335,7 @@ private fun AddScriptDialog(
         title = { Text(stringResource(R.string.script_library_add_title)) },
         text = {
             Column {
-                OutlinedButton(
+                FolkOutlinedButton(
                     onClick = { showFilePicker = true },
                     modifier = Modifier.fillMaxWidth()
                 ) {
@@ -358,7 +366,7 @@ private fun AddScriptDialog(
             }
         },
         confirmButton = {
-            Button(
+            FolkButton(
                 onClick = {
                     selectedFile?.let { onConfirm(it, scriptAlias) }
                 },
@@ -369,7 +377,7 @@ private fun AddScriptDialog(
             }
         },
         dismissButton = {
-            TextButton(onClick = onDismiss) {
+            FolkTextButton(onClick = onDismiss) {
                 Text(stringResource(android.R.string.cancel))
             }
         }

@@ -1,5 +1,9 @@
 package me.bmax.apatch.ui.screen.misc
 
+import me.bmax.apatch.ui.component.folk.FolkTextButton
+
+import me.bmax.apatch.ui.component.folk.FolkButton
+
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import android.content.Context
 import android.net.Uri
@@ -16,12 +20,10 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AlternateEmail
 import androidx.compose.material.icons.outlined.Image
 import androidx.compose.material.icons.outlined.Public
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
-import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -102,9 +104,9 @@ internal fun AvatarIdDialog(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.End,
             ) {
-                TextButton(onClick = onDismiss) { Text(text = stringResource(R.string.cancel)) }
+                FolkTextButton(onClick = onDismiss) { Text(text = stringResource(R.string.cancel)) }
                 Spacer(Modifier.width(FolkDimens.Size8))
-                Button(
+                FolkButton(
                     onClick = { onConfirm(value.trim()) },
                     enabled = value.isNotBlank(),
                     colors = ButtonDefaults.buttonColors(),

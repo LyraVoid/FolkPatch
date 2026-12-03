@@ -1,5 +1,9 @@
 package me.bmax.apatch.ui.screen.home
 
+import me.bmax.apatch.ui.component.folk.FolkFilledTonalButton
+
+import me.bmax.apatch.ui.component.folk.FolkButton
+
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -20,12 +24,10 @@ import androidx.compose.material.icons.rounded.CheckCircle
 import androidx.compose.material.icons.rounded.SystemUpdate
 import androidx.compose.material.icons.rounded.Cached
 import androidx.compose.material.icons.filled.Android
-import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.CircularWavyProgressIndicator
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
-import androidx.compose.material3.FilledTonalButton
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
@@ -199,7 +201,7 @@ fun HomeV4MagiskStyleCard(
                 )
                 
                 if (showAction) {
-                    Button(
+                    FolkButton(
                         onClick = onActionClick,
                         enabled = actionEnabled,
                         contentPadding = ButtonDefaults.MediumContentPadding
@@ -350,7 +352,7 @@ fun AndroidPatchCard(
             }
 
             // 操作按钮
-            FilledTonalButton(
+            FolkFilledTonalButton(
                 onClick = {
                     when (apState) {
                         APApplication.State.ANDROIDPATCH_NOT_INSTALLED,

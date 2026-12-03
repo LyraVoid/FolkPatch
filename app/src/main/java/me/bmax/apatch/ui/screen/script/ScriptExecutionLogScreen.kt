@@ -1,5 +1,7 @@
 package me.bmax.apatch.ui.screen.script
 
+import me.bmax.apatch.ui.component.folk.FolkIconButton
+
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import android.os.Environment
 import androidx.compose.foundation.layout.Column
@@ -14,7 +16,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.Send
 import androidx.compose.material.icons.outlined.Save
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
@@ -179,7 +180,7 @@ fun ScriptExecutionLogScreen(
         titleStyle = FolkTitleStyle.Flexible,
         onBack = { navigator.popBackStack() },
         actions = {
-            IconButton(
+            FolkIconButton(
                 enabled = scriptAlias != null,
                 onClick = {
                     scope.launch {
@@ -220,7 +221,7 @@ fun ScriptExecutionLogScreen(
                     placeholder = { Text("Type command...") },
                     singleLine = true
                 )
-                IconButton(
+                FolkIconButton(
                     onClick = {
                         scope.launch(Dispatchers.IO) {
                             process?.outputStream?.let { out ->

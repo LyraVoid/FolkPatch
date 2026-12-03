@@ -1,5 +1,9 @@
 package me.bmax.apatch.ui.screen.settings
 
+import me.bmax.apatch.ui.component.folk.FolkOutlinedButton
+
+import me.bmax.apatch.ui.component.folk.FolkButton
+
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
@@ -17,10 +21,8 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.Memory
-import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -141,13 +143,13 @@ internal fun SegmentedColumnScope.functionSettingsHideItems(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(FolkDimens.Size8),
                         ) {
-                            Button(
+                            FolkButton(
                                 onClick = onKernelSpoofSave,
                                 modifier = Modifier.weight(1f),
                             ) {
                                 Text(stringResource(R.string.save))
                             }
-                            OutlinedButton(
+                            FolkOutlinedButton(
                                 onClick = onKernelSpoofRestore,
                                 modifier = Modifier.weight(1f),
                             ) {

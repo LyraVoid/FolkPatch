@@ -1,6 +1,8 @@
 @file:OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 package me.bmax.apatch.ui.screen.home
 
+import me.bmax.apatch.ui.component.folk.FolkButton
+
 import me.bmax.apatch.ui.theme.tokens.FolkColors
 
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
@@ -192,7 +194,7 @@ fun MagiskStyleCard(
                     )
 
                     if (showAction) {
-                        Button(
+                        FolkButton(
                             onClick = onActionClick,
                             enabled = actionEnabled,
                             // Material 3 Expressive's medium size: a taller, roomier

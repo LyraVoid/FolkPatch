@@ -1,5 +1,7 @@
 package me.bmax.apatch.ui.screen.settings
 
+import me.bmax.apatch.ui.component.folk.FolkButton
+
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.animation.expandVertically
@@ -21,7 +23,6 @@ import androidx.compose.material.icons.outlined.VisibilityOff
 import androidx.compose.material.icons.outlined.HideSource
 import androidx.compose.material.icons.outlined.PersonPin
 import androidx.compose.material.icons.outlined.WifiOff
-import androidx.compose.material3.Button
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.OutlinedTextField
@@ -128,7 +129,7 @@ fun SegmentedColumnScope.functionPathHideItem(
 
                         Spacer(modifier = Modifier.height(FolkDimens.Size12))
 
-                        Button(
+                        FolkButton(
                             onClick = onPathHideSave,
                             modifier = Modifier.fillMaxWidth(),
                         ) {

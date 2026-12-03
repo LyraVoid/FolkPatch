@@ -1,5 +1,7 @@
 package me.bmax.apatch.ui.screen.superuser
 
+import me.bmax.apatch.ui.component.folk.FolkIconButton
+
 import me.bmax.apatch.ui.navigation.Route
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import androidx.activity.compose.BackHandler
@@ -31,7 +33,6 @@ import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import androidx.compose.material3.FloatingActionButton
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.MenuDefaults
 import androidx.compose.material3.SelectableDropdownMenuItem
@@ -254,7 +255,7 @@ private fun SuperUserScreenModern(navigator: Navigator, useLegacySuPage: Boolean
                     title = { if (preview) TopLevelPageTitle(R.string.su_title) else Text(stringResource(R.string.su_title)) },
                     navigationIcon = {
                         PreviewBackSlot {
-                            IconButton(
+                            FolkIconButton(
                                 onClick = { navigator.navigate(Route.SuAuditLog) },
                                 modifier = Modifier.navOrigin(captureBitmap = true),
                             ) {
@@ -283,7 +284,7 @@ private fun SuperUserScreenModern(navigator: Navigator, useLegacySuPage: Boolean
                     },
                     dropdownContent = {
                         Box {
-                            IconButton(onClick = { showSuperUserMenu = !showSuperUserMenu }) {
+                            FolkIconButton(onClick = { showSuperUserMenu = !showSuperUserMenu }) {
                                 Icon(
                                     imageVector = Icons.Filled.MoreVert,
                                     contentDescription = stringResource(id = R.string.settings)

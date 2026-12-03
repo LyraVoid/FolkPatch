@@ -1,5 +1,9 @@
 package me.bmax.apatch.ui.screen.settings
 
+import me.bmax.apatch.ui.component.folk.FolkTextButton
+
+import me.bmax.apatch.ui.component.folk.FolkButton
+
 import me.bmax.apatch.ui.theme.tokens.FolkDimens
 import me.bmax.apatch.ui.component.folk.folkInsetColor
 import me.bmax.apatch.ui.component.folk.folkOverlayColor
@@ -219,15 +223,15 @@ fun WebDavConfigDialog(showDialog: MutableState<Boolean>) {
                     modifier = Modifier.fillMaxWidth(),
                     horizontalArrangement = Arrangement.End
                 ) {
-                    TextButton(onClick = { showDialog.value = false }) {
+                    FolkTextButton(onClick = { showDialog.value = false }) {
                         Text(stringResource(android.R.string.cancel))
                     }
 
-                    TextButton(onClick = { showLogDialog = true }) {
+                    FolkTextButton(onClick = { showLogDialog = true }) {
                         Text(stringResource(R.string.webdav_view_logs))
                     }
 
-                    TextButton(
+                    FolkTextButton(
                         onClick = {
                             scope.launch {
                                 isTesting = true
@@ -246,7 +250,7 @@ fun WebDavConfigDialog(showDialog: MutableState<Boolean>) {
                         Text(stringResource(R.string.test))
                     }
 
-                    Button(onClick = {
+                    FolkButton(onClick = {
                         BackupConfig.webdavUrl = url
                         BackupConfig.webdavUsername = username
                         BackupConfig.webdavPassword = password
@@ -309,7 +313,7 @@ fun BackupLogDialog(showDialog: MutableState<Boolean>, onDismiss: () -> Unit) {
                     modifier = Modifier.fillMaxWidth().padding(top = FolkDimens.Size16),
                     horizontalArrangement = Arrangement.End
                 ) {
-                    TextButton(onClick = {
+                    FolkTextButton(onClick = {
                         scope.launch {
                             BackupLogManager.clearLogs()
                             logs = ""
@@ -317,7 +321,7 @@ fun BackupLogDialog(showDialog: MutableState<Boolean>, onDismiss: () -> Unit) {
                     }) {
                         Text(stringResource(R.string.webdav_clear_logs))
                     }
-                    Button(onClick = onDismiss) {
+                    FolkButton(onClick = onDismiss) {
                         Text(stringResource(R.string.close))
                     }
                 }

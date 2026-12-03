@@ -50,7 +50,7 @@ import me.bmax.apatch.ui.theme.tokens.WallpaperSurfaceRole
 val LocalInsideSplicedGroup = compositionLocalOf { false }
 
 private val OuterCorner = 16.dp
-private val ConnectionCorner = 5.dp
+private val ConnectionCorner = 4.dp
 
 data class SegmentedItem(
     val key: Any?,

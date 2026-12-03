@@ -24,7 +24,6 @@ import androidx.compose.material.icons.outlined.Info
 import androidx.compose.material.icons.outlined.RemoveCircle
 import androidx.compose.material.icons.outlined.Security
 import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.Surface
@@ -67,6 +66,7 @@ import me.bmax.apatch.util.ui.showToast
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.platform.LocalHapticFeedback
+import me.bmax.apatch.ui.component.folk.FolkIconButton
 import me.bmax.apatch.ui.component.folk.folkPressScale
 
 @Composable
@@ -113,7 +113,7 @@ fun AppProfileScreen(
         titleStyle = FolkTitleStyle.Flexible,
         onBack = { navigator.popBackStack() },
         actions = {
-            IconButton(onClick = {
+            FolkIconButton(onClick = {
                 val success = viewModel.launchApp(context, appInfo.packageName)
                 scope.launch {
                     showToast(
