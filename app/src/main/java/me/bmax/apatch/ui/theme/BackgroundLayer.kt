@@ -3,6 +3,7 @@ package me.bmax.apatch.ui.theme
 import me.bmax.apatch.ui.navigation.Route
 
 import android.content.Context
+import android.media.MediaPlayer
 import android.net.Uri
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
@@ -20,8 +21,8 @@ import kotlinx.coroutines.DelicateCoroutinesApi
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-import android.view.ViewGroup
-import android.widget.FrameLayout
+import android.util.Log
+import android.view.SurfaceHolder
 import android.widget.VideoView
 import androidx.compose.ui.viewinterop.AndroidView
 
@@ -96,62 +97,15 @@ fun BackgroundLayer(
     // Only show video if Custom Background is enabled AND Video Background is enabled
     val videoBackgroundUri = appearance.videoUri
     if (appearance.enabled && !videoBackgroundUri.isNullOrEmpty()) {
-        var mediaPlayer by remember { mutableStateOf<android.media.MediaPlayer?>(null) }
-        var videoView by remember { mutableStateOf<VideoView?>(null) }
-
-        DisposableEffect(Unit) {
-            onDispose {
-                try {
-                    videoView?.stopPlayback()
-                    mediaPlayer?.release()
-                } catch (e: Exception) {
-                    e.printStackTrace()
-                }
-            }
-        }
-
         key(videoBackgroundUri) {
             AndroidView(
                 factory = { ctx ->
-                    object : VideoView(ctx) {
-                        override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
-                            val width = getDefaultSize(0, widthMeasureSpec)
-                            val height = getDefaultSize(0, heightMeasureSpec)
-                            setMeasuredDimension(width, height)
-                        }
-                    }.apply {
-                        layoutParams = FrameLayout.LayoutParams(
-                            ViewGroup.LayoutParams.MATCH_PARENT,
-                            ViewGroup.LayoutParams.MATCH_PARENT
-                        )
+                    WallpaperVideoView(ctx).apply {
                         setVideoPath(videoBackgroundUri)
-                        setOnPreparedListener { mp ->
-                            mp.isLooping = true
-                            mp.setVideoScalingMode(android.media.MediaPlayer.VIDEO_SCALING_MODE_SCALE_TO_FIT_WITH_CROPPING)
-                            mediaPlayer = mp
-                            val vol = appearance.videoVolume
-                            mp.setVolume(vol, vol)
-                            start()
-                        }
-                        setOnErrorListener { _, _, _ ->
-                            true
-                        }
-                        videoView = this
                     }
                 },
-                update = {
-                    mediaPlayer?.let { mp ->
-                        val vol = appearance.videoVolume
-                        mp.setVolume(vol, vol)
-                    }
-                },
-                onRelease = { view ->
-                    try {
-                        view.stopPlayback()
-                    } catch (e: Exception) {
-                        e.printStackTrace()
-                    }
-                },
+                update = { it.volume = appearance.videoVolume },
+                onRelease = { it.release() },
                 modifier = Modifier.fillMaxSize().zIndex(-2f)
             )
         }
@@ -201,6 +155,60 @@ fun BackgroundLayer(
             }
         } else {
             RenderBackgroundImage(appearance.imageFor(currentRoute), appearance.blur, dim)
+        }
+    }
+}
+
+private class WallpaperVideoView(context: Context) : VideoView(context), SurfaceHolder.Callback {
+    private var preparedPlayer: MediaPlayer? = null
+
+    var volume = 0f
+        set(value) {
+            if (field == value) return
+            field = value
+            applyVolume()
+        }
+
+    init {
+        holder.addCallback(this)
+        setOnPreparedListener { player ->
+            player.isLooping = true
+            player.setVideoScalingMode(MediaPlayer.VIDEO_SCALING_MODE_SCALE_TO_FIT_WITH_CROPPING)
+            preparedPlayer = player
+            applyVolume()
+            start()
+        }
+        setOnErrorListener { _, _, _ ->
+            preparedPlayer = null
+            true
+        }
+    }
+
+    override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
+        val width = getDefaultSize(0, widthMeasureSpec)
+        val height = getDefaultSize(0, heightMeasureSpec)
+        setMeasuredDimension(width, height)
+    }
+
+    override fun surfaceCreated(holder: SurfaceHolder) = Unit
+
+    override fun surfaceChanged(holder: SurfaceHolder, format: Int, width: Int, height: Int) = Unit
+
+    override fun surfaceDestroyed(holder: SurfaceHolder) {
+        preparedPlayer = null
+    }
+
+    fun release() {
+        preparedPlayer = null
+        suspend()
+    }
+
+    private fun applyVolume() {
+        try {
+            preparedPlayer?.setVolume(volume, volume)
+        } catch (e: IllegalStateException) {
+            preparedPlayer = null
+            Log.w("BackgroundLayer", "Video wallpaper player rejected volume update", e)
         }
     }
 }
