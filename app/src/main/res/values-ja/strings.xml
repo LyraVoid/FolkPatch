@@ -1182,9 +1182,6 @@ KernelPatch は boot イメージをパッチする必要があります。
     <string name="settings_no_results">結果が見つかりません</string>
 
     <!-- Color Generation -->
-    <string name="color_generation_classic">クラシック</string>
-    <string name="color_generation_custom">カスタム</string>
-    <string name="color_generation_label">カラーモード</string>
 
     <!-- Color Standard -->
     <string name="color_standard_md3_2021">MD3 2021</string>

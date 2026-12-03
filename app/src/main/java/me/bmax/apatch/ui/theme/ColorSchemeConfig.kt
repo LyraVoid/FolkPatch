@@ -6,19 +6,6 @@ import com.materialkolor.dynamiccolor.ColorSpec
 import me.bmax.apatch.R
 
 /**
- * Color generation mode - Classic uses hardcoded themes, Custom uses MaterialKolor dynamic generation
- */
-enum class ColorGenerationMode(val key: String) {
-    CLASSIC("classic"),
-    CUSTOM("custom");
-
-    companion object {
-        fun fromKey(key: String?): ColorGenerationMode =
-            entries.find { it.key == key } ?: CUSTOM
-    }
-}
-
-/**
  * Color standard - MD3 2021 (original) vs M3e 2025 (extended color roles)
  */
 enum class ColorStandard(val specVersion: ColorSpec.SpecVersion, @StringRes val labelRes: Int) {

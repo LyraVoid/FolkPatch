@@ -1304,9 +1304,6 @@ KernelPatch 需要修補 boot 映像檔。
     <string name="settings_no_results">未找到結果</string>
 
     <!-- 色彩生成 -->
-    <string name="color_generation_classic">經典</string>
-    <string name="color_generation_custom">自訂</string>
-    <string name="color_generation_label">色彩模式</string>
 
     <!-- 色彩標準 -->
     <string name="color_standard_md3_2021">MD3 2021</string>

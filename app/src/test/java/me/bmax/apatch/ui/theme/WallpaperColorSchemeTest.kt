@@ -87,7 +87,6 @@ class WallpaperColorSchemeTest {
 
     @Test
     fun generationDefaultsMatchFinaSU() {
-        assertEquals(ColorGenerationMode.CUSTOM, ColorGenerationMode.fromKey(null))
         assertEquals(ColorStandard.M3E_2025, ColorStandard.fromName(null))
     }
 

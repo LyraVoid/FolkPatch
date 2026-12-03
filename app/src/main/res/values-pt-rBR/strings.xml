@@ -1259,9 +1259,6 @@ Aqui estão algumas possíveis razões para a falha de autenticação—verifiqu
     <string name="settings_no_results">Nenhum resultado</string>
 
     <!-- Color Generation -->
-    <string name="color_generation_classic">Clássico</string>
-    <string name="color_generation_custom">Personalizado</string>
-    <string name="color_generation_label">Modo de cor</string>
 
     <!-- Color Standard -->
     <string name="color_standard_md3_2021">MD3 2021</string>

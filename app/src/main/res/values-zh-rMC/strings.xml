@@ -1281,9 +1281,6 @@ KernelPatch 附魔需要 boot 方块作为材料。
     <string name="settings_no_results">未找到匹配项</string>
 
     <!-- 色彩生成 -->
-    <string name="color_generation_classic">经典（原版风格）</string>
-    <string name="color_generation_custom">自定义（自选组合）</string>
-    <string name="color_generation_label">色彩模式</string>
 
     <!-- 色彩标准 -->
     <string name="color_standard_md3_2021">MD3 2021</string>

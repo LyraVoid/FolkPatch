@@ -1246,9 +1246,6 @@ KernelPatch 这道菜需要用 boot 主料来烹饪。
     <string name="settings_no_results">莫得这个菜谱</string>
 
     <!-- 色彩生成 -->
-    <string name="color_generation_classic">经典配方</string>
-    <string name="color_generation_custom">自选配方</string>
-    <string name="color_generation_label">色彩火候</string>
 
     <!-- 色彩标准 -->
     <string name="color_standard_md3_2021">MD3 2021</string>

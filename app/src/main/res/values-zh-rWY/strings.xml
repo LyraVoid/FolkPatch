@@ -1365,9 +1365,6 @@ KernelPatch 須用 boot 之像以補。
     <string name="settings_no_results">未得所索</string>
 
     <!-- Color Generation -->
-    <string name="color_generation_classic">古</string>
-    <string name="color_generation_custom">自定</string>
-    <string name="color_generation_label">色之式</string>
 
     <!-- Color Standard -->
     <string name="color_standard_md3_2021">MD3 2021</string>

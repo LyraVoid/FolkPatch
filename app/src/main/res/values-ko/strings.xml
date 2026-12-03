@@ -1273,9 +1273,6 @@ KernelPatch는 boot 이미지를 패치해야 합니다.
     <string name="settings_no_results">결과 없음</string>
 
     <!-- Color Generation -->
-    <string name="color_generation_classic">클래식</string>
-    <string name="color_generation_custom">사용자 정의</string>
-    <string name="color_generation_label">색상 모드</string>
 
     <!-- Color Standard -->
     <string name="color_standard_md3_2021">MD3 2021</string>

@@ -1248,9 +1248,6 @@
     <string name="settings_no_results">未寻得神谕</string>
 
     <!-- 色彩生成 -->
-    <string name="color_generation_classic">经典</string>
-    <string name="color_generation_custom">自定义</string>
-    <string name="color_generation_label">色彩圣域</string>
 
     <!-- 色彩标准 -->
     <string name="color_standard_md3_2021">MD3 2021</string>

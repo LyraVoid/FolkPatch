@@ -1258,9 +1258,6 @@ KernelPatch требует образ boot для патча.
     <string name="settings_no_results">Ничего не найдено</string>
 
     <!-- Color Generation -->
-    <string name="color_generation_classic">Классический</string>
-    <string name="color_generation_custom">Пользовательский</string>
-    <string name="color_generation_label">Режим цвета</string>
 
     <!-- Color Standard -->
     <string name="color_standard_md3_2021">MD3 2021</string>

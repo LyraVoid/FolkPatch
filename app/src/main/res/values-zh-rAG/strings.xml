@@ -1310,9 +1310,6 @@ KernelPatch 需要修补 boot 镜像才能工作喵。
     <string name="settings_no_results">未找到结果喵</string>
 
     <!-- 色彩生成 -->
-    <string name="color_generation_classic">经典喵</string>
-    <string name="color_generation_custom">自定义喵</string>
-    <string name="color_generation_label">色彩模式喵</string>
 
     <!-- 色彩标准 -->
     <string name="color_standard_md3_2021">MD3 2021</string>

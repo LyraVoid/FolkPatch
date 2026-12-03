@@ -1238,9 +1238,6 @@ Berikut adalah beberapa kemungkinan penyebab kegagalan autentikasi—silakan cek
     <string name="settings_no_results">Tidak ada hasil</string>
 
     <!-- Color Generation -->
-    <string name="color_generation_classic">Klasik</string>
-    <string name="color_generation_custom">Kustom</string>
-    <string name="color_generation_label">Mode Warna</string>
 
     <!-- Color Standard -->
     <string name="color_standard_md3_2021">MD3 2021</string>

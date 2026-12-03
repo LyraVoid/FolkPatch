@@ -1383,9 +1383,6 @@ Here are some possible reasons for authentication failure—please check which o
     <string name="settings_no_results">No results found</string>
 
     <!-- Color Generation -->
-    <string name="color_generation_classic">Classic</string>
-    <string name="color_generation_custom">Custom</string>
-    <string name="color_generation_label">Color Mode</string>
 
     <!-- Color Standard -->
     <string name="color_standard_md3_2021">MD3 2021</string>

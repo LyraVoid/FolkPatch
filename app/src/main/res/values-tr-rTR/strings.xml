@@ -1261,9 +1261,6 @@ Bol şans! Ayrıca, aşağıdaki belge butonuna tıklamak kesinlikle doğru!</st
     <string name="settings_no_results">Sonuç bulunamadı</string>
 
     <!-- Color Generation -->
-    <string name="color_generation_classic">Klasik</string>
-    <string name="color_generation_custom">Özel</string>
-    <string name="color_generation_label">Renk Modu</string>
 
     <!-- Color Standard -->
     <string name="color_standard_md3_2021">MD3 2021</string>

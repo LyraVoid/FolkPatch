@@ -15,7 +15,6 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.outlined.AutoAwesome
 import androidx.compose.material.icons.outlined.Build
-import androidx.compose.material.icons.outlined.Palette
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -29,48 +28,10 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
 import me.bmax.apatch.R
-import me.bmax.apatch.ui.theme.ColorGenerationMode
 import me.bmax.apatch.ui.theme.ColorStandard
 import me.bmax.apatch.ui.theme.ColorStyle
 import androidx.compose.ui.semantics.Role
 import me.bmax.apatch.ui.theme.tokens.FolkShape
-
-// ─── Color Generation Mode (Classic / Custom) ────────────────────────────────
-
-@Composable
-fun ColorGenerationModeSelector(
-    selectedMode: ColorGenerationMode,
-    onModeSelected: (ColorGenerationMode) -> Unit,
-    modifier: Modifier = Modifier,
-    flat: Boolean = false,
-    bare: Boolean = false,
-) {
-    val content: @Composable () -> Unit = {
-        Column(modifier = Modifier.padding(horizontal = 16.dp, vertical = 12.dp)) {
-            SegmentedToggleRow(
-                options = ColorGenerationMode.entries.map { mode ->
-                    SegmentedOption(
-                        label = stringResource(
-                            when (mode) {
-                                ColorGenerationMode.CLASSIC -> R.string.color_generation_classic
-                                ColorGenerationMode.CUSTOM -> R.string.color_generation_custom
-                            }
-                        ),
-                        icon = when (mode) {
-                            ColorGenerationMode.CLASSIC -> Icons.Outlined.Palette
-                            ColorGenerationMode.CUSTOM -> Icons.Outlined.AutoAwesome
-                        },
-                        key = mode.name,
-                    )
-                },
-                selectedIndex = ColorGenerationMode.entries.indexOf(selectedMode),
-                onOptionSelected = { index -> onModeSelected(ColorGenerationMode.entries[index]) },
-            )
-        }
-    }
-
-    if (bare) content() else TonalCard(modifier = modifier, flat = flat) { content() }
-}
 
 // ─── Color Standard (MD3 2021 / M3e 2025) ────────────────────────────────────
 

@@ -1238,9 +1238,6 @@
     <string name="settings_no_results">لا توجد نتائج</string>
 
     <!-- Color Generation -->
-    <string name="color_generation_classic">كلاسيكي</string>
-    <string name="color_generation_custom">مخصص</string>
-    <string name="color_generation_label">وضع الألوان</string>
 
     <!-- Color Standard -->
     <string name="color_standard_md3_2021">MD3 2021</string>

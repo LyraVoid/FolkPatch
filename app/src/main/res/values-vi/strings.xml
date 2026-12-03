@@ -1257,9 +1257,6 @@ Dưới đây là một số nguyên nhân có thể gây ra thất bại xác t
     <string name="settings_no_results">Không tìm thấy kết quả</string>
 
     <!-- Color Generation -->
-    <string name="color_generation_classic">Cổ điển</string>
-    <string name="color_generation_custom">Tùy chỉnh</string>
-    <string name="color_generation_label">Chế độ màu</string>
 
     <!-- Color Standard -->
     <string name="color_standard_md3_2021">MD3 2021</string>

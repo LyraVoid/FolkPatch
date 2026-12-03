@@ -1247,9 +1247,6 @@ KernelPatch 魔法阵需要 boot 核心来施展。
     <string name="settings_no_results">Илэрц олдсонгүй</string>
 
     <!-- 色彩生成 -->
-    <string name="color_generation_classic">经典魔法</string>
-    <string name="color_generation_custom">自定义魔法</string>
-    <string name="color_generation_label">色彩魔法模式</string>
 
     <!-- 色彩标准 -->
     <string name="color_standard_md3_2021">MD3 2021</string>

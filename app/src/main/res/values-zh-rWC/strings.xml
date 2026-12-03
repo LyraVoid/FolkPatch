@@ -1244,9 +1244,6 @@ KernelPatch 大法需要以 boot 灵胎为引。
     <string name="settings_no_results">天机未显</string>
 
     <!-- 色彩生成 -->
-    <string name="color_generation_classic">经典</string>
-    <string name="color_generation_custom">自创</string>
-    <string name="color_generation_label">色彩道法</string>
 
     <!-- 色彩标准 -->
     <string name="color_standard_md3_2021">MD3 2021</string>

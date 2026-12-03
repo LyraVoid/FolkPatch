@@ -1183,9 +1183,6 @@ Kontynuować mimo to?</string>
     <string name="settings_no_results">Brak wyników</string>
 
     <!-- Color Generation -->
-    <string name="color_generation_classic">Klasyczny</string>
-    <string name="color_generation_custom">Niestandardowy</string>
-    <string name="color_generation_label">Tryb kolorów</string>
 
     <!-- Color Standard -->
     <string name="color_standard_md3_2021">MD3 2021</string>

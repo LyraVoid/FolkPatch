@@ -5,7 +5,6 @@ import android.content.Context
 import android.content.Intent
 import android.net.Uri
 import android.os.Build
-import me.bmax.apatch.ui.theme.ColorGenerationMode
 import me.bmax.apatch.ui.theme.ColorStandard
 import me.bmax.apatch.ui.theme.ColorStyle
 import androidx.activity.compose.rememberLauncherForActivityResult
@@ -124,7 +123,6 @@ fun AppearanceSettingsContent(
 
     var customColorScheme by remember { mutableStateOf(prefs.getString("custom_color", "indigo")) }
     var amoledTheme by remember { mutableStateOf(prefs.getBoolean("amoled_theme", false)) }
-    var colorGenerationMode by remember { mutableStateOf(ColorGenerationMode.fromKey(prefs.getString("color_generation_mode", "custom"))) }
     var colorStandard by remember { mutableStateOf(ColorStandard.fromName(prefs.getString("color_standard", "M3E_2025"))) }
     var colorStyle by remember { mutableStateOf(ColorStyle.fromName(prefs.getString("color_style", "TONAL_SPOT"))) }
 
@@ -137,7 +135,6 @@ fun AppearanceSettingsContent(
         selectedFontMode = FontConfig.fontMode
         customColorScheme = prefs.getString("custom_color", "indigo")
         amoledTheme = prefs.getBoolean("amoled_theme", false)
-        colorGenerationMode = ColorGenerationMode.fromKey(prefs.getString("color_generation_mode", "custom"))
         colorStandard = ColorStandard.fromName(prefs.getString("color_standard", "M3E_2025"))
         colorStyle = ColorStyle.fromName(prefs.getString("color_style", "TONAL_SPOT"))
         currentStyle = prefs.getString("home_layout_style", APApplication.HOME_LAYOUT_STYLE_DEFAULT)
@@ -156,7 +153,6 @@ fun AppearanceSettingsContent(
                 "use_system_color_theme" -> useSystemDynamicColor = prefs.getBoolean(key, false)
                 "custom_color" -> customColorScheme = prefs.getString(key, "indigo")
                 "amoled_theme" -> amoledTheme = prefs.getBoolean(key, false)
-                "color_generation_mode" -> colorGenerationMode = ColorGenerationMode.fromKey(prefs.getString(key, "custom"))
                 "color_standard" -> colorStandard = ColorStandard.fromName(prefs.getString(key, "M3E_2025"))
                 "color_style" -> colorStyle = ColorStyle.fromName(prefs.getString(key, "TONAL_SPOT"))
                 "home_layout_style" -> currentStyle = prefs.getString(key, APApplication.HOME_LAYOUT_STYLE_DEFAULT)
@@ -208,7 +204,6 @@ fun AppearanceSettingsContent(
             themeMode = themeMode,
             customColorScheme = customColorScheme ?: "indigo",
             useSystemDynamicColor = useSystemDynamicColor,
-            colorGenerationMode = colorGenerationMode,
             colorStandard = colorStandard,
             colorStyle = colorStyle,
             amoledTheme = amoledTheme,
@@ -242,19 +237,20 @@ fun AppearanceSettingsContent(
                 useSystemDynamicColor = true
                 refreshTheme.value = true
             },
-            onGenerationModeSelected = { mode ->
-                colorGenerationMode = mode
-                prefs.edit().putString("color_generation_mode", mode.key).apply()
-                refreshTheme.value = true
-            },
             onStandardSelected = { standard ->
+                prefs.edit()
+                    .putString("color_standard", standard.name)
+                    .putString("color_generation_mode", "custom")
+                    .apply()
                 colorStandard = standard
-                prefs.edit().putString("color_standard", standard.name).apply()
                 refreshTheme.value = true
             },
             onStyleSelected = { style ->
+                prefs.edit()
+                    .putString("color_style", style.name)
+                    .putString("color_generation_mode", "custom")
+                    .apply()
                 colorStyle = style
-                prefs.edit().putString("color_style", style.name).apply()
                 refreshTheme.value = true
             },
             onAmoledChange = { value ->

@@ -1252,9 +1252,6 @@ Aquí hay algunas posibles razones para el fallo de autenticación—por favor v
     <string name="settings_no_results">Sin resultados</string>
 
     <!-- Color Generation -->
-    <string name="color_generation_classic">Clásico</string>
-    <string name="color_generation_custom">Personalizado</string>
-    <string name="color_generation_label">Modo de color</string>
 
     <!-- Color Standard -->
     <string name="color_standard_md3_2021">MD3 2021</string>
