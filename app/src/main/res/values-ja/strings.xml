@@ -866,7 +866,6 @@ KernelPatch は boot イメージをパッチする必要があります。
     <string name="profile_crop_avatar">アイコンを切り抜き</string>
     <string name="profile_restore_default">初期設定に戻す</string>
     <string name="settings_section_general_basics">言語とアップデート</string>
-    <string name="settings_section_general_interface">画面とアニメーション</string>
     <string name="settings_section_general_root">Root の動作</string>
     <string name="settings_section_general_identity">アプリ名</string>
     <string name="settings_section_general_maintenance">メンテナンス</string>
@@ -1114,8 +1113,6 @@ KernelPatch は boot イメージをパッチする必要があります。
     <string name="script_library_log_save_failed">ログの保存に失敗: %s</string>
     <string name="settings_predictive_back">予測バックジェスチャー</string>
     <string name="settings_predictive_back_summary">Android 14+ の予測バックジェスチャーアニメーションを有効にする</string>
-    <string name="settings_expressive_motion">表現豊かなモーション</string>
-    <string name="settings_expressive_motion_summary">Material 3 Expressive のモーションカーブを使用します</string>
 
     <string name="home_device_status_battery_charging">充電中</string>
     <string name="home_device_status_cpu_temp">CPU 温度</string>

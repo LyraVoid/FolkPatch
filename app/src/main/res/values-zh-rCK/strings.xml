@@ -900,7 +900,6 @@ KernelPatch 这道菜需要用 boot 主料来烹饪。
     <string name="profile_crop_avatar">裁剪招牌头像</string>
     <string name="profile_restore_default">恢复原味</string>
     <string name="settings_section_general_basics">方言与菜谱</string>
-    <string name="settings_section_general_interface">装潢与动效</string>
     <string name="settings_section_general_root">后厨规矩</string>
     <string name="settings_section_general_identity">招牌标识</string>
     <string name="settings_section_general_maintenance">后厨打理</string>
@@ -1179,8 +1178,6 @@ KernelPatch 这道菜需要用 boot 主料来烹饪。
     <string name="theme_download_finalizing">准备上菜...</string>
     <string name="settings_predictive_back">预测性返回手势</string>
     <string name="settings_predictive_back_summary">启用 Android 14+ 的预测性返回手势动画</string>
-    <string name="settings_expressive_motion">火候動勢</string>
-    <string name="settings_expressive_motion_summary">使用 Material 3 Expressive 的火候曲線</string>
 
     <string name="home_device_status_battery_charging">烤箱加热中</string>
     <string name="home_device_status_cpu_temp">灶台温度</string>

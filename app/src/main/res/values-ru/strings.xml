@@ -914,7 +914,6 @@ KernelPatch требует образ boot для патча.
     <string name="profile_crop_avatar">Обрезать аватар</string>
     <string name="profile_restore_default">Сбросить настройки</string>
     <string name="settings_section_general_basics">Язык и обновления</string>
-    <string name="settings_section_general_interface">Интерфейс и анимация</string>
     <string name="settings_section_general_root">Поведение Root</string>
     <string name="settings_section_general_identity">Идентификация приложения</string>
     <string name="settings_section_general_maintenance">Обслуживание</string>
@@ -1190,8 +1189,6 @@ KernelPatch требует образ boot для патча.
     <string name="theme_download_finalizing">Завершение...</string>
     <string name="settings_predictive_back">Предиктивный жест назад</string>
     <string name="settings_predictive_back_summary">Включить анимацию предиктивного жеста назад (Android 14+)</string>
-    <string name="settings_expressive_motion">Выразительная анимация</string>
-    <string name="settings_expressive_motion_summary">Использовать кривые анимации Material 3 Expressive</string>
 
     <string name="home_device_status_battery_charging">Зарядка</string>
     <string name="home_device_status_cpu_temp">Температура ЦПУ</string>

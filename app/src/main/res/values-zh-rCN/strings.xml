@@ -922,7 +922,6 @@ KernelPatch 需要修补 boot 镜像。
     <string name="profile_avatar_fetch_failed">获取头像失败</string>
     <string name="profile_crop_avatar">裁剪头像</string>
     <string name="profile_restore_default">恢复默认</string>
-    <string name="settings_section_general_interface">界面与动效</string>
     <string name="settings_section_general_root">Root 行为</string>
     <string name="settings_section_general_identity">应用标识</string>
     <string name="settings_section_general_maintenance">维护</string>
@@ -1261,8 +1260,6 @@ KernelPatch 需要修补 boot 镜像。
     <string name="umount_config_save_failed">配置保存失败</string>
     <string name="settings_predictive_back">预测性返回手势</string>
     <string name="settings_predictive_back_summary">启用 Android 14+ 的预测性返回手势动画</string>
-    <string name="settings_expressive_motion">实验性动效</string>
-    <string name="settings_expressive_motion_summary">使用 Material 3 Expressive 的运动曲线</string>
 
     <string name="home_device_status_battery_charging">充电中</string>
     <string name="home_device_status_cpu_temp">CPU 温度</string>

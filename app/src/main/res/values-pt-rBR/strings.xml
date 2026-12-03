@@ -909,7 +909,6 @@ Aqui estão algumas possíveis razões para a falha de autenticação—verifiqu
     <string name="profile_crop_avatar">Recortar avatar</string>
     <string name="profile_restore_default">Restaurar padrão</string>
     <string name="settings_section_general_basics">Idioma e atualizações</string>
-    <string name="settings_section_general_interface">Interface e animação</string>
     <string name="settings_section_general_root">Comportamento do Root</string>
     <string name="settings_section_general_identity">Identidade do app</string>
     <string name="settings_section_general_maintenance">Manutenção</string>
@@ -1191,8 +1190,6 @@ Aqui estão algumas possíveis razões para a falha de autenticação—verifiqu
     <string name="theme_download_finalizing">Finalizando...</string>
     <string name="settings_predictive_back">Gesto de voltar preditivo</string>
     <string name="settings_predictive_back_summary">Ativar animação do gesto de voltar preditivo do Android 14+</string>
-    <string name="settings_expressive_motion">Movimento expressivo</string>
-    <string name="settings_expressive_motion_summary">Usar as curvas de movimento do Material 3 Expressive</string>
 
     <string name="home_device_status_battery_charging">Carregando</string>
     <string name="home_device_status_cpu_temp">Temp. CPU</string>

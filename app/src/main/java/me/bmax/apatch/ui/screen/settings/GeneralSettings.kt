@@ -187,11 +187,6 @@ fun GeneralSettingsContent(
         }
     }
 
-    GeneralInterfaceSection(
-        flat = flat,
-        highlightKey = highlightKey,
-    )
-
     if (kPatchReady) {
     SegmentedColumn(
         title = stringResource(R.string.settings_section_general_root),

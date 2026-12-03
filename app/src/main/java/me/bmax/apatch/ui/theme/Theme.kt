@@ -39,7 +39,6 @@ import me.bmax.apatch.APApplication
 import me.bmax.apatch.ui.webui.MonetColorsProvider
 import androidx.compose.ui.zIndex
 import me.bmax.apatch.ui.theme.tokens.FolkShape
-import androidx.compose.material3.MotionScheme
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
 import me.bmax.apatch.ui.theme.tokens.FolkExpressiveMotionScheme
 import me.bmax.apatch.ui.theme.tokens.LocalFolkWallpaperTokens
@@ -107,12 +106,7 @@ internal fun APatchTheme(
 ) {
     val context = LocalContext.current
     val prefs = APApplication.sharedPreferences
-    // The experimental switch swaps in a springier scheme than the default one.
-    val motionScheme = if (prefs.getBoolean("expressive_motion", false)) {
-        FolkExpressiveMotionScheme
-    } else {
-        MotionScheme.standard()
-    }
+    val motionScheme = FolkExpressiveMotionScheme
 
     var darkThemeFollowSys by remember {
         mutableStateOf(

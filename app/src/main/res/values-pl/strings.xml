@@ -838,7 +838,6 @@ Kontynuować mimo to?</string>
     <string name="profile_crop_avatar">Przytnij awatar</string>
     <string name="profile_restore_default">Przywróć domyślne</string>
     <string name="settings_section_general_basics">Język i aktualizacje</string>
-    <string name="settings_section_general_interface">Interfejs i animacje</string>
     <string name="settings_section_general_root">Zachowanie Root</string>
     <string name="settings_section_general_identity">Tożsamość aplikacji</string>
     <string name="settings_section_general_maintenance">Konserwacja</string>
@@ -1087,8 +1086,6 @@ Kontynuować mimo to?</string>
     <string name="theme_download_finalizing">Finalizowanie...</string>
     <string name="settings_predictive_back">Predykcyjny gest wstecz</string>
     <string name="settings_predictive_back_summary">Włącz animację predykcyjnego gestu wstecz w Androidzie 14+</string>
-    <string name="settings_expressive_motion">Ruch ekspresyjny</string>
-    <string name="settings_expressive_motion_summary">Użyj krzywych ruchu Material 3 Expressive</string>
     <string name="app_title_apatch_folk">Folk APatch</string>
     <string name="app_title_apatchx">APatch X</string>
     <string name="app_title_apatch">APatch</string>

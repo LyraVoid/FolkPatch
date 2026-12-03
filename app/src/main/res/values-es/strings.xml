@@ -904,7 +904,6 @@ Aquí hay algunas posibles razones para el fallo de autenticación—por favor v
     <string name="profile_crop_avatar">Recortar avatar</string>
     <string name="profile_restore_default">Restaurar valores</string>
     <string name="settings_section_general_basics">Idioma y actualizaciones</string>
-    <string name="settings_section_general_interface">Interfaz y animación</string>
     <string name="settings_section_general_root">Comportamiento de Root</string>
     <string name="settings_section_general_identity">Identidad de la aplicación</string>
     <string name="settings_section_general_maintenance">Mantenimiento</string>
@@ -1184,8 +1183,6 @@ Aquí hay algunas posibles razones para el fallo de autenticación—por favor v
     <string name="theme_download_finalizing">Finalizando...</string>
     <string name="settings_predictive_back">Gesto atrás predictivo</string>
     <string name="settings_predictive_back_summary">Habilitar la animación del gesto atrás predictivo de Android 14+</string>
-    <string name="settings_expressive_motion">Movimiento expresivo</string>
-    <string name="settings_expressive_motion_summary">Usa las curvas de movimiento de Material 3 Expressive</string>
 
     <string name="home_device_status_battery_charging">Cargando</string>
     <string name="home_device_status_cpu_temp">Temp. CPU</string>

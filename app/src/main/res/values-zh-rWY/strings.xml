@@ -994,7 +994,6 @@ KernelPatch 須用 boot 之像以補。
     <string name="profile_avatar_fetch_failed">未能取像</string>
     <string name="profile_crop_avatar">裁像</string>
     <string name="profile_restore_default">復素定</string>
-    <string name="settings_section_general_interface">器面與動效</string>
     <string name="settings_section_general_root">Root 之行止</string>
     <string name="settings_section_general_identity">應用之身分</string>
     <string name="settings_section_general_maintenance">修葺</string>

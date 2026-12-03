@@ -912,7 +912,6 @@
     <string name="profile_crop_avatar">قص الصورة</string>
     <string name="profile_restore_default">استعادة الافتراضي</string>
     <string name="settings_section_general_basics">اللغة والتحديثات</string>
-    <string name="settings_section_general_interface">الواجهة والحركة</string>
     <string name="settings_section_general_root">سلوك Root</string>
     <string name="settings_section_general_identity">هوية التطبيق</string>
     <string name="settings_section_general_maintenance">الصيانة</string>
@@ -1170,8 +1169,6 @@
     <string name="theme_download_finalizing">جارٍ الانتهاء...</string>
     <string name="settings_predictive_back">إيماءة العودة التنبؤية</string>
     <string name="settings_predictive_back_summary">تمكين رسوم إيماءة العودة التنبؤية المتحركة في Android 14+</string>
-    <string name="settings_expressive_motion">حركة تعبيرية</string>
-    <string name="settings_expressive_motion_summary">استخدم منحنيات الحركة في Material 3 Expressive</string>
 
     <string name="home_device_status_battery_charging">جارٍ الشحن</string>
     <string name="home_device_status_cpu_temp">درجة حرارة المعالج</string>
