@@ -161,7 +161,7 @@ object ThemeImportService {
                     throw error
                 } finally {
                     backup.deleteRecursively()
-                    MusicManager.reload()
+                    withContext(Dispatchers.Main) { MusicManager.reload() }
                 }
             }
         }

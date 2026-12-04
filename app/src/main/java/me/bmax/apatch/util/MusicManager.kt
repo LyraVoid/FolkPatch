@@ -8,6 +8,7 @@ import android.net.Uri
 import android.os.Build
 import android.util.Log
 import androidx.lifecycle.DefaultLifecycleObserver
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
 import kotlinx.coroutines.CoroutineScope
@@ -25,7 +26,11 @@ import java.io.File
 object MusicManager : DefaultLifecycleObserver {
     private const val TAG = "MusicManager"
     private var mediaPlayer: MediaPlayer? = null
+    private var isPreparing = false
     private var context: Context? = null
+
+    private val isForeground: Boolean
+        get() = ProcessLifecycleOwner.get().lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)
     
     private val scope = CoroutineScope(Dispatchers.Main + Job())
     private var progressJob: Job? = null
@@ -46,11 +51,6 @@ object MusicManager : DefaultLifecycleObserver {
 
         context = ctx.applicationContext
         ProcessLifecycleOwner.get().lifecycle.addObserver(this)
-        
-        // Initial setup if enabled and auto-play is on
-        if (MusicConfig.isMusicEnabled && MusicConfig.isAutoPlayEnabled) {
-            prepareAndPlay()
-        }
     }
 
     private fun isMainProcess(ctx: Context): Boolean {
@@ -92,10 +92,10 @@ object MusicManager : DefaultLifecycleObserver {
                 setVolume(MusicConfig.volume, MusicConfig.volume)
                 isLooping = MusicConfig.isLoopingEnabled
                 setOnPreparedListener { mp ->
-                    mp.start()
+                    if (mp !== mediaPlayer) return@setOnPreparedListener
+                    isPreparing = false
                     _duration.value = mp.duration
-                    _isPlaying.value = true
-                    startProgressUpdater()
+                    play()
                 }
                 setOnCompletionListener {
                     if (!isLooping) {
@@ -105,18 +105,22 @@ object MusicManager : DefaultLifecycleObserver {
                 }
                 setOnErrorListener { _, what, extra ->
                     Log.e(TAG, "MediaPlayer error: what=$what extra=$extra")
+                    isPreparing = false
                     _isPlaying.value = false
                     true
                 }
+                isPreparing = true
                 prepareAsync()
             }
         } catch (e: Exception) {
             Log.e(TAG, "Failed to play music", e)
+            isPreparing = false
             _isPlaying.value = false
         }
     }
 
     fun play() {
+        if (!isForeground || !MusicConfig.isMusicEnabled || isPreparing) return
         if (mediaPlayer == null) {
             prepareAndPlay()
         } else {
@@ -145,7 +149,7 @@ object MusicManager : DefaultLifecycleObserver {
 
     fun pause() {
         try {
-            if (mediaPlayer?.isPlaying == true) {
+            if (_isPlaying.value) {
                 mediaPlayer?.pause()
                 _isPlaying.value = false
             }
@@ -165,9 +169,9 @@ object MusicManager : DefaultLifecycleObserver {
     fun stop() {
         try {
             progressJob?.cancel()
-            mediaPlayer?.stop()
             mediaPlayer?.release()
             mediaPlayer = null
+            isPreparing = false
             _isPlaying.value = false
             _currentPosition.value = 0
             _duration.value = 0
@@ -195,23 +199,16 @@ object MusicManager : DefaultLifecycleObserver {
     fun reload() {
         // Called when settings change (e.g. new file selected)
         stop()
-        if (MusicConfig.isMusicEnabled) {
-             if (MusicConfig.isAutoPlayEnabled || _isPlaying.value) {
-                 prepareAndPlay()
-             }
+        if (MusicConfig.isAutoPlayEnabled) {
+            play()
         }
     }
 
     override fun onStart(owner: LifecycleOwner) {
         super.onStart(owner)
         // App comes to foreground
-        if (MusicConfig.isMusicEnabled && MusicConfig.isAutoPlayEnabled) {
-             if (mediaPlayer == null) {
-                 prepareAndPlay()
-             } else if (!mediaPlayer!!.isPlaying) {
-                 // Resume playback from where it paused
-                 play()
-             }
+        if (MusicConfig.isAutoPlayEnabled) {
+            play()
         }
     }
 
