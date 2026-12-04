@@ -26,7 +26,9 @@ class OnlineModuleViewModel : ViewModel() {
         val version: String,
         val url: String,
         val description: String
-    )
+    ) {
+        internal val catalogKey = "${name.length}:$name${version.length}:$version$url"
+    }
 
     var modules by mutableStateOf<List<OnlineModule>>(emptyList())
         private set
@@ -104,8 +106,7 @@ class OnlineModuleViewModel : ViewModel() {
                             )
                         )
                     }
-                    modules = list
-                    allModules = list
+                    allModules = uniqueCatalogModules(list)
                     onSearchQueryChange(searchQuery)
                 } else {
                     val exception = result.exceptionOrNull()
@@ -166,3 +167,6 @@ class OnlineModuleViewModel : ViewModel() {
         currentDownloadId = null
     }
 }
+
+internal fun uniqueCatalogModules(modules: List<OnlineModuleViewModel.OnlineModule>) =
+    modules.distinctBy { it.catalogKey }

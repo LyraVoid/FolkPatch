@@ -334,7 +334,7 @@ private fun OfficialContent(
                 horizontalArrangement = Arrangement.spacedBy(FolkDimens.Size12),
                 verticalArrangement = Arrangement.spacedBy(FolkDimens.Size12),
             ) {
-                items(viewModel.modules, key = { it.name }) { module ->
+                items(viewModel.modules, key = { it.catalogKey }) { module ->
                     OnlineModuleItem(module, context)
                 }
             }
