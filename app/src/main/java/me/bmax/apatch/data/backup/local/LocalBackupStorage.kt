@@ -5,6 +5,7 @@ import android.content.ContentValues
 import android.content.Context
 import android.net.Uri
 import android.provider.MediaStore
+import android.util.Log
 import java.io.File
 import java.io.IOException
 import kotlinx.coroutines.Dispatchers
@@ -109,10 +110,17 @@ class LocalBackupStorage(
                     val relativePath = LocalBackupLayout.toRelativePath(directory, name) ?: continue
                     if (!relativePath.startsWith(prefix)) continue
                     val id = cursor.getLong(idColumn)
+                    val sha256 = try {
+                        hashOf(id)
+                    } catch (e: Exception) {
+                        // A single unreadable row must not hide every other backup from the list or engine.
+                        Log.w("FolkPatchBackup", "could not hash backup entry $relativePath", e)
+                        null
+                    }
                     entries += RemoteEntry(
                         relativePath = relativePath,
                         sizeBytes = cursor.getLong(sizeColumn),
-                        sha256 = hashOf(id),
+                        sha256 = sha256,
                     )
                 }
             }
