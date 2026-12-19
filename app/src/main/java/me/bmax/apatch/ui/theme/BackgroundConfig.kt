@@ -13,7 +13,10 @@ import kotlinx.coroutines.withContext
 import me.bmax.apatch.util.FsUtils
 import me.bmax.apatch.util.SafeUriResolver
 import java.io.File
-import java.io.FileOutputStream
+import java.util.UUID
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.NonCancellable
+import kotlinx.coroutines.sync.withLock
 
 /**
  * 背景配置管理类
@@ -55,6 +58,11 @@ object BackgroundConfig {
     private fun luminanceKey(uri: String?): String? {
         if (uri.isNullOrEmpty()) return null
         return runCatching { Uri.parse(uri).path ?: uri }.getOrDefault(uri)
+    }
+
+    internal fun saveLuminances(context: Context) {
+        context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE).edit()
+            .putString(KEY_WALLPAPER_LUMINANCE_MAP, encodeWallpaperLuminanceMap()).apply()
     }
 
     private fun encodeWallpaperLuminanceMap(): String {
@@ -738,7 +746,10 @@ object BackgroundConfig {
         val dayDim = prefs.getFloat(KEY_CUSTOM_BACKGROUND_DAY_DIM, 0.0f)
         val nightDim = prefs.getFloat(KEY_CUSTOM_BACKGROUND_NIGHT_DIM, 0.5f)
         
-        val videoUri = prefs.getString(KEY_VIDEO_BACKGROUND_URI, null)
+        val videoUri = prefs.getString(KEY_VIDEO_BACKGROUND_URI, null)?.takeIf { uri ->
+            val parsed = Uri.parse(uri)
+            parsed.scheme != "file" || parsed.path?.let { File(it).isFile } == true
+        }
         val videoEnabled = prefs.getBoolean(KEY_VIDEO_BACKGROUND_ENABLED, false)
         val videoVol = prefs.getFloat(KEY_VIDEO_VOLUME, 0f)
 
@@ -1031,110 +1042,25 @@ object BackgroundManager {
     }
 
     /**
-     * 获取背景文件
-     */
-    private fun getBackgroundFile(context: Context, extension: String = ".jpg"): File {
-        return File(context.filesDir, "background$extension")
-    }
-
-    private fun getGridWorkingCardBackgroundFile(context: Context, extension: String = ".jpg"): File {
-        return File(context.filesDir, "grid_working_card_background$extension")
-    }
-
-    /**
      * 清理旧的背景文件
      */
     private fun clearOldFiles(context: Context, baseName: String) {
-        val extensions = listOf(".jpg", ".png", ".gif", ".webp", ".mp4", ".webm", ".mkv")
+        val extensions = listOf(".jpg", ".jpeg", ".png", ".gif", ".webp", ".mp4", ".webm", ".mkv")
         extensions.forEach { ext ->
             // 路径被同名目录占用时 delete() 必然失败，交给 FsUtils 递归清理并留日志
             FsUtils.deleteQuietly(File(context.filesDir, "$baseName$ext"))
         }
     }
     
-    /**
-     * 保存并应用自定义背景
-     */
-    suspend fun saveAndApplyCustomBackground(context: Context, uri: Uri): Boolean {
-        return try {
-            withContext(Dispatchers.IO) {
-                val extension = getFileExtension(context, uri)
-                // 清理旧文件
-                clearOldFiles(context, "background")
-                
-                val savedUri = saveImageToInternalStorage(context, uri, getBackgroundFile(context, extension))
-                if (savedUri != null) {
-                    Log.d(TAG, "图片保存成功，URI: $savedUri")
-                    BackgroundConfig.updateCustomBackgroundUri(savedUri.toString())
-                    BackgroundConfig.save(context)
-                    Log.d(TAG, "背景配置保存成功，URI: ${BackgroundConfig.customBackgroundUri}, 启用状态: ${BackgroundConfig.isCustomBackgroundEnabled}")
-                    true
-                } else {
-                    Log.e(TAG, "图片保存失败")
-                    false
-                }
-            }
-        } catch (e: Exception) {
-            Log.e(TAG, "保存自定义背景失败: ${e.message}", e)
-            false
-        }
-    }
+    suspend fun saveAndApplyCustomBackground(context: Context, uri: Uri) =
+        saveAndApplyGenericBackground(context, uri, "background", BackgroundConfig::updateCustomBackgroundUri)
 
-    /**
-     * 保存并应用视频背景
-     */
-    suspend fun saveAndApplyVideoBackground(context: Context, uri: Uri): Boolean {
-        return try {
-            withContext(Dispatchers.IO) {
-                val extension = getFileExtension(context, uri)
-                // 清理旧文件
-                clearOldFiles(context, VIDEO_BACKGROUND_FILENAME_BASE)
-                
-                val targetFile = File(context.filesDir, "$VIDEO_BACKGROUND_FILENAME_BASE$extension")
-                val savedUri = saveImageToInternalStorage(context, uri, targetFile)
-                if (savedUri != null) {
-                    Log.d(TAG, "视频保存成功，URI: $savedUri")
-                    BackgroundConfig.updateVideoBackgroundUri(savedUri.toString())
-                    BackgroundConfig.save(context)
-                    true
-                } else {
-                    Log.e(TAG, "视频保存失败")
-                    false
-                }
-            }
-        } catch (e: Exception) {
-            Log.e(TAG, "保存视频背景失败: ${e.message}", e)
-            false
-        }
-    }
+    suspend fun saveAndApplyVideoBackground(context: Context, uri: Uri) =
+        saveAndApplyGenericBackground(context, uri, VIDEO_BACKGROUND_FILENAME_BASE, BackgroundConfig::updateVideoBackgroundUri)
 
-    /**
-     * 保存并应用Grid布局工作中卡片背景
-     */
-    suspend fun saveAndApplyGridWorkingCardBackground(context: Context, uri: Uri): Boolean {
-        return try {
-            withContext(Dispatchers.IO) {
-                val extension = getFileExtension(context, uri)
-                // 清理旧文件
-                clearOldFiles(context, "grid_working_card_background")
-                
-                val savedUri = saveImageToInternalStorage(context, uri, getGridWorkingCardBackgroundFile(context, extension))
-                if (savedUri != null) {
-                    Log.d(TAG, "Grid卡片图片保存成功，URI: $savedUri")
-                    BackgroundConfig.updateGridWorkingCardBackgroundUri(savedUri.toString())
-                    BackgroundConfig.save(context)
-                    true
-                } else {
-                    Log.e(TAG, "Grid卡片图片保存失败")
-                    false
-                }
-            }
-        } catch (e: Exception) {
-            Log.e(TAG, "保存Grid卡片自定义背景失败: ${e.message}", e)
-            false
-        }
-    }
-    
+    suspend fun saveAndApplyGridWorkingCardBackground(context: Context, uri: Uri) =
+        saveAndApplyGenericBackground(context, uri, "grid_working_card_background", BackgroundConfig::updateGridWorkingCardBackgroundUri)
+
     /**
      * 清除自定义背景
      */
@@ -1212,32 +1138,30 @@ object BackgroundManager {
         uri: Uri,
         filenameBase: String,
         updateConfigAction: (String) -> Unit
-    ): Boolean {
-        return try {
-            withContext(Dispatchers.IO) {
-                val extension = getFileExtension(context, uri)
-                clearOldFiles(context, filenameBase)
-                
-                val targetFile = File(context.filesDir, "$filenameBase$extension")
-                val savedUri = saveImageToInternalStorage(context, uri, targetFile)
-                
-                if (savedUri != null) {
-                    Log.d(TAG, "$filenameBase 图片保存成功，URI: $savedUri")
-                    updateConfigAction(savedUri.toString())
-                    BackgroundConfig.save(context)
-                    true
-                } else {
-                    Log.e(TAG, "$filenameBase 图片保存失败")
-                    false
+    ): Boolean = withContext(Dispatchers.IO) {
+        themeWriteMutex.withLock {
+            try {
+                val target = File(context.filesDir, filenameBase + getFileExtension(context, uri))
+                replaceBackgroundFile(target) { staged ->
+                    SafeUriResolver.openInputStream(context, uri).use { input ->
+                        staged.outputStream().use { input.copyTo(it) }
+                    }
                 }
+                val saved = backgroundUri(target)
+                withContext(NonCancellable + Dispatchers.Main) {
+                    updateConfigAction(saved.toString())
+                    BackgroundConfig.save(context)
+                }
+                true
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e(TAG, "保存 $filenameBase 失败: ${e.message}", e)
+                false
             }
-        } catch (e: Exception) {
-            Log.e(TAG, "保存 $filenameBase 失败: ${e.message}", e)
-            false
         }
     }
 
-    // Home Background
     suspend fun saveAndApplyHomeBackground(context: Context, uri: Uri) = 
         saveAndApplyGenericBackground(context, uri, HOME_BACKGROUND_FILENAME) { BackgroundConfig.updateHomeBackgroundUri(it) }
     
@@ -1337,30 +1261,8 @@ object BackgroundManager {
         }
 
     // Title Image
-    suspend fun saveAndApplyTitleImage(context: Context, uri: Uri): Boolean {
-        return try {
-            withContext(Dispatchers.IO) {
-                val extension = getFileExtension(context, uri)
-                clearOldFiles(context, TITLE_IMAGE_FILENAME)
-                
-                val targetFile = File(context.filesDir, "$TITLE_IMAGE_FILENAME$extension")
-                val savedUri = saveImageToInternalStorage(context, uri, targetFile)
-                
-                if (savedUri != null) {
-                    Log.d(TAG, "标题图片保存成功，URI: $savedUri")
-                    BackgroundConfig.updateTitleImageUri(savedUri.toString())
-                    BackgroundConfig.save(context)
-                    true
-                } else {
-                    Log.e(TAG, "标题图片保存失败")
-                    false
-                }
-            }
-        } catch (e: Exception) {
-            Log.e(TAG, "保存标题图片失败: ${e.message}", e)
-            false
-        }
-    }
+    suspend fun saveAndApplyTitleImage(context: Context, uri: Uri) =
+        saveAndApplyGenericBackground(context, uri, TITLE_IMAGE_FILENAME, BackgroundConfig::updateTitleImageUri)
 
     fun clearTitleImage(context: Context) {
         try {
@@ -1372,59 +1274,15 @@ object BackgroundManager {
         }
     }
     
-    /**
-     * 加载自定义背景
-     */
-    fun loadCustomBackground(context: Context) {
-        BackgroundConfig.load(context)
-    }
-    
-    /**
-     * 保存图片到内部存储
-     */
-    private suspend fun saveImageToInternalStorage(context: Context, uri: Uri, targetFile: File): Uri? {
-        return withContext(Dispatchers.IO) {
-            try {
-                // 写入前兜底：父目录可能不可用（同名文件占位/被清理），目标路径可能被同名目录占用
-                FsUtils.prepareTargetFile(targetFile)
-
-                SafeUriResolver.openInputStream(context, uri).use { inputStream ->
-                    FileOutputStream(targetFile).use { outputStream ->
-                        val buffer = ByteArray(8 * 1024)
-                        var read: Int
-                        while (inputStream.read(buffer).also { read = it } != -1) {
-                            outputStream.write(buffer, 0, read)
-                        }
-                        outputStream.flush()
-                    }
-                }
-
-                // 校验落盘结果，空文件视为失败，避免持久化失效 URI
-                if (!targetFile.exists() || targetFile.length() == 0L) {
-                    Log.e(TAG, "保存图片到内部存储失败: 目标文件为空 ${targetFile.absolutePath}")
-                    FsUtils.deleteQuietly(targetFile)
-                    return@withContext null
-                }
-
-                // 返回带时间戳的URI，确保Compose重组
-                val fileUri = Uri.fromFile(targetFile).buildUpon()
-                    .appendQueryParameter("t", System.currentTimeMillis().toString())
-                    .build()
-
-                // 记录壁纸平均亮度，供壁纸模式下的内容配色自适应
-                computeLuminanceFromFile(targetFile)?.let { luminance ->
-                    BackgroundConfig.setWallpaperLuminance(fileUri.toString(), luminance)
-                }
-
-                Log.d(TAG, "图片保存成功，文件URI: $fileUri")
-                fileUri
-            } catch (e: Exception) {
-                Log.e(TAG, "保存图片到内部存储失败: ${e.message}", e)
-                // 写到一半失败时清理残缺文件，防止读取端加载坏图
-                FsUtils.deleteQuietly(targetFile)
-                null
-            }
+    internal fun backgroundUri(target: File): Uri {
+        val uri = Uri.fromFile(target).buildUpon().appendQueryParameter("revision", UUID.randomUUID().toString()).build()
+        if (target.nameWithoutExtension in pageWallpaperSlots.values ||
+            target.nameWithoutExtension == "background" || target.nameWithoutExtension == VIDEO_BACKGROUND_FILENAME_BASE
+        ) {
+            BackgroundConfig.clearWallpaperLuminance(uri.toString())
+            computeLuminanceFromFile(target)?.let { BackgroundConfig.setWallpaperLuminance(uri.toString(), it) }
         }
+        return uri
     }
 
     private val VIDEO_EXTENSIONS = setOf(".mp4", ".webm", ".mkv", ".mov", ".avi", ".3gp")
@@ -1496,30 +1354,21 @@ object BackgroundManager {
      * 为尚无亮度记录的已启用壁纸补算亮度（用于旧配置、主题导入等未经过保存流程的场景）。
      */
     suspend fun refreshMissingWallpaperLuminances(context: Context) {
-        if (!BackgroundConfig.isCustomBackgroundEnabled) return
-        withContext(Dispatchers.IO) {
-            val uris = LinkedHashSet<String>()
-            BackgroundConfig.customBackgroundUri?.let { uris.add(it) }
-            BackgroundConfig.videoBackgroundUri?.let { uris.add(it) }
-            if (BackgroundConfig.isMultiBackgroundEnabled) {
-                BackgroundConfig.homeBackgroundUri?.let { uris.add(it) }
-                BackgroundConfig.kernelBackgroundUri?.let { uris.add(it) }
-                BackgroundConfig.superuserBackgroundUri?.let { uris.add(it) }
-                BackgroundConfig.systemModuleBackgroundUri?.let { uris.add(it) }
-                BackgroundConfig.settingsBackgroundUri?.let { uris.add(it) }
-            }
-            var changed = false
-            uris.forEach { uri ->
-                if (BackgroundConfig.wallpaperLuminanceFor(uri) == null) {
-                    val path = runCatching { Uri.parse(uri).path }.getOrNull() ?: return@forEach
-                    val luminance = computeLuminanceFromFile(File(path))
-                    if (luminance != null) {
-                        BackgroundConfig.setWallpaperLuminance(uri, luminance)
-                        changed = true
-                    }
+        val wallpaper = currentWallpaperAppearance()
+        if (!wallpaper.enabled) return
+        val uris = listOfNotNull(wallpaper.imageUri, wallpaper.videoUri) +
+            if (wallpaper.multi) wallpaper.pages.values.filterNotNull() else emptyList()
+        for (uri in uris.distinct()) {
+            if (BackgroundConfig.wallpaperLuminanceFor(uri) != null) continue
+            val path = Uri.parse(uri).path ?: continue
+            val luminance = withContext(Dispatchers.IO) { computeLuminanceFromFile(File(path)) } ?: continue
+            themeWriteMutex.withLock {
+                val current = currentWallpaperAppearance()
+                if (uri == current.imageUri || uri == current.videoUri || uri in current.pages.values) {
+                    BackgroundConfig.setWallpaperLuminance(uri, luminance)
+                    BackgroundConfig.saveLuminances(context)
                 }
             }
-            if (changed) BackgroundConfig.save(context)
         }
     }
 }

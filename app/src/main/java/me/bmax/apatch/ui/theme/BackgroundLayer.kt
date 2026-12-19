@@ -51,7 +51,9 @@ internal data class WallpaperAppearance(
         else -> pages[Route.Home]
     }
 
-    fun activeUri(route: Route?): String? = if (enabled) videoUri ?: imageFor(route) else null
+    fun activeUri(route: Route?): String? = if (enabled) {
+        videoUri?.takeIf { it.isNotBlank() } ?: imageFor(route)?.takeIf { it.isNotBlank() }
+    } else null
 }
 
 internal val pageWallpaperSlots = mapOf(
@@ -127,7 +129,7 @@ fun BackgroundLayer(
     // Default background (fallback)
     // Fix: When custom background is enabled, MaterialTheme.colorScheme.background is Transparent.
     // We need a solid color here to prevent the window background (often white) from flashing during animations.
-    val fallbackColor = if (appearance.enabled) {
+    val fallbackColor = if (appearance.activeUri(currentRoute) != null) {
         if (isDarkTheme) Color.Black else Color.White
     } else {
         me.bmax.apatch.ui.theme.tokens.FolkTheme.palette.groupedBackground

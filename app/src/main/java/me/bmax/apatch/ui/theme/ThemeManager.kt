@@ -3,6 +3,7 @@ package me.bmax.apatch.ui.theme
 import android.content.Context
 import android.net.Uri
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 import me.bmax.apatch.util.MusicManager
 import org.json.JSONObject
@@ -43,11 +44,13 @@ object ThemeManager {
     }
 
     suspend fun resetTheme(context: Context): Boolean = runCatching {
-        ThemeAssetRegistry.reset(context)
-        ThemeSettingsMapping.reset()
-        withContext(Dispatchers.Main) { MusicManager.reload() }
-        refreshTheme.postValue(true)
-        withContext(Dispatchers.Main) { ThemeLanguage.setTags("") }
+        themeWriteMutex.withLock {
+            ThemeAssetRegistry.reset(context)
+            ThemeSettingsMapping.reset()
+            withContext(Dispatchers.Main) { MusicManager.reload() }
+            refreshTheme.postValue(true)
+            withContext(Dispatchers.Main) { ThemeLanguage.setTags("") }
+        }
     }.isSuccess
 
     internal fun exportMetadata(context: Context): ThemeMetadata =

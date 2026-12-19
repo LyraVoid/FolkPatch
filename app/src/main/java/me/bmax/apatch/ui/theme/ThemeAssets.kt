@@ -2,11 +2,8 @@ package me.bmax.apatch.ui.theme
 
 import android.content.Context
 import android.net.Uri
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.withContext
-import me.bmax.apatch.APApplication
-import me.bmax.apatch.util.BottomBarIconConfig
-import me.bmax.apatch.util.MusicManager
+import kotlinx.coroutines.sync.Mutex
+import me.bmax.apatch.util.FsUtils
 import org.json.JSONObject
 import java.io.File
 
@@ -84,7 +81,6 @@ internal object ThemeAssetRegistry {
             group.apply(context, json, imported)
             applied += group.part
         }
-        BackgroundConfig.save(context)
         return applied
     }
 
@@ -103,6 +99,23 @@ internal fun clearFiles(context: Context, base: String) {
     extensions.forEach { File(context.filesDir, "$base.$it").delete() }
 }
 
+internal val themeWriteMutex = Mutex()
+
+internal fun replaceBackgroundFile(target: File, copy: (File) -> Unit) {
+    val staged = File.createTempFile("${target.nameWithoutExtension}_", ".tmp", target.parentFile)
+    try {
+        copy(staged)
+        check(staged.length() > 0) { "Empty background file" }
+        FsUtils.prepareTargetFile(target)
+        check(staged.renameTo(target)) { "Cannot replace ${target.name}" }
+        (imageExtensions + listOf("mp4", "webm", "mkv")).forEach { ext ->
+            if (ext != target.extension) FsUtils.deleteQuietly(File(target.parentFile, "${target.nameWithoutExtension}.$ext"))
+        }
+    } finally {
+        staged.delete()
+    }
+}
+
 internal fun installFile(
     context: Context,
     base: String,
@@ -112,16 +125,10 @@ internal fun installFile(
     val extension = source.extension.lowercase()
     if (extension !in extensions) return null
     val target = File(context.filesDir, "$base.$extension")
-    extensions.forEach { File(context.filesDir, "$base.$it").delete() }
-    target.parentFile?.mkdirs()
-    source.copyTo(target, overwrite = true)
-    val uri = Uri.fromFile(target).buildUpon()
-        .appendQueryParameter("t", System.currentTimeMillis().toString())
-        .build()
-    if (base == "background" || base == "video_background" || base in pageWallpaperSlots.values) {
-        BackgroundConfig.clearWallpaperLuminance(uri.toString())
+    replaceBackgroundFile(target) { staged ->
+        source.inputStream().use { input -> staged.outputStream().use { input.copyTo(it) } }
     }
-    return uri
+    return BackgroundManager.backgroundUri(target)
 }
 
 internal fun currentAssetFile(context: Context, base: String): File? =
@@ -132,7 +139,8 @@ internal fun currentAssetFile(context: Context, base: String): File? =
 private object MainBackgroundAsset : ThemeAsset {
     override val base = "background"
 
-    override fun currentFile(context: Context): File? = currentAssetFile(context, base)
+    override fun currentFile(context: Context): File? =
+        if (BackgroundConfig.customBackgroundUri != null) currentAssetFile(context, base) else null
 
     override fun writeConfig(json: JSONObject) {
         json.put("isBackgroundEnabled", BackgroundConfig.isCustomBackgroundEnabled)
@@ -299,15 +307,16 @@ internal class PageBackgroundAsset(
     override val base: String,
     private val updateUri: (String?) -> Unit,
 ) : ThemeAsset {
-    override fun currentFile(context: Context): File? = currentAssetFile(context, base)
+    override fun currentFile(context: Context): File? =
+        if (BackgroundConfig.isMultiBackgroundEnabled) currentAssetFile(context, base) else null
 
     override fun writeConfig(json: JSONObject) {
         json.put("isMultiBackgroundEnabled", BackgroundConfig.isMultiBackgroundEnabled)
     }
 
     override suspend fun apply(context: Context, json: JSONObject, file: File?) {
-        val enabled = json.optBoolean("isMultiBackgroundEnabled", false)
-        val uri = file?.takeIf { enabled }?.let { installFile(context, base, it) }
+        if (!json.optBoolean("isMultiBackgroundEnabled")) return
+        val uri = file?.let { installFile(context, base, it) }
         if (uri == null) clearFiles(context, base)
         updateUri(uri?.toString())
     }

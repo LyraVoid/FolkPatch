@@ -150,9 +150,11 @@ object FontConfig {
             fontMode = FontMode.CUSTOM
             isCustomFontEnabled = true
             customFontFilename = newFilename
+            invalidateFontCache()
             save(context)
         } catch (e: Exception) {
             Log.e(TAG, "Failed to apply custom font", e)
+            throw e
         }
     }
 

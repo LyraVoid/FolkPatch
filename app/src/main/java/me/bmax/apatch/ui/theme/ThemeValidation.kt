@@ -1,6 +1,5 @@
 package me.bmax.apatch.ui.theme
 
-import me.bmax.apatch.util.BottomBarIconConfig
 import org.json.JSONObject
 import java.io.File
 import java.util.Locale
@@ -140,6 +139,12 @@ internal object ThemeValidation {
                 warnings += "$enabled: $base is missing; resource fallback used"
             }
         }
+        if (json.optBoolean("isBackgroundEnabled") && !json.optBoolean("isVideoBackgroundEnabled")) {
+            val bases = if (json.optBoolean("isMultiBackgroundEnabled")) pageWallpaperSlots.values else listOf("background")
+            if (bases.none { ThemeResourcePolicy.select(it, files) != null }) {
+                warnings += "Wallpaper image is missing; resource fallback used"
+            }
+        }
         requireAsset("isVideoBackgroundEnabled", "video_background")
         requireAsset("isAdvancedTitleStyleEnabled", "title_image")
         requireAsset("isGridWorkingCardBackgroundEnabled", "grid_working_card_background")
@@ -163,8 +168,9 @@ internal object ThemeValidation {
                 }
             }
         }
-        if (json.optBoolean("navIconCustomEnabled")) {
-            warnings += "Navigation icon entries: ${BottomBarIconConfig.isEnabled}"
+        if (json.has("navIcons") && icons == null) {
+            json.remove("navIcons")
+            warnings += "Invalid navIcons; current icons retained"
         }
         return warnings
     }

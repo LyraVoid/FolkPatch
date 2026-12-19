@@ -173,8 +173,6 @@ internal fun APatchTheme(
             colorGenerationMode = prefs.getString("color_generation_mode", "custom")
             colorStandard = prefs.getString("color_standard", "M3E_2025")
             colorStyle = prefs.getString("color_style", "TONAL_SPOT")
-            BackgroundManager.loadCustomBackground(context)
-            FontConfig.load(context)
             me.bmax.apatch.util.ui.FloatingBarConfig.load(context)
             refreshTheme.postValue(false)
         }
@@ -205,8 +203,8 @@ internal fun APatchTheme(
     )
 
     val wallpaper = preview?.wallpaper ?: currentWallpaperAppearance()
-    val useCustomBackground = allowCustomBackground && wallpaper.enabled
     val activeUri = wallpaper.activeUri(wallpaperRoute)
+    val useCustomBackground = allowCustomBackground && activeUri != null
     val luminance = if (preview != null) preview.wallpaperLuminances[activeUri] else BackgroundConfig.wallpaperLuminanceFor(activeUri)
     val wallpaperTheme = adaptColorScheme(
         context = context,
@@ -327,16 +325,6 @@ internal fun APatchThemeWithBackground(
         fallbackRoute = backStack.lastOrNull(),
     )
 
-    // Load background/font config once (synchronously for first frame), then only reload on theme change
-    var isConfigLoaded by remember { mutableStateOf(false) }
-    if (preview == null && !isConfigLoaded) {
-        BackgroundManager.loadCustomBackground(context)
-        FontConfig.load(context)
-        me.bmax.apatch.util.ui.FloatingBarConfig.load(context)
-        isConfigLoaded = true
-    }
-
-    // 为旧配置/主题导入等缺少亮度记录的壁纸补算亮度
     if (preview == null) LaunchedEffect(
         BackgroundConfig.isCustomBackgroundEnabled,
         BackgroundConfig.isMultiBackgroundEnabled,

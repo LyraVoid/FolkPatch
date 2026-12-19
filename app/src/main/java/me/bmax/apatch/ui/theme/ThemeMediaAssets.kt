@@ -80,14 +80,14 @@ internal object MusicAsset : ThemeAssetGroup {
         val enabled = json.optBoolean("isMusicEnabled", false)
         val name = json.optString("musicFilename")
         val source = imported[name].takeIf { enabled }
+        val target = source?.let {
+            File(MusicConfig.getMusicDir(context), it.name).also { target ->
+                it.copyTo(target, overwrite = true)
+            }
+        }
         withContext(Dispatchers.Main) {
             MusicManager.stop()
-            MusicConfig.clearMusic(context)
-            val target = source?.let {
-                File(MusicConfig.getMusicDir(context), it.name).also { target ->
-                    it.copyTo(target, overwrite = true)
-                }
-            }
+            MusicConfig.getMusicFile(context)?.takeIf { it != target }?.delete()
             MusicConfig.setMusicFilenameValue(target?.name)
             MusicConfig.setMusicEnabledState(enabled && target != null)
             MusicConfig.setVolumeValue(json.optDouble("musicVolume", 1.0).toFloat().coerceIn(0f, 1f))

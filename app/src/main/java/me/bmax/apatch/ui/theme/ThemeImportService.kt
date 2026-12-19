@@ -5,10 +5,8 @@ import android.net.Uri
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.NonCancellable
-import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
-import me.bmax.apatch.util.MusicManager
 import me.bmax.apatch.util.SafeUriResolver
 import org.json.JSONObject
 import java.io.Closeable
@@ -54,8 +52,6 @@ internal fun themeApplyPhases(selection: ThemeSelection): List<ThemeApplyPhase> 
 }
 
 object ThemeImportService {
-    private val mutex = Mutex()
-
     suspend fun prepare(context: Context, uri: Uri): Result<PreparedTheme> = prepare(context) {
         SafeUriResolver.openInputStream(context, uri)
     }
@@ -101,7 +97,7 @@ object ThemeImportService {
         context: Context,
         theme: PreparedTheme,
         selection: ThemeSelection = ThemeSelection.All,
-    ): Result<Unit> = mutex.withLock {
+    ): Result<Unit> = themeWriteMutex.withLock {
         withContext(NonCancellable + Dispatchers.IO) {
             runCatching {
                 val phases = themeApplyPhases(selection)
@@ -161,7 +157,6 @@ object ThemeImportService {
                     throw error
                 } finally {
                     backup.deleteRecursively()
-                    withContext(Dispatchers.Main) { MusicManager.reload() }
                 }
             }
         }
