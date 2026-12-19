@@ -51,11 +51,13 @@ fun SecurityControlsSection(
 
             fun apply(enabled: Boolean) {
                 scope.launch(Dispatchers.IO) {
-                    val command = if (enabled) {
-                        "touch ${APApplication.SELINUX_HIDE_FILE}"
-                    } else {
-                        "rm -f ${APApplication.SELINUX_HIDE_FILE}"
-                    }
+                    val mode = if (enabled) "selinux_hide" else "magiskpolicy"
+                    val config = APApplication.AP_CONFIG_FILE
+                    val marker = APApplication.SELINUX_HIDE_FILE
+                    val command = "mkdir -p ${APApplication.APATCH_FOLDER} && touch $config && " +
+                        "(grep -v '^[[:space:]]*selinux_mode[[:space:]]*=' $config > $config.tmp || true) && " +
+                        "echo selinux_mode=$mode >> $config.tmp && mv $config.tmp $config && " +
+                        (if (enabled) "touch $marker" else "rm -f $marker")
                     val result = rootShellForResult(command)
                     if (result.isSuccess) {
                         selinuxHideEnabled = enabled

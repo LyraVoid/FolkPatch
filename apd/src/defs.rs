@@ -2,6 +2,8 @@ use const_format::concatcp;
 
 pub const ADB_DIR: &str = "/data/adb/";
 pub const WORKING_DIR: &str = concatcp!(ADB_DIR, "ap/");
+pub const AP_CONFIG_FILE: &str = concatcp!(WORKING_DIR, "config");
+pub const SELINUX_HIDE_FILE: &str = concatcp!(WORKING_DIR, "selinux_hide");
 pub const BINARY_DIR: &str = concatcp!(WORKING_DIR, "bin/");
 pub const APATCH_LOG_FOLDER: &str = concatcp!(WORKING_DIR, "log/");
 

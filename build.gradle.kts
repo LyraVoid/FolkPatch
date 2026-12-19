@@ -5,7 +5,7 @@ plugins {
     alias(libs.plugins.kotlin.compose.compiler) apply false
 }
 
-project.ext.set("kernelPatchVersion", "0.13.9")
+project.ext.set("kernelPatchVersion", "0.14.0")
 
 val androidMinSdkVersion by extra(26)
 val androidTargetSdkVersion by extra(36)

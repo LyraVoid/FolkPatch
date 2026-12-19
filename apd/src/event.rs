@@ -101,6 +101,38 @@ fn migrate_legacy_feature_paths() {
     let _ = fs::remove_dir("/data/adb/fp");
 }
 
+fn add_selinux_hide_mode(content: &str) -> Option<String> {
+    let has_mode = content.lines().any(|line| {
+        let line = line.trim();
+        !line.starts_with('#')
+            && line
+                .split_once('=')
+                .is_some_and(|(key, _)| key.trim() == "selinux_mode")
+    });
+    if has_mode {
+        return None;
+    }
+    let mut updated = content.to_string();
+    if !updated.is_empty() && !updated.ends_with('\n') {
+        updated.push('\n');
+    }
+    updated.push_str("selinux_mode=selinux_hide\n");
+    Some(updated)
+}
+
+fn migrate_selinux_mode_config() {
+    if !Path::new(defs::SELINUX_HIDE_FILE).exists() {
+        return;
+    }
+    let content = fs::read_to_string(defs::AP_CONFIG_FILE).unwrap_or_default();
+    let Some(updated) = add_selinux_hide_mode(&content) else {
+        return;
+    };
+    if let Err(error) = fs::write(defs::AP_CONFIG_FILE, updated) {
+        warn!("selinux mode config migration failed: {error}");
+    }
+}
+
 fn uts_is_active() -> bool {
     let Ok(raw) = fs::read_to_string(defs::UTS_SPOOF_CONFIG_FILE) else {
         return false;
@@ -282,6 +314,7 @@ fn disable_all_modules_safe() {
 pub fn on_post_data_fs(superkey: Option<String>) -> Result<()> {
     info!("post-fs-data");
     migrate_legacy_feature_paths();
+    migrate_selinux_mode_config();
     utils::umask(0);
     report_kernel(superkey.clone(), "post-fs-data", "before");
 
@@ -790,5 +823,29 @@ fn wait_boot_completed(timeout: Duration) {
         }
         thread::sleep(step);
         waited += step;
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::add_selinux_hide_mode;
+
+    #[test]
+    fn adds_selinux_mode_preserving_existing_config() {
+        assert_eq!(
+            add_selinux_hide_mode("foo=bar").as_deref(),
+            Some("foo=bar\nselinux_mode=selinux_hide\n")
+        );
+        assert_eq!(
+            add_selinux_hide_mode("foo=bar\n").as_deref(),
+            Some("foo=bar\nselinux_mode=selinux_hide\n")
+        );
+        assert_eq!(add_selinux_hide_mode("").as_deref(), Some("selinux_mode=selinux_hide\n"));
+    }
+
+    #[test]
+    fn keeps_existing_selinux_mode() {
+        assert_eq!(add_selinux_hide_mode("selinux_mode=magiskpolicy\n"), None);
+        assert_eq!(add_selinux_hide_mode(" selinux_mode = avc_mode\n"), None);
     }
 }
