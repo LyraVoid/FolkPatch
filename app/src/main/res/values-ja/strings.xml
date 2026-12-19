@@ -125,6 +125,7 @@
     <string name="home_ap_cando_install">インストール</string>
     <string name="home_ap_cando_uninstall">アンインストール</string>
     <string name="home_ap_cando_reboot">再起動</string>
+    <string name="home_kp_reboot_confirm">KernelPatch が更新されました。今すぐ再起動して適用しますか？</string>
     <string name="patch_title">パッチ</string>
     <string name="patch_config_title">パッチ</string>
     <string name="patch_mode_bootimg_patch">モード: パッチ</string>

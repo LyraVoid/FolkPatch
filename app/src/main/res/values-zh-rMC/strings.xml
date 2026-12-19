@@ -143,6 +143,7 @@
 
     <string name="home_ap_cando_uninstall">卸掉模组</string>
     <string name="home_ap_cando_reboot">重生一下</string>
+    <string name="home_kp_reboot_confirm">KernelPatch 已更新，立即重启以生效？</string>
 
     <string name="patch_title">锻造</string>
 

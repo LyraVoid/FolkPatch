@@ -167,6 +167,7 @@
 
     <string name="home_ap_cando_uninstall">إلغاء التثبيت</string>
     <string name="home_ap_cando_reboot">إعادة التشغيل</string>
+    <string name="home_kp_reboot_confirm">تم تحديث KernelPatch. هل تريد إعادة التشغيل الآن لتطبيقه؟</string>
 
     <string name="patch_title">تصحيح</string>
 

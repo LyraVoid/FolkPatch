@@ -144,6 +144,7 @@
 
     <string name="home_ap_cando_uninstall">삭제</string>
     <string name="home_ap_cando_reboot">다시 시작</string>
+    <string name="home_kp_reboot_confirm">KernelPatch가 업데이트되었습니다. 지금 재부팅하여 적용하시겠습니까?</string>
 
     <string name="patch_title">패치</string>
 

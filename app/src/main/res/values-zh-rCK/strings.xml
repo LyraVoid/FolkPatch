@@ -143,6 +143,7 @@
 
     <string name="home_ap_cando_uninstall">撤下菜品</string>
     <string name="home_ap_cando_reboot">重新开火</string>
+    <string name="home_kp_reboot_confirm">KernelPatch 更新好啦，现在重启让它上桌？</string>
 
     <string name="patch_title">烹饪</string>
 

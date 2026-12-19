@@ -142,6 +142,7 @@
 
     <string name="home_ap_cando_uninstall">Hapus Instalasi</string>
     <string name="home_ap_cando_reboot">Mulai Ulang</string>
+    <string name="home_kp_reboot_confirm">KernelPatch telah diperbarui. Mulai ulang sekarang untuk menerapkannya?</string>
 
     <string name="patch_title">Tambalan</string>
 

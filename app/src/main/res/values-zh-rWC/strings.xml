@@ -134,6 +134,7 @@
     <string name="home_ap_cando_install">引仙入道</string>
     <string name="home_ap_cando_uninstall">归为凡常</string>
     <string name="home_ap_cando_reboot">重铸仙躯</string>
+    <string name="home_kp_reboot_confirm">KernelPatch 已更新，可即刻重启以施行？</string>
 
     <string name="patch_title">炼符补道</string>
 

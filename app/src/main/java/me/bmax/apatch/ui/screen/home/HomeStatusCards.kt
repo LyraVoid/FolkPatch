@@ -39,6 +39,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import me.bmax.apatch.ui.navigation.Navigator
+import me.bmax.apatch.ui.component.rememberConfirmDialog
 import me.bmax.apatch.APApplication
 import me.bmax.apatch.R
 import me.bmax.apatch.apApp
@@ -84,6 +85,9 @@ fun KStatusCard(
     if (showUninstallDialog.value) {
         UninstallDialog(showDialog = showUninstallDialog, navigator)
     }
+    val rebootDialog = rememberConfirmDialog(onConfirm = { reboot() })
+    val rebootTitle = stringResource(R.string.reboot)
+    val rebootContent = stringResource(R.string.home_kp_reboot_confirm)
 
     // Check if update notification is blocked
     val kpState = if (kpState == APApplication.State.KERNELPATCH_NEED_UPDATE && apApp.isKernelPatchUpdateBlocked()) {
@@ -286,7 +290,7 @@ fun KStatusCard(
                             }
 
                             kpState == APApplication.State.KERNELPATCH_NEED_REBOOT -> {
-                                reboot()
+                                rebootDialog.showConfirm(title = rebootTitle, content = rebootContent)
                             }
 
                             kpState == APApplication.State.KERNELPATCH_UNINSTALLING -> {

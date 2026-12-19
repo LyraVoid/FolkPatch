@@ -144,6 +144,7 @@
 
     <string name="home_ap_cando_uninstall">卸掉喵！</string>
     <string name="home_ap_cando_reboot">重启一下喵！</string>
+    <string name="home_kp_reboot_confirm">KernelPatch 更新好啦，现在就重启让它生效喵？</string>
 
     <string name="patch_title">修补一下喵！</string>
 

@@ -136,6 +136,7 @@
 
     <string name="home_ap_cando_uninstall">Gỡ cài đặt</string>
     <string name="home_ap_cando_reboot">Khởi động lại</string>
+    <string name="home_kp_reboot_confirm">KernelPatch đã được cập nhật. Khởi động lại ngay để áp dụng?</string>
 
     <string name="patch_title">Vá</string>
 

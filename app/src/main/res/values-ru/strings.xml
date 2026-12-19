@@ -142,6 +142,7 @@
 
     <string name="home_ap_cando_uninstall">Удалить</string>
     <string name="home_ap_cando_reboot">Перезагрузить</string>
+    <string name="home_kp_reboot_confirm">KernelPatch обновлён. Перезагрузить сейчас, чтобы применить изменения?</string>
 
     <string name="patch_title">Патч</string>
 

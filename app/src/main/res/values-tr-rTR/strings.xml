@@ -142,6 +142,7 @@
 
     <string name="home_ap_cando_uninstall">Kaldır</string>
     <string name="home_ap_cando_reboot">Yeniden Başlat</string>
+    <string name="home_kp_reboot_confirm">KernelPatch güncellendi. Uygulamak için şimdi yeniden başlatılsın mı?</string>
 
     <string name="patch_title">Yama</string>
 

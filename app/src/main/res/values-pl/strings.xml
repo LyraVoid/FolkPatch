@@ -124,6 +124,7 @@
     <string name="home_ap_cando_install">Instaluj</string>
     <string name="home_ap_cando_uninstall">Odinstaluj</string>
     <string name="home_ap_cando_reboot">Uruchom ponownie</string>
+    <string name="home_kp_reboot_confirm">KernelPatch został zaktualizowany. Uruchomić ponownie teraz, aby zastosować?</string>
     <string name="patch_title">Załataj</string>
     <string name="patch_config_title">Łatki</string>
     <string name="patch_mode_bootimg_patch">Tryb: Łatka</string>

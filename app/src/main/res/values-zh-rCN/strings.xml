@@ -149,6 +149,7 @@
 
     <string name="home_ap_cando_uninstall">卸载</string>
     <string name="home_ap_cando_reboot">重启</string>
+    <string name="home_kp_reboot_confirm">KernelPatch 已更新，是否立即重启以生效？</string>
 
     <string name="patch_title">修补</string>
 

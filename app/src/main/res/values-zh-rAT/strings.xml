@@ -135,6 +135,7 @@
     <string name="home_ap_cando_install">蒙恩</string>
     <string name="home_ap_cando_uninstall">解除祝福</string>
     <string name="home_ap_cando_reboot">神翼再生</string>
+    <string name="home_kp_reboot_confirm">KernelPatch 已更新，可即刻重启以施行乎？</string>
 
     <string name="patch_title">神力降临</string>
 
