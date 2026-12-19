@@ -136,7 +136,7 @@
 
     <string name="home_ap_cando_uninstall">解除契约</string>
     <string name="home_ap_cando_reboot">重新觉醒</string>
-    <string name="home_kp_reboot_confirm">KernelPatch 已更新，可即刻重启以施行否？</string>
+    <string name="home_kp_reboot_confirm">KernelPatch 已更新，是否现在重新觉醒以施展新法？</string>
 
     <string name="patch_title">施展魔法</string>
 
@@ -186,9 +186,9 @@
     <string name="home_selinux_status_unknown">结界状态未知</string>
 
     <string name="settings_selinux_mode">魔法结界模式</string>
-    <string name="settings_selinux_mode_summary">择开机时施行 SELinux 法则之法（重启后生效）。安稳之境可禁内核隐匿/绕过。</string>
+    <string name="settings_selinux_mode_summary">择开机时施展魔法结界法则之术（重启后生效）。安全变身模式可禁内核隐匿/绕过。</string>
     <string name="settings_selinux_mode_magiskpolicy">关闭</string>
-    <string name="settings_selinux_mode_hide">SELinux 隐匿</string>
+    <string name="settings_selinux_mode_hide">结界隐匿</string>
     <string name="settings_selinux_mode_avc">AVC 绕过</string>
     <string name="settings_selinux_mode_enforcing">强制执行 (严格)</string>
     <string name="settings_selinux_mode_permissive">宽容模式 (宽松)</string>
@@ -1422,6 +1422,6 @@ KernelPatch 魔法阵需要 boot 核心来施展。
     <string name="backup_restore_image_title">复原启动镜像？</string>
     <string name="backup_restore_image_message">复原 %1$s 将覆盖对应的启动分区。</string>
     <string name="folk_banner_custom_info_update_failed">无法更新模块信息</string>
-    <string name="webui_download_complete">已取 %1$s</string>
-    <string name="webui_download_failed">取物未成：%1$s</string>
+    <string name="webui_download_complete">下载完成 %1$s</string>
+    <string name="webui_download_failed">下载失败：%1$s</string>
 </resources>

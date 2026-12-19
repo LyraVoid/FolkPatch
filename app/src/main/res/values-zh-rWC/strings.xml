@@ -134,7 +134,7 @@
     <string name="home_ap_cando_install">引仙入道</string>
     <string name="home_ap_cando_uninstall">归为凡常</string>
     <string name="home_ap_cando_reboot">重铸仙躯</string>
-    <string name="home_kp_reboot_confirm">KernelPatch 已更新，可即刻重启以施行？</string>
+    <string name="home_kp_reboot_confirm">KernelPatch 已更新，可即刻重铸仙躯以行之？</string>
 
     <string name="patch_title">炼符补道</string>
 
@@ -184,9 +184,9 @@
     <string name="home_selinux_status_unknown">仙禁未辨</string>
 
     <string name="settings_selinux_mode">禁守令式</string>
-    <string name="settings_selinux_mode_summary">择开机时施行 SELinux 法则之法（重启后生效）。安全模式可封内核隐匿与绕过。</string>
-    <string name="settings_selinux_mode_magiskpolicy">止</string>
-    <string name="settings_selinux_mode_hide">隐匿 SELinux</string>
+    <string name="settings_selinux_mode_summary">择开机时施行 SELinux 法则之法（重启后生效）。避劫之境可封内核隐匿与绕过。</string>
+    <string name="settings_selinux_mode_magiskpolicy">解禁</string>
+    <string name="settings_selinux_mode_hide">隐匿禁守令</string>
     <string name="settings_selinux_mode_avc">绕过 AVC</string>
     <string name="settings_selinux_mode_enforcing">闭关 (森严)</string>
     <string name="settings_selinux_mode_permissive">宽宥 (宽松)</string>
@@ -1418,6 +1418,6 @@ KernelPatch 大法需要以 boot 灵胎为引。
     <string name="backup_restore_image_title">復原啟動映像乎？</string>
     <string name="backup_restore_image_message">復 %1$s 則覆其啟動分區。</string>
     <string name="folk_banner_custom_info_update_failed">未能更易模組資訊</string>
-    <string name="webui_download_complete">已取 %1$s</string>
-    <string name="webui_download_failed">取之不成：%1$s</string>
+    <string name="webui_download_complete">已纳 %1$s</string>
+    <string name="webui_download_failed">纳取未成：%1$s</string>
 </resources>

@@ -135,7 +135,7 @@
     <string name="home_ap_cando_install">蒙恩</string>
     <string name="home_ap_cando_uninstall">解除祝福</string>
     <string name="home_ap_cando_reboot">神翼再生</string>
-    <string name="home_kp_reboot_confirm">KernelPatch 已更新，可即刻重启以施行乎？</string>
+    <string name="home_kp_reboot_confirm">KernelPatch 已更新，是否即刻神翼再生以施行新法？</string>
 
     <string name="patch_title">神力降临</string>
 
@@ -185,9 +185,9 @@
     <string name="home_selinux_status_unknown">结界状态未知</string>
 
     <string name="settings_selinux_mode">圣界结界模式</string>
-    <string name="settings_selinux_mode_summary">择开机之时施行 SELinux 法则之法（重启方生效）。安全之境可禁内核之隐匿与绕过。</string>
-    <string name="settings_selinux_mode_magiskpolicy">止</string>
-    <string name="settings_selinux_mode_hide">隐匿 SELinux</string>
+    <string name="settings_selinux_mode_summary">择开机之时施行圣界结界法则之法（重启方生效）。圣域守护模式可禁内核之隐匿与绕过。</string>
+    <string name="settings_selinux_mode_magiskpolicy">解除</string>
+    <string name="settings_selinux_mode_hide">隐匿圣界结界</string>
     <string name="settings_selinux_mode_avc">逾越 AVC</string>
     <string name="settings_selinux_mode_enforcing">强制执行 (严格)</string>
     <string name="settings_selinux_mode_permissive">宽容模式 (宽松)</string>
@@ -1423,6 +1423,6 @@
     <string name="backup_restore_image_title">要复原启动镜像吗？</string>
     <string name="backup_restore_image_message">复原 %1$s 将覆盖对应的启动分区。</string>
     <string name="folk_banner_custom_info_update_failed">模块信息更新失败</string>
-    <string name="webui_download_complete">已取 %1$s</string>
-    <string name="webui_download_failed">取之未成：%1$s</string>
+    <string name="webui_download_complete">已获得 %1$s</string>
+    <string name="webui_download_failed">获取失败：%1$s</string>
 </resources>

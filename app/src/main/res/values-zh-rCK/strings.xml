@@ -143,7 +143,7 @@
 
     <string name="home_ap_cando_uninstall">撤下菜品</string>
     <string name="home_ap_cando_reboot">重新开火</string>
-    <string name="home_kp_reboot_confirm">KernelPatch 更新好啦，现在重启让它上桌？</string>
+    <string name="home_kp_reboot_confirm">KernelPatch 更新好啦，现在重新起火让它生效？</string>
 
     <string name="patch_title">烹饪</string>
 
@@ -194,9 +194,9 @@
     <string name="home_selinux_status_unknown">未知状态</string>
 
     <string name="settings_selinux_mode">厨房卫生模式</string>
-    <string name="settings_selinux_mode_summary">选开机时 SELinux 规矩咋上桌（重启才生效）。安全模式会把内核隐藏/绕过撤掉。</string>
+    <string name="settings_selinux_mode_summary">选开机时 SELinux 规矩咋上桌（重启才生效）。安全烹饪模式会把内核隐藏/绕过撤掉。</string>
     <string name="settings_selinux_mode_magiskpolicy">关火</string>
-    <string name="settings_selinux_mode_hide">SELinux 藏起来</string>
+    <string name="settings_selinux_mode_hide">藏起卫生检查</string>
     <string name="settings_selinux_mode_avc">AVC 绕过去</string>
     <string name="settings_selinux_mode_enforcing">严格检查 (高标准)</string>
     <string name="settings_selinux_mode_permissive">宽松模式 (低标准)</string>
@@ -1421,6 +1421,6 @@ KernelPatch 这道菜需要用 boot 主料来烹饪。
     <string name="backup_restore_image_title">恢复启动镜像？</string>
     <string name="backup_restore_image_message">恢复 %1$s 将覆盖对应的启动分区。</string>
     <string name="folk_banner_custom_info_update_failed">无法更新模块信息</string>
-    <string name="webui_download_complete">下载好咯 %1$s</string>
-    <string name="webui_download_failed">下载翻车：%1$s</string>
+    <string name="webui_download_complete">取货完成 %1$s</string>
+    <string name="webui_download_failed">取货失败：%1$s</string>
 </resources>
