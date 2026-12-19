@@ -51,6 +51,7 @@ fun ModuleRow(
 ) {
     var isChecked by rememberSaveable(module) { mutableStateOf(module.enabled) }
     val scope = rememberCoroutineScope()
+    val authenticator = me.bmax.apatch.ui.component.security.LocalAppAuthenticator.current
     val updatedModule = viewModel.getCachedUpdate(module.id)
 
     ModuleItem(
@@ -66,7 +67,7 @@ fun ModuleRow(
         onExpandToggle = onExpandToggle,
         onUninstall = {
             scope.launch {
-                if (!me.bmax.apatch.ui.component.security.AppAuthGate.require(
+                if (!authenticator.require(
                         me.bmax.apatch.data.security.SecurityTarget.MODULE_UNINSTALL
                     )
                 ) return@launch
@@ -78,7 +79,7 @@ fun ModuleRow(
         },
         onCheckChanged = { checked ->
             scope.launch {
-                if (isChecked && !me.bmax.apatch.ui.component.security.AppAuthGate.require(
+                if (isChecked && !authenticator.require(
                         me.bmax.apatch.data.security.SecurityTarget.MODULE_DISABLE
                     )
                 ) return@launch

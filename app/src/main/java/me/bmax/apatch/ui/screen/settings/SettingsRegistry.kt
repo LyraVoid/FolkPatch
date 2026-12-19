@@ -130,9 +130,10 @@ object SettingsRegistry {
             add(SettingEntry("behavior_legacy_su_page", R.string.settings_use_legacy_su_page, R.string.settings_use_legacy_su_page_summary, SettingCategory.BEHAVIOR))
             add(SettingEntry("behavior_badge_count", R.string.enable_badge_count, R.string.enable_badge_count_summary, SettingCategory.BEHAVIOR))
 
-            add(SettingEntry("security_default_method", R.string.security_default_method, R.string.security_default_method_summary, SettingCategory.AUTHENTICATION))
-            add(SettingEntry("security_pin", R.string.security_pin_set, R.string.security_pin_subtitle, SettingCategory.AUTHENTICATION))
-            add(SettingEntry("security_pattern", R.string.security_pattern_set, R.string.security_pattern_subtitle, SettingCategory.AUTHENTICATION))
+            add(SettingEntry("security_biometric", R.string.security_biometric_title, R.string.security_biometric_summary, SettingCategory.AUTHENTICATION))
+            me.bmax.apatch.data.security.SecurityTarget.entries.forEach { target ->
+                add(SettingEntry("security_target_${target.key}", target.titleRes, R.string.security_target_protected_summary, SettingCategory.AUTHENTICATION))
+            }
 
             // === Backup ===
             add(SettingEntry("backup_local", R.string.backup_local_enabled, R.string.backup_local_summary, SettingCategory.BACKUP))

@@ -14,31 +14,21 @@ import kotlin.coroutines.resume
 sealed interface BiometricResult {
     data object Success : BiometricResult
     data object Cancelled : BiometricResult
-    data object CredentialRequested : BiometricResult
     data class Error(val code: Int) : BiometricResult
 }
 
 class BiometricAuthenticator(private val activity: FragmentActivity) {
     companion object {
-        /**
-         * Capability check usable outside an Activity: only missing hardware or missing enrolment
-         * count as unsupported, so a transient unavailability never erases a valid policy.
-         */
-        fun isSupported(context: Context): Boolean {
-            val status = BiometricManager.from(context)
-                .canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_STRONG)
-            return status != BiometricManager.BIOMETRIC_ERROR_NO_HARDWARE &&
-                status != BiometricManager.BIOMETRIC_ERROR_NONE_ENROLLED
-        }
+        private val Authenticators = BiometricManager.Authenticators.BIOMETRIC_STRONG
 
-        /** Prompt-free enrollment check, so a policy switch needs no extra authentication. */
-        fun isAvailable(activity: FragmentActivity): Boolean =
-            BiometricManager.from(activity).canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_STRONG) ==
+        /** Only an enrolled strong biometric counts; a bare lock screen is not a fingerprint. */
+        fun isSupported(context: Context): Boolean =
+            BiometricManager.from(context).canAuthenticate(Authenticators) ==
                 BiometricManager.BIOMETRIC_SUCCESS
     }
 
-    suspend fun authenticate(allowCredentialFallback: Boolean): BiometricResult = withContext(Dispatchers.Main.immediate) {
-        val available = BiometricManager.from(activity).canAuthenticate(BiometricManager.Authenticators.BIOMETRIC_STRONG)
+    suspend fun authenticate(): BiometricResult = withContext(Dispatchers.Main.immediate) {
+        val available = BiometricManager.from(activity).canAuthenticate(Authenticators)
         if (available != BiometricManager.BIOMETRIC_SUCCESS) return@withContext BiometricResult.Error(available)
         suspendCancellableCoroutine<BiometricResult> { continuation ->
             val prompt = BiometricPrompt(activity, ContextCompat.getMainExecutor(activity),
@@ -49,9 +39,9 @@ class BiometricAuthenticator(private val activity: FragmentActivity) {
 
                     override fun onAuthenticationError(errorCode: Int, errString: CharSequence) {
                         val result = when (errorCode) {
-                            BiometricPrompt.ERROR_NEGATIVE_BUTTON -> if (allowCredentialFallback)
-                                BiometricResult.CredentialRequested else BiometricResult.Cancelled
-                            BiometricPrompt.ERROR_CANCELED, BiometricPrompt.ERROR_USER_CANCELED -> BiometricResult.Cancelled
+                            BiometricPrompt.ERROR_CANCELED, BiometricPrompt.ERROR_USER_CANCELED,
+                            BiometricPrompt.ERROR_NEGATIVE_BUTTON -> BiometricResult.Cancelled
+
                             else -> BiometricResult.Error(errorCode)
                         }
                         if (continuation.isActive) continuation.resume(result)
@@ -64,9 +54,8 @@ class BiometricAuthenticator(private val activity: FragmentActivity) {
             val info = BiometricPrompt.PromptInfo.Builder()
                 .setTitle(activity.getString(R.string.security_biometric_title))
                 .setSubtitle(activity.getString(R.string.security_biometric_summary))
-                .setAllowedAuthenticators(BiometricManager.Authenticators.BIOMETRIC_STRONG)
-                .setNegativeButtonText(activity.getString(if (allowCredentialFallback)
-                    R.string.security_use_credential else android.R.string.cancel))
+                .setAllowedAuthenticators(Authenticators)
+                .setNegativeButtonText(activity.getString(android.R.string.cancel))
                 .build()
             try {
                 prompt.authenticate(info)

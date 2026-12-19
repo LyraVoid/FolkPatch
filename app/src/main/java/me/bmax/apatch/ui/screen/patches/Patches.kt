@@ -89,6 +89,7 @@ fun Patches(mode: PatchesViewModel.PatchMode) {
     val scrollState = rememberScrollState()
     val logScrollState = rememberScrollState()
     val scope = rememberCoroutineScope()
+    val authenticator = me.bmax.apatch.ui.component.security.LocalAppAuthenticator.current
     val viewModel = viewModel<PatchesViewModel>()
     var needKey by remember {
         mutableStateOf(
@@ -311,7 +312,7 @@ fun Patches(mode: PatchesViewModel.PatchMode) {
                             val flashes = mode == PatchesViewModel.PatchMode.PATCH_AND_INSTALL ||
                                 mode == PatchesViewModel.PatchMode.INSTALL_TO_NEXT_SLOT
                             val allowed = if (flashes) {
-                                me.bmax.apatch.ui.component.security.AppAuthGate.require(
+                                authenticator.require(
                                     me.bmax.apatch.data.security.SecurityTarget.MODULE_FLASH
                                 )
                             } else {

@@ -111,6 +111,7 @@ fun InstallScreen(navigator: Navigator, route: Route.Install) {
     val context = LocalContext.current
     val activity = context as? ComponentActivity
     val lifecycle = LocalLifecycleOwner.current.lifecycle
+    val authenticator = me.bmax.apatch.ui.component.security.LocalAppAuthenticator.current
 
     LaunchedEffect(Unit) {
         lifecycle.withResumed { }
@@ -118,7 +119,7 @@ fun InstallScreen(navigator: Navigator, route: Route.Install) {
         if (executed) return@LaunchedEffect
         executed = true
 
-        if (!me.bmax.apatch.ui.component.security.AppAuthGate.require(
+        if (!authenticator.require(
                 me.bmax.apatch.data.security.SecurityTarget.MODULE_INSTALL
             )
         ) {

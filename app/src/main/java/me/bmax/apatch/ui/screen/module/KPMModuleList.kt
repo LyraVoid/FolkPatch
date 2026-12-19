@@ -99,6 +99,7 @@ fun KPModuleList(
     val outMsgStringRes = stringResource(id = R.string.kpm_control_outMsg)
     val okStringRes = stringResource(id = R.string.kpm_control_ok)
     val failedStringRes = stringResource(id = R.string.kpm_control_failed)
+    val authenticator = me.bmax.apatch.ui.component.security.LocalAppAuthenticator.current
 
     // Run on the caller's (ViewModel) scope: KPMControlDialog leaves
     // composition on OK, cancelling any scope it owns.
@@ -351,7 +352,7 @@ fun KPModuleList(
                                     module,
                                     onUninstall = {
                                         scope.launch {
-                                            if (me.bmax.apatch.ui.component.security.AppAuthGate.require(
+                                            if (authenticator.require(
                                                     me.bmax.apatch.data.security.SecurityTarget.MODULE_UNINSTALL
                                                 )
                                             ) onModuleUninstall(module)
@@ -395,7 +396,7 @@ fun KPModuleList(
                                     module,
                                     onUninstall = {
                                         scope.launch {
-                                            if (me.bmax.apatch.ui.component.security.AppAuthGate.require(
+                                            if (authenticator.require(
                                                     me.bmax.apatch.data.security.SecurityTarget.MODULE_UNINSTALL
                                                 )
                                             ) onModuleUninstall(module)

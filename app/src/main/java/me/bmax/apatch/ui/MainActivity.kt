@@ -31,7 +31,6 @@ class MainActivity : AppCompatActivity() {
     private var isLoading = true
     internal val incomingIntents = mutableStateListOf<Intent>()
     private lateinit var permissionHandler: PermissionRequestHandler
-    internal var skipStartupAuthenticationForShare = false
     internal var coldFileEntry = false
         private set
     override fun dispatchTouchEvent(ev: android.view.MotionEvent?): Boolean {
@@ -96,7 +95,6 @@ class MainActivity : AppCompatActivity() {
         if (savedInstanceState == null) {
             intent?.let(incomingIntents::add)
             coldFileEntry = intent.action == Intent.ACTION_VIEW || intent.action == Intent.ACTION_SEND
-            skipStartupAuthenticationForShare = intent.action == Intent.ACTION_SEND || intent.action == Intent.ACTION_SEND_MULTIPLE
         } else {
             coldFileEntry = savedInstanceState.getBoolean("cold_file_entry")
             @Suppress("DEPRECATION")

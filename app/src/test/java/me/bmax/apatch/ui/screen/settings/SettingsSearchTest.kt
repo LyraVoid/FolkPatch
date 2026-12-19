@@ -16,9 +16,9 @@ class SettingsSearchTest {
         assertEquals(SettingCategory.BEHAVIOR, categories["appearance_nav_scheme"])
         assertEquals(SettingCategory.BEHAVIOR, categories["appearance_banner"])
         assertEquals(SettingCategory.BEHAVIOR, categories["module_more_info"])
-        assertEquals(SettingCategory.AUTHENTICATION, categories["security_default_method"])
-        assertEquals(SettingCategory.AUTHENTICATION, categories["security_pin"])
-        assertEquals(SettingCategory.AUTHENTICATION, categories["security_pattern"])
+        assertEquals(SettingCategory.AUTHENTICATION, categories["security_biometric"])
+        assertEquals(SettingCategory.AUTHENTICATION, categories["security_target_module_install"])
+        assertEquals(SettingCategory.AUTHENTICATION, categories["security_target_reboot"])
         assertEquals(SettingCategory.SECURITY, categories["general_selinux_mode"])
         assertEquals(SettingCategory.SECURITY, categories["general_selinux_hide"])
         assertEquals(SettingCategory.SECURITY, categories["general_reset_su_path"])
@@ -80,10 +80,10 @@ class SettingsSearchTest {
     fun backupAndAuthenticationSearchRespectParentOptions() {
         val ready = SettingsAvailability(State.KERNELPATCH_INSTALLED, State.ANDROIDPATCH_INSTALLED, true)
         val webDav = SettingEntry("backup_webdav_url", 0, category = SettingCategory.BACKUP)
-        val pin = SettingEntry("security_pin", 0, category = SettingCategory.AUTHENTICATION)
+        val biometric = SettingEntry("security_biometric", 0, category = SettingCategory.AUTHENTICATION)
         assertFalse(isSearchableSetting(webDav, ready))
         assertTrue(isSearchableSetting(webDav, ready, cloudBackup = true))
-        assertTrue(isSearchableSetting(pin, ready))
+        assertTrue(isSearchableSetting(biometric, ready))
     }
 
     @Test

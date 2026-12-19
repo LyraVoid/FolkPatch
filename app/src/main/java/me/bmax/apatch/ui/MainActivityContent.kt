@@ -79,11 +79,8 @@ import me.bmax.apatch.util.ui.navBarLiquefiable
 import me.bmax.apatch.util.ui.rememberNavBarGlassLiquidState
 import me.bmax.apatch.util.ui.isRealTimeBlurAvailable
 import me.bmax.apatch.ui.navigation.useNavigationRail
-import me.bmax.apatch.ui.component.security.AppLockGate
-import me.bmax.apatch.ui.component.security.AuthenticationHost
 import me.bmax.apatch.ui.component.security.LocalAppAuthenticator
 import me.bmax.apatch.ui.component.security.rememberAuthenticationSession
-import me.bmax.apatch.ui.component.security.LocalAppUnlocked
 
 @Composable
 fun MainActivityContent(activity: MainActivity) {
@@ -171,26 +168,9 @@ CompositionLocalProvider(
     APatchThemeWithBackground(
         backStack = navigator.backStack,
     ) {
-    val gate: @Composable (@Composable () -> Unit) -> Unit = if (activity.skipStartupAuthenticationForShare) {
-        { content -> content() }
-    } else {
-        { content -> AppLockGate(authenticationSession, onCancel = { activity.finish() }) { content() } }
+    LaunchedEffect(Unit) {
+        me.bmax.apatch.util.SoundEffectManager.playStartup(activity)
     }
-    androidx.compose.runtime.SideEffect {
-        me.bmax.apatch.ui.component.security.AppAuthGate.attach(authenticationSession.authenticator)
-    }
-    androidx.compose.runtime.DisposableEffect(Unit) {
-        onDispose { me.bmax.apatch.ui.component.security.AppAuthGate.attach(null) }
-    }
-    var startupSoundPlayed by remember { mutableStateOf(false) }
-    val appUnlocked = LocalAppUnlocked.current || activity.skipStartupAuthenticationForShare
-    LaunchedEffect(appUnlocked) {
-        if (appUnlocked && !startupSoundPlayed) {
-            startupSoundPlayed = true
-            me.bmax.apatch.util.SoundEffectManager.playStartup(activity)
-        }
-    }
-    gate {
     
     val showUpdateDialog = remember { mutableStateOf(false) }
     val context = LocalContext.current
@@ -443,8 +423,6 @@ CompositionLocalProvider(
             }
         }
     }
-    }
-    AuthenticationHost(authenticationSession)
     }
 }
 }

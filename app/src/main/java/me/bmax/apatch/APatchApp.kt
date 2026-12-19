@@ -51,7 +51,7 @@ class APApplication : Application(), Thread.UncaughtExceptionHandler, ImageLoade
     val securityRepository: SecurityRepository by lazy {
         SecurityRepositoryImpl(
             getSharedPreferences(SecurityRepositoryImpl.PREFS_NAME, MODE_PRIVATE),
-            biometricSupported = { BiometricAuthenticator.isSupported(this) },
+            canAuthenticate = { BiometricAuthenticator.isSupported(this) },
         )
     }
 

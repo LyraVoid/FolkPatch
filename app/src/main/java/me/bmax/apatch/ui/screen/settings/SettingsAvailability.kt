@@ -83,8 +83,7 @@ internal fun isSearchableSetting(
         "appearance_video_background" -> customBackground
         "appearance_multi_background" -> customBackground && !videoBackground
         "behavior_hide_apatch_card" -> homeLayout != "focus"
-        "security_default_method", "security_pin", "security_pattern",
-        "security_pin_clear", "security_pattern_clear" -> true
+        "security_biometric" -> true
         "backup_webdav_url" -> cloudBackup
         "multimedia_music_auto_play", "multimedia_music_looping", "multimedia_music_volume" -> musicEnabled
         "general_custom_app_title" -> customTitle

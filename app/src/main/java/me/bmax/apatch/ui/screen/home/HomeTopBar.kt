@@ -56,7 +56,7 @@ import me.bmax.apatch.R
 import me.bmax.apatch.ui.component.rememberConfirmDialog
 import me.bmax.apatch.util.reboot
 import me.bmax.apatch.ui.component.folk.folkDefaultAppBarColors
-import me.bmax.apatch.ui.component.security.AppAuthGate
+import me.bmax.apatch.ui.component.security.LocalAppAuthenticator
 import me.bmax.apatch.data.security.SecurityTarget
 import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3ExpressiveApi
@@ -88,6 +88,7 @@ fun HomeTopBar(
     val context = androidx.compose.ui.platform.LocalContext.current
     var showDropdownReboot by remember { mutableStateOf(false) }
     val guardScope = androidx.compose.runtime.rememberCoroutineScope()
+    val authenticator = LocalAppAuthenticator.current
     val prefs = APApplication.sharedPreferences
     
     val currentTitle = AppTitle.fromKey(prefs.getString("app_title", null))
@@ -172,7 +173,7 @@ fun HomeTopBar(
                 pendingRebootReason?.let { reason ->
                     pendingRebootReason = null
                     guardScope.launch {
-                        if (AppAuthGate.require(SecurityTarget.REBOOT)) reboot(reason)
+                        if (authenticator.require(SecurityTarget.REBOOT)) reboot(reason)
                     }
                 }
             })
@@ -209,7 +210,7 @@ fun HomeTopBar(
                                     )
                                 }
                                 else -> guardScope.launch {
-                                    if (AppAuthGate.require(SecurityTarget.REBOOT)) reboot(option.reason)
+                                    if (authenticator.require(SecurityTarget.REBOOT)) reboot(option.reason)
                                 }
                             }
                         },
