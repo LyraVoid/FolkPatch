@@ -59,6 +59,8 @@
     <string name="settings_block_kernelpatch_update">KernelPatch の更新をブロック</string>
     <string name="settings_block_kernelpatch_update_summary">KernelPatch の更新通知を表示しないようにします。</string>
     <string name="settings_block_androidpatch_update">システムパッチの更新をブロック</string>
+    <string name="settings_github_mirror">GitHub のダウンロードを高速化</string>
+    <string name="settings_github_mirror_summary">公開ミラーを経由して GitHub のファイルをダウンロードします。ダウンロードが失敗する、または非常に遅い場合にオンにしてください。</string>
     <string name="settings_block_androidpatch_update_summary">システムパッチ(APD)の更新通知を表示しないようにします。</string>
     <string name="reboot">再起動</string>
     <string name="settings">設定</string>

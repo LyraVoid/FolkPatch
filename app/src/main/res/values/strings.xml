@@ -66,6 +66,8 @@
     <string name="settings_block_kernelpatch_update">Block KernelPatch Update</string>
     <string name="settings_block_kernelpatch_update_summary">Do not show KernelPatch update notifications</string>
     <string name="settings_block_androidpatch_update">Block System Patch Update</string>
+    <string name="settings_github_mirror">Speed up GitHub downloads</string>
+    <string name="settings_github_mirror_summary">Download GitHub files through a public mirror. Turn this on when downloads keep failing or are very slow.</string>
     <string name="settings_block_androidpatch_update_summary">Do not show system patch (APD) update notifications</string>
 
     <string name="reboot">Reboot</string>

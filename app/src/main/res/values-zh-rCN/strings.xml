@@ -66,6 +66,8 @@
     <string name="settings_block_kernelpatch_update">屏蔽内核补丁更新提示</string>
     <string name="settings_block_kernelpatch_update_summary">不显示内核补丁的更新通知</string>
     <string name="settings_block_androidpatch_update">屏蔽系统补丁更新提示</string>
+    <string name="settings_github_mirror">GitHub 下载加速</string>
+    <string name="settings_github_mirror_summary">通过公共镜像下载 GitHub 文件。下载经常失败或特别慢时打开。</string>
     <string name="settings_block_androidpatch_update_summary">不显示系统补丁(APD)的更新通知</string>
 
     <string name="reboot">重启</string>

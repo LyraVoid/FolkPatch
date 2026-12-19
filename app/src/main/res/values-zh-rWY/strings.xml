@@ -65,6 +65,8 @@
     <string name="settings_block_kernelpatch_update">遏 KernelPatch 更新</string>
     <string name="settings_block_kernelpatch_update_summary">不示 KernelPatch 更新之告</string>
     <string name="settings_block_androidpatch_update">遏統系補之更新</string>
+    <string name="settings_github_mirror">速 GitHub 之載</string>
+    <string name="settings_github_mirror_summary">借公共鏡像取 GitHub 之文。下載屢敗或甚緩，則啟此術。</string>
     <string name="settings_block_androidpatch_update_summary">不示統系補（APD）更新之告</string>
 
     <string name="reboot">重啟</string>

@@ -25,6 +25,7 @@ import me.bmax.apatch.ui.screen.module.ModuleSortPriorityStore
 import me.bmax.apatch.ui.screen.module.moduleSortComparator
 import me.bmax.apatch.ui.screen.module.reconcileModuleCustomOrder
 import me.bmax.apatch.ui.theme.BackgroundConfig
+import me.bmax.apatch.util.GithubMirror
 import me.bmax.apatch.util.getRootShell
 import me.bmax.apatch.util.listModules
 import me.bmax.apatch.util.toggleModule
@@ -357,7 +358,7 @@ class APModuleViewModel : ViewModel() {
             val response = apApp.okhttpClient
                 .newCall(
                     okhttp3.Request.Builder()
-                        .url(url)
+                        .url(GithubMirror.mirrorOrOriginal(url))
                         .build()
                 ).execute()
             Log.d(TAG, "checkUpdate code: ${response.code}")

@@ -65,6 +65,8 @@
     <string name="settings_block_kernelpatch_update">حظر تحديث KernelPatch</string>
     <string name="settings_block_kernelpatch_update_summary">عدم إظهار إشعارات تحديث KernelPatch</string>
     <string name="settings_block_androidpatch_update">حظر تحديث تصحيح النظام</string>
+    <string name="settings_github_mirror">تسريع تنزيلات GitHub</string>
+    <string name="settings_github_mirror_summary">تنزيل ملفات GitHub عبر مرآة عامة. فعّل هذا الخيار عندما يفشل التنزيل باستمرار أو يكون بطيئًا جدًا.</string>
     <string name="settings_block_androidpatch_update_summary">عدم إظهار إشعارات تحديث تصحيح النظام (APD)</string>
     <string name="settings_disable_module_update_check">تعطيل التحقق من تحديث الوحدات</string>
     <string name="settings_disable_module_update_check_summary">تعطيل التحقق التلقائي من التحديثات للوحدات النظام</string>

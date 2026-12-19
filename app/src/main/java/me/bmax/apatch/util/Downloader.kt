@@ -33,6 +33,7 @@ fun download(
     onDownloaded: (Uri) -> Unit = {},
     onDownloading: () -> Unit = {}
 ) {
+    val downloadUrl = GithubMirror.mirrorOrOriginal(url)
     val downloadManager = context.getSystemService(Context.DOWNLOAD_SERVICE) as DownloadManager
 
     val query = DownloadManager.Query()
@@ -43,7 +44,7 @@ fun download(
             val localUri = cursor.getString(cursor.getColumnIndex(DownloadManager.COLUMN_LOCAL_URI))
             val status = cursor.getInt(cursor.getColumnIndex(DownloadManager.COLUMN_STATUS))
             val columnTitle = cursor.getString(cursor.getColumnIndex(DownloadManager.COLUMN_TITLE))
-            if (url == uri || fileName == columnTitle) {
+            if (downloadUrl == uri || fileName == columnTitle) {
                 if (status == DownloadManager.STATUS_RUNNING || status == DownloadManager.STATUS_PENDING) {
                     onDownloading()
                     return
@@ -55,7 +56,7 @@ fun download(
         }
     }
 
-    val request = DownloadManager.Request(Uri.parse(url))
+    val request = DownloadManager.Request(Uri.parse(downloadUrl))
         .setNotificationVisibility(DownloadManager.Request.VISIBILITY_VISIBLE_NOTIFY_COMPLETED)
         .setMimeType("application/zip").setTitle(fileName).setDescription(description)
 

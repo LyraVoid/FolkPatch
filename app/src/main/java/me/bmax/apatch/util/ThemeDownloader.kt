@@ -192,7 +192,7 @@ class ThemeDownloader(private val context: Context) {
         if (file.isDirectory) file.deleteRecursively()
 
         val downloadedBytes = file.length()
-        val requestBuilder = Request.Builder().url(url)
+        val requestBuilder = Request.Builder().url(GithubMirror.mirrorOrOriginal(url))
         if (downloadedBytes > 0) requestBuilder.header("Range", "bytes=$downloadedBytes-")
 
         client.newCall(requestBuilder.build()).execute().use { response ->

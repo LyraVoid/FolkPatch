@@ -66,6 +66,8 @@
     <string name="settings_block_kernelpatch_update">屏蔽基岩补丁更新</string>
     <string name="settings_block_kernelpatch_update_summary">别再弹基岩补丁的更新提示了，烦得像苦力怕一样</string>
     <string name="settings_block_androidpatch_update">屏蔽红石系统更新</string>
+    <string name="settings_github_mirror">GitHub 下载加速</string>
+    <string name="settings_github_mirror_summary">走公共中转服拉取 GitHub 文件。下载老失败或慢到离谱时就打开。</string>
     <string name="settings_block_androidpatch_update_summary">别再弹红石系统的更新提示了，关掉它</string>
     <string name="settings_disable_module_update_check">关闭模组自动更新检查</string>
     <string name="settings_disable_module_update_check_summary">别自动检查模组更新了，刷存在感没意思</string>

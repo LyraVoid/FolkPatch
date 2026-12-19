@@ -74,6 +74,7 @@ import me.bmax.apatch.ui.component.rememberConfirmDialog
 import me.bmax.apatch.ui.component.rememberLoadingDialog
 import me.bmax.apatch.ui.viewmodel.APModuleViewModel
 import me.bmax.apatch.util.DownloadListener
+import me.bmax.apatch.util.GithubMirror
 import me.bmax.apatch.util.download
 import me.bmax.apatch.util.reboot
 import me.bmax.apatch.util.uninstallModule
@@ -161,7 +162,7 @@ fun ModuleList(
             withContext(Dispatchers.IO) {
                 if (Patterns.WEB_URL.matcher(changelogUrl).matches()) {
                     apApp.okhttpClient.newCall(
-                        okhttp3.Request.Builder().url(changelogUrl).build()
+                        okhttp3.Request.Builder().url(GithubMirror.mirrorOrOriginal(changelogUrl)).build()
                     ).execute().body!!.string()
                 } else {
                     changelogUrl

@@ -32,7 +32,7 @@ object WallpaperDownloader {
                     context.contentResolver.openInputStream(source)?.use { it.readBytes() }
                         ?: error("cannot open cached image")
                 } else {
-                    apApp.okhttpClient.newCall(Request.Builder().url(url).build()).execute().use { response ->
+                    apApp.okhttpClient.newCall(Request.Builder().url(GithubMirror.mirrorOrOriginal(url)).build()).execute().use { response ->
                         if (!response.isSuccessful) error("HTTP ${response.code}")
                         response.body.bytes()
                     }

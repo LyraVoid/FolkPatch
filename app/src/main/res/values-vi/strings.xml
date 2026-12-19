@@ -65,6 +65,8 @@
     <string name="settings_block_kernelpatch_update">Chặn cập nhật KernelPatch</string>
     <string name="settings_block_kernelpatch_update_summary">Không hiển thị thông báo cập nhật KernelPatch</string>
     <string name="settings_block_androidpatch_update">Chặn cập nhật bản vá hệ thống</string>
+    <string name="settings_github_mirror">Tăng tốc tải xuống GitHub</string>
+    <string name="settings_github_mirror_summary">Tải tệp GitHub qua máy chủ gương công khai. Bật khi tải xuống liên tục thất bại hoặc quá chậm.</string>
     <string name="settings_block_androidpatch_update_summary">Không hiển thị thông báo cập nhật bản vá hệ thống (APD)</string>
     <string name="settings_disable_module_update_check">Vô hiệu hóa kiểm tra cập nhật module</string>
     <string name="settings_disable_module_update_check_summary">Vô hiệu hóa kiểm tra cập nhật tự động cho module hệ thống</string>

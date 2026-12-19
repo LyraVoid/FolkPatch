@@ -68,6 +68,8 @@
     <string name="settings_block_kernelpatch_update">屏蔽核心修補更新提示</string>
     <string name="settings_block_kernelpatch_update_summary">不顯示核心修補的更新通知</string>
     <string name="settings_block_androidpatch_update">屏蔽系統修補更新提示</string>
+    <string name="settings_github_mirror">GitHub 下載加速</string>
+    <string name="settings_github_mirror_summary">透過公共鏡像下載 GitHub 檔案。下載經常失敗或特別慢時開啟。</string>
     <string name="settings_block_androidpatch_update_summary">不顯示系統修補(APD)的更新通知</string>
     <string name="settings_disable_module_update_check">停用模組更新檢查</string>
     <string name="settings_disable_module_update_check_summary">停用系統模組的自動更新檢查</string>

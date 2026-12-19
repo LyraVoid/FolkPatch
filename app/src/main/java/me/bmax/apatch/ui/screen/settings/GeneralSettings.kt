@@ -95,6 +95,9 @@ fun GeneralSettingsContent(
     val blockApUpdateTitle = stringResource(id = R.string.settings_block_androidpatch_update)
     val blockApUpdateSummary = stringResource(id = R.string.settings_block_androidpatch_update_summary)
 
+    val githubMirrorTitle = stringResource(id = R.string.settings_github_mirror)
+    val githubMirrorSummary = stringResource(id = R.string.settings_github_mirror_summary)
+
     val showUpdateDialog = remember { mutableStateOf(false) }
     val showCleanStorageDialog = remember { mutableStateOf(false) }
     val showCustomAppTitleDialog = remember { mutableStateOf(false) }
@@ -102,6 +105,7 @@ fun GeneralSettingsContent(
     var autoUpdateCheck by remember { mutableStateOf(prefs.getBoolean("auto_update_check", true)) }
     var blockUpdateChecked by remember { mutableStateOf(prefs.getBoolean(APApplication.PREF_BLOCK_KERNELPATCH_UPDATE, false)) }
     var blockApUpdateChecked by remember { mutableStateOf(prefs.getBoolean(APApplication.PREF_BLOCK_ANDROIDPATCH_UPDATE, false)) }
+    var githubMirror by remember { mutableStateOf(prefs.getBoolean("github_mirror", false)) }
 
     SegmentedColumn(
         title = stringResource(R.string.settings_section_general_basics),
@@ -172,6 +176,19 @@ fun GeneralSettingsContent(
                 onCheckedChange = {
                     blockApUpdateChecked = it
                     prefs.edit { putBoolean(APApplication.PREF_BLOCK_ANDROIDPATCH_UPDATE, it) }
+                },
+            )
+        }
+
+        item(key = "general_github_mirror") {
+            SegmentedSwitchItem(
+                icon = Icons.Outlined.Speed,
+                title = githubMirrorTitle,
+                summary = githubMirrorSummary,
+                checked = githubMirror,
+                onCheckedChange = {
+                    githubMirror = it
+                    prefs.edit { putBoolean("github_mirror", it) }
                 },
             )
         }

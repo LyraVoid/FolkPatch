@@ -65,6 +65,8 @@
     <string name="settings_block_kernelpatch_update">Bloquear actualización de KernelPatch</string>
     <string name="settings_block_kernelpatch_update_summary">No mostrar notificaciones de actualización de KernelPatch</string>
     <string name="settings_block_androidpatch_update">Bloquear actualización del parche del sistema</string>
+    <string name="settings_github_mirror">Acelerar descargas de GitHub</string>
+    <string name="settings_github_mirror_summary">Descarga archivos de GitHub mediante un espejo público. Actívalo cuando las descargas fallen o sean muy lentas.</string>
     <string name="settings_block_androidpatch_update_summary">No mostrar notificaciones de actualización del parche del sistema (APD)</string>
     <string name="settings_disable_module_update_check">Desactivar verificación de actualización de módulos</string>
     <string name="settings_disable_module_update_check_summary">Desactivar verificación automática de actualizaciones para módulos del sistema</string>

@@ -68,6 +68,8 @@
     <string name="settings_block_kernelpatch_update">不要提示内核补丁更新啦喵</string>
     <string name="settings_block_kernelpatch_update_summary">烦死啦，人家才不要看更新提示呢喵！</string>
     <string name="settings_block_androidpatch_update">不要提示系统补丁更新啦喵</string>
+    <string name="settings_github_mirror">GitHub 下载加速喵</string>
+    <string name="settings_github_mirror_summary">用公共镜像下载 GitHub 文件喵，下载老失败或慢吞吞的时候就打开哒喵！</string>
     <string name="settings_block_androidpatch_update_summary">才不要看系统补丁的更新提示呢，烦死了喵！</string>
 
     <string name="reboot">要重启一下哦喵！</string>
