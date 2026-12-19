@@ -37,7 +37,13 @@ object Version {
             return "2024-05-20 12:00:00"
         }
         val patchDir: ExtendedFile = FileSystemManager.getLocal().getFile(apApp.filesDir.parent, "check")
-        patchDir.deleteRecursively()
+        if (patchDir.exists() && !patchDir.deleteRecursively()) {
+            runCatching {
+                RootIo.withRootBlocking {
+                    File(apApp.filesDir.parent, "check").deleteRecursively()
+                }
+            }
+        }
         patchDir.mkdirs()
         val execs = listOf(
             "libkptools.so",  "libbusybox.so"

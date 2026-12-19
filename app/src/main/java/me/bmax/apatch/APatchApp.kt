@@ -18,6 +18,8 @@ import me.bmax.apatch.util.APatchKeyHelper
 import me.bmax.apatch.util.APatchCli
 import me.bmax.apatch.ui.theme.MusicConfig
 import me.bmax.apatch.util.MusicManager
+import me.bmax.apatch.util.RootIo
+import me.bmax.apatch.util.SuUnavailableException
 import me.bmax.apatch.util.Version
 import me.bmax.apatch.util.getRootShell
 import me.bmax.apatch.util.rootShellForResult
@@ -292,8 +294,9 @@ class APApplication : Application(), Thread.UncaughtExceptionHandler, ImageLoade
 
             thread {
                 try {
-                    val rc = Natives.su(0, null)
-                    if (!rc) {
+                    val needReboot = try {
+                        RootIo.withRootBlocking { File(NEED_REBOOT_FILE).exists() }
+                    } catch (_: SuUnavailableException) {
                         Log.e(TAG, "Native.su failed")
                         return@thread
                     }
@@ -316,7 +319,7 @@ class APApplication : Application(), Thread.UncaughtExceptionHandler, ImageLoade
                     }
                     Log.d(TAG, "kp state: " + _kpStateLiveData.value)
 
-                    if (File(NEED_REBOOT_FILE).exists()) {
+                    if (needReboot) {
                         _kpStateLiveData.postValue(State.KERNELPATCH_NEED_REBOOT)
                     }
                     Log.d(TAG, "kp state: " + _kpStateLiveData.value)
