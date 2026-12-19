@@ -21,9 +21,11 @@ import me.bmax.apatch.data.backup.WEBDAV_PASSWORD_SECRET_KEY
 import me.bmax.apatch.data.backup.backupResult
 import me.bmax.apatch.data.backup.device.KeystoreSecretStore
 import me.bmax.apatch.data.backup.device.PackageConfigAllowlistAccess
+import me.bmax.apatch.data.backup.device.RootModuleAccess
 import me.bmax.apatch.data.backup.device.RootPartitionAccess
 import me.bmax.apatch.data.backup.local.LocalBackupStorage
 import me.bmax.apatch.data.backup.source.AllowlistBackupSource
+import me.bmax.apatch.data.backup.source.ModuleBackupSource
 import me.bmax.apatch.data.backup.source.PartitionBackupSource
 import me.bmax.apatch.data.backup.source.collectKnownStockSha1
 import me.bmax.apatch.data.backup.webDavBackupStorage
@@ -57,7 +59,7 @@ data class BackupUiState(
     val error: String? = null,
 ) {
     val canBackup: Boolean get() = (localEnabled || webDavEnabled) &&
-        (allowlistEnabled || selectedPartitions.isNotEmpty())
+        (modulesEnabled || allowlistEnabled || selectedPartitions.isNotEmpty())
 }
 
 class BackupViewModel(
@@ -197,7 +199,7 @@ class BackupViewModel(
                     val plan = BackupPlan(
                         localEnabled = snapshot.localEnabled,
                         webDavEnabled = snapshot.webDavEnabled,
-                        modules = false,
+                        modules = snapshot.modulesEnabled,
                         allowlist = snapshot.allowlistEnabled,
                         partitions = snapshot.selectedPartitions,
                     )
@@ -243,6 +245,7 @@ class BackupViewModel(
         knownStockSha1: Set<String>,
     ): BackupSourceRegistry {
         val sources = mutableListOf<BackupSource>()
+        if (state.modulesEnabled) sources += ModuleBackupSource(RootModuleAccess(), tempDir)
         if (state.allowlistEnabled) sources += AllowlistBackupSource(PackageConfigAllowlistAccess())
         val partitions = state.availablePartitions.filter { it in state.selectedPartitions }
         if (partitions.isNotEmpty()) {

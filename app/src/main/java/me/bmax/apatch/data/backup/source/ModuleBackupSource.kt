@@ -76,15 +76,15 @@ class ModuleBackupSource(
                 installerIds += module.id
                 artifacts += installerArtifact(module, installer, createdAt)
             }
-            if (installerIds.isNotEmpty()) {
-                // Snapshot the installed copy as well: the installer alone cannot restore the current state.
-                val installed = access.installedModules().getOrThrow()
-                for (module in installed.filter { it.id in installerIds }) {
-                    val target = File(tempDir, "module-${sanitizeSegment(module.id)}.zip")
-                    created += target
-                    access.packModule(module.id, target).getOrThrow()
-                    artifacts += snapshotArtifact(module, target, createdAt)
-                }
+            // Snapshot the installed copy as well: the installer alone cannot restore the current state.
+            // Without installers (manual backup) every installed module is snapshotted.
+            val installed = access.installedModules().getOrThrow()
+            val snapshots = if (installers.isEmpty()) installed else installed.filter { it.id in installerIds }
+            for (module in snapshots) {
+                val target = File(tempDir, "module-${sanitizeSegment(module.id)}.zip")
+                created += target
+                access.packModule(module.id, target).getOrThrow()
+                artifacts += snapshotArtifact(module, target, createdAt)
             }
             artifacts
         } catch (e: Throwable) {
