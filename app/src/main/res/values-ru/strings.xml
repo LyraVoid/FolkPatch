@@ -191,7 +191,10 @@
     <string name="home_selinux_status_unknown">Неизвестно</string>
 
     <string name="settings_selinux_mode">Режим SELinux</string>
-    <string name="settings_selinux_mode_summary">Выбрать режим принудительного применения SELinux</string>
+    <string name="settings_selinux_mode_summary">Выберите способ применения правил SELinux при загрузке (требуется перезагрузка). Безопасный режим отключает скрытие/обход ядра.</string>
+    <string name="settings_selinux_mode_magiskpolicy">Выкл.</string>
+    <string name="settings_selinux_mode_hide">Скрытие SELinux</string>
+    <string name="settings_selinux_mode_avc">Обход AVC</string>
     <string name="settings_selinux_mode_enforcing">Принудительный (Строгий)</string>
     <string name="settings_selinux_mode_permissive">Разрешающий (Мягкий)</string>
     <string name="settings_selinux_current_mode">Текущий: %s</string>

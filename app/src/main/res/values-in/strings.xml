@@ -191,7 +191,10 @@
     <string name="home_selinux_status_unknown">Tidak diketahui</string>
 
     <string name="settings_selinux_mode">Mode SELinux</string>
-    <string name="settings_selinux_mode_summary">Pilih mode penegakan SELinux</string>
+    <string name="settings_selinux_mode_summary">Pilih cara aturan SELinux diterapkan saat boot (perlu reboot). Mode aman menonaktifkan bypass/sembunyian kernel.</string>
+    <string name="settings_selinux_mode_magiskpolicy">Mati</string>
+    <string name="settings_selinux_mode_hide">Sembunyikan SELinux</string>
+    <string name="settings_selinux_mode_avc">Bypass AVC</string>
     <string name="settings_selinux_mode_enforcing">Diterapkan (Ketat)</string>
     <string name="settings_selinux_mode_permissive">Diizinkan (Longgar)</string>
     <string name="settings_selinux_current_mode">Saat ini: %s</string>

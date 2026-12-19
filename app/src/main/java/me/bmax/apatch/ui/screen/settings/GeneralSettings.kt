@@ -206,10 +206,7 @@ fun GeneralSettingsContent(
                 summary = globalNamespaceSummary,
                 checked = isGlobalNamespaceEnabled,
                 enabled = namespaceLoaded,
-                onCheckedChange = {
-                    setGlobalNamespaceEnabled(if (isGlobalNamespaceEnabled) "0" else "1")
-                    onGlobalNamespaceChange(it)
-                },
+                onCheckedChange = { onGlobalNamespaceChange(it) },
             )
         }
     }

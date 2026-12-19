@@ -185,7 +185,10 @@
     <string name="home_selinux_status_unknown">未知</string>
 
     <string name="settings_selinux_mode">SELinux 模式</string>
-    <string name="settings_selinux_mode_summary">選擇 SELinux 強制執行模式</string>
+    <string name="settings_selinux_mode_summary">選擇開機時 SELinux 規則的套用方式（重新開機後生效）。安全模式可停用核心隱藏/繞過。</string>
+    <string name="settings_selinux_mode_magiskpolicy">關閉</string>
+    <string name="settings_selinux_mode_hide">SELinux 隱藏</string>
+    <string name="settings_selinux_mode_avc">AVC 繞過</string>
     <string name="settings_selinux_mode_enforcing">強制模式</string>
     <string name="settings_selinux_mode_permissive">寬鬆模式</string>
     <string name="settings_selinux_current_mode">目前: %s</string>

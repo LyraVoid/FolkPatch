@@ -183,7 +183,10 @@
     <string name="home_selinux_status_unknown">仙禁未辨</string>
 
     <string name="settings_selinux_mode">禁守令式</string>
-    <string name="settings_selinux_mode_summary">择选禁守令之模式</string>
+    <string name="settings_selinux_mode_summary">择开机时施行 SELinux 法则之法（重启后生效）。安全模式可封内核隐匿与绕过。</string>
+    <string name="settings_selinux_mode_magiskpolicy">止</string>
+    <string name="settings_selinux_mode_hide">隐匿 SELinux</string>
+    <string name="settings_selinux_mode_avc">绕过 AVC</string>
     <string name="settings_selinux_mode_enforcing">闭关 (森严)</string>
     <string name="settings_selinux_mode_permissive">宽宥 (宽松)</string>
     <string name="settings_selinux_current_mode">当下: %s</string>

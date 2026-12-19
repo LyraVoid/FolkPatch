@@ -171,7 +171,10 @@
     <string name="home_selinux_status_permissive">許容</string>
     <string name="home_selinux_status_unknown">不明</string>
     <string name="settings_selinux_mode">SELinux モード</string>
-    <string name="settings_selinux_mode_summary">SELinux の Enforcing モードを選択します。</string>
+    <string name="settings_selinux_mode_summary">起動時に SELinux ルールを適用する方法を選択します（再起動が必要）。セーフモードではカーネルの隠蔽/バイパスが無効になります。</string>
+    <string name="settings_selinux_mode_magiskpolicy">オフ</string>
+    <string name="settings_selinux_mode_hide">SELinux を隠す</string>
+    <string name="settings_selinux_mode_avc">AVC バイパス</string>
     <string name="settings_selinux_mode_enforcing">Enforcing (厳格)</string>
     <string name="settings_selinux_mode_permissive">Permissive (寛大)</string>
     <string name="settings_selinux_current_mode">現在: %s</string>

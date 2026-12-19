@@ -169,7 +169,10 @@
     <string name="home_selinux_status_permissive">Pobłażliwy</string>
     <string name="home_selinux_status_unknown">Nieznany</string>
     <string name="settings_selinux_mode">Tryb SELinux</string>
-    <string name="settings_selinux_mode_summary">Wybierz tryb wymuszania SELinux</string>
+    <string name="settings_selinux_mode_summary">Wybierz sposób stosowania reguł SELinux przy uruchomieniu (wymaga ponownego uruchomienia). Tryb awaryjny wyłącza ukrywanie/obejście jądra.</string>
+    <string name="settings_selinux_mode_magiskpolicy">Wyłączone</string>
+    <string name="settings_selinux_mode_hide">Ukrywanie SELinux</string>
+    <string name="settings_selinux_mode_avc">Obejście AVC</string>
     <string name="settings_selinux_mode_enforcing">Egzekwowany (Ścisły)</string>
     <string name="settings_selinux_mode_permissive">Pobłażliwy (Łagodny)</string>
     <string name="settings_selinux_current_mode">Obecny: %s</string>

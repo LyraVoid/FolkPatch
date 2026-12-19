@@ -21,7 +21,32 @@ const __NR_SUPERCALL: c_long = 45;
 const SUPERCALL_SU: c_long = 0x1010;
 const SUPERCALL_KSTORAGE_WRITE: c_long = 0x1041;
 const SUPERCALL_CONTROL_FEATURE: c_long = 0x1046;
+const SUPERCALL_AVC_POLICY: c_long = 0x1047;
 const SUPERCALL_SU_GRANT_UID: c_long = 0x1100;
+
+pub const KP_AVC_OP_CLEAR: c_long = 0;
+pub const KP_AVC_OP_ADD_VTYPE: c_long = 1;
+pub const KP_AVC_OP_ADD_ATTR: c_long = 2;
+pub const KP_AVC_OP_ADD_RULES: c_long = 3;
+pub const KP_AVC_OP_STATS: c_long = 4;
+pub const KP_AVC_OP_RESOLVE_CLASS: c_long = 5;
+pub const KP_AVC_OP_RESOLVE_PERM: c_long = 6;
+
+pub const KP_AVC_RULE_F_SRC_ATTR: u8 = 0x01;
+pub const KP_AVC_RULE_F_TGT_ATTR: u8 = 0x02;
+pub const KP_AVC_RULE_F_TGT_SELF: u8 = 0x04;
+
+#[repr(C)]
+#[derive(Clone, Copy, Debug)]
+pub struct KpAvcRule {
+    pub src: u64,
+    pub tgt: u64,
+    pub perms: u32,
+    pub tclass: u16,
+    pub flags: u8,
+    pub reserved: u8,
+}
+
 const SUPERCALL_SU_REVOKE_UID: c_long = 0x1101;
 const SUPERCALL_SU_NUMS: c_long = 0x1102;
 const SUPERCALL_SU_LIST: c_long = 0x1103;
@@ -185,6 +210,33 @@ fn sc_control_feature(key: &CStr, name: &CStr, enable: bool) -> c_long {
             ver_and_cmd(SUPERCALL_CONTROL_FEATURE),
             name.as_ptr(),
             if enable { 1i64 } else { 0i64 },
+        ) as c_long
+    }
+}
+
+pub fn sc_avc_policy(
+    superkey: Option<&str>,
+    op: c_long,
+    arg2: c_long,
+    arg3: c_long,
+    arg4: c_long,
+) -> c_long {
+    let key_str = match superkey {
+        Some(s) if !s.is_empty() => s,
+        _ => "su",
+    };
+    let Ok(key) = CString::new(key_str) else {
+        return (-EINVAL).into();
+    };
+    unsafe {
+        syscall(
+            __NR_SUPERCALL,
+            key.as_ptr(),
+            ver_and_cmd(SUPERCALL_AVC_POLICY),
+            op,
+            arg2,
+            arg3,
+            arg4,
         ) as c_long
     }
 }

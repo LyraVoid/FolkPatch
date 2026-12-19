@@ -192,7 +192,10 @@
     <string name="home_selinux_status_unknown">Bilinmiyor</string>
  
 	<string name="settings_selinux_mode">SELinux Modu</string>
-    <string name="settings_selinux_mode_summary">SELinux zorunluluk modunu seçin</string>
+    <string name="settings_selinux_mode_summary">Önyüklemede SELinux kurallarının nasıl uygulanacağını seçin (yeniden başlatma gerekir). Güvenli mod çekirdek gizleme/atlamayı devre dışı bırakır.</string>
+    <string name="settings_selinux_mode_magiskpolicy">Kapalı</string>
+    <string name="settings_selinux_mode_hide">SELinux Gizle</string>
+    <string name="settings_selinux_mode_avc">AVC Atlama</string>
     <string name="settings_selinux_mode_enforcing">Zorlayıcı (Sıkı)</string>
     <string name="settings_selinux_mode_permissive">İzin verici (Esnek)</string>
     <string name="settings_selinux_current_mode">Geçerli: %s</string>

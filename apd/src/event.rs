@@ -101,35 +101,51 @@ fn migrate_legacy_feature_paths() {
     let _ = fs::remove_dir("/data/adb/fp");
 }
 
-fn add_selinux_hide_mode(content: &str) -> Option<String> {
-    let has_mode = content.lines().any(|line| {
+fn add_config_value(content: &str, key: &str, value: &str) -> Option<String> {
+    let has_key = content.lines().any(|line| {
         let line = line.trim();
         !line.starts_with('#')
             && line
                 .split_once('=')
-                .is_some_and(|(key, _)| key.trim() == "selinux_mode")
+                .is_some_and(|(key_name, _)| key_name.trim() == key)
     });
-    if has_mode {
+    if has_key {
         return None;
     }
     let mut updated = content.to_string();
     if !updated.is_empty() && !updated.ends_with('\n') {
         updated.push('\n');
     }
-    updated.push_str("selinux_mode=selinux_hide\n");
+    updated.push_str(&format!("{key}={value}\n"));
     Some(updated)
 }
 
-fn migrate_selinux_mode_config() {
-    if !Path::new(defs::SELINUX_HIDE_FILE).exists() {
-        return;
+fn migrate_legacy_kernel_config() {
+    let mut content = fs::read_to_string(defs::CONFIG_FILE).unwrap_or_default();
+    let mut changed = false;
+    if Path::new(defs::LEGACY_SELINUX_HIDE_FILE).exists()
+        && let Some(updated) = add_config_value(&content, "selinux_mode", "selinux_hide")
+    {
+        content = updated;
+        changed = true;
     }
-    let content = fs::read_to_string(defs::AP_CONFIG_FILE).unwrap_or_default();
-    let Some(updated) = add_selinux_hide_mode(&content) else {
-        return;
-    };
-    if let Err(error) = fs::write(defs::AP_CONFIG_FILE, updated) {
-        warn!("selinux mode config migration failed: {error}");
+    if let Ok(raw) = fs::read_to_string(defs::LEGACY_GLOBAL_NAMESPACE_FILE)
+        && matches!(raw.trim(), "1" | "true")
+        && let Some(updated) = add_config_value(&content, "global_namespace", "1")
+    {
+        content = updated;
+        changed = true;
+    }
+    if changed {
+        if let Some(parent) = Path::new(defs::CONFIG_FILE).parent()
+            && let Err(error) = fs::create_dir_all(parent)
+        {
+            warn!("create kernel config directory failed: {error}");
+            return;
+        }
+        if let Err(error) = fs::write(defs::CONFIG_FILE, content) {
+            warn!("kernel config migration failed: {error}");
+        }
     }
 }
 
@@ -314,7 +330,7 @@ fn disable_all_modules_safe() {
 pub fn on_post_data_fs(superkey: Option<String>) -> Result<()> {
     info!("post-fs-data");
     migrate_legacy_feature_paths();
-    migrate_selinux_mode_config();
+    migrate_legacy_kernel_config();
     utils::umask(0);
     report_kernel(superkey.clone(), "post-fs-data", "before");
 
@@ -324,12 +340,19 @@ pub fn on_post_data_fs(superkey: Option<String>) -> Result<()> {
 
     init_load_su_path(&superkey);
 
-    let mut sepol = get_policy_main(&["magiskpolicy".to_string(), "--live".to_string()])?;
-    sepol.magisk_rules();
-    apply_folkpatch_extra_rules(&mut sepol);
-    sepol
-        .to_file("/sys/fs/selinux/load")
-        .context("Cannot apply policy")?;
+    if crate::sepolicy::is_avc_mode() {
+        info!("avc_mode enabled, loading minimal base root IPC rules via kernel AVC engine");
+        if let Err(e) = crate::avc_policy::init_base_root_rules(superkey.as_deref()) {
+            warn!("init avc base root rules failed: {e}");
+        }
+    } else {
+        let mut sepol = get_policy_main(&["magiskpolicy".to_string(), "--live".to_string()])?;
+        sepol.magisk_rules();
+        apply_folkpatch_extra_rules(&mut sepol);
+        sepol
+            .to_file("/sys/fs/selinux/load")
+            .context("Cannot apply policy")?;
+    }
 
     info!("Re-privilege apd profile after injecting sepolicy");
     supercall::privilege_apd_profile(&superkey);
@@ -401,7 +424,11 @@ pub fn on_post_data_fs(superkey: Option<String>) -> Result<()> {
     }
 
     // load sepolicy.rule
-    if module::load_sepolicy_rule().is_err() {
+    if crate::sepolicy::is_avc_mode() {
+        if let Err(e) = module::load_sepolicy_rule_avc(superkey.as_deref()) {
+            warn!("load avc sepolicy.rule failed: {e}");
+        }
+    } else if module::load_sepolicy_rule().is_err() {
         warn!("load sepolicy.rule failed");
     }
     let mount_provider = match crate::folk_mount::resolve_provider() {
@@ -828,24 +855,28 @@ fn wait_boot_completed(timeout: Duration) {
 
 #[cfg(test)]
 mod tests {
-    use super::add_selinux_hide_mode;
+    use super::add_config_value;
 
     #[test]
-    fn adds_selinux_mode_preserving_existing_config() {
+    fn adds_config_value_preserving_existing_entries() {
         assert_eq!(
-            add_selinux_hide_mode("foo=bar").as_deref(),
+            add_config_value("foo=bar", "selinux_mode", "selinux_hide").as_deref(),
             Some("foo=bar\nselinux_mode=selinux_hide\n")
         );
         assert_eq!(
-            add_selinux_hide_mode("foo=bar\n").as_deref(),
-            Some("foo=bar\nselinux_mode=selinux_hide\n")
+            add_config_value("foo=bar\n", "global_namespace", "1").as_deref(),
+            Some("foo=bar\nglobal_namespace=1\n")
         );
-        assert_eq!(add_selinux_hide_mode("").as_deref(), Some("selinux_mode=selinux_hide\n"));
+        assert_eq!(
+            add_config_value("", "selinux_mode", "selinux_hide").as_deref(),
+            Some("selinux_mode=selinux_hide\n")
+        );
     }
 
     #[test]
-    fn keeps_existing_selinux_mode() {
-        assert_eq!(add_selinux_hide_mode("selinux_mode=magiskpolicy\n"), None);
-        assert_eq!(add_selinux_hide_mode(" selinux_mode = avc_mode\n"), None);
+    fn keeps_existing_config_key() {
+        assert_eq!(add_config_value("selinux_mode=magiskpolicy\n", "selinux_mode", "selinux_hide"), None);
+        assert_eq!(add_config_value(" selinux_mode = avc_mode\n", "selinux_mode", "selinux_hide"), None);
+        assert_eq!(add_config_value("global_namespace=0\n", "global_namespace", "1"), None);
     }
 }

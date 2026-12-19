@@ -193,7 +193,10 @@
     <string name="home_selinux_status_unknown">搞不清</string>
 
     <string name="settings_selinux_mode">游戏规则</string>
-    <string name="settings_selinux_mode_summary">选一个游戏规则的执行模式</string>
+    <string name="settings_selinux_mode_summary">选择开机时 SELinux 规则的应用方式（重启后生效）。安全模式会关闭内核隐藏/绕过。</string>
+    <string name="settings_selinux_mode_magiskpolicy">关闭</string>
+    <string name="settings_selinux_mode_hide">隐藏 SELinux</string>
+    <string name="settings_selinux_mode_avc">绕过 AVC</string>
     <string name="settings_selinux_mode_enforcing">允许作弊：关</string>
     <string name="settings_selinux_mode_permissive">允许作弊：开</string>
     <string name="settings_selinux_current_mode">当前: %s</string>

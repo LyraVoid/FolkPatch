@@ -194,7 +194,10 @@
     <string name="home_selinux_status_unknown">不知道喵...</string>
 
     <string name="settings_selinux_mode">SELinux模式喵</string>
-    <string name="settings_selinux_mode_summary">选一下SELinux怎么执行嘛，不要乱选哦喵！</string>
+    <string name="settings_selinux_mode_summary">选开机时咋用 SELinux 规则（要重启才生效哒）。安全模式会把内核隐藏/绕过关掉喵。</string>
+    <string name="settings_selinux_mode_magiskpolicy">关掉喵</string>
+    <string name="settings_selinux_mode_hide">SELinux 藏起来喵</string>
+    <string name="settings_selinux_mode_avc">AVC 绕过喵</string>
     <string name="settings_selinux_mode_enforcing">强制（很严的）喵</string>
     <string name="settings_selinux_mode_permissive">宽松（睁只眼闭只眼）喵</string>
     <string name="settings_selinux_current_mode">现在是喵：%s</string>

@@ -2,13 +2,13 @@ use const_format::concatcp;
 
 pub const ADB_DIR: &str = "/data/adb/";
 pub const WORKING_DIR: &str = concatcp!(ADB_DIR, "ap/");
-pub const AP_CONFIG_FILE: &str = concatcp!(WORKING_DIR, "config");
-pub const SELINUX_HIDE_FILE: &str = concatcp!(WORKING_DIR, "selinux_hide");
+pub const CONFIG_FILE: &str = concatcp!(WORKING_DIR, "config");
+pub const LEGACY_SELINUX_HIDE_FILE: &str = concatcp!(WORKING_DIR, "selinux_hide");
+pub const LEGACY_GLOBAL_NAMESPACE_FILE: &str = concatcp!(ADB_DIR, ".global_namespace_enable");
 pub const BINARY_DIR: &str = concatcp!(WORKING_DIR, "bin/");
 pub const APATCH_LOG_FOLDER: &str = concatcp!(WORKING_DIR, "log/");
 
 pub const AP_RC_PATH: &str = concatcp!(WORKING_DIR, ".aprc");
-pub const GLOBAL_NAMESPACE_FILE: &str = concatcp!(ADB_DIR, ".global_namespace_enable");
 pub const MAGIC_MOUNT_FILE: &str = concatcp!(ADB_DIR, ".magic_mount_enable");
 pub const FOLK_MOUNT_CONFIG: &str = concatcp!(WORKING_DIR, "folk_mount_mode");
 pub const FOLK_MOUNT_RUNTIME: &str = concatcp!(WORKING_DIR, "folk_mount_runtime.json");

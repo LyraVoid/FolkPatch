@@ -12,73 +12,86 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LifecycleEventEffect
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
-import me.bmax.apatch.APApplication
 import me.bmax.apatch.R
+import me.bmax.apatch.ui.component.SegmentedChoiceMenu
 import me.bmax.apatch.ui.component.SegmentedColumn
 import me.bmax.apatch.ui.component.SegmentedNavigationItem
-import me.bmax.apatch.ui.component.SegmentedSwitchItem
 import me.bmax.apatch.ui.component.SegmentedValueItem
 import me.bmax.apatch.ui.screen.settings.general.ResetSUPathDialog
 import me.bmax.apatch.ui.screen.settings.general.SELinuxModeDialog
+import me.bmax.apatch.util.APConfig
 import me.bmax.apatch.util.getKernelVersionCode
 import me.bmax.apatch.util.getSELinuxMode
 import me.bmax.apatch.util.isGkiKernel
-import me.bmax.apatch.util.rootShellForResult
 
 /** SELinux and su-path controls: the kernel-side security switches. */
 @Composable
 fun SecurityControlsSection(
     highlightKey: String? = null,
 ) {
-    val prefs = APApplication.sharedPreferences
     val scope = rememberCoroutineScope()
     val availability = LocalSettingsAvailability.current
     val kPatchReady = availability.kernelReady
     val aPatchReady = availability.functionsReady
+    val selinuxModeLabels = listOf(
+        stringResource(R.string.settings_selinux_mode_magiskpolicy),
+        stringResource(R.string.settings_selinux_mode_hide),
+        stringResource(R.string.settings_selinux_mode_avc),
+    )
 
     SegmentedColumn(highlightKey = highlightKey) {
-        item(key = "general_selinux_hide", visible = kPatchReady) {
-            val kernelVersion = remember { getKernelVersionCode() }
-            val kernelSupported = (kernelVersion ?: 0) >= 419
-            val isGki = remember { isGkiKernel() }
-            var selinuxHideEnabled by rememberSaveable {
-                mutableStateOf(prefs.getBoolean("selinux_hide_enabled", false))
-            }
+        item(key = "general_selinux_mode", visible = kPatchReady && aPatchReady) {
+            var selinuxMode by remember { mutableStateOf(SelinuxMode.MAGISKPOLICY) }
+            var pendingMode by remember { mutableStateOf<SelinuxMode?>(null) }
             val showWarning = remember { mutableStateOf(false) }
+            val kernelVersion = remember { getKernelVersionCode() }
+            val isGki = remember { isGkiKernel() }
 
-            fun apply(enabled: Boolean) {
-                scope.launch(Dispatchers.IO) {
-                    val mode = if (enabled) "selinux_hide" else "magiskpolicy"
-                    val config = APApplication.AP_CONFIG_FILE
-                    val marker = APApplication.SELINUX_HIDE_FILE
-                    val command = "mkdir -p ${APApplication.APATCH_FOLDER} && touch $config && " +
-                        "(grep -v '^[[:space:]]*selinux_mode[[:space:]]*=' $config > $config.tmp || true) && " +
-                        "echo selinux_mode=$mode >> $config.tmp && mv $config.tmp $config && " +
-                        (if (enabled) "touch $marker" else "rm -f $marker")
-                    val result = rootShellForResult(command)
-                    if (result.isSuccess) {
-                        selinuxHideEnabled = enabled
-                        prefs.edit().putBoolean("selinux_hide_enabled", enabled).apply()
+            suspend fun refreshConfig() {
+                val mode = withContext(Dispatchers.IO) {
+                    SelinuxMode.fromConfigValue(APConfig.get(APConfig.KEY_SELINUX_MODE))
+                }
+                selinuxMode = mode
+            }
+
+            fun applyMode(mode: SelinuxMode) {
+                scope.launch {
+                    val saved = withContext(Dispatchers.IO) {
+                        APConfig.set(APConfig.KEY_SELINUX_MODE, mode.configValue)
+                    }
+                    if (saved) {
+                        selinuxMode = mode
+                    } else {
+                        refreshConfig()
                     }
                 }
             }
 
-            SegmentedSwitchItem(
+            LaunchedEffect(kPatchReady, aPatchReady) {
+                if (kPatchReady && aPatchReady) refreshConfig()
+            }
+            LifecycleEventEffect(Lifecycle.Event.ON_RESUME) {
+                if (kPatchReady && aPatchReady) scope.launch { refreshConfig() }
+            }
+
+            SegmentedChoiceMenu(
                 icon = Icons.Outlined.Security,
-                title = stringResource(id = R.string.settings_selinux_hide),
-                summary = stringResource(id = R.string.settings_selinux_hide_summary),
-                checked = selinuxHideEnabled,
-                enabled = kernelSupported,
-                onCheckedChange = { enabled ->
-                    if (!enabled) {
-                        apply(false)
-                    } else if ((kernelVersion ?: 0) < 510 || !isGki) {
+                title = stringResource(R.string.settings_selinux_mode),
+                summary = stringResource(R.string.settings_selinux_mode_summary),
+                choices = SelinuxMode.entries.mapIndexed { index, mode -> mode to selinuxModeLabels[index] },
+                selected = selinuxMode,
+                onSelect = { mode ->
+                    if (mode == selinuxMode) return@SegmentedChoiceMenu
+                    if (mode == SelinuxMode.SELINUX_HIDE && ((kernelVersion ?: 0) < 510 || !isGki)) {
+                        pendingMode = mode
                         showWarning.value = true
                     } else {
-                        apply(true)
+                        applyMode(mode)
                     }
                 },
             )
@@ -88,12 +101,12 @@ fun SecurityControlsSection(
                     showDialog = showWarning,
                     kernelVersion = kernelVersion,
                     isGki = isGki,
-                    onConfirm = { apply(true) },
+                    onConfirm = { pendingMode?.let(::applyMode) },
                 )
             }
         }
 
-        item(key = "general_selinux_mode", visible = kPatchReady && aPatchReady) {
+        item(key = "general_selinux_runtime", visible = kPatchReady && aPatchReady) {
             var currentMode by rememberSaveable { mutableStateOf("Unknown") }
             val showDialog = remember { mutableStateOf(false) }
             LaunchedEffect(kPatchReady, aPatchReady) {
@@ -108,7 +121,7 @@ fun SecurityControlsSection(
             }
             SegmentedValueItem(
                 icon = Icons.Outlined.Security,
-                title = stringResource(R.string.settings_selinux_mode),
+                title = stringResource(R.string.home_selinux_status),
                 summary = stringResource(R.string.settings_selinux_current_mode, modeLabel),
                 onClick = { showDialog.value = true },
             )

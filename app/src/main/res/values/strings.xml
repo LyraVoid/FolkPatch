@@ -202,7 +202,10 @@
     <string name="home_selinux_status_unknown">Unknown</string>
 
     <string name="settings_selinux_mode">SELinux Mode</string>
-    <string name="settings_selinux_mode_summary">Select SELinux enforcement mode</string>
+    <string name="settings_selinux_mode_summary">Choose how SELinux rules are applied on boot (reboot required). Safe mode disables kernel bypass/hide.</string>
+    <string name="settings_selinux_mode_magiskpolicy">Off</string>
+    <string name="settings_selinux_mode_hide">SELinux Hide</string>
+    <string name="settings_selinux_mode_avc">AVC Bypass</string>
     <string name="settings_selinux_mode_enforcing">Enforcing (Strict)</string>
     <string name="settings_selinux_mode_permissive">Permissive (Lenient)</string>
     <string name="settings_selinux_current_mode">Current: %s</string>

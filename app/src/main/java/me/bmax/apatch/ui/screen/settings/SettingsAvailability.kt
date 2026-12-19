@@ -65,7 +65,6 @@ internal fun isSearchableSetting(
     val listCard = homeLayout != "focus" && !gridCard
     return when (entry.key) {
         "appearance_nav_layout", "module_kpm_status_badge" -> availability.kernelReady
-        "general_selinux_hide" -> availability.kernelReady
         "module_disable_update", "module_more_info", "module_fold_system",
         "module_simple_list", "module_spliced_card" -> availability.androidReady
         "appearance_floating_bar_style", "appearance_navbar_glass", "appearance_floating_auto_hide",

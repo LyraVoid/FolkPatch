@@ -217,7 +217,10 @@
     <string name="home_selinux_status_unknown">Desconhecido</string>
 
     <string name="settings_selinux_mode">Modo SELinux</string>
-    <string name="settings_selinux_mode_summary">Selecionar modo de imposição do SELinux</string>
+    <string name="settings_selinux_mode_summary">Escolha como as regras do SELinux são aplicadas na inicialização (requer reinicialização). O modo de segurança desativa a ocultação/bypass do kernel.</string>
+    <string name="settings_selinux_mode_magiskpolicy">Desligado</string>
+    <string name="settings_selinux_mode_hide">Ocultar SELinux</string>
+    <string name="settings_selinux_mode_avc">Ignorar AVC</string>
     <string name="settings_selinux_mode_enforcing">Enforcing (Restrito)</string>
     <string name="settings_selinux_mode_permissive">Permissive (Permissivo)</string>
     <string name="settings_selinux_current_mode">Atual: %s</string>

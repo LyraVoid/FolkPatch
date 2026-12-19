@@ -195,7 +195,10 @@
     <string name="home_selinux_status_unknown">未詳</string>
 
     <string name="settings_selinux_mode">SELinux 之式</string>
-    <string name="settings_selinux_mode_summary">擇 SELinux 行法之式</string>
+    <string name="settings_selinux_mode_summary">擇開機時行 SELinux 法之方（重啟後生效）。安境可禁內核隱匿/繞過。</string>
+    <string name="settings_selinux_mode_magiskpolicy">止</string>
+    <string name="settings_selinux_mode_hide">隱 SELinux</string>
+    <string name="settings_selinux_mode_avc">繞 AVC</string>
     <string name="settings_selinux_mode_enforcing">嚴行（緊）</string>
     <string name="settings_selinux_mode_permissive">寬行（鬆）</string>
     <string name="settings_selinux_current_mode">今：%s</string>

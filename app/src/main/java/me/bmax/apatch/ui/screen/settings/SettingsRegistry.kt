@@ -56,7 +56,6 @@ object SettingsRegistry {
             add(SettingEntry("general_predictive_back", R.string.settings_predictive_back, R.string.settings_predictive_back_summary, SettingCategory.BEHAVIOR))
             add(SettingEntry("general_app_list_scheme", R.string.settings_app_list_loading_scheme, category = SettingCategory.GENERAL))
             add(SettingEntry("general_selinux_mode", R.string.settings_selinux_mode, R.string.settings_selinux_mode_summary, SettingCategory.SECURITY))
-            add(SettingEntry("general_selinux_hide", R.string.settings_selinux_hide, R.string.settings_selinux_hide_summary, SettingCategory.SECURITY))
             add(SettingEntry("general_global_namespace", R.string.settings_global_namespace_mode, R.string.settings_global_namespace_mode_summary, SettingCategory.GENERAL))
             add(SettingEntry("general_alt_icon", R.string.settings_launcher_icon, category = SettingCategory.APPEARANCE))
             add(SettingEntry("general_reset_su_path", R.string.setting_reset_su_path, category = SettingCategory.SECURITY))

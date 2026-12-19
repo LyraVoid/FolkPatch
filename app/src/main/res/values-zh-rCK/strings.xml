@@ -193,7 +193,10 @@
     <string name="home_selinux_status_unknown">未知状态</string>
 
     <string name="settings_selinux_mode">厨房卫生模式</string>
-    <string name="settings_selinux_mode_summary">选择厨房卫生检查模式</string>
+    <string name="settings_selinux_mode_summary">选开机时 SELinux 规矩咋上桌（重启才生效）。安全模式会把内核隐藏/绕过撤掉。</string>
+    <string name="settings_selinux_mode_magiskpolicy">关火</string>
+    <string name="settings_selinux_mode_hide">SELinux 藏起来</string>
+    <string name="settings_selinux_mode_avc">AVC 绕过去</string>
     <string name="settings_selinux_mode_enforcing">严格检查 (高标准)</string>
     <string name="settings_selinux_mode_permissive">宽松模式 (低标准)</string>
     <string name="settings_selinux_current_mode">当前: %s</string>

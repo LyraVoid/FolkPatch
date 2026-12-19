@@ -184,7 +184,10 @@
     <string name="home_selinux_status_unknown">结界状态未知</string>
 
     <string name="settings_selinux_mode">圣界结界模式</string>
-    <string name="settings_selinux_mode_summary">选择圣界结界的执行模式</string>
+    <string name="settings_selinux_mode_summary">择开机之时施行 SELinux 法则之法（重启方生效）。安全之境可禁内核之隐匿与绕过。</string>
+    <string name="settings_selinux_mode_magiskpolicy">止</string>
+    <string name="settings_selinux_mode_hide">隐匿 SELinux</string>
+    <string name="settings_selinux_mode_avc">逾越 AVC</string>
     <string name="settings_selinux_mode_enforcing">强制执行 (严格)</string>
     <string name="settings_selinux_mode_permissive">宽容模式 (宽松)</string>
     <string name="settings_selinux_current_mode">当前: %s</string>

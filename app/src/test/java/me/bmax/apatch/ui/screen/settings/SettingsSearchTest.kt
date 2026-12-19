@@ -20,7 +20,6 @@ class SettingsSearchTest {
         assertEquals(SettingCategory.AUTHENTICATION, categories["security_target_module_install"])
         assertEquals(SettingCategory.AUTHENTICATION, categories["security_target_reboot"])
         assertEquals(SettingCategory.SECURITY, categories["general_selinux_mode"])
-        assertEquals(SettingCategory.SECURITY, categories["general_selinux_hide"])
         assertEquals(SettingCategory.SECURITY, categories["general_reset_su_path"])
         assertEquals(SettingCategory.HUB, categories["general_send_log"])
         assertEquals("theme", SettingsRegistry.appearanceSection("appearance_switch_icon"))

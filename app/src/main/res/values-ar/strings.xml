@@ -217,7 +217,10 @@
     <string name="home_selinux_status_unknown">غير معروف</string>
 
     <string name="settings_selinux_mode">وضع SELinux</string>
-    <string name="settings_selinux_mode_summary">اختر وضع إنفاذ SELinux</string>
+    <string name="settings_selinux_mode_summary">اختر كيفية تطبيق قواعد SELinux عند الإقلاع (يتطلب إعادة التشغيل). الوضع الآمن يعطّل تجاوز/إخفاء النواة.</string>
+    <string name="settings_selinux_mode_magiskpolicy">إيقاف</string>
+    <string name="settings_selinux_mode_hide">إخفاء SELinux</string>
+    <string name="settings_selinux_mode_avc">تجاوز AVC</string>
     <string name="settings_selinux_mode_enforcing">مفروض (صارم)</string>
     <string name="settings_selinux_mode_permissive">متساهل (مرن)</string>
     <string name="settings_selinux_current_mode">الحالي: %s</string>
