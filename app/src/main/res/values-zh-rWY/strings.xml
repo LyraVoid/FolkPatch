@@ -1482,4 +1482,6 @@ KernelPatch 須用 boot 之像以補。
     <string name="backup_restore_image_title">恢復啟動映像？</string>
     <string name="backup_restore_image_message">恢復 %1$s 將會覆蓋相應嘅啟動分區。</string>
     <string name="folk_banner_custom_info_update_failed">更新模組資料失敗</string>
+    <string name="webui_download_complete">已取 %1$s</string>
+    <string name="webui_download_failed">取之不遂：%1$s</string>
 </resources>

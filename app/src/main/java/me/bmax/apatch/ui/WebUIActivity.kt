@@ -62,6 +62,7 @@ import me.bmax.apatch.ui.viewmodel.SuperUserViewModel
 import me.bmax.apatch.ui.webui.AppIconUtil
 import me.bmax.apatch.ui.webui.Insets
 import me.bmax.apatch.ui.webui.SuFilePathHandler
+import me.bmax.apatch.ui.webui.WebUIDownloadInterface
 import me.bmax.apatch.ui.webui.WebViewInterface
 import java.io.ByteArrayInputStream
 import java.io.ByteArrayOutputStream
@@ -70,6 +71,7 @@ import java.io.File
 @SuppressLint("SetJavaScriptEnabled")
 class WebUIActivity : AppCompatActivity() {
     private lateinit var webViewInterface: WebViewInterface
+    private var downloadInterface: WebUIDownloadInterface? = null
     private var webView: WebView? = null
     private var webCanGoBack = false
     private lateinit var fileChooserLauncher: ActivityResultLauncher<Intent>
@@ -86,6 +88,11 @@ class WebUIActivity : AppCompatActivity() {
         // every opened WebUI leaks a root shell process.
         suFilePathHandler?.close()
         suFilePathHandler = null
+        if (::webViewInterface.isInitialized) {
+            webViewInterface.destroy()
+        }
+        downloadInterface?.destroy()
+        downloadInterface = null
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -340,6 +347,7 @@ class WebUIActivity : AppCompatActivity() {
                     override fun doUpdateVisitedHistory(view: WebView?, url: String?, isReload: Boolean) {
                         webCanGoBack = view?.canGoBack() == true
                         if (isInsetsEnabled) webView?.evaluateJavascript(currentInsets.js, null)
+                        view?.evaluateJavascript(loadDownloadJs(this@WebUIActivity), null)
                         super.doUpdateVisitedHistory(view, url, isReload)
                     }
                 }
@@ -369,9 +377,18 @@ class WebUIActivity : AppCompatActivity() {
             }
 
             webViewInterface = WebViewInterface(this@WebUIActivity, newWebView) { enable -> isInsetsEnabled = enable }
+            val downloadInterface = WebUIDownloadInterface(newWebView).also { downloadInterface = it }
             newWebView.addJavascriptInterface(webViewInterface, "ksu")
+            newWebView.addJavascriptInterface(downloadInterface, "ksu_download")
+            newWebView.setDownloadListener { url, _, _, _, _ ->
+                downloadInterface.openExternal(url)
+            }
             this@WebUIActivity.webView = newWebView
             isWebViewReady = true
         }
     }
+
+    private fun loadDownloadJs(context: android.content.Context): String = runCatching {
+        context.assets.open("webview/download.js").bufferedReader(Charsets.UTF_8).use { it.readText() }
+    }.getOrDefault("")
 }

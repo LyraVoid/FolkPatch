@@ -1352,4 +1352,6 @@ Kontynuować mimo to?</string>
     <string name="backup_restore_image_title">Przywrócić obraz rozruchowy?</string>
     <string name="backup_restore_image_message">Przywrócenie %1$s nadpisze odpowiednią partycję rozruchową.</string>
     <string name="folk_banner_custom_info_update_failed">Nie udało się zaktualizować informacji o module</string>
+    <string name="webui_download_complete">Pobrano %1$s</string>
+    <string name="webui_download_failed">Pobieranie nie powiodło się: %1$s</string>
 </resources>

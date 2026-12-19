@@ -1433,4 +1433,6 @@ Dưới đây là một số nguyên nhân có thể gây ra thất bại xác t
     <string name="backup_restore_image_title">Khôi phục ảnh khởi động?</string>
     <string name="backup_restore_image_message">Khôi phục %1$s sẽ ghi đè phân vùng khởi động tương ứng.</string>
     <string name="folk_banner_custom_info_update_failed">Không thể cập nhật thông tin mô-đun</string>
+    <string name="webui_download_complete">Đã tải xuống %1$s</string>
+    <string name="webui_download_failed">Tải xuống thất bại: %1$s</string>
 </resources>

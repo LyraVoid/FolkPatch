@@ -16,11 +16,19 @@ import androidx.core.view.WindowInsetsControllerCompat
 import com.topjohnwu.superuser.CallbackList
 import com.topjohnwu.superuser.ShellUtils
 import com.topjohnwu.superuser.internal.UiThreadHandler
+import kotlinx.coroutines.runBlocking
 import me.bmax.apatch.ui.viewmodel.SuperUserViewModel
+import me.bmax.apatch.ui.webui.file.KsuIO
+import me.bmax.apatch.ui.webui.pm.KsuPm
 import me.bmax.apatch.util.createRootShellStrict
 import org.json.JSONArray
 import org.json.JSONObject
 import java.util.concurrent.CompletableFuture
+
+internal fun webUIApps(): List<SuperUserViewModel.AppInfo> = runBlocking {
+    if (SuperUserViewModel.apps.isEmpty()) SuperUserViewModel().fetchAppList()
+    SuperUserViewModel.apps
+}
 
 class WebViewInterface(
     val context: Context,
@@ -31,7 +39,7 @@ class WebViewInterface(
     fun exec(cmd: String): String {
         // A WebUI lives as long as the activity, so a shell per call has to be
         // closed again: otherwise every exec() leaks one root shell process.
-        return createRootShellStrict(reason = "WebUI exec").use { ShellUtils.fastCmd(it, cmd) }
+        return createRootShellStrict(globalMnt = true, reason = "WebUI exec").use { ShellUtils.fastCmd(it, cmd) }
     }
 
     @JavascriptInterface
@@ -64,7 +72,7 @@ class WebViewInterface(
         processOptions(finalCommand, options)
         finalCommand.append(cmd)
 
-        val result = createRootShellStrict(reason = "WebUI exec callback").use { shell ->
+        val result = createRootShellStrict(globalMnt = true, reason = "WebUI exec callback").use { shell ->
             shell.newJob().add(finalCommand.toString()).to(ArrayList(), ArrayList()).exec()
         }
         val stdout = result.out.joinToString(separator = "\n")
@@ -98,7 +106,7 @@ class WebViewInterface(
             finalCommand.append(command)
         }
 
-        val shell = createRootShellStrict(reason = "WebUI spawn")
+        val shell = createRootShellStrict(globalMnt = true, reason = "WebUI spawn")
 
         val emitData = fun(name: String, data: String) {
             val jsCode = "javascript: (function() { try { ${callbackFunc}.${name}.emit('data', ${
@@ -188,9 +196,10 @@ class WebViewInterface(
         onInsetsEnabledChanged?.invoke(enable)
     }
 
+    @Deprecated("Use ksu.pm().listPackages() instead")
     @JavascriptInterface
     fun listPackages(type: String): String {
-        val packageNames = SuperUserViewModel.apps
+        val packageNames = webUIApps()
             .filter { appInfo ->
                 val flags = appInfo.packageInfo.applicationInfo?.flags ?: 0
                 when (type.lowercase()) {
@@ -200,6 +209,7 @@ class WebViewInterface(
                 }
             }
             .map { it.packageName }
+            .distinct()
             .sorted()
 
         val jsonArray = JSONArray()
@@ -210,10 +220,21 @@ class WebViewInterface(
     }
 
     @JavascriptInterface
+    fun io(): KsuIO = KsuIO
+
+    @JavascriptInterface
+    fun pm(): KsuPm = KsuPm
+
+    fun destroy() {
+        KsuIO.destroy()
+    }
+
+    @Deprecated("Use ksu.pm().getPackagesInfo() instead")
+    @JavascriptInterface
     fun getPackagesInfo(packageNamesJson: String): String {
         val packageNames = JSONArray(packageNamesJson)
         val jsonArray = JSONArray()
-        val appMap = SuperUserViewModel.apps.associateBy { it.packageName }
+        val appMap = webUIApps().associateBy { it.packageName }
         for (i in 0 until packageNames.length()) {
             val pkgName = packageNames.getString(i)
             val appInfo = appMap[pkgName]

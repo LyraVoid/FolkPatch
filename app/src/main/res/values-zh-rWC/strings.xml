@@ -1417,4 +1417,6 @@ KernelPatch 大法需要以 boot 灵胎为引。
     <string name="backup_restore_image_title">復原啟動映像乎？</string>
     <string name="backup_restore_image_message">復 %1$s 則覆其啟動分區。</string>
     <string name="folk_banner_custom_info_update_failed">未能更易模組資訊</string>
+    <string name="webui_download_complete">已取 %1$s</string>
+    <string name="webui_download_failed">取之不成：%1$s</string>
 </resources>

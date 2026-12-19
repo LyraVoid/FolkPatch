@@ -1425,4 +1425,6 @@ Bol şans! Ayrıca, aşağıdaki belge butonuna tıklamak kesinlikle doğru!</st
     <string name="backup_restore_image_title">Önyükleme imajı geri yüklensin mi?</string>
     <string name="backup_restore_image_message">%1$s geri yüklendiğinde ilgili önyükleme bölümünün üzerine yazılır.</string>
     <string name="folk_banner_custom_info_update_failed">Modül bilgileri güncellenemedi</string>
+    <string name="webui_download_complete">İndirildi: %1$s</string>
+    <string name="webui_download_failed">İndirme başarısız: %1$s</string>
 </resources>

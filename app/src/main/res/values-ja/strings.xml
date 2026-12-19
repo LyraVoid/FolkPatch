@@ -1351,4 +1351,6 @@ KernelPatch は boot イメージをパッチする必要があります。
     <string name="backup_restore_image_title">起動イメージを復元しますか？</string>
     <string name="backup_restore_image_message">%1$s を復元すると、対応する起動パーティションが上書きされます。</string>
     <string name="folk_banner_custom_info_update_failed">モジュール情報を更新できませんでした</string>
+    <string name="webui_download_complete">%1$s をダウンロードしました</string>
+    <string name="webui_download_failed">ダウンロードに失敗しました: %1$s</string>
 </resources>

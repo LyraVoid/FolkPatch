@@ -1421,4 +1421,6 @@ KernelPatch 魔法阵需要 boot 核心来施展。
     <string name="backup_restore_image_title">复原启动镜像？</string>
     <string name="backup_restore_image_message">复原 %1$s 将覆盖对应的启动分区。</string>
     <string name="folk_banner_custom_info_update_failed">无法更新模块信息</string>
+    <string name="webui_download_complete">已取 %1$s</string>
+    <string name="webui_download_failed">取物未成：%1$s</string>
 </resources>

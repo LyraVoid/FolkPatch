@@ -1507,4 +1507,6 @@ Here are some possible reasons for authentication failure—please check which o
     <string name="security_target_module_uninstall">Module removal</string>
     <string name="security_target_protected_summary">Asks for a fingerprint before running the action.</string>
     <string name="security_target_reboot">Reboot</string>
+    <string name="webui_download_complete">Downloaded %1$s</string>
+    <string name="webui_download_failed">Download failed: %1$s</string>
 </resources>

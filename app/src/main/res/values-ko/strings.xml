@@ -1442,4 +1442,6 @@ KernelPatch는 boot 이미지를 패치해야 합니다.
     <string name="backup_restore_image_title">부팅 이미지를 복원할까요?</string>
     <string name="backup_restore_image_message">%1$s을(를) 복원하면 해당 부팅 파티션을 덮어씁니다.</string>
     <string name="folk_banner_custom_info_update_failed">모듈 정보를 업데이트하지 못했습니다</string>
+    <string name="webui_download_complete">%1$s 다운로드 완료</string>
+    <string name="webui_download_failed">다운로드 실패: %1$s</string>
 </resources>

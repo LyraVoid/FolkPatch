@@ -1414,4 +1414,6 @@ Berikut adalah beberapa kemungkinan penyebab kegagalan autentikasi—silakan cek
     <string name="backup_restore_image_title">Pulihkan citra boot?</string>
     <string name="backup_restore_image_message">Memulihkan %1$s akan menimpa partisi boot yang sesuai.</string>
     <string name="folk_banner_custom_info_update_failed">Tidak dapat memperbarui info modul</string>
+    <string name="webui_download_complete">Diunduh %1$s</string>
+    <string name="webui_download_failed">Gagal mengunduh: %1$s</string>
 </resources>

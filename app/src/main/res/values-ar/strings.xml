@@ -1424,4 +1424,6 @@
     <string name="backup_restore_image_title">استعادة صورة الإقلاع؟</string>
     <string name="backup_restore_image_message">ستؤدي استعادة %1$s إلى الكتابة فوق قسم الإقلاع المقابل.</string>
     <string name="folk_banner_custom_info_update_failed">تعذر تحديث معلومات الوحدة</string>
+    <string name="webui_download_complete">تم تنزيل %1$s</string>
+    <string name="webui_download_failed">فشل التنزيل: %1$s</string>
 </resources>

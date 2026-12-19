@@ -1481,4 +1481,6 @@ KernelPatch 需要修补 boot 镜像才能工作喵。
     <string name="backup_restore_image_title">要恢复启动镜像吗？</string>
     <string name="backup_restore_image_message">恢复 %1$s 会覆盖对应的启动分区喵。</string>
     <string name="folk_banner_custom_info_update_failed">模块信息更新失败了喵</string>
+    <string name="webui_download_complete">下载好咯 %1$s</string>
+    <string name="webui_download_failed">下载翻车啦：%1$s</string>
 </resources>

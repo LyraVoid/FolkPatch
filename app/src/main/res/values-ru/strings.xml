@@ -1434,4 +1434,6 @@ KernelPatch требует образ boot для патча.
     <string name="backup_restore_image_title">Восстановить загрузочный образ?</string>
     <string name="backup_restore_image_message">Восстановление %1$s перезапишет соответствующий загрузочный раздел.</string>
     <string name="folk_banner_custom_info_update_failed">Не удалось обновить сведения о модуле</string>
+    <string name="webui_download_complete">Загружено %1$s</string>
+    <string name="webui_download_failed">Ошибка загрузки: %1$s</string>
 </resources>
